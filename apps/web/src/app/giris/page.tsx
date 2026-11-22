@@ -36,10 +36,10 @@ const ROLES: Record<RoleType, RoleConfig> = {
     buttonText: 'Giriş Yap',
     gradient: 'from-[#FF5A4D] to-[#FF7A50]',
     accentColor: '#FF5A4D',
-    defaultCode: 'IST-1094',
-    defaultIdentity: '20261048',
-    identityLabel: 'Öğrenci Numarası veya T.C. Kimlik',
-    identityPlaceholder: 'Örn: 20261048',
+    defaultCode: 'ist_oltvia',
+    defaultIdentity: '20261001',
+    identityLabel: 'Öğrenci Numarası veya E-Posta',
+    identityPlaceholder: 'Örn: 20261001 veya onur.cakal@ogrenci.oltvia.k12.tr',
     identityType: 'text',
     hasSchoolCode: true,
   },
@@ -51,10 +51,10 @@ const ROLES: Record<RoleType, RoleConfig> = {
     buttonText: 'Giriş Yap',
     gradient: 'from-[#8B6CFF] to-[#A78BFA]',
     accentColor: '#8B6CFF',
-    defaultCode: 'IST-1094',
-    defaultIdentity: 'ogretmen@fenlisesi.k12.tr',
+    defaultCode: 'ist_oltvia',
+    defaultIdentity: 'ogretmen@oltvia.k12.tr',
     identityLabel: 'Kurumsal E-Posta Adresi',
-    identityPlaceholder: 'ad.soyad@okul.k12.tr',
+    identityPlaceholder: 'Örn: ogretmen@oltvia.k12.tr',
     identityType: 'email',
     hasSchoolCode: true,
   },
@@ -68,9 +68,9 @@ const ROLES: Record<RoleType, RoleConfig> = {
     accentColor: '#0EA5E9',
     defaultCode: '',
     defaultIdentity: '05321234567',
-    identityLabel: 'Kayıtlı Telefon Numarası veya T.C.',
-    identityPlaceholder: '05XX XXX XX XX',
-    identityType: 'tel',
+    identityLabel: 'Kayıtlı Telefon Numarası veya E-Posta',
+    identityPlaceholder: '05321234567 veya veli@oltvia.com',
+    identityType: 'text',
     hasSchoolCode: false,
   },
   idare: {
@@ -81,10 +81,10 @@ const ROLES: Record<RoleType, RoleConfig> = {
     buttonText: 'Giriş Yap',
     gradient: 'from-[#F59E0B] to-[#FBBF24]',
     accentColor: '#F59E0B',
-    defaultCode: 'IST-1094',
+    defaultCode: 'ist_oltvia',
     defaultIdentity: 'admin',
     identityLabel: 'Yönetici E-Postası veya Kullanıcı Adı',
-    identityPlaceholder: 'Örn: admin veya admin@okul.k12.tr',
+    identityPlaceholder: 'Örn: admin veya admin@ist_oltvia.olvia.internal',
     identityType: 'text',
     hasSchoolCode: true,
   },
@@ -744,6 +744,9 @@ function GirisContent() {
           localStorage.setItem('oltvia_token', data.access_token);
           localStorage.setItem('edux_token', data.access_token);
           localStorage.setItem('oltvia_user', JSON.stringify(data.user));
+          if (data.user?.tenant_code) {
+            localStorage.setItem('oltvia_active_school_code', data.user.tenant_code);
+          }
         }
 
         const displayName = data.user?.full_name || identity.trim();
@@ -968,15 +971,43 @@ function GirisContent() {
                   
                   {/* Optional School Code */}
                   {config.hasSchoolCode && (
-                    <div>
+                    <div className="space-y-1.5">
                       <input
                         type="text"
                         required
                         value={schoolCode}
-                        onChange={(e) => setSchoolCode(e.target.value.toUpperCase())}
-                        placeholder="Okul / Kurum Kodu (Örn: IST-1094)"
+                        onChange={(e) => setSchoolCode(e.target.value)}
+                        placeholder="Okul / Kurum Kodu (Örn: ist_oltvia veya IST-1094)"
                         className="w-full px-6 py-4 rounded-full border border-gray-200 bg-gray-50/50 text-gray-900 placeholder-gray-400 text-sm focus:outline-none focus:bg-white focus:border-gray-400 focus:ring-4 focus:ring-gray-100 transition-all font-mono"
                       />
+                      {/* Quick School Selector Pills */}
+                      <div className="flex items-center gap-1.5 px-2 flex-wrap">
+                        <span className="text-[11px] text-gray-400 font-medium">Hızlı Kurum:</span>
+                        <button
+                          type="button"
+                          onClick={() => setSchoolCode('ist_oltvia')}
+                          className={`text-[11px] px-2.5 py-0.5 rounded-full transition-all flex items-center gap-1 ${
+                            schoolCode.toLowerCase() === 'ist_oltvia'
+                              ? 'bg-purple-100 text-purple-800 border border-purple-300 font-semibold'
+                              : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                          }`}
+                        >
+                          <span>🏛️</span>
+                          <span>İstanbul Oltvia (ist_oltvia)</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setSchoolCode('IST-1094')}
+                          className={`text-[11px] px-2.5 py-0.5 rounded-full transition-all flex items-center gap-1 ${
+                            schoolCode.toUpperCase() === 'IST-1094'
+                              ? 'bg-purple-100 text-purple-800 border border-purple-300 font-semibold'
+                              : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                          }`}
+                        >
+                          <span>🏫</span>
+                          <span>Atatürk Fen (IST-1094)</span>
+                        </button>
+                      </div>
                     </div>
                   )}
 
@@ -1046,8 +1077,6 @@ function GirisContent() {
                     {/* Deep Cosmic Starfield & Shimmer Effect */}
                     <div className="absolute inset-0 bg-radial-gradient from-[#8B5CF6]/20 via-transparent to-transparent opacity-70 group-hover/btn:opacity-100 transition-opacity pointer-events-none" />
                     <div className="absolute inset-0 w-1/2 bg-gradient-to-r from-transparent via-white/25 to-transparent -translate-x-full group-hover/btn:translate-x-[250%] transition-transform duration-1000 ease-out pointer-events-none" />
-                    <span className="absolute top-2.5 left-7 w-1 h-1 rounded-full bg-white/80 animate-pulse pointer-events-none" />
-                    <span className="absolute bottom-2.5 right-9 w-1 h-1 rounded-full bg-purple-300/80 pointer-events-none" />
 
                     <div className="relative z-10 flex items-center justify-center gap-2.5 text-[#E2E8F0] group-hover/btn:text-white">
                       {isLoading ? (

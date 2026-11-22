@@ -9,10 +9,11 @@ from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.future import select
 
-from app.core.config import settings
-from app.core.security import get_password_hash
+from app.legacy.config import settings
+from app.legacy.security import get_password_hash
 from app.db.session import AsyncSessionLocal
 from app.models.tenant import Tenant
+from app.models.user import User  # Mapper ilişkisi için gerekli
 
 is_sqlite = bool(settings.DATABASE_URL and "sqlite" in settings.DATABASE_URL)
 

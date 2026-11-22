@@ -7,8 +7,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from fastapi import HTTPException, status
 
 from app.models.tenant import Tenant
-from app.core.security import get_password_hash
-from app.core.config import settings
+from app.legacy.security import get_password_hash
+from app.legacy.config import settings
 
 is_sqlite = bool(settings.DATABASE_URL and "sqlite" in settings.DATABASE_URL)
 

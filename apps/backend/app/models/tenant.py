@@ -1,33 +1,57 @@
-import uuid
-from datetime import datetime, timezone
-from sqlalchemy import Column, String, DateTime, Boolean, Uuid
-from sqlalchemy.orm import relationship
-from .base import Base
-from app.core.config import settings
+"""
+OLTVIA — Kurum / Okul (Tenant) Veri Modeli.
 
-is_sqlite = bool(settings.DATABASE_URL and "sqlite" in settings.DATABASE_URL)
+Çok kiracılı yapıda her okul bir Tenant kaydıdır.
+Okullar subdomain veya özel domain ile çözümlenir.
+"""
 
-class Tenant(Base):
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+from sqlalchemy import Boolean, Integer, String
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+
+from app.models.base import Base, SoftDeleteMixin, TimestampMixin, UUIDPrimaryKeyMixin
+
+if TYPE_CHECKING:
+    from app.models.user import User
+    from app.models.branch import Branch
+
+
+class Tenant(Base, UUIDPrimaryKeyMixin, TimestampMixin, SoftDeleteMixin):
+    """Sistemdeki her bağımsız okulu / eğitim kurumunu temsil eden model."""
+
     __tablename__ = "tenants"
-    if not is_sqlite:
-        __table_args__ = {"schema": "public"}
 
-    # Benzersiz Kurum ID
-    id = Column(Uuid(as_uuid=True), primary_key=True, default=uuid.uuid4, index=True)
+    name: Mapped[str] = mapped_column(String(255), nullable=False, index=True)
+    code: Mapped[str] = mapped_column(String(50), unique=True, nullable=False, index=True)
+    subdomain: Mapped[str] = mapped_column(String(100), unique=True, nullable=False, index=True)
+    domain: Mapped[str | None] = mapped_column(String(255), unique=True, nullable=True, index=True)
     
-    # 1. public Schema Zorunlu Alanları:
-    # school_name, school_code, schema_name, created_at, is_active
-    school_name = Column(String(255), nullable=False, index=True)
-    school_code = Column(String(50), unique=True, index=True, nullable=False)
-    schema_name = Column(String(63), unique=True, nullable=False, index=True)
-    created_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), nullable=False)
-    is_active = Column(Boolean, default=True, nullable=False)
+    # Kurum türü: 'ozel_okul', 'dershane', 'devlet_okulu'
+    license_type: Mapped[str] = mapped_column(String(50), default="ozel_okul", nullable=False)
+    max_students: Mapped[int] = mapped_column(Integer, default=500, nullable=False)
+    is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False, index=True)
 
-    # İsteğe bağlı alanlar
-    domain = Column(String(255), nullable=True)
+    # Geriye dönük uyumluluk takma adları
+    @property
+    def school_name(self) -> str:
+        return self.name
 
-    # Geriye dönük uyumluluk kolonları
-    name = Column(String(255), nullable=True)
-    code = Column(String(50), nullable=True)
+    @property
+    def school_code(self) -> str:
+        return self.code
 
-    users = relationship("User", back_populates="tenant", cascade="all, delete-orphan", lazy="selectin")
+    # İlişkiler
+    users: Mapped[list[User]] = relationship(
+        "User",
+        back_populates="tenant",
+        cascade="all, delete-orphan",
+        lazy="selectin",
+    )
+    branches: Mapped[list[Branch]] = relationship(
+        "Branch",
+        back_populates="tenant",
+        cascade="all, delete-orphan",
+        lazy="selectin",
+    )

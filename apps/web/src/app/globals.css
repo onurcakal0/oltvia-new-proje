@@ -152,6 +152,116 @@
   animation: badge-shimmer 4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
+/* Liquid Glass Typography & Sidebar-Style Glass Badge */
+.liquid-glass-badge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.625rem 1.75rem;
+  border-radius: 9999px;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dark .liquid-glass-badge {
+  background: linear-gradient(145deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.05) 55%, rgba(255,255,255,0.09) 100%);
+  border: 1px solid rgba(255,255,255,0.18);
+  box-shadow: 0 20px 50px -12px rgba(0,0,0,0.65), 
+              0 2px 8px rgba(0,0,0,0.25), 
+              inset 0 1px 0 rgba(255,255,255,0.35), 
+              inset 0 -1px 0 rgba(255,255,255,0.08), 
+              inset 0 0 24px rgba(255,255,255,0.05);
+  backdrop-filter: blur(32px) saturate(190%) brightness(1.04);
+  -webkit-backdrop-filter: blur(32px) saturate(190%) brightness(1.04);
+}
+
+.dark .liquid-glass-badge::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(120% 60% at 0% 0%, rgba(255,255,255,0.18) 0%, transparent 55%), 
+              radial-gradient(90% 45% at 100% 100%, rgba(255,255,255,0.08) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.dark .liquid-glass-badge:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255,255,255,0.28);
+  box-shadow: 0 24px 60px -10px rgba(0,0,0,0.75), 
+              inset 0 1px 0 rgba(255,255,255,0.5), 
+              inset 0 0 28px rgba(255,255,255,0.1);
+}
+
+:root:not(.dark) .liquid-glass-badge,
+.light .liquid-glass-badge {
+  background: linear-gradient(145deg, rgba(255,255,255,0.75) 0%, rgba(255,255,255,0.35) 55%, rgba(255,255,255,0.55) 100%);
+  border: 1px solid rgba(255,255,255,0.85);
+  box-shadow: 0 20px 50px -12px rgba(26,29,36,0.18), 
+              0 2px 8px rgba(26,29,36,0.06), 
+              inset 0 1px 0 rgba(255,255,255,1), 
+              inset 0 -1px 0 rgba(255,255,255,0.5), 
+              inset 0 0 24px rgba(255,255,255,0.35);
+  backdrop-filter: blur(32px) saturate(190%) brightness(1.02);
+  -webkit-backdrop-filter: blur(32px) saturate(190%) brightness(1.02);
+}
+
+:root:not(.dark) .liquid-glass-badge::before,
+.light .liquid-glass-badge::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(120% 60% at 0% 0%, rgba(255,255,255,0.6) 0%, transparent 55%), 
+              radial-gradient(90% 45% at 100% 100%, rgba(255,255,255,0.35) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+:root:not(.dark) .liquid-glass-badge:hover,
+.light .liquid-glass-badge:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 24px 60px -10px rgba(26,29,36,0.25);
+}
+
+.liquid-glass-title {
+  font-family: 'Bodoni Moda', 'Cormorant Garamond', 'Cinzel', serif;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  display: inline-block;
+  position: relative;
+  z-index: 10;
+  user-select: none;
+  transition: all 0.4s ease;
+}
+
+.dark .liquid-glass-title {
+  background: linear-gradient(
+    135deg,
+    #FFFFFF 0%,
+    #FFFFFF 40%,
+    rgba(225, 235, 255, 0.95) 70%,
+    #FFFFFF 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6));
+}
+
+:root:not(.dark) .liquid-glass-title,
+.light .liquid-glass-title {
+  background: linear-gradient(
+    135deg,
+    #14171F 0%,
+    #222631 50%,
+    #14171F 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 1px 1px rgba(255, 255, 255, 0.6));
+}
+
 
 @keyframes swap-i-dark {
   0%, 30% { transform: translateX(0); color: #E2E8F0; text-shadow: none; }

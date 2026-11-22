@@ -87,7 +87,7 @@ export default function OltivaLandingPage() {
     name: '', 
     email: '', 
     phone: '', 
-    institutionType: 'K-12 Özel Okul', 
+    institutionType: 'Özel Okul', 
     capacity: '500 - 1500 Öğrenci', 
     message: '' 
   });
@@ -624,35 +624,6 @@ export default function OltivaLandingPage() {
             </p>
           </div>
 
-          {/* Dual Pill CTA Buttons */}
-          <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-5 z-20 mt-12">
-            {/* Primary Coral Aura Button */}
-            <Link 
-              href="/giris?rol=ogrenci"
-              className="relative rounded-full px-8 sm:px-9 py-3 sm:py-3.5 bg-gradient-to-r from-[#FF5A43] to-[#FF7A50] text-white font-bold text-sm tracking-wide shadow-[0_0_30px_rgba(255,90,67,0.55)] hover:shadow-[0_0_45px_rgba(255,90,67,0.85)] hover:scale-105 active:scale-95 transition-all flex items-center gap-2 group whitespace-nowrap"
-            >
-              <span>Hemen Başla</span>
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-            </Link>
-
-            {/* Secondary Violet Aura Button */}
-            <a 
-              href="#girisler"
-              onClick={(e) => {
-                e.preventDefault();
-                document.getElementById('girisler')?.scrollIntoView({ behavior: 'smooth' });
-              }}
-              className={"relative rounded-full px-8 sm:px-9 py-3 sm:py-3.5 font-bold text-sm tracking-wide border transition-all flex items-center gap-2 group whitespace-nowrap " + (
-                theme === 'dark'
-                  ? "bg-white/[0.06] hover:bg-white/[0.12] border-white/15 text-white shadow-[0_0_20px_rgba(139,92,246,0.3)] hover:shadow-[0_0_35px_rgba(139,92,246,0.55)]"
-                  : "bg-white hover:bg-gray-50 border-[#E3E6EB] text-[#1A1D24] shadow-sm hover:shadow-md"
-              )}
-            >
-              <span>Portalları Keşfet</span>
-              <ChevronDown className="w-4 h-4 group-hover:translate-y-0.5 transition-transform" />
-            </a>
-          </div>
-
           {/* Subtle scroll down indicator */}
           <a
             href="#girisler"
@@ -726,7 +697,7 @@ export default function OltivaLandingPage() {
                 </span>
               </h2>
               <p className={(theme === 'dark' ? "text-[#9CA3AF]" : "text-[#68707D]") + " text-lg leading-relaxed font-medium"}>
-                Öğrenciye doğrudan cevabı vermek yerine, onu düşünmeye iten sorular sorar. Yüksek yapay zeka zekasıyla anlama hızına göre benzersiz diyaloglar kurar.
+                Klasik yapay zeka araçlarının aksine OLTVIA, ezberci cevaplar yerine öğrencinin bilişsel hızına göre şekillenen Sokratik diyaloglar kurarak kalıcı öğrenmeyi ve eleştirel düşünmeyi tetikler.
               </p>
             </div>
             
@@ -805,14 +776,11 @@ export default function OltivaLandingPage() {
                 <div className="absolute inset-0 bg-[#8B6CFF]/15 blur-[90px] -z-10 rounded-full pointer-events-none" />
                 
                 {/* Header */}
-                <div className="absolute top-0 left-4 right-4 flex justify-between items-center z-20 transition-opacity duration-500 group-hover:opacity-0">
+                <div className="absolute top-0 left-4 right-4 flex items-center z-20 transition-opacity duration-500 group-hover:opacity-0">
                    <div className="flex items-center gap-3">
                      <div className="w-3 h-3 rounded-full bg-[#FF5A4D] animate-pulse shadow-[0_0_10px_#FF5A4D]"></div>
                      <span className={"text-sm font-bold tracking-wide " + (theme === 'dark' ? "text-[#E2E8F0]" : "text-[#1A1D24]")}>TYT/AYT Gelişim Grafiği</span>
                    </div>
-                   <span className={"text-xs font-bold border px-3 py-1.5 rounded-full " + (theme === 'dark' ? "bg-white/5 border-white/10 text-[#9CA3AF]" : "bg-white border-[#E3E6EB] text-[#68707D] shadow-xs")}>
-                     Detay için üzerine gel
-                   </span>
                 </div>
 
                 {/* Graph Container (Zooms in on hover) */}
@@ -894,24 +862,12 @@ export default function OltivaLandingPage() {
             
             {/* Sol: Açıklama ve Stratejik Vizyon Metni */}
             <div className="flex-1 space-y-8">
-              <div className={"group/badge inline-flex items-center gap-3 px-4 py-2 rounded-xl border backdrop-blur-xl relative overflow-hidden transition-all duration-500 hover:-translate-y-0.5 hover:scale-[1.02] shadow-sm mb-4 " + (
-                theme === 'dark' 
-                  ? "bg-gradient-to-r from-[#170E2E]/90 via-[#1E123B]/90 to-[#170E2E]/90 border-white/15 shadow-[0_4px_24px_rgba(139,92,246,0.18)]" 
-                  : "bg-white/95 border-[#E3E6EB] shadow-[0_4px_20px_rgba(91,63,217,0.08)]"
-              )}>
-                <div className={"absolute inset-0 w-1/2 bg-gradient-to-r pointer-events-none animate-badge-shimmer " + (
-                  theme === 'dark' ? "from-transparent via-white/30 to-transparent" : "from-transparent via-[#5B3FD9]/25 to-transparent"
-                )} />
-                <div className="w-7 h-7 rounded-lg bg-[#5B3FD9]/15 border border-[#5B3FD9]/30 flex items-center justify-center text-[#5B3FD9] flex-shrink-0 shadow-xs">
-                  <RotateCcw className="w-4 h-4 text-[#FF5A4D] animate-spin" style={{ animationDuration: '10s' }} />
+              <div className="mb-4 inline-flex items-center">
+                <div className="liquid-glass-badge">
+                  <span className="liquid-glass-title text-base sm:text-lg md:text-xl">
+                    OLTVIA <span className="font-numeral font-bold">360°</span> Sistem Mimarisi
+                  </span>
                 </div>
-                <span className={"font-sans font-black text-xs sm:text-[13px] tracking-[0.24em] uppercase " + (theme === 'dark' ? "text-white" : "text-[#1A1D24]")}>
-                  OLTVIA <span className="font-numeral font-bold">360°</span> Sistem Mimarisi
-                </span>
-                <span className="relative flex h-2.5 w-2.5 ml-1">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#5B3FD9] opacity-90"></span>
-                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#5B3FD9] shadow-[0_0_8px_#5B3FD9]"></span>
-                </span>
               </div>
 
               <h2 className={"text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-[1.18] transition-colors duration-300 " + (
@@ -926,30 +882,8 @@ export default function OltivaLandingPage() {
               <p className={"text-base sm:text-lg leading-relaxed font-normal transition-colors duration-300 " + (
                 theme === 'dark' ? "text-[#9CA3AF]" : "text-[#68707D]"
               )}>
-                <strong className={"font-semibold " + (theme === 'dark' ? "text-[#E2E8F0]" : "text-[#1A1D24]")}>OLTVIA;</strong> disiplin, adanmışlık ve yapay zeka teknolojisini tek bir yapıda buluşturarak öğrenme süreçlerini veriye dayalı bir kesinliğe dönüştürür. Geleneksel müfredat sınırlarının ötesine geçerek, her öğrenciyi potansiyelini en üst düzeyde ortaya çıkaracağı stratejik hedeflere kilitler. Başarı bir tesadüf değil, doğru kurgulanmış bir sistemin kaçınılmaz sonucudur.
+                <strong className={"font-semibold " + (theme === 'dark' ? "text-[#E2E8F0]" : "text-[#1A1D24]")}>OLTVIA;</strong> disiplin, adanmışlık ve yapay zeka teknolojisini tek bir yapıda buluşturarak öğrenme süreçlerini veriye dayalı bir kesinliğe dönüştürür. Geleneksel müfredatın sınırlarını aşan bu ekosistem, her öğrenciyi potansiyelini zirveye taşıyacak stratejik hedeflere odaklar. Çünkü OLTVIA'da başarı bir tesadüf değil, kusursuz kurgulanmış bir sistemin kaçınılmaz sonucudur.
               </p>
-
-              {/* 3 Stratejik Güvence Maddesi */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 items-stretch">
-                <div className={"p-3.5 h-full flex flex-col justify-start rounded-2xl border backdrop-blur-sm transition-colors duration-300 " + (
-                  theme === 'dark' ? "bg-white/[0.03] border-white/[0.06]" : "bg-white border-[#E3E6EB] shadow-[0_2px_12px_rgba(0,0,0,0.03)]"
-                )}>
-                  <div className="text-xs sm:text-sm font-bold text-[#5B3FD9] uppercase tracking-wider mb-1">Telemetri</div>
-                  <div className={"text-sm sm:text-base font-medium " + (theme === 'dark' ? "text-[#D1D5DB]" : "text-[#68707D]")}>Anlık Bilişsel Haritalama</div>
-                </div>
-                <div className={"p-3.5 h-full flex flex-col justify-start rounded-2xl border backdrop-blur-sm transition-colors duration-300 " + (
-                  theme === 'dark' ? "bg-white/[0.03] border-white/[0.06]" : "bg-white border-[#E3E6EB] shadow-[0_2px_12px_rgba(0,0,0,0.03)]"
-                )}>
-                  <div className="text-xs sm:text-sm font-bold text-[#FF5A4D] uppercase tracking-wider mb-1">Adaptasyon</div>
-                  <div className={"text-sm sm:text-base font-medium " + (theme === 'dark' ? "text-[#D1D5DB]" : "text-[#68707D]")}>Dinamik Sokratik AI</div>
-                </div>
-                <div className={"p-3.5 h-full flex flex-col justify-start rounded-2xl border backdrop-blur-sm transition-colors duration-300 " + (
-                  theme === 'dark' ? "bg-white/[0.03] border-white/[0.06]" : "bg-white border-[#E3E6EB] shadow-[0_2px_12px_rgba(0,0,0,0.03)]"
-                )}>
-                  <div className="text-xs sm:text-sm font-bold text-[#10B981] uppercase tracking-wider mb-1">Kesinlik</div>
-                  <div className={"text-sm sm:text-base font-medium " + (theme === 'dark' ? "text-[#D1D5DB]" : "text-[#68707D]")}>Sıfır Sapma ile Sonuç</div>
-                </div>
-              </div>
             </div>
             
             {/* Sağ: OLTVIA 360° Performans Çarkı (System Flywheel) */}
@@ -1240,7 +1174,7 @@ export default function OltivaLandingPage() {
                 Oyunlaştırılmış <span className="text-[#F59E0B]">Eğitim</span>
               </h2>
               <p className={(theme === 'dark' ? "text-[#9CA3AF]" : "text-[#68707D]") + " text-lg leading-relaxed font-medium"}>
-                Öğrenmeyi sıkıcı bir zorunluluk olmaktan çıkarıp, bağımlılık yapan bir serüvene dönüştürüyoruz. Kesintisiz çalışma serilerini <span className="text-[#FF5A4D] font-bold">(Streak)</span> koruyarak motivasyonunu zirvede tut ve kendi sınıfının liderlik tablosunda kıyasıya bir rekabete katıl!
+                Öğrenmeyi sıkıcı bir zorunluluk olmaktan çıkarıp, keşfetme tutkusunu tetikleyen sürükleyici bir serüvene dönüştürüyoruz. Günlük çalışma serilerini <span className="text-[#FF5A4D] font-bold">(Streak)</span> koruyarak disiplinini güçlendir, sınıfının liderlik tablosunda zirveye oynayarak rekabetin heyecanını yaşa!
               </p>
             </div>
 
@@ -1252,8 +1186,8 @@ export default function OltivaLandingPage() {
                 <div className="absolute inset-0 bg-gradient-to-t from-[#F59E0B]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-1000"></div>
 
                 <div className={"flex justify-between items-center mb-8 border-b pb-4 z-10 " + (theme === 'dark' ? "border-white/5" : "border-[#E3E6EB]")}>
-                  <span className={"text-sm sm:text-base font-sans font-black tracking-[0.22em] uppercase " + (theme === 'dark' ? "text-[#E2E8F0]" : "text-[#1A1D24]")}><span className="font-numeral font-bold">10</span>/A SINIFI LİDERLERİ</span>
-                  <Trophy className="text-[#F59E0B] w-5 h-5 drop-shadow-[0_0_10px_rgba(245,158,11,0.5)]" />
+                  <span className={"text-sm sm:text-base font-sans font-black tracking-[0.22em] uppercase " + (theme === 'dark' ? "text-[#E2E8F0]" : "text-[#1A1D24]")}>SINIF LİDERLERİ</span>
+                  <Trophy className="text-[#F59E0B] w-5 h-5 drop-shadow-[0_0_10px_rgba(245,158,11,0.5)] flex-shrink-0" />
                 </div>
 
                 <div className="relative h-56 w-full z-10">
@@ -1277,8 +1211,8 @@ export default function OltivaLandingPage() {
                           <span className={"absolute transition-all duration-500 group-hover:opacity-0 group-hover:-translate-y-2 " + (theme === 'dark' ? "text-[#9CA3AF]" : "text-[#68707D]")}>2</span>
                           <span className={"absolute opacity-0 translate-y-2 transition-all duration-500 delay-[800ms] group-hover:opacity-100 group-hover:translate-y-0 " + (theme === 'dark' ? "text-[#9CA3AF]" : "text-[#68707D]")}>3</span>
                         </div>
-                        <div className="w-8 h-8 rounded-full bg-gradient-to-br from-green-400 to-cyan-500 flex items-center justify-center text-xs font-bold text-white">AM</div>
-                        <span className={"font-semibold text-base " + (theme === 'dark' ? "text-[#E2E8F0]" : "text-[#1A1D24]")}>Ayşe M.</span>
+                        <div className="w-8 h-8 rounded-full bg-gradient-to-br from-green-400 to-cyan-500 flex items-center justify-center text-xs font-bold text-white">AD</div>
+                        <span className={"font-semibold text-base " + (theme === 'dark' ? "text-[#E2E8F0]" : "text-[#1A1D24]")}>Ayşe D.</span>
                      </div>
                      <span className="text-[#5B3FD9] font-numeral font-bold text-base">1320 XP</span>
                    </div>
@@ -1314,30 +1248,18 @@ export default function OltivaLandingPage() {
             <div className="absolute -bottom-32 -right-32 w-96 h-96 bg-[#8B6CFF]/10 rounded-full blur-[120px] pointer-events-none" />
 
             <div className="text-center max-w-3xl mx-auto mb-16 relative z-10">
-              <div className={"group/badge inline-flex items-center gap-3 px-4 py-2 rounded-xl border backdrop-blur-xl relative overflow-hidden transition-all duration-500 hover:-translate-y-0.5 hover:scale-[1.02] shadow-sm mb-6 " + (
-                theme === 'dark' 
-                  ? "bg-gradient-to-r from-[#170E2E]/90 via-[#1E123B]/90 to-[#170E2E]/90 border-white/15 shadow-[0_4px_24px_rgba(139,92,246,0.18)]" 
-                  : "bg-white/95 border-[#E3E6EB] shadow-[0_4px_20px_rgba(255,90,77,0.08)]"
-              )}>
-                <div className={"absolute inset-0 w-1/2 bg-gradient-to-r pointer-events-none animate-badge-shimmer " + (
-                  theme === 'dark' ? "from-transparent via-white/30 to-transparent" : "from-transparent via-[#FF5A4D]/25 to-transparent"
-                )} />
-                <div className="w-7 h-7 rounded-lg bg-[#FF5A4D]/15 border border-[#FF5A4D]/30 flex items-center justify-center text-[#FF5A4D] flex-shrink-0 shadow-xs">
-                  <Sparkles className="w-4 h-4 animate-pulse text-[#FF5A4D]" />
+              <div className="mb-6 flex items-center justify-center">
+                <div className="liquid-glass-badge">
+                  <span className="liquid-glass-title text-base sm:text-lg md:text-xl">
+                    Misyonumuz & Vizyonumuz
+                  </span>
                 </div>
-                <span className={"font-sans font-black text-xs sm:text-[13px] tracking-[0.24em] uppercase " + (theme === 'dark' ? "text-white" : "text-[#1A1D24]")}>
-                  Misyonumuz & Vizyonumuz
-                </span>
-                <span className="relative flex h-2.5 w-2.5 ml-1">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FF5A4D] opacity-90"></span>
-                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#FF5A4D] shadow-[0_0_8px_#FF5A4D]"></span>
-                </span>
               </div>
               <h2 className={"text-4xl md:text-5xl font-black tracking-tight leading-tight mb-6 " + (theme === 'dark' ? "text-[#E2E8F0]" : "text-[#1A1D24]")}>
                 Sınırların Ötesinde Bir <span className="bg-gradient-to-r from-[#FF5A4D] to-[#5B3FD9] bg-clip-text text-transparent">Eğitim Devrimi</span>
               </h2>
               <p className={"text-lg md:text-xl leading-relaxed font-normal " + (theme === 'dark' ? "text-[#9CA3AF]" : "text-[#68707D]")}>
-                Ezbere dayalı, tek tip ve pasif eğitim modellerini tarihe gömüyoruz. OLTVIA; yapay zekanın hesaplama gücünü insan odaklı pedagoji ve Sokratik sorgulama ile harmanlayarak her öğrencinin benzersiz zihinsel potansiyelini gerçeğe dönüştürür.
+                Ezbere dayalı, tek tip ve pasif eğitim modellerini geride bırakıyoruz. OLTVIA; yapay zekanın analitik gücünü insan odaklı pedagoji ve Sokratik sorgulama ile birleştirerek her öğrencinin benzersiz potansiyelini açığa çıkarır.
               </p>
             </div>
 
@@ -1386,7 +1308,7 @@ export default function OltivaLandingPage() {
             <div className={"p-8 rounded-2xl border text-center max-w-4xl mx-auto " + (theme === 'dark' ? "bg-gradient-to-r from-[#FF5A4D]/10 via-[#8B6CFF]/10 to-transparent border-white/[0.1]" : "bg-[#E9E3DE]/30 border-[#E3E6EB] shadow-xs")}>
               <h4 className={"text-lg sm:text-xl font-bold mb-2 " + (theme === 'dark' ? "text-white" : "text-[#1A1D24]")}>Eğitim Manifestomuz</h4>
               <p className={(theme === 'dark' ? "text-[#9CA3AF]" : "text-[#68707D]") + " text-base sm:text-[17px] leading-relaxed italic font-normal"}>
-                "Hiçbir öğrenci yeteneksiz değildir; yalnızca kendi hızına ve zihinsel ritmine uygun bir yol göstericiye ihtiyaç duyar. OLTVIA, öğrencinin hızına adapte olarak imkansız sanılan hedefleri tam 12'den vurması için tasarlandı."
+                "Hiçbir öğrenci yeteneksiz değildir; yalnızca kendi hızına ve zihinsel ritmine uygun bir yol göstericiye ihtiyaç duyar. OLTVIA, her öğrencinin öğrenme ritmine kusursuzca uyum sağlayarak imkânsız sanılan hedefleri ulaşılabilir bir gerçeğe dönüştürmek için tasarlandı."
               </p>
             </div>
           </div>
@@ -1395,24 +1317,12 @@ export default function OltivaLandingPage() {
         {/* 2. S.S.S (FAQ) SECTION */}
         <section id="sss" className="scroll-mt-28 max-w-5xl mx-auto px-6 mb-44 relative reveal-on-scroll">
           <div className="text-center mb-16">
-            <div className={"group/badge inline-flex items-center gap-3 px-4 py-2 rounded-xl border backdrop-blur-xl relative overflow-hidden transition-all duration-500 hover:-translate-y-0.5 hover:scale-[1.02] shadow-sm mb-4 " + (
-              theme === 'dark' 
-                ? "bg-gradient-to-r from-[#170E2E]/90 via-[#1E123B]/90 to-[#170E2E]/90 border-white/15 shadow-[0_4px_24px_rgba(139,92,246,0.18)]" 
-                : "bg-white/95 border-[#E3E6EB] shadow-[0_4px_20px_rgba(91,63,217,0.08)]"
-            )}>
-              <div className={"absolute inset-0 w-1/2 bg-gradient-to-r pointer-events-none animate-badge-shimmer " + (
-                theme === 'dark' ? "from-transparent via-white/30 to-transparent" : "from-transparent via-[#5B3FD9]/25 to-transparent"
-              )} />
-              <div className="w-7 h-7 rounded-lg bg-[#5B3FD9]/15 border border-[#5B3FD9]/30 flex items-center justify-center text-[#5B3FD9] flex-shrink-0 shadow-xs">
-                <HelpCircle className="w-4 h-4 animate-pulse text-[#5B3FD9]" />
+            <div className="mb-4 flex items-center justify-center">
+              <div className="liquid-glass-badge">
+                <span className="liquid-glass-title text-base sm:text-lg md:text-xl">
+                  Sıkça Sorulan Sorular
+                </span>
               </div>
-              <span className={"font-sans font-black text-xs sm:text-[13px] tracking-[0.24em] uppercase " + (theme === 'dark' ? "text-white" : "text-[#1A1D24]")}>
-                Sıkça Sorulan Sorular
-              </span>
-              <span className="relative flex h-2.5 w-2.5 ml-1">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#5B3FD9] opacity-90"></span>
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#5B3FD9] shadow-[0_0_8px_#5B3FD9]"></span>
-              </span>
             </div>
             <h2 className={"text-4xl md:text-5xl font-black tracking-tight mb-4 " + (theme === 'dark' ? "text-[#E2E8F0]" : "text-[#1A1D24]")}>
               Aklınıza Takılan Her Şey
@@ -1476,24 +1386,12 @@ export default function OltivaLandingPage() {
         {/* 3. YASAL VE GUVENLIK ILKELERI (SARTLAR, KOSULLAR, GIZLILIK) */}
         <section id="yasal" className="scroll-mt-28 max-w-5xl mx-auto px-6 mb-44 relative reveal-on-scroll">
           <div className="text-center mb-12">
-            <div className={"group/badge inline-flex items-center gap-3 px-4 py-2 rounded-xl border backdrop-blur-xl relative overflow-hidden transition-all duration-500 hover:-translate-y-0.5 hover:scale-[1.02] shadow-sm mb-4 " + (
-              theme === 'dark' 
-                ? "bg-gradient-to-r from-[#0C1F1A]/90 via-[#112E27]/90 to-[#0C1F1A]/90 border-white/15 shadow-[0_4px_24px_rgba(16,185,129,0.18)]" 
-                : "bg-white/95 border-[#E3E6EB] shadow-[0_4px_20px_rgba(16,185,129,0.12)]"
-            )}>
-              <div className={"absolute inset-0 w-1/2 bg-gradient-to-r pointer-events-none animate-badge-shimmer " + (
-                theme === 'dark' ? "from-transparent via-white/30 to-transparent" : "from-transparent via-[#10B981]/35 to-transparent"
-              )} />
-              <div className="w-7 h-7 rounded-lg bg-[#10B981]/15 border border-[#10B981]/30 flex items-center justify-center text-[#10B981] flex-shrink-0 shadow-xs">
-                <Shield className="w-4 h-4 animate-pulse text-[#10B981]" />
+            <div className="mb-4 flex items-center justify-center">
+              <div className="liquid-glass-badge">
+                <span className="liquid-glass-title text-base sm:text-lg md:text-xl">
+                  Yasal & Güvenlik Esasları
+                </span>
               </div>
-              <span className={"font-sans font-black text-xs sm:text-[13px] tracking-[0.24em] uppercase " + (theme === 'dark' ? "text-white" : "text-[#1A1D24]")}>
-                Yasal & Güvenlik Esasları
-              </span>
-              <span className="relative flex h-2.5 w-2.5 ml-1">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#10B981] opacity-90"></span>
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#10B981] shadow-[0_0_8px_#10B981]"></span>
-              </span>
             </div>
             <h2 className={"text-4xl md:text-5xl font-black tracking-tight mb-4 " + (theme === 'dark' ? "text-[#E2E8F0]" : "text-[#1A1D24]")}>
               Şartlar, Koşullar ve Gizlilik
@@ -1680,24 +1578,12 @@ export default function OltivaLandingPage() {
             {/* Left Info Column */}
             <div className="lg:col-span-5 space-y-8">
               <div>
-                <div className={"group/badge inline-flex items-center gap-3 px-4 py-2 rounded-xl border backdrop-blur-xl relative overflow-hidden transition-all duration-500 hover:-translate-y-0.5 hover:scale-[1.02] shadow-sm mb-4 " + (
-                  theme === 'dark' 
-                    ? "bg-gradient-to-r from-[#2A0E18]/90 via-[#3B1220]/90 to-[#2A0E18]/90 border-white/15 shadow-[0_4px_24px_rgba(255,90,77,0.18)]" 
-                    : "bg-white/95 border-[#E3E6EB] shadow-[0_4px_20px_rgba(255,90,77,0.08)]"
-                )}>
-                  <div className={"absolute inset-0 w-1/2 bg-gradient-to-r pointer-events-none animate-badge-shimmer " + (
-                    theme === 'dark' ? "from-transparent via-white/30 to-transparent" : "from-transparent via-[#FF5A4D]/25 to-transparent"
-                  )} />
-                  <div className="w-7 h-7 rounded-lg bg-[#FF5A4D]/15 border border-[#FF5A4D]/30 flex items-center justify-center text-[#FF5A4D] flex-shrink-0 shadow-xs">
-                    <Building2 className="w-4 h-4 animate-pulse text-[#FF5A4D]" />
+                <div className="mb-4 inline-flex items-center">
+                  <div className="liquid-glass-badge">
+                    <span className="liquid-glass-title text-base sm:text-lg md:text-xl">
+                      Kurumsal İş Birliği & Demo
+                    </span>
                   </div>
-                  <span className={"font-sans font-black text-xs sm:text-[13px] tracking-[0.24em] uppercase " + (theme === 'dark' ? "text-white" : "text-[#1A1D24]")}>
-                    Kurumsal İş Birliği & Demo
-                  </span>
-                  <span className="relative flex h-2.5 w-2.5 ml-1">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FF5A4D] opacity-90"></span>
-                    <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#FF5A4D] shadow-[0_0_8px_#FF5A4D]"></span>
-                  </span>
                 </div>
                 <h2 className={"text-4xl md:text-5xl font-black tracking-tight mb-4 transition-colors duration-300 " + (
                   theme === 'dark' ? "text-[#E2E8F0]" : "text-[#1A1D24]"
@@ -1707,7 +1593,7 @@ export default function OltivaLandingPage() {
                 <p className={"text-base leading-relaxed transition-colors duration-300 " + (
                   theme === 'dark' ? "text-[#9CA3AF]" : "text-[#68707D]"
                 )}>
-                  K-12 Özel Okulları, kolejler ve eğitim kurumları için yapay zeka destekli, çok kiracılı (multi-tenant) Sokratik ekosistem. Okulunuza özel kurumsal sunum, pilot uygulama ve toplu lisanslama için eğitim teknolojileri danışmanlarımızla hemen irtibata geçin.
+                  Özel okullar, kurs merkezleri ve devlet okulları için yapay zeka destekli, kuruma özel Sokratik öğrenme ekosistemi. Kurumunuza özel canlı demo sunumu, ücretsiz pilot uygulama ve toplu lisanslama seçenekleri için eğitim teknolojileri ekibimizle hemen iletişime geçin.
                 </p>
               </div>
 
@@ -1772,7 +1658,7 @@ export default function OltivaLandingPage() {
                     <button
                       onClick={() => {
                         setContactSubmitted(false);
-                        setContactForm({ institution: '', name: '', email: '', phone: '', institutionType: 'K-12 Özel Okul', capacity: '500 - 1500 Öğrenci', message: '' });
+                        setContactForm({ institution: '', name: '', email: '', phone: '', institutionType: 'Özel Okul', capacity: '500 - 1500 Öğrenci', message: '' });
                       }}
                       className={"mt-6 px-6 py-2.5 rounded-xl text-xs font-bold uppercase tracking-widest transition-colors " + (
                         theme === 'dark' ? "bg-white/10 hover:bg-white/20 text-[#E2E8F0]" : "bg-[#5B3FD9]/10 hover:bg-[#5B3FD9]/20 text-[#5B3FD9]"
@@ -1792,7 +1678,7 @@ export default function OltivaLandingPage() {
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                       <div>
                         <label className={"block text-xs font-bold uppercase tracking-wider mb-2 " + (theme === 'dark' ? "text-[#9CA3AF]" : "text-[#1A1D24]")}>
-                          Kurum Adı (Okul / Kolej)
+                          Kurum Adı
                         </label>
                         <input
                           type="text"
@@ -1867,23 +1753,19 @@ export default function OltivaLandingPage() {
                       <label className={"block text-xs font-bold uppercase tracking-wider mb-2 " + (theme === 'dark' ? "text-[#9CA3AF]" : "text-[#1A1D24]")}>
                         Kurum Türü
                       </label>
-                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                        {['K-12 Özel Okul', 'Kolej & Zincir Okul', 'Kurs / Etüt Merkezi', 'Eğitim Vakfı / STK'].map((type) => (
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                        {['Özel Okul', 'Dershane', 'Devlet Okulu'].map((type) => (
                           <button
                             type="button"
                             key={type}
                             onClick={() => setContactForm({ ...contactForm, institutionType: type })}
-                            className={"py-2.5 px-3 rounded-xl text-xs font-bold transition-all border text-center " + (
+                            className={"py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all border text-center " + (
                               contactForm.institutionType === type 
-                                ? 'bg-gradient-to-r from-[#FF5A4D] to-[#5B3FD9] text-white border-transparent shadow-md' 
-                                : (theme === 'dark' ? 'bg-white/[0.02] text-[#9CA3AF] border-white/[0.08] hover:border-white/20' : 'bg-white text-[#68707D] border-[#E3E6EB] hover:border-[#5B3FD9]/40')
+                                ? 'bg-gradient-to-r from-[#120826] via-[#2D1254] to-[#140828] text-white border-[#8B5CF6]/60 shadow-[0_4px_20px_rgba(139,92,246,0.35)]' 
+                                : (theme === 'dark' ? 'bg-white/[0.02] text-[#9CA3AF] border-white/[0.08] hover:border-white/20' : 'bg-white text-[#68707D] border-[#E3E6EB] hover:border-[#8B5CF6]/40')
                             )}
                           >
-                            {type === 'K-12 Özel Okul' ? (
-                              <span>K-<span className="font-numeral font-bold">12</span> Özel Okul</span>
-                            ) : (
-                              type
-                            )}
+                            {type}
                           </button>
                         ))}
                       </div>
@@ -1901,8 +1783,8 @@ export default function OltivaLandingPage() {
                             onClick={() => setContactForm({ ...contactForm, capacity: cap })}
                             className={"py-2 px-3 rounded-xl text-xs font-bold font-numeral transition-all border text-center " + (
                               contactForm.capacity === cap 
-                                ? 'bg-gradient-to-r from-[#5B3FD9] to-[#FF5A4D] text-white border-transparent shadow-md' 
-                                : (theme === 'dark' ? 'bg-white/[0.02] text-[#9CA3AF] border-white/[0.08] hover:border-white/20' : 'bg-white text-[#68707D] border-[#E3E6EB] hover:border-[#5B3FD9]/40')
+                                ? 'bg-gradient-to-r from-[#120826] via-[#2D1254] to-[#140828] text-white border-[#8B5CF6]/60 shadow-[0_4px_20px_rgba(139,92,246,0.35)]' 
+                                : (theme === 'dark' ? 'bg-white/[0.02] text-[#9CA3AF] border-white/[0.08] hover:border-white/20' : 'bg-white text-[#68707D] border-[#E3E6EB] hover:border-[#8B5CF6]/40')
                             )}
                           >
                             {cap}
@@ -1931,10 +1813,12 @@ export default function OltivaLandingPage() {
 
                     <button
                       type="submit"
-                      className="w-full py-4 rounded-full bg-gradient-to-r from-[#FF5A43] via-[#FF7A50] to-[#5B3FD9] text-white font-bold text-sm uppercase tracking-widest shadow-[0_4px_24px_rgba(255,90,67,0.4)] hover:shadow-[0_6px_30px_rgba(255,90,67,0.6)] transition-all hover:scale-[1.01] active:scale-[0.99] flex items-center justify-center gap-2"
+                      className="relative group/btn overflow-hidden w-full py-4 rounded-full text-white font-bold text-sm uppercase tracking-widest flex items-center justify-center gap-2.5 transition-all duration-300 hover:scale-[1.01] active:scale-[0.99] bg-gradient-to-r from-[#120826] via-[#2D1254] to-[#140828] border border-[#8B5CF6]/50 hover:border-[#C084FC] shadow-[0_8px_30px_rgba(139,92,246,0.35)] hover:shadow-[0_12px_40px_rgba(168,85,247,0.65)]"
                     >
-                      <Building2 size={16} />
-                      <span>Kurumsal Demo ve Bilgi Talebi Oluştur</span>
+                      <div className="absolute inset-0 bg-radial-gradient from-[#8B5CF6]/20 via-transparent to-transparent opacity-70 group-hover/btn:opacity-100 transition-opacity pointer-events-none" />
+                      <div className="absolute inset-0 w-1/2 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover/btn:translate-x-[250%] transition-transform duration-1000 ease-out pointer-events-none" />
+                      <Building2 size={18} className="transition-transform duration-300 group-hover/btn:scale-110 text-purple-300 relative z-10" />
+                      <span className="relative z-10 tracking-wider text-[#E2E8F0] group-hover/btn:text-white font-bold">Kurumsal Demo ve Bilgi Talebi Oluştur</span>
                     </button>
                   </form>
                 )}

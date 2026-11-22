@@ -1,5 +1,6 @@
 "use client";
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, Suspense } from 'react';
+import { useSearchParams } from 'next/navigation';
 import OltviaStudentSidebar, { PortalRole, SidebarTheme } from './OltviaStudentSidebar';
 import OltviaStudentHeader from './OltviaStudentHeader';
 import OltviaStudentDashboardView from './OltviaStudentDashboardView';
@@ -12,7 +13,7 @@ interface OltviaDashboardLayoutProps {
   children?: React.ReactNode;
 }
 
-export default function OltviaDashboardLayout({
+function DashboardLayoutContent({
   role,
   activeTab: controlledActiveTab,
   onTabChange,
@@ -83,7 +84,7 @@ export default function OltviaDashboardLayout({
       />
 
       {children ? (
-        <main className="relative z-10 w-full h-full pt-20 pl-24 pr-6 pb-6 overflow-y-auto">
+        <main className={`relative z-10 w-full h-full pt-[88px] ${isExpanded ? 'pl-[304px]' : 'pl-[89px]'} pr-6 pb-6 overflow-y-auto transition-all duration-300`}>
           {children}
         </main>
       ) : role === 'ogrenci' ? (
@@ -93,10 +94,18 @@ export default function OltviaDashboardLayout({
           isExpanded={isExpanded}
         />
       ) : role === 'yonetim' || role === 'idare' ? (
-        <main className="relative z-10 w-full h-full pt-20 pl-24 pr-6 pb-6 overflow-y-auto">
+        <main className={`relative z-10 w-full h-full pt-[88px] ${isExpanded ? 'pl-[304px]' : 'pl-[89px]'} pr-6 pb-6 overflow-y-auto transition-all duration-300`}>
           <OltviaSchoolAdminDashboardView />
         </main>
       ) : null}
     </div>
+  );
+}
+
+export default function OltviaDashboardLayout(props: OltviaDashboardLayoutProps) {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-[#0D0F14]" />}>
+      <DashboardLayoutContent {...props} />
+    </Suspense>
   );
 }

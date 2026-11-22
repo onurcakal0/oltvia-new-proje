@@ -11,6 +11,7 @@ import {
   GraduationCap,
   HeartHandshake,
   Home,
+  LogOut,
   LucideIcon,
   School,
   Settings,
@@ -336,7 +337,7 @@ export default function OltviaStudentSidebar({
             {/* Logonun yanına kilitlenmiş, açılıp kapanırken mesafesini koruyan OLTVIΛ yazısı ve STUDENT rozeti */}
             <motion.div
               initial={false}
-              animate={{ marginLeft: isExpanded ? 12 : 24 }}
+              animate={{ marginLeft: isExpanded ? 12 : 20 }}
               transition={{ type: 'spring', stiffness: 260, damping: 26 }}
               className="flex items-center gap-2.5 whitespace-nowrap"
             >
@@ -787,6 +788,100 @@ export default function OltviaStudentSidebar({
                     }}
                   >
                     Ayarlar
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+
+          {/* ───────── ÇIKIŞ YAP BUTONU ───────── */}
+          <div
+            className="relative mt-1"
+            onMouseEnter={() => setHoveredTab('cikis')}
+            onMouseLeave={() => setHoveredTab(null)}
+          >
+            <button
+              type="button"
+              onClick={() => {
+                if (typeof window !== 'undefined') {
+                  localStorage.removeItem('oltvia_token');
+                  localStorage.removeItem('edux_token');
+                  localStorage.removeItem('oltvia_user');
+                  localStorage.removeItem('oltvia_active_school_code');
+                  window.location.href = '/giris';
+                }
+              }}
+              className="relative w-full flex items-center rounded-xl pl-2 pr-2.5 focus:outline-none transition-colors duration-200 group/logout"
+              style={{
+                height: rowH,
+                color: hoveredTab === 'cikis' ? '#FF5A4D' : t.sub,
+              }}
+            >
+              {hoveredTab === 'cikis' && (
+                <motion.span
+                  className="absolute inset-0 rounded-xl"
+                  style={{
+                    backgroundColor: 'rgba(255, 90, 77, 0.12)',
+                    border: '1px solid rgba(255, 90, 77, 0.35)',
+                  }}
+                  transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                />
+              )}
+
+              <span className="relative z-10 w-9 flex items-center justify-center shrink-0">
+                <LogOut size={18} strokeWidth={hoveredTab === 'cikis' ? 2.3 : 1.9} className="group-hover/logout:text-[#FF5A4D] transition-colors" />
+              </span>
+
+              <AnimatePresence initial={false}>
+                {isExpanded && (
+                  <motion.span
+                    initial={{ opacity: 0, x: -8 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: -8 }}
+                    transition={{ duration: 0.22 }}
+                    className="relative z-10 flex-1 min-w-0 flex items-center justify-between ml-1"
+                  >
+                    <span
+                      className="text-[13px] font-semibold tracking-tight truncate group-hover/logout:text-[#FF5A4D] transition-colors"
+                      style={{ color: hoveredTab === 'cikis' ? '#FF5A4D' : t.text }}
+                    >
+                      Çıkış Yap
+                    </span>
+                  </motion.span>
+                )}
+              </AnimatePresence>
+            </button>
+
+            {/* Sıvı damla tooltip (daraltılmış menüde Çıkış Yap) */}
+            <AnimatePresence>
+              {!isExpanded && hoveredTab === 'cikis' && (
+                <motion.div
+                  initial={{ opacity: 0, scaleX: 0.15, scaleY: 0.6, x: -12 }}
+                  animate={{ opacity: 1, scaleX: 1, scaleY: 1, x: 0 }}
+                  exit={{ opacity: 0, scaleX: 0.15, scaleY: 0.6, x: -12 }}
+                  transition={{ type: 'spring', stiffness: 400, damping: 22 }}
+                  className="flex items-center"
+                  style={{
+                    position: 'absolute',
+                    left: 'calc(100% + 18px)',
+                    top: '50%',
+                    y: '-50%',
+                    transformOrigin: 'left center',
+                    pointerEvents: 'none',
+                    zIndex: 60,
+                  }}
+                >
+                  <div
+                    className="px-3.5 h-8 rounded-full flex items-center gap-2 text-xs font-semibold whitespace-nowrap text-[#FF5A4D]"
+                    style={{
+                      background: t.surface,
+                      border: '1px solid rgba(255, 90, 77, 0.4)',
+                      boxShadow: '0 8px 24px rgba(255, 90, 77, 0.25)',
+                      backdropFilter: 'blur(24px) saturate(180%)',
+                      WebkitBackdropFilter: 'blur(24px) saturate(180%)',
+                    }}
+                  >
+                    Çıkış Yap
                   </div>
                 </motion.div>
               )}

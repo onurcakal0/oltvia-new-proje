@@ -15,8 +15,7 @@ config = context.config
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
 from app.core.config import settings
-from app.db.base import Base
-import app.models.user # Modülleri Alembic'e tanıtıyoruz
+from app.models import Base
 
 config.set_main_option("sqlalchemy.url", settings.async_database_url)
 # ----------------------------

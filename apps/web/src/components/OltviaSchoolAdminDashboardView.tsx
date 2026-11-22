@@ -92,7 +92,7 @@ export default function OltviaSchoolAdminDashboardView() {
   const router = useRouter();
 
   // Aktif okul kodu (URL parametresinden veya yerel depolamadan alınır)
-  const [schoolCode, setSchoolCode] = useState<string>("ist-1094");
+  const [schoolCode, setSchoolCode] = useState<string>("ist_oltvia");
   const [school, setSchool] = useState<SchoolInfo | null>(null);
   const [stats, setStats] = useState<StatsInfo>({
     total_users: 0,

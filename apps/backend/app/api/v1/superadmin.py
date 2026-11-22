@@ -11,7 +11,7 @@ from app.models.tenant import Tenant
 from app.models.user import User  # Model mapper kaydı için
 from app.schemas.tenant import SchoolCreate, SchoolResponse
 from app.services.tenant_provisioner import provision_tenant_schema
-from app.core.config import settings
+from app.legacy.config import settings
 
 is_sqlite = bool(settings.DATABASE_URL and "sqlite" in settings.DATABASE_URL)
 

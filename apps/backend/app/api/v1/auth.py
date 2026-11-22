@@ -12,8 +12,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.future import select
 from sqlalchemy.orm import selectinload
 
-from app.core.config import settings
-from app.core.security import get_password_hash, verify_password, create_access_token
+from app.legacy.config import settings
+from app.legacy.security import get_password_hash, verify_password, create_access_token
 from app.db.session import AsyncSessionLocal
 from app.models.tenant import Tenant
 from app.models.user import User
