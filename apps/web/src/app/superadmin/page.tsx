@@ -125,8 +125,16 @@ export default function SuperAdminPage() {
       try {
         const res = await fetch(url);
         if (res.ok) {
-          const data: School[] = await res.json();
-          setSchools(data);
+          const rawData: any[] = await res.json();
+          const normalized: School[] = (Array.isArray(rawData) ? rawData : []).map((s: any) => ({
+            id: String(s.id || ""),
+            school_name: s.school_name || s.name || "",
+            school_code: s.school_code || s.code || "",
+            schema_name: s.schema_name || s.subdomain || `schema_${(s.code || "").toLowerCase()}`,
+            created_at: s.created_at || "",
+            is_active: s.is_active ?? true,
+          }));
+          setSchools(normalized);
           success = true;
           break;
         } else {
@@ -422,12 +430,13 @@ export default function SuperAdminPage() {
   };
 
   // Filtrelenmiş okul listesi
-  const filteredSchools = schools.filter(
-    (s) =>
-      s.school_name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      s.school_code.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      s.schema_name.toLowerCase().includes(searchQuery.toLowerCase())
-  );
+  const filteredSchools = schools.filter((s) => {
+    const q = (searchQuery || "").toLowerCase();
+    const name = (s.school_name || (s as any)?.name || "").toLowerCase();
+    const code = (s.school_code || (s as any)?.code || "").toLowerCase();
+    const schema = (s.schema_name || (s as any)?.subdomain || "").toLowerCase();
+    return name.includes(q) || code.includes(q) || schema.includes(q);
+  });
 
   // Yükleme sırasında titreşimi engelle
   if (authChecking) {

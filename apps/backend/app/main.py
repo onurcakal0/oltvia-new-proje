@@ -30,7 +30,16 @@ from app.modules.teacher.router import router as teacher_router
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     # Başlangıç kontrolleri
     print(f"[OLTVIA] Sistem '{settings.ENVIRONMENT}' ortamında başlatılıyor...")
-    print(f"[OLTVIA] Multi-Tenant Tek Şema + PostgreSQL RLS aktif.")
+    db_url_str = settings.DATABASE_URL.get_secret_value()
+    if "sqlite" in db_url_str:
+        print("[OLTVIA] SQLite yerel geliştirme veritabanı aktif.")
+        from app.core.database import engine
+        from app.models.base import Base
+        import app.models  # Modelleri yükle
+        async with engine.begin() as conn:
+            await conn.run_sync(Base.metadata.create_all)
+    else:
+        print("[OLTVIA] Multi-Tenant Tek Şema + PostgreSQL RLS aktif.")
     yield
     print("[OLTVIA] Sistem kapatılıyor...")
 
@@ -73,9 +82,12 @@ app.include_router(chat_router, prefix=API_V1_PREFIX)
 app.include_router(state_sync_router, prefix=API_V1_PREFIX)
 
 # Frontend doğrudan /api/... çağıran rotalar için alias bağlamaları:
-app.include_router(superadmin_router, prefix="/api/superadmin")
-app.include_router(school_admin_router, prefix="/api/school-admin")
-app.include_router(student_router, prefix="/api/student")
+app.include_router(superadmin_router, prefix="/api")
+app.include_router(school_admin_router, prefix="/api")
+app.include_router(student_router, prefix="/api")
+app.include_router(auth_router, prefix="/api")
+app.include_router(teacher_router, prefix="/api")
+app.include_router(parent_router, prefix="/api")
 
 
 @app.get("/health", tags=["Health"])

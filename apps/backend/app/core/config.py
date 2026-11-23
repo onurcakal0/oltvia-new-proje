@@ -14,12 +14,16 @@ from __future__ import annotations
 
 import base64
 import binascii
+import os
 from functools import lru_cache
 from typing import Annotated, Literal
 
 from pydantic import Field, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 from sqlalchemy.engine import make_url
+
+_BACKEND_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+_DEFAULT_SQLITE_FILE = os.path.join(_BACKEND_DIR, "oltvia.db")
 
 Environment = Literal["development", "test", "staging", "production"]
 
@@ -55,13 +59,19 @@ class Settings(BaseSettings):
     LOG_LEVEL: Literal["DEBUG", "INFO", "WARNING", "ERROR"] = "INFO"
 
     # ------------------------------------------------------------------ Veritabanı
-    # Uygulama bağlantısı: yalnızca DML yetkili, RLS'e tabi `oltvia_app_user` rolü.
+    # Uygulama bağlantısı: PostgreSQL varsa oltvia_app_user; yerel geliştirme için SQLite fallback
     DATABASE_URL: SecretStr = SecretStr(
-        "postgresql+asyncpg://oltvia_app_user:oltvia_app_password@localhost:5432/oltvia"
+        os.getenv(
+            "DATABASE_URL",
+            f"sqlite+aiosqlite:///{_DEFAULT_SQLITE_FILE}",
+        )
     )
     # Migration bağlantısı: tabloların sahibi olan `oltvia_owner` rolü (Alembic kullanır).
     MIGRATION_DATABASE_URL: SecretStr = SecretStr(
-        "postgresql+asyncpg://oltvia_owner:oltvia_owner_password@localhost:5432/oltvia"
+        os.getenv(
+            "MIGRATION_DATABASE_URL",
+            f"sqlite+aiosqlite:///{_DEFAULT_SQLITE_FILE}",
+        )
     )
     DB_APP_ROLE: str = "oltvia_app_user"
     DB_POOL_SIZE: int = Field(default=20, ge=1, le=200)
@@ -112,8 +122,13 @@ class Settings(BaseSettings):
     FIELD_ENCRYPTION_ACTIVE_KEY_ID: str = "v1"
 
     # ------------------------------------------------------------------ CORS & HTTP
-    CORS_ORIGINS: Annotated[list[str], NoDecode] = ["http://localhost:3000"]
-    CORS_ORIGIN_REGEX: str | None = r"^https://([a-z0-9-]+\.)?oltvia\.com$"
+    CORS_ORIGINS: Annotated[list[str], NoDecode] = [
+        "http://localhost:3000",
+        "http://localhost:3005",
+        "http://127.0.0.1:3000",
+        "http://127.0.0.1:3005",
+    ]
+    CORS_ORIGIN_REGEX: str | None = r"^https?://([a-z0-9-]+\.)?(oltvia\.com|localhost|127\.0\.0\.1)(:\d+)?$"
     TRUSTED_PROXY_COUNT: int = Field(default=0, ge=0, le=5)
     HSTS_MAX_AGE: int = 63_072_000
 
@@ -152,8 +167,10 @@ class Settings(BaseSettings):
     @classmethod
     def _app_db_must_not_be_superuser(cls, value: SecretStr) -> SecretStr:
         url = make_url(value.get_secret_value())
+        if url.drivername.startswith("sqlite"):
+            return value
         if not url.drivername.startswith("postgresql"):
-            raise ValueError("DATABASE_URL PostgreSQL olmalıdır (postgresql+asyncpg://...).")
+            raise ValueError("DATABASE_URL PostgreSQL veya SQLite olmalıdır (postgresql+asyncpg://... veya sqlite+aiosqlite://...).")
         if (url.username or "").lower() in _FORBIDDEN_APP_DB_USERS:
             raise ValueError(
                 "Uygulama veritabanına süper kullanıcı ile bağlanamaz; "
@@ -168,11 +185,13 @@ class Settings(BaseSettings):
         if self.FIELD_ENCRYPTION_ACTIVE_KEY_ID not in keyring:
             raise ValueError("FIELD_ENCRYPTION_ACTIVE_KEY_ID anahtarlıkta bulunamadı.")
 
-        app_user = make_url(self.DATABASE_URL.get_secret_value()).username
-        if app_user != self.DB_APP_ROLE:
-            raise ValueError(
-                f"DATABASE_URL kullanıcısı ({app_user}) DB_APP_ROLE ({self.DB_APP_ROLE}) ile eşleşmelidir."
-            )
+        url = make_url(self.DATABASE_URL.get_secret_value())
+        if not url.drivername.startswith("sqlite"):
+            app_user = url.username
+            if app_user != self.DB_APP_ROLE:
+                raise ValueError(
+                    f"DATABASE_URL kullanıcısı ({app_user}) DB_APP_ROLE ({self.DB_APP_ROLE}) ile eşleşmelidir."
+                )
 
         if self.is_production:
             if not self.COOKIE_SECURE:

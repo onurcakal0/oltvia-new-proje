@@ -45,8 +45,14 @@ _SET_RLS_CONTEXT_SQL = text(
 
 
 def create_engine(cfg: Settings = settings) -> AsyncEngine:
+    db_url = cfg.DATABASE_URL.get_secret_value()
+    if "sqlite" in db_url:
+        return create_async_engine(
+            db_url,
+            echo=cfg.DB_ECHO,
+        )
     return create_async_engine(
-        cfg.DATABASE_URL.get_secret_value(),
+        db_url,
         echo=cfg.DB_ECHO,
         pool_size=cfg.DB_POOL_SIZE,
         max_overflow=cfg.DB_MAX_OVERFLOW,
@@ -83,6 +89,8 @@ AsyncSessionLocal: async_sessionmaker[AsyncSession] = async_sessionmaker(
 @event.listens_for(TenantScopedSession, "after_begin")
 def _apply_rls_context(session: Session, transaction: SessionTransaction, connection: Connection) -> None:
     """Her yeni transaction'da RLS değişkenlerini transaction-kapsamlı olarak set eder."""
+    if connection.dialect.name != "postgresql":
+        return
     if not session.info.get("rls_bound"):
         # Bağlamı bağlanmamış oturum: fail-closed (tenant yok, superadmin değil).
         tenant_id, user_id, is_superadmin = None, None, False
@@ -187,6 +195,8 @@ async def verify_database_posture(cfg: Settings = settings) -> dict[str, Any]:
     """
     Uygulama rolünün RLS'i atlatamayacağını doğrular. Üretimde ihlal varsa başlatmayı durdurur.
     """
+    if engine.dialect.name != "postgresql":
+        return {"dialect": "sqlite", "mode": "development_fallback"}
     async with engine.connect() as conn:
         row = (await conn.execute(_ROLE_POSTURE_SQL)).mappings().one()
     posture = dict(row)

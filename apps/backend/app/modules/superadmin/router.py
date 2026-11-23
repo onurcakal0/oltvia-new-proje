@@ -10,7 +10,7 @@ from __future__ import annotations
 import uuid
 from typing import Any
 from fastapi import APIRouter, Depends, Query, status
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 from sqlalchemy import func, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -29,15 +29,34 @@ router = APIRouter(
 
 
 class TenantCreateRequest(BaseModel):
-    name: str = Field(min_length=3, max_length=255)
-    code: str = Field(min_length=2, max_length=50)
-    subdomain: str = Field(min_length=2, max_length=100)
+    name: str | None = None
+    code: str | None = None
+    subdomain: str | None = None
     domain: str | None = Field(default=None, max_length=255)
     license_type: str = Field(default="ozel_okul")  # ozel_okul, dershane, devlet_okulu
     max_students: int = Field(default=500, ge=10)
     admin_email: str | None = None
     admin_password: str | None = None
     admin_name: str | None = None
+
+    # Frontend geriye dönük uyumluluk alanları
+    school_name: str | None = None
+    school_code: str | None = None
+    initial_admin_password: str | None = None
+
+    @model_validator(mode="before")
+    @classmethod
+    def populate_aliases(cls, data: Any) -> Any:
+        if isinstance(data, dict):
+            if not data.get("name") and data.get("school_name"):
+                data["name"] = data["school_name"]
+            if not data.get("code") and data.get("school_code"):
+                data["code"] = data["school_code"]
+            if not data.get("subdomain"):
+                data["subdomain"] = (data.get("code") or data.get("school_code") or "okul").lower()
+            if not data.get("admin_password") and data.get("initial_admin_password"):
+                data["admin_password"] = data["initial_admin_password"]
+        return data
 
 
 class TenantResponse(BaseModel):
@@ -250,6 +269,9 @@ async def list_schools_adapter(
             "code": t.code,
             "subdomain": t.subdomain,
             "domain": t.domain,
+            "school_name": t.name,
+            "school_code": t.code,
+            "schema_name": t.subdomain or f"schema_{t.code.lower()}",
             "license_type": t.license_type,
             "max_students": t.max_students,
             "is_active": t.is_active,
@@ -271,6 +293,9 @@ async def create_school_adapter(
         "code": tenant_resp.code,
         "subdomain": tenant_resp.subdomain,
         "domain": tenant_resp.domain,
+        "school_name": tenant_resp.name,
+        "school_code": tenant_resp.code,
+        "schema_name": tenant_resp.subdomain or f"schema_{tenant_resp.code.lower()}",
         "is_active": tenant_resp.is_active,
     }
 
