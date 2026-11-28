@@ -13,7 +13,7 @@ import uuid
 from typing import Any
 from fastapi import APIRouter, Cookie, Depends, Request, Response, status
 from pydantic import BaseModel, Field
-from sqlalchemy import or_, select
+from sqlalchemy import func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
@@ -86,7 +86,12 @@ async def login(
     tenant_name: str | None = None
 
     if req.school_code:
-        t_stmt = select(Tenant).where(Tenant.code == req.school_code, Tenant.is_active.is_(True), Tenant.is_deleted.is_(False))
+        sc = req.school_code.strip()
+        t_stmt = select(Tenant).where(
+            or_(func.upper(Tenant.code) == sc.upper(), func.lower(Tenant.subdomain) == sc.lower()),
+            Tenant.is_active.is_(True),
+            Tenant.is_deleted.is_(False),
+        )
         t_res = await db.execute(t_stmt)
         tenant_obj = t_res.scalars().first()
         if not tenant_obj:
@@ -128,7 +133,10 @@ async def login(
             User.tenant_id == tenant_id,
             User.is_active.is_(True),
             User.is_deleted.is_(False),
-            or_(User.email == ident, User.username == ident),
+            or_(
+                func.lower(User.email) == ident.strip().lower(),
+                func.lower(User.username) == ident.strip().lower(),
+            ),
         )
         user_res = await db.execute(user_query)
         user = user_res.scalars().first()

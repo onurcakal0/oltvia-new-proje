@@ -1578,13 +1578,6 @@ export default function OltivaLandingPage() {
             {/* Left Info Column */}
             <div className="lg:col-span-5 space-y-8">
               <div>
-                <div className="mb-4 inline-flex items-center">
-                  <div className="liquid-glass-badge">
-                    <span className="liquid-glass-title text-base sm:text-lg md:text-xl">
-                      Kurumsal İş Birliği & Demo
-                    </span>
-                  </div>
-                </div>
                 <h2 className={"text-4xl md:text-5xl font-black tracking-tight mb-4 transition-colors duration-300 " + (
                   theme === 'dark' ? "text-[#E2E8F0]" : "text-[#1A1D24]"
                 )}>

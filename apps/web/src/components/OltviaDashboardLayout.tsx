@@ -36,6 +36,14 @@ function DashboardLayoutContent({
       document.documentElement.classList.toggle('dark', saved === 'dark');
       document.documentElement.classList.toggle('light', saved === 'light');
     }
+
+    const handleSwitch = (e: any) => {
+      if (e.detail?.tab) {
+        handleTabChange(e.detail.tab);
+      }
+    };
+    window.addEventListener('oltvia_switch_tab', handleSwitch);
+    return () => window.removeEventListener('oltvia_switch_tab', handleSwitch);
   }, []);
 
   const handleThemeChange = (next: SidebarTheme) => {
@@ -70,6 +78,7 @@ function DashboardLayoutContent({
         onThemeChange={handleThemeChange}
         isExpanded={isExpanded}
         role={role}
+        onTabChange={handleTabChange}
       />
 
       {/* Sol Yüzen Menü Sidebar */}
@@ -84,7 +93,7 @@ function DashboardLayoutContent({
       />
 
       {children ? (
-        <main className={`relative z-10 w-full h-full pt-[88px] ${isExpanded ? 'pl-[304px]' : 'pl-[89px]'} pr-6 pb-6 overflow-y-auto transition-all duration-300`}>
+        <main className={`relative z-10 w-full h-full pt-[88px] ${isExpanded ? 'pl-[332px]' : 'pl-[116px]'} pr-8 pb-6 overflow-y-auto transition-all duration-300`}>
           {children}
         </main>
       ) : role === 'ogrenci' ? (
@@ -94,7 +103,7 @@ function DashboardLayoutContent({
           isExpanded={isExpanded}
         />
       ) : role === 'yonetim' || role === 'idare' ? (
-        <main className={`relative z-10 w-full h-full pt-[88px] ${isExpanded ? 'pl-[304px]' : 'pl-[89px]'} pr-6 pb-6 overflow-y-auto transition-all duration-300`}>
+        <main className={`relative z-10 w-full h-full pt-[88px] ${isExpanded ? 'pl-[332px]' : 'pl-[116px]'} pr-8 pb-6 overflow-y-auto transition-all duration-300`}>
           <OltviaSchoolAdminDashboardView />
         </main>
       ) : null}

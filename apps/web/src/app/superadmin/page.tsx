@@ -430,12 +430,13 @@ export default function SuperAdminPage() {
   };
 
   // Filtrelenmiş okul listesi
-  const filteredSchools = schools.filter((s) => {
-    const q = (searchQuery || "").toLowerCase();
-    const name = (s.school_name || (s as any)?.name || "").toLowerCase();
-    const code = (s.school_code || (s as any)?.code || "").toLowerCase();
-    const schema = (s.schema_name || (s as any)?.subdomain || "").toLowerCase();
-    return name.includes(q) || code.includes(q) || schema.includes(q);
+  const filteredSchools = (Array.isArray(schools) ? schools : []).filter((s) => {
+    if (!s) return false;
+    const q = (searchQuery || "").trim().toLowerCase();
+    const name = String(s.school_name || (s as any)?.name || "").toLowerCase();
+    const code = String(s.school_code || (s as any)?.code || "").toLowerCase();
+    const schema = String(s.schema_name || (s as any)?.subdomain || "").toLowerCase();
+    return !q || name.includes(q) || code.includes(q) || schema.includes(q);
   });
 
   // Yükleme sırasında titreşimi engelle

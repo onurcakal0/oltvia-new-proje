@@ -25,7 +25,10 @@ import {
   Sparkles,
   School,
   Check,
-  ChevronRight
+  ChevronRight,
+  CalendarDays,
+  Clock,
+  Edit2
 } from "lucide-react";
 
 interface SchoolInfo {
@@ -103,7 +106,7 @@ export default function OltviaSchoolAdminDashboardView() {
     classes: [],
   });
 
-  const [activeTab, setActiveTab] = useState<"students" | "teachers" | "parents">("students");
+  const [activeTab, setActiveTab] = useState<"students" | "teachers" | "parents" | "schedule">("students");
   const [loading, setLoading] = useState<boolean>(true);
   const [refreshing, setRefreshing] = useState<boolean>(false);
   const [searchQuery, setSearchQuery] = useState<string>("");
@@ -113,6 +116,28 @@ export default function OltviaSchoolAdminDashboardView() {
   const [students, setStudents] = useState<StudentItem[]>([]);
   const [teachers, setTeachers] = useState<TeacherItem[]>([]);
   const [parents, setParents] = useState<ParentItem[]>([]);
+
+  // Ders Programı & Saat Yönetimi Durumları
+  const [scheduleData, setScheduleData] = useState<any>(null);
+  const [scheduleLoading, setScheduleLoading] = useState<boolean>(false);
+  const [timeStartHour, setTimeStartHour] = useState<string>("09:00");
+  const [timeEndHour, setTimeEndHour] = useState<string>("18:00");
+  const [lessonDur, setLessonDur] = useState<number>(45);
+  const [breakDur, setBreakDur] = useState<number>(15);
+  const [dailySlots, setDailySlots] = useState<number>(9);
+  const [savingTimeConfig, setSavingTimeConfig] = useState<boolean>(false);
+
+  // Hücre Düzenleme Modalı
+  const [editingCell, setEditingCell] = useState<{
+    day_of_week: number;
+    slot_number: number;
+    subject_name: string;
+    teacher_name: string;
+    classroom: string;
+    lesson_type: string;
+    color: string;
+  } | null>(null);
+  const [savingCell, setSavingCell] = useState<boolean>(false);
 
   // Modal Durumları
   const [modalType, setModalType] = useState<"student" | "teacher" | "parent" | null>(null);
@@ -195,9 +220,96 @@ export default function OltviaSchoolAdminDashboardView() {
     }
   };
 
+  const fetchSchedule = async () => {
+    setScheduleLoading(true);
+    try {
+      const res = await fetch(`${BACKEND_URL}/api/v1/school-admin/schedule?school_code=${encodeURIComponent(schoolCode)}`);
+      if (res.ok) {
+        const sData = await res.json();
+        setScheduleData(sData);
+        if (sData.time_config) {
+          setTimeStartHour(sData.time_config.start_hour || "09:00");
+          setTimeEndHour(sData.time_config.end_hour || "18:00");
+          setLessonDur(sData.time_config.lesson_duration_min || 45);
+          setBreakDur(sData.time_config.break_duration_min || 15);
+          setDailySlots(sData.time_config.daily_lesson_count || 9);
+        }
+      }
+    } catch (err) {
+      console.error("Ders programı alınamadı:", err);
+    } finally {
+      setScheduleLoading(false);
+    }
+  };
+
+  const handleSaveTimeConfig = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSavingTimeConfig(true);
+    try {
+      const res = await fetch(`${BACKEND_URL}/api/v1/school-admin/schedule/time-config`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          school_code: schoolCode,
+          start_hour: timeStartHour,
+          end_hour: timeEndHour,
+          lesson_duration_min: Number(lessonDur),
+          break_duration_min: Number(breakDur),
+          daily_lesson_count: Number(dailySlots),
+        }),
+      });
+      const resData = await res.json();
+      if (!res.ok) {
+        throw new Error(resData.detail || "Saat ayarları kaydedilemedi.");
+      }
+      setToast({ type: "success", message: `Okul ders saatleri (${timeStartHour} - ${timeEndHour}) başarıyla güncellendi!` });
+      await fetchSchedule();
+    } catch (err: any) {
+      setToast({ type: "error", message: err.message || "Hata oluştu." });
+    } finally {
+      setSavingTimeConfig(false);
+    }
+  };
+
+  const handleSaveCell = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!editingCell) return;
+    setSavingCell(true);
+    try {
+      const res = await fetch(`${BACKEND_URL}/api/v1/school-admin/schedule/cell`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          school_code: schoolCode,
+          day_of_week: editingCell.day_of_week,
+          slot_number: editingCell.slot_number,
+          subject_name: editingCell.subject_name.trim(),
+          teacher_name: editingCell.teacher_name.trim(),
+          classroom: editingCell.classroom.trim(),
+          lesson_type: editingCell.lesson_type,
+          color: editingCell.color,
+        }),
+      });
+      const resData = await res.json();
+      if (!res.ok) {
+        throw new Error(resData.detail || "Ders kaydedilemedi.");
+      }
+      setToast({ type: "success", message: `${editingCell.day_of_week}. gün ${editingCell.slot_number}. saat başarıyla güncellendi!` });
+      setEditingCell(null);
+      await fetchSchedule();
+    } catch (err: any) {
+      setToast({ type: "error", message: err.message || "Hata oluştu." });
+    } finally {
+      setSavingCell(false);
+    }
+  };
+
   useEffect(() => {
     fetchData();
-  }, [schoolCode]);
+    if (activeTab === "schedule") {
+      fetchSchedule();
+    }
+  }, [schoolCode, activeTab]);
 
   // Yeni Öğrenci Kaydet
   const handleCreateStudent = async (e: React.FormEvent) => {
@@ -506,6 +618,17 @@ export default function OltviaSchoolAdminDashboardView() {
             <UserCheck size={15} />
             <span>Veliler ({stats.parents_count})</span>
           </button>
+          <button
+            onClick={() => { setActiveTab("schedule"); setSearchQuery(""); }}
+            className={`px-4 py-2 rounded-lg text-xs font-semibold transition-all flex items-center gap-2 cursor-pointer ${
+              activeTab === "schedule"
+                ? "bg-purple-600 text-white shadow-md shadow-purple-600/30"
+                : "text-slate-400 hover:text-white"
+            }`}
+          >
+            <CalendarDays size={15} />
+            <span>Ders Programı & Saatler</span>
+          </button>
         </div>
 
         {/* Hızlı Ekle Butonları */}
@@ -758,6 +881,289 @@ export default function OltviaSchoolAdminDashboardView() {
                 )}
               </tbody>
             </table>
+          </div>
+        </div>
+      )}
+
+      {/* ────────────────────────────────────────────────────────────
+          SEKME 4: DERS PROGRAMI & SAAT YÖNETİMİ
+         ──────────────────────────────────────────────────────────── */}
+      {activeTab === "schedule" && (
+        <div className="space-y-6">
+          {/* Okul Ders Saatleri Yapılandırma Kartı */}
+          <div className="rounded-2xl bg-slate-900/90 border border-slate-800 p-6 shadow-xl">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-800/80">
+              <div>
+                <h3 className="text-base font-bold text-white flex items-center gap-2">
+                  <Clock className="w-5 h-5 text-purple-400" />
+                  Okul Ders & Mesai Saatleri Yapılandırması
+                </h3>
+                <p className="text-xs text-slate-400 mt-1">
+                  Haftalık 7 günlük ders programının başlangıç ve bitiş saatlerini buradan değiştirebilirsiniz. Öğrenci ve öğretmen panellerine anında yansır.
+                </p>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="px-3 py-1 rounded-full text-[11px] font-bold bg-purple-950/60 text-purple-300 border border-purple-800/40">
+                  {timeStartHour} - {timeEndHour} Aralığı ({dailySlots} Ders)
+                </span>
+                <button
+                  onClick={fetchSchedule}
+                  disabled={scheduleLoading}
+                  className="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors"
+                  title="Yenile"
+                >
+                  <RefreshCw size={14} className={scheduleLoading ? "animate-spin text-purple-400" : ""} />
+                </button>
+              </div>
+            </div>
+
+            <form onSubmit={handleSaveTimeConfig} className="grid grid-cols-2 md:grid-cols-6 gap-4 pt-5 items-end">
+              <div>
+                <label className="block text-[11px] font-medium text-slate-300 mb-1.5">
+                  Başlangıç Saati
+                </label>
+                <input
+                  type="text"
+                  value={timeStartHour}
+                  onChange={(e) => setTimeStartHour(e.target.value)}
+                  placeholder="09:00"
+                  className="w-full h-9 px-3 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white font-mono focus:outline-none focus:border-purple-500"
+                />
+              </div>
+
+              <div>
+                <label className="block text-[11px] font-medium text-slate-300 mb-1.5">
+                  Bitiş Saati
+                </label>
+                <input
+                  type="text"
+                  value={timeEndHour}
+                  onChange={(e) => setTimeEndHour(e.target.value)}
+                  placeholder="18:00"
+                  className="w-full h-9 px-3 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white font-mono focus:outline-none focus:border-purple-500"
+                />
+              </div>
+
+              <div>
+                <label className="block text-[11px] font-medium text-slate-300 mb-1.5">
+                  Ders Süresi (dk)
+                </label>
+                <input
+                  type="number"
+                  min={20}
+                  max={90}
+                  value={lessonDur}
+                  onChange={(e) => setLessonDur(Number(e.target.value))}
+                  className="w-full h-9 px-3 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white font-mono focus:outline-none focus:border-purple-500"
+                />
+              </div>
+
+              <div>
+                <label className="block text-[11px] font-medium text-slate-300 mb-1.5">
+                  Teneffüs (dk)
+                </label>
+                <input
+                  type="number"
+                  min={5}
+                  max={45}
+                  value={breakDur}
+                  onChange={(e) => setBreakDur(Number(e.target.value))}
+                  className="w-full h-9 px-3 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white font-mono focus:outline-none focus:border-purple-500"
+                />
+              </div>
+
+              <div>
+                <label className="block text-[11px] font-medium text-slate-300 mb-1.5">
+                  Günlük Ders Sayısı
+                </label>
+                <input
+                  type="number"
+                  min={4}
+                  max={12}
+                  value={dailySlots}
+                  onChange={(e) => setDailySlots(Number(e.target.value))}
+                  className="w-full h-9 px-3 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white font-mono focus:outline-none focus:border-purple-500"
+                />
+              </div>
+
+              <div>
+                <button
+                  type="submit"
+                  disabled={savingTimeConfig}
+                  className="w-full h-9 px-4 rounded-lg bg-purple-600 hover:bg-purple-500 disabled:opacity-50 text-white text-xs font-semibold shadow-md shadow-purple-600/30 flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+                >
+                  {savingTimeConfig ? (
+                    <RefreshCw size={13} className="animate-spin" />
+                  ) : (
+                    <Check size={13} />
+                  )}
+                  <span>Saatleri Kaydet</span>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          {/* 7 Günlük Haftalık Ders Programı Tablosu */}
+          <div className="rounded-2xl bg-slate-900/90 border border-slate-800 p-6 shadow-xl overflow-hidden">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+              <div>
+                <h3 className="text-base font-bold text-white flex items-center gap-2">
+                  <CalendarDays className="w-5 h-5 text-purple-400" />
+                  Haftalık Ders ve Çalışma Çizelgesi (7 Günlük)
+                </h3>
+                <p className="text-xs text-slate-400 mt-1">
+                  12-A Şubesi ve okul geneli için tanımlı dersler. Düzenlemek veya ders atamak istediğiniz hücreye tıklayın.
+                </p>
+              </div>
+              <div className="flex items-center gap-2 text-xs">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-indigo-950/40 text-indigo-300 border border-indigo-800/30">
+                  <span className="w-2 h-2 rounded-full bg-indigo-400" /> Normal Ders
+                </span>
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-rose-950/40 text-rose-300 border border-rose-800/30">
+                  <span className="w-2 h-2 rounded-full bg-rose-400" /> Deneme Sınavı
+                </span>
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-950/40 text-emerald-300 border border-emerald-800/30">
+                  <span className="w-2 h-2 rounded-full bg-emerald-400" /> Etüt / Kamp
+                </span>
+              </div>
+            </div>
+
+            {scheduleLoading ? (
+              <div className="py-20 flex flex-col items-center justify-center gap-3">
+                <RefreshCw className="w-8 h-8 text-purple-400 animate-spin" />
+                <p className="text-xs text-slate-400">Ders programı yükleniyor...</p>
+              </div>
+            ) : (
+              <div className="overflow-x-auto">
+                <table className="w-full text-left border-collapse min-w-[900px]">
+                  <thead>
+                    <tr className="border-b border-slate-800 bg-slate-950/60 text-[11px] text-slate-400 uppercase tracking-wider">
+                      <th className="py-3 px-3 w-28 font-semibold">Saat / Slot</th>
+                      {(scheduleData?.days || [
+                        { day_of_week: 1, name: "Pazartesi" },
+                        { day_of_week: 2, name: "Salı" },
+                        { day_of_week: 3, name: "Çarşamba" },
+                        { day_of_week: 4, name: "Perşembe" },
+                        { day_of_week: 5, name: "Cuma" },
+                        { day_of_week: 6, name: "Cumartesi" },
+                        { day_of_week: 7, name: "Pazar" },
+                      ]).map((d: any) => (
+                        <th key={d.day_of_week} className="py-3 px-3 font-semibold text-center">
+                          {d.name}
+                          {(d.day_of_week === 6 || d.day_of_week === 7) && (
+                            <span className="ml-1 text-[9px] px-1 py-0.2 rounded bg-amber-950/60 text-amber-400 border border-amber-800/30 font-normal">
+                              Hafta Sonu
+                            </span>
+                          )}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-800/60 text-xs">
+                    {(scheduleData?.time_slots || []).map((slot: any) => (
+                      <tr key={slot.slot_number} className="hover:bg-slate-800/20 transition-colors">
+                        <td className="py-3 px-3 align-middle bg-slate-950/40">
+                          <div className="font-bold text-white text-xs">{slot.label || `${slot.slot_number}. Ders`}</div>
+                          <div className="text-[11px] font-mono text-purple-400 flex items-center gap-1 mt-0.5">
+                            <Clock size={11} />
+                            {slot.start_time} - {slot.end_time}
+                          </div>
+                        </td>
+                        {[1, 2, 3, 4, 5, 6, 7].map((dayNum) => {
+                          const item = scheduleData?.matrix?.[dayNum]?.[slot.slot_number];
+                          return (
+                            <td key={dayNum} className="p-2 align-middle">
+                              {item ? (
+                                <button
+                                  onClick={() =>
+                                    setEditingCell({
+                                      day_of_week: dayNum,
+                                      slot_number: slot.slot_number,
+                                      subject_name: item.subject_name || "",
+                                      teacher_name: item.teacher_name || "",
+                                      classroom: item.classroom || "",
+                                      lesson_type: item.lesson_type || "lecture",
+                                      color: item.color || "indigo",
+                                    })
+                                  }
+                                  className="w-full text-left p-2.5 rounded-xl border transition-all group hover:scale-[1.02] cursor-pointer"
+                                  style={{
+                                    backgroundColor:
+                                      item.color === "rose"
+                                        ? "rgba(225, 29, 72, 0.12)"
+                                        : item.color === "emerald"
+                                        ? "rgba(16, 185, 129, 0.12)"
+                                        : item.color === "amber"
+                                        ? "rgba(245, 158, 11, 0.12)"
+                                        : item.color === "sky"
+                                        ? "rgba(14, 165, 233, 0.12)"
+                                        : item.color === "purple"
+                                        ? "rgba(168, 85, 247, 0.12)"
+                                        : "rgba(99, 102, 241, 0.12)",
+                                    borderColor:
+                                      item.color === "rose"
+                                        ? "rgba(225, 29, 72, 0.3)"
+                                        : item.color === "emerald"
+                                        ? "rgba(16, 185, 129, 0.3)"
+                                        : item.color === "amber"
+                                        ? "rgba(245, 158, 11, 0.3)"
+                                        : item.color === "sky"
+                                        ? "rgba(14, 165, 233, 0.3)"
+                                        : item.color === "purple"
+                                        ? "rgba(168, 85, 247, 0.3)"
+                                        : "rgba(99, 102, 241, 0.3)",
+                                  }}
+                                >
+                                  <div className="flex items-center justify-between gap-1">
+                                    <span className="font-bold text-white text-xs truncate">
+                                      {item.subject_name}
+                                    </span>
+                                    <Edit2 size={11} className="text-slate-400 opacity-0 group-hover:opacity-100 transition-opacity" />
+                                  </div>
+                                  <div className="text-[11px] text-slate-300 truncate mt-0.5">
+                                    {item.teacher_name || "Öğretmen belirtilmedi"}
+                                  </div>
+                                  <div className="flex items-center justify-between text-[10px] text-slate-400 mt-1">
+                                    <span>{item.classroom || "Derslik -"}</span>
+                                    <span className="px-1.5 py-0.2 rounded bg-black/40 text-[9px] font-medium uppercase">
+                                      {item.lesson_type === "exam"
+                                        ? "Deneme"
+                                        : item.lesson_type === "study"
+                                        ? "Etüt"
+                                        : item.lesson_type === "lab"
+                                        ? "Lab"
+                                        : "Ders"}
+                                    </span>
+                                  </div>
+                                </button>
+                              ) : (
+                                <button
+                                  onClick={() =>
+                                    setEditingCell({
+                                      day_of_week: dayNum,
+                                      slot_number: slot.slot_number,
+                                      subject_name: "",
+                                      teacher_name: "",
+                                      classroom: "",
+                                      lesson_type: "lecture",
+                                      color: "indigo",
+                                    })
+                                  }
+                                  className="w-full h-16 rounded-xl border border-dashed border-slate-800 hover:border-purple-500/50 hover:bg-purple-950/10 text-slate-600 hover:text-purple-300 flex flex-col items-center justify-center gap-1 transition-all text-[11px] cursor-pointer"
+                                >
+                                  <Plus size={13} />
+                                  <span>Ders Ekle</span>
+                                </button>
+                              )}
+                            </td>
+                          );
+                        })}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
           </div>
         </div>
       )}
@@ -1123,6 +1529,146 @@ export default function OltviaSchoolAdminDashboardView() {
                 >
                   {submitting ? "Oluşturuluyor..." : "Veliyi Kaydet"}
                 </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* ────────────────────────────────────────────────────────────
+          MODAL 4: DERS PROGRAMI HÜCRE DÜZENLEME MODALI
+         ──────────────────────────────────────────────────────────── */}
+      {editingCell && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-150">
+          <div className="w-full max-w-md rounded-2xl bg-slate-900 border border-slate-800 p-6 shadow-2xl relative">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-800 mb-4">
+              <div>
+                <h3 className="text-base font-bold text-white flex items-center gap-2">
+                  <CalendarDays size={18} className="text-purple-400" />
+                  Ders / Etkinlik Planla
+                </h3>
+                <p className="text-xs text-purple-300 font-mono mt-0.5">
+                  {["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"][editingCell.day_of_week - 1]} &bull; {editingCell.slot_number}. Ders Saati
+                </p>
+              </div>
+              <button
+                onClick={() => setEditingCell(null)}
+                className="text-slate-400 hover:text-white p-1 rounded-lg"
+              >
+                <X size={16} />
+              </button>
+            </div>
+
+            <form onSubmit={handleSaveCell} className="space-y-4">
+              <div>
+                <label className="block text-xs font-semibold text-slate-300 mb-1">
+                  Ders veya Faaliyet Adı <span className="text-rose-400">*</span>
+                </label>
+                <input
+                  type="text"
+                  required
+                  placeholder="örn: İleri Matematik, YKS Deneme Sınavı"
+                  value={editingCell.subject_name}
+                  onChange={(e) => setEditingCell({ ...editingCell, subject_name: e.target.value })}
+                  className="w-full h-10 px-3.5 rounded-lg bg-slate-950 border border-slate-800 text-xs text-white placeholder-slate-600 focus:outline-none focus:border-purple-500"
+                />
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-semibold text-slate-300 mb-1">
+                    Öğretmen / Eğitmen
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="örn: Burak Aksoy"
+                    value={editingCell.teacher_name}
+                    onChange={(e) => setEditingCell({ ...editingCell, teacher_name: e.target.value })}
+                    className="w-full h-10 px-3.5 rounded-lg bg-slate-950 border border-slate-800 text-xs text-white placeholder-slate-600 focus:outline-none focus:border-purple-500"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-300 mb-1">
+                    Derslik / Konum
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="örn: Derslik 302, Lab 2"
+                    value={editingCell.classroom}
+                    onChange={(e) => setEditingCell({ ...editingCell, classroom: e.target.value })}
+                    className="w-full h-10 px-3.5 rounded-lg bg-slate-950 border border-slate-800 text-xs text-white placeholder-slate-600 focus:outline-none focus:border-purple-500"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-semibold text-slate-300 mb-1">
+                    Faaliyet Türü
+                  </label>
+                  <select
+                    value={editingCell.lesson_type}
+                    onChange={(e) => setEditingCell({ ...editingCell, lesson_type: e.target.value })}
+                    className="w-full h-10 px-3 rounded-lg bg-slate-950 border border-slate-800 text-xs text-white focus:outline-none focus:border-purple-500"
+                  >
+                    <option value="lecture">Müfredat Dersi</option>
+                    <option value="exam">Deneme Sınavı</option>
+                    <option value="study">Etüt / Soru Çözümü</option>
+                    <option value="lab">Laboratuvar</option>
+                    <option value="counseling">Rehberlik / Seminer</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-300 mb-1">
+                    Renk Teması
+                  </label>
+                  <select
+                    value={editingCell.color}
+                    onChange={(e) => setEditingCell({ ...editingCell, color: e.target.value })}
+                    className="w-full h-10 px-3 rounded-lg bg-slate-950 border border-slate-800 text-xs text-white focus:outline-none focus:border-purple-500"
+                  >
+                    <option value="indigo">İndigo (Mavi)</option>
+                    <option value="emerald">Zümrüt (Yeşil)</option>
+                    <option value="rose">Gül (Kırmızı)</option>
+                    <option value="amber">Kehribar (Sarı)</option>
+                    <option value="sky">Gökyüzü (Açık Mavi)</option>
+                    <option value="purple">Mor (Oltvia Teması)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div className="pt-2 flex items-center justify-between gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setEditingCell({
+                      ...editingCell,
+                      subject_name: "",
+                      teacher_name: "",
+                      classroom: "",
+                    });
+                  }}
+                  className="px-3 py-2 rounded-lg border border-rose-500/30 text-rose-400 hover:bg-rose-950/40 text-xs font-semibold transition-colors"
+                >
+                  Boşalt
+                </button>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setEditingCell(null)}
+                    className="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 font-semibold"
+                  >
+                    İptal
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={savingCell}
+                    className="px-5 py-2 rounded-lg bg-purple-600 hover:bg-purple-500 text-xs text-white font-semibold shadow-lg shadow-purple-600/30 disabled:opacity-50 flex items-center gap-1.5"
+                  >
+                    {savingCell && <RefreshCw size={12} className="animate-spin" />}
+                    <span>{savingCell ? "Kaydediliyor..." : "Kaydet"}</span>
+                  </button>
+                </div>
               </div>
             </form>
           </div>

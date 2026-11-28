@@ -39,10 +39,12 @@ class SchoolTimeConfig(Base, UUIDPrimaryKeyMixin, TenantOptionalMixin, Timestamp
     )
 
     name: Mapped[str] = mapped_column(String(100), nullable=False, default="Standart MEB Çizelgesi")
-    lesson_duration_min: Mapped[int] = mapped_column(Integer, default=40, nullable=False)
-    break_duration_min: Mapped[int] = mapped_column(Integer, default=10, nullable=False)
+    start_hour: Mapped[str] = mapped_column(String(10), default="09:00", nullable=False)
+    end_hour: Mapped[str] = mapped_column(String(10), default="18:00", nullable=False)
+    lesson_duration_min: Mapped[int] = mapped_column(Integer, default=45, nullable=False)
+    break_duration_min: Mapped[int] = mapped_column(Integer, default=15, nullable=False)
     lunch_break_duration_min: Mapped[int] = mapped_column(Integer, default=45, nullable=False)
-    daily_lesson_count: Mapped[int] = mapped_column(Integer, default=8, nullable=False)
+    daily_lesson_count: Mapped[int] = mapped_column(Integer, default=9, nullable=False)
 
     slots: Mapped[list[LessonTimeSlot]] = relationship(
         "LessonTimeSlot",
@@ -69,5 +71,6 @@ class LessonTimeSlot(Base, UUIDPrimaryKeyMixin, TenantOptionalMixin, TimestampMi
     slot_number: Mapped[int] = mapped_column(Integer, nullable=False)
     start_time: Mapped[time] = mapped_column(Time, nullable=False)
     end_time: Mapped[time] = mapped_column(Time, nullable=False)
+    label: Mapped[str | None] = mapped_column(String(100), nullable=True)
 
     config: Mapped[SchoolTimeConfig] = relationship("SchoolTimeConfig", back_populates="slots")

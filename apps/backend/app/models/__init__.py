@@ -48,6 +48,7 @@ from app.models.teacher_records import (
     TeacherCurriculumTracking,
     TeacherDuty,
 )
+from app.models.notification import Notification
 from app.models.parent_records import ParentFinancialRecord, SchoolExamCalendar
 from app.models.chat import ChatConversation, ChatMessage
 from app.models.audit import ActivityAuditLog

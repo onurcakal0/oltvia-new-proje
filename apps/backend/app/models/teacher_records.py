@@ -64,20 +64,26 @@ class BranchSchedule(Base, UUIDPrimaryKeyMixin, TenantScopedMixin, TimestampMixi
         nullable=False,
         index=True,
     )
-    day_of_week: Mapped[int] = mapped_column(Integer, nullable=False)  # 1..7
-    slot_number: Mapped[int] = mapped_column(Integer, nullable=False)  # 1..8
-    subject_id: Mapped[uuid.UUID] = mapped_column(
+    day_of_week: Mapped[int] = mapped_column(Integer, nullable=False)  # 1..7 (1: Pazartesi .. 7: Pazar)
+    slot_number: Mapped[int] = mapped_column(Integer, nullable=False)  # 1..9
+    subject_id: Mapped[uuid.UUID | None] = mapped_column(
         Uuid(as_uuid=True),
-        ForeignKey("subjects.id", ondelete="CASCADE"),
-        nullable=False,
+        ForeignKey("subjects.id", ondelete="SET NULL"),
+        nullable=True,
         index=True,
     )
-    teacher_user_id: Mapped[uuid.UUID] = mapped_column(
+    teacher_user_id: Mapped[uuid.UUID | None] = mapped_column(
         Uuid(as_uuid=True),
-        ForeignKey("users.id", ondelete="CASCADE"),
-        nullable=False,
+        ForeignKey("users.id", ondelete="SET NULL"),
+        nullable=True,
         index=True,
     )
+    custom_subject_name: Mapped[str | None] = mapped_column(String(100), nullable=True)
+    custom_teacher_name: Mapped[str | None] = mapped_column(String(100), nullable=True)
+    classroom: Mapped[str | None] = mapped_column(String(50), nullable=True, default="Derslik 12-A")
+    lesson_type: Mapped[str | None] = mapped_column(String(50), nullable=True, default="lecture")  # lecture, study, exam, lab
+    color: Mapped[str | None] = mapped_column(String(30), nullable=True)
+    notes: Mapped[str | None] = mapped_column(String(255), nullable=True)
 
 
 class TeacherDuty(Base, UUIDPrimaryKeyMixin, TenantScopedMixin, TimestampMixin):
