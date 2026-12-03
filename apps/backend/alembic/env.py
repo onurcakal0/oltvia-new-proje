@@ -11,13 +11,17 @@ from alembic import context
 # access to the values within the .ini file in use.
 config = context.config
 
-# --- EDU.X ÖZEL AYARLARI ---
+# --- OLTVIA ÖZEL AYARLARI ---
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
 from app.core.config import settings
 from app.models import Base
 
-config.set_main_option("sqlalchemy.url", settings.async_database_url)
+# Migration'lar tabloların SAHİBİ olan rolle (oltvia_owner) çalışır; uygulama rolü
+# (oltvia_app_user) yalnızca DML yetkisine sahip olduğu için DDL çalıştıramaz.
+# configparser '%' karakterini interpolasyon için kullandığından kaçışlanır.
+_migration_url = settings.MIGRATION_DATABASE_URL.get_secret_value()
+config.set_main_option("sqlalchemy.url", _migration_url.replace("%", "%%"))
 # ----------------------------
 
 # Interpret the config file for Python logging.
@@ -62,7 +66,14 @@ def run_migrations_offline() -> None:
 
 
 def do_run_migrations(connection: Connection) -> None:
-    context.configure(connection=connection, target_metadata=target_metadata)
+    context.configure(
+        connection=connection,
+        target_metadata=target_metadata,
+        compare_type=True,
+        compare_server_default=True,
+        # SQLite ALTER TABLE desteklemediği için yerel geliştirmede batch mod gerekir.
+        render_as_batch=connection.dialect.name == "sqlite",
+    )
 
     with context.begin_transaction():
         context.run_migrations()

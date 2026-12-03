@@ -11,12 +11,14 @@ import uuid
 from typing import Any
 from fastapi import APIRouter, Depends, Query, status
 from pydantic import BaseModel, Field, model_validator
-from sqlalchemy import func, select, update
+from sqlalchemy import func, or_, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.database import get_db
 from app.core.exceptions import NotFoundError
+from app.core.config import settings
 from app.core.permissions import require_roles
+from app.core.redis import rate_limit
 from app.core.security import hash_password
 from app.models.audit import ActivityAuditLog
 from app.models.tenant import Tenant
@@ -71,7 +73,7 @@ class TenantResponse(BaseModel):
     student_count: int = 0
 
 
-@router.get("/tenants", summary="Tüm Okulları ve Lisansları Listele")
+@router.get("/tenants", summary="Tüm Okulları ve Lisansları Listele", dependencies=[Depends(require_roles("superadmin"))])
 async def list_tenants(
     db: AsyncSession = Depends(get_db),
 ) -> list[TenantResponse]:
@@ -105,7 +107,7 @@ async def list_tenants(
     return items
 
 
-@router.post("/tenants", summary="Yeni Okul (Tenant) Kurulumu Yap", status_code=status.HTTP_201_CREATED)
+@router.post("/tenants", summary="Yeni Okul (Tenant) Kurulumu Yap", status_code=status.HTTP_201_CREATED, dependencies=[Depends(require_roles("superadmin"))])
 async def create_tenant(
     req: TenantCreateRequest,
     db: AsyncSession = Depends(get_db),
@@ -150,7 +152,7 @@ async def create_tenant(
     )
 
 
-@router.patch("/tenants/{tenant_id}", summary="Okul Lisans / Durum Güncelle")
+@router.patch("/tenants/{tenant_id}", summary="Okul Lisans / Durum Güncelle", dependencies=[Depends(require_roles("superadmin"))])
 async def update_tenant(
     tenant_id: uuid.UUID,
     is_active: bool | None = None,
@@ -175,7 +177,7 @@ async def update_tenant(
     return {"status": "success", "message": "Okul ayarları güncellendi."}
 
 
-@router.get("/audit-logs", summary="Sistem Genel Denetim Günlüğü")
+@router.get("/audit-logs", summary="Sistem Genel Denetim Günlüğü", dependencies=[Depends(require_roles("superadmin"))])
 async def get_audit_logs(
     limit: int = Query(default=50, le=100),
     db: AsyncSession = Depends(get_db),
@@ -205,7 +207,21 @@ class SuperadminLoginRequest(BaseModel):
     password: str
 
 
-@router.post("/login", summary="Süper Yönetici Girişi")
+@router.post(
+    "/login",
+    summary="Süper Yönetici Girişi",
+    # Kaba kuvvet koruması: IP başına dakikada N deneme.
+    dependencies=[
+        Depends(
+            rate_limit(
+                "superadmin_login",
+                limit=settings.RATE_LIMIT_LOGIN_PER_MINUTE,
+                window_seconds=60,
+                scope="ip",
+            )
+        )
+    ],
+)
 async def superadmin_login(
     req: SuperadminLoginRequest,
     db: AsyncSession = Depends(get_db),
@@ -222,15 +238,13 @@ async def superadmin_login(
     res = await db.execute(stmt)
     user = res.scalars().first()
 
+    # Kimlik bilgileri yalnızca veritabanındaki gerçek superadmin kaydına karşı doğrulanır.
+    # (Eskiden burada admin/admin123 sabit arka kapısı vardı ve kaydı olmayan bir kullanıcıya
+    #  rastgele UUID ile superadmin token'ı veriyordu — kaldırıldı.)
     if not user or not verify_password(req.password, user.hashed_password):
-        # Varsayılan ilk giriş için admin/admin123 kontrolü
-        if req.username == "admin" and req.password in ["admin123", "oltvia2026", "admin"]:
-            # Geçici veya ilk kurulum
-            pass
-        else:
-            raise AuthenticationError("Geçersiz süper yönetici kullanıcı adı veya şifre.")
+        raise AuthenticationError("Geçersiz süper yönetici kullanıcı adı veya şifre.")
 
-    uid = user.id if user else uuid.uuid4()
+    uid = user.id
     token_pair = issue_token_pair(user_id=uid, tenant_id=None, role="superadmin", tenant_subdomain=None)
 
     return {
@@ -245,7 +259,7 @@ async def superadmin_login(
     }
 
 
-@router.get("/schools", summary="Okul Listesi (Frontend /schools uyumlu)")
+@router.get("/schools", summary="Okul Listesi (Frontend /schools uyumlu)", dependencies=[Depends(require_roles("superadmin"))])
 async def list_schools_adapter(
     db: AsyncSession = Depends(get_db),
 ) -> list[dict[str, Any]]:
@@ -281,7 +295,7 @@ async def list_schools_adapter(
     return items
 
 
-@router.post("/schools", summary="Okul Ekle (Frontend /schools uyumlu)")
+@router.post("/schools", summary="Okul Ekle (Frontend /schools uyumlu)", dependencies=[Depends(require_roles("superadmin"))])
 async def create_school_adapter(
     req: TenantCreateRequest,
     db: AsyncSession = Depends(get_db),
@@ -300,7 +314,7 @@ async def create_school_adapter(
     }
 
 
-@router.patch("/schools/{school_id}/toggle-status", summary="Okul Durumunu Değiştir (Aktif/Pasif)")
+@router.patch("/schools/{school_id}/toggle-status", summary="Okul Durumunu Değiştir (Aktif/Pasif)", dependencies=[Depends(require_roles("superadmin"))])
 async def toggle_school_status(
     school_id: uuid.UUID,
     db: AsyncSession = Depends(get_db),
@@ -316,7 +330,7 @@ async def toggle_school_status(
     return {"status": "success", "is_active": tenant.is_active}
 
 
-@router.delete("/schools/{school_id}", summary="Okulu Sil")
+@router.delete("/schools/{school_id}", summary="Okulu Sil", dependencies=[Depends(require_roles("superadmin"))])
 async def delete_school(
     school_id: uuid.UUID,
     db: AsyncSession = Depends(get_db),

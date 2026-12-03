@@ -31,6 +31,13 @@ _client: Redis | None = None
 
 # ====================================================================== Bağlantı yönetimi
 async def init_redis(cfg: Settings = settings) -> Redis:
+    """
+    Paylaşılan havuzu açar ve bağlantıyı doğrular.
+
+    Ping başarısız olursa havuz BIRAKILMAZ: `_client`/`_pool` tekrar `None` yapılır,
+    böylece `get_redis()` yarı kullanılabilir bir istemci döndürüp token iptali gibi
+    güvenlik kontrollerinin sessizce başarısız olmasına yol açmaz.
+    """
     global _pool, _client
     if _client is None:
         _pool = ConnectionPool.from_url(
@@ -42,8 +49,28 @@ async def init_redis(cfg: Settings = settings) -> Redis:
             socket_connect_timeout=5,
         )
         _client = Redis(connection_pool=_pool)
-    await _client.ping()
+    try:
+        await _client.ping()
+    except BaseException:
+        await close_redis()
+        raise
     return _client
+
+
+def redis_is_available() -> bool:
+    """Redis bağlantısının başlatılmış olup olmadığını söyler (ağ kontrolü yapmaz)."""
+    return _client is not None
+
+
+def _degradation_allowed() -> bool:
+    """
+    Redis erişilemezken güvenlik kontrollerinin 'fail-open' davranmasına izin verilir mi?
+
+    Üretim/staging'de ASLA: token iptali, refresh rotation ve rate limit sessizce
+    devre dışı kalmaz. Yerel geliştirmede, Redis kurulu olmayan makinelerde
+    çalışabilmek için izin verilir ve her seferinde uyarı loglanır.
+    """
+    return not settings.is_production
 
 
 async def close_redis() -> None:
@@ -151,7 +178,10 @@ def rate_limit(
             limiter = RateLimiter(get_redis())
             allowed, _, retry_after = await limiter.hit(bucket, limit=limit, window_seconds=window_seconds)
         except (RedisError, ServiceUnavailableError) as exc:
-            if settings.RATE_LIMIT_FAIL_OPEN:
+            # Üretimde fail-closed (503): limitsiz brute-force'a izin verilmez.
+            # Config doğrulayıcısı üretimde RATE_LIMIT_FAIL_OPEN=true'yu yasaklar.
+            # Yerel geliştirmede Redis kurulu olmayabilir; bu durumda uyarıyla geçilir.
+            if settings.RATE_LIMIT_FAIL_OPEN or _degradation_allowed():
                 logger.warning("rate_limit_fail_open bucket=%s error=%s", name, exc)
                 return
             raise ServiceUnavailableError("İstek limiti servisi kullanılamıyor.") from exc
@@ -305,19 +335,33 @@ redis_client = _ResilientRedisProxy()
 
 
 async def blacklist_token(jti: str, remaining_seconds: int) -> None:
+    """Access token'ı kara listeye alır. Üretimde başarısızlık yutulmaz."""
     try:
         store = TokenRevocationStore(get_redis())
         await store.revoke_access(jti, remaining_seconds)
-    except Exception:
-        pass
+    except (RedisError, ServiceUnavailableError) as exc:
+        logger.error("token_blacklist_failed jti=%s error=%s", jti, exc)
+        if not _degradation_allowed():
+            raise ServiceUnavailableError("Oturum iptal servisi kullanılamıyor.") from exc
 
 
 async def is_token_blacklisted(jti: str) -> bool:
+    """
+    Token'ın iptal edilip edilmediğini söyler.
+
+    FAIL-CLOSED: Redis'e ulaşılamıyorsa üretimde token İPTAL EDİLMİŞ sayılır
+    (True). Aksi halde Redis'i düşürmek, logout edilmiş tüm token'ları yeniden
+    geçerli kılan bir atlatma yöntemi olurdu.
+    """
     try:
         store = TokenRevocationStore(get_redis())
         return await store.is_access_revoked(jti)
-    except Exception:
-        return False
+    except (RedisError, ServiceUnavailableError) as exc:
+        if _degradation_allowed():
+            logger.warning("token_blacklist_check_skipped (dev) jti=%s error=%s", jti, exc)
+            return False
+        logger.error("token_blacklist_check_failed jti=%s error=%s", jti, exc)
+        return True
 
 
 async def record_refresh_token(
@@ -326,6 +370,7 @@ async def record_refresh_token(
     user_id: UUID,
     lifetime_seconds: int,
 ) -> None:
+    """Oturum ailesinin geçerli refresh jti'sini kaydeder. Üretimde sessizce atlanmaz."""
     try:
         store = TokenRevocationStore(get_redis())
         await store.register_session(
@@ -334,23 +379,39 @@ async def record_refresh_token(
             refresh_jti=jti,
             ttl_seconds=lifetime_seconds,
         )
-    except Exception:
-        pass
+    except (RedisError, ServiceUnavailableError) as exc:
+        logger.error("refresh_session_register_failed sid=%s error=%s", session_id, exc)
+        if not _degradation_allowed():
+            raise ServiceUnavailableError("Oturum kayıt servisi kullanılamıyor.") from exc
 
 
 async def validate_refresh_token(session_id: str, jti: str) -> bool:
+    """
+    Sunulan refresh token'ın oturum ailesinin GÜNCEL token'ı olduğunu doğrular.
+
+    FAIL-CLOSED: Redis'e ulaşılamıyorsa üretimde `False` döner. Önceki davranış
+    (`except: return True`) rotation/reuse tespitini tamamen etkisiz kılıyordu —
+    çalınmış bir refresh token ömrü boyunca sınırsız kullanılabiliyordu.
+    """
     try:
         r = get_redis()
         current = await r.get(key("session", session_id, "refresh"))
-        return current == jti
-    except Exception:
-        return True
+        return current is not None and current == jti
+    except (RedisError, ServiceUnavailableError) as exc:
+        if _degradation_allowed():
+            logger.warning("refresh_validation_skipped (dev) sid=%s error=%s", session_id, exc)
+            return True
+        logger.error("refresh_validation_failed sid=%s error=%s", session_id, exc)
+        return False
 
 
 async def revoke_session_family(session_id: str, user_id: UUID | None = None) -> None:
+    """Oturum ailesini feshdeder. Üretimde başarısızlık yutulmaz."""
     try:
         store = TokenRevocationStore(get_redis())
         await store.revoke_session(user_id=user_id, session_id=session_id)
-    except Exception:
-        pass
+    except (RedisError, ServiceUnavailableError) as exc:
+        logger.error("session_revoke_failed sid=%s error=%s", session_id, exc)
+        if not _degradation_allowed():
+            raise ServiceUnavailableError("Oturum iptal servisi kullanılamıyor.") from exc
 

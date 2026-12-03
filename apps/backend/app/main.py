@@ -8,14 +8,17 @@ Redis 7 Token Blacklist, Rate Limiting & WebSocket Stream
 
 from __future__ import annotations
 
+import logging
 from contextlib import asynccontextmanager
 from typing import AsyncIterator
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.core.config import settings
+from app.core.database import dispose_engine, verify_database_posture
 from app.core.exceptions import register_exception_handlers
 from app.core.middleware import TenantContextMiddleware
+from app.core.redis import close_redis, init_redis
 from app.modules.auth.router import router as auth_router
 from app.modules.chat.router import router as chat_router
 from app.modules.parent.router import router as parent_router
@@ -26,10 +29,15 @@ from app.modules.superadmin.router import router as superadmin_router
 from app.modules.teacher.router import router as teacher_router
 
 
+logger = logging.getLogger("oltvia.startup")
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
-    # Başlangıç kontrolleri
+    # ------------------------------------------------------------------ Başlangıç
     print(f"[OLTVIA] Sistem '{settings.ENVIRONMENT}' ortamında başlatılıyor...")
+
+    # 1. Veritabanı
     db_url_str = settings.DATABASE_URL.get_secret_value()
     if "sqlite" in db_url_str:
         print("[OLTVIA] SQLite yerel geliştirme veritabanı aktif.")
@@ -40,8 +48,34 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
             await conn.run_sync(Base.metadata.create_all)
     else:
         print("[OLTVIA] Multi-Tenant Tek Şema + PostgreSQL RLS aktif.")
+        # Uygulama rolünün RLS'i atlatamadığını doğrula (üretimde ihlalde başlatma durur).
+        posture = await verify_database_posture()
+        print(f"[OLTVIA] Veritabanı rol denetimi: {posture}")
+
+    # 2. Redis — token iptali, refresh rotation ve rate limit buna bağlıdır.
+    #    Üretimde bağlanamazsa başlatma DURUR: bu mekanizmaların sessizce
+    #    devre dışı kalması kabul edilemez (eski davranış buydu).
+    try:
+        await init_redis()
+        print("[OLTVIA] Redis bağlantısı kuruldu (token blacklist + rate limit aktif).")
+    except Exception as exc:
+        if settings.is_production:
+            raise RuntimeError(
+                f"Redis'e bağlanılamadı; üretimde token iptali ve rate limit zorunludur: {exc}"
+            ) from exc
+        logger.warning(
+            "Redis'e bağlanılamadı (%s). Yerel geliştirme modunda devam ediliyor: "
+            "token blacklist, refresh rotation ve rate limit DEVRE DIŞI.",
+            exc,
+        )
+        print("[OLTVIA] UYARI: Redis yok — token iptali ve rate limit devre dışı (yalnızca geliştirme).")
+
     yield
+
+    # ------------------------------------------------------------------ Kapanış
     print("[OLTVIA] Sistem kapatılıyor...")
+    await close_redis()
+    await dispose_engine()
 
 
 app = FastAPI(

@@ -30,6 +30,9 @@ from app.services.shared_ui_stream import SharedUIStreamService
 router = APIRouter(
     prefix="/student",
     tags=["Student"],
+    # Tüm öğrenci uç noktaları kimlik doğrulaması + 'student' rolü gerektirir.
+    # (require_roles süperadmin için koşulsuz geçiş sağlar.)
+    dependencies=[Depends(require_roles("student"))],
 )
 
 
@@ -230,31 +233,25 @@ async def get_weekly_timetable(
     if not isinstance(school_code, str):
         school_code = None
 
-    tenant_id = get_current_tenant_id()
-    if not tenant_id and school_code:
-        t_res = await db.execute(
-            select(Tenant).where(Tenant.code == school_code.strip().upper(), Tenant.is_deleted.is_(False))
-        )
-        t = t_res.scalars().first()
-        if t:
-            tenant_id = t.id
+    # Tenant bağlamı YALNIZCA doğrulanmış JWT'den gelir (fail-closed).
+    # İstemciden gelen school_code bir yetki kanıtı değildir; veri okuma
+    # yollarında dikkate alınmaz (yalnızca giriş akışında geçerlidir).
+    tenant_id = require_tenant_id()
 
-    if not tenant_id:
-        t_res = await db.execute(select(Tenant).where(Tenant.is_deleted.is_(False)).order_by(Tenant.created_at))
-        t = t_res.scalars().first()
-        if t:
-            tenant_id = t.id
+    t_res = await db.execute(select(Tenant).where(Tenant.id == tenant_id))
+    tenant = t_res.scalars().first()
 
-    tenant = None
-    if tenant_id:
-        t_res = await db.execute(select(Tenant).where(Tenant.id == tenant_id))
-        tenant = t_res.scalars().first()
-
-    # Öğrencinin şubesini bul
+    # Öğrencinin şubesini bul.
+    # branch_id istemciden geldiği için MUTLAKA tenant ile birlikte filtrelenir;
+    # aksi halde başka bir okulun şube programı okunabilir (cross-tenant IDOR).
     branch = None
     if branch_id:
-        b_res = await db.execute(select(Branch).where(Branch.id == branch_id))
+        b_res = await db.execute(
+            select(Branch).where(Branch.id == branch_id, Branch.tenant_id == tenant_id)
+        )
         branch = b_res.scalars().first()
+        if not branch:
+            raise NotFoundError("Şube bulunamadı.")
 
     user_id = get_current_user_id()
     if not branch and user_id:
@@ -444,20 +441,10 @@ async def get_student_notifications(
     if not isinstance(school_code, str):
         school_code = None
 
-    tenant_id = get_current_tenant_id()
-    if not tenant_id and school_code:
-        t_res = await db.execute(
-            select(Tenant).where(Tenant.code == school_code.strip().upper(), Tenant.is_deleted.is_(False))
-        )
-        t = t_res.scalars().first()
-        if t:
-            tenant_id = t.id
-
-    if not tenant_id:
-        t_res = await db.execute(select(Tenant).where(Tenant.is_deleted.is_(False)).order_by(Tenant.created_at))
-        t = t_res.scalars().first()
-        if t:
-            tenant_id = t.id
+    # Tenant bağlamı YALNIZCA doğrulanmış JWT'den gelir (fail-closed).
+    # İstemciden gelen school_code bir yetki kanıtı değildir; veri okuma
+    # yollarında dikkate alınmaz (yalnızca giriş akışında geçerlidir).
+    tenant_id = require_tenant_id()
 
     user_id = get_current_user_id()
 

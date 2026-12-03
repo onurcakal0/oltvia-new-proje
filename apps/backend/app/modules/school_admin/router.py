@@ -14,19 +14,64 @@ from pydantic import BaseModel, Field
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.context import get_current_tenant_id, require_tenant_id
+from app.core.context import get_current_tenant_id, is_superadmin, require_tenant_id
 from app.core.database import get_db
 from app.core.exceptions import AppError, NotFoundError
 from app.core.permissions import require_roles
 from app.core.security import hash_password
 from app.models.branch import Branch, BranchTeacherAssignment
+from app.models.tenant import Tenant
 from app.models.time import LessonTimeSlot, SchoolTimeConfig
 from app.models.user import ParentProfile, StudentProfile, TeacherProfile, User
 
 router = APIRouter(
     prefix="/school-admin",
     tags=["School Admin"],
+    # Tüm okul idaresi uç noktaları kimlik doğrulaması + 'school_admin' rolü gerektirir.
+    # (require_roles süperadmin için koşulsuz geçiş sağlar.)
+    dependencies=[Depends(require_roles("school_admin"))],
 )
+
+
+# ---------------------------------------------------------------------- Tenant çözümleme
+async def resolve_tenant_id(db: AsyncSession, school_code: str | None = None) -> uuid.UUID:
+    """
+    İsteğin üzerinde çalışacağı okulu (tenant) belirler.
+
+    Öncelik sırası kasıtlıdır ve çapraz kiracı erişimini engeller:
+    1. Doğrulanmış JWT bağlamındaki tenant HER ZAMAN kazanır. Okul yöneticisi
+       kendi okulundan başkasını hedefleyemez; istemciden gelen `school_code`
+       bu durumda tamamen yok sayılır (bir yetki kanıtı değildir).
+    2. Yalnızca tenant'sız süperadmin bağlamında `school_code` ile okul seçilebilir.
+    3. Hiçbiri yoksa fail-closed: `require_tenant_id()` 403 verir.
+    """
+    tenant_id = get_current_tenant_id()
+    if tenant_id:
+        return tenant_id
+
+    if is_superadmin() and school_code:
+        res = await db.execute(
+            select(Tenant).where(
+                Tenant.code == school_code.strip().upper(),
+                Tenant.is_deleted.is_(False),
+            )
+        )
+        tenant = res.scalars().first()
+        if not tenant:
+            raise NotFoundError("Belirtilen kod ile okul bulunamadı.")
+        return tenant.id
+
+    return require_tenant_id()
+
+
+async def resolve_tenant(db: AsyncSession, school_code: str | None = None) -> Tenant:
+    """`resolve_tenant_id` ile aynı kuralları uygular, Tenant nesnesini döndürür."""
+    tenant_id = await resolve_tenant_id(db, school_code)
+    res = await db.execute(select(Tenant).where(Tenant.id == tenant_id))
+    tenant = res.scalars().first()
+    if not tenant:
+        raise NotFoundError("Okul bilgisi bulunamadı.")
+    return tenant
 
 
 # ---------------------------------------------------------------------- Schemas
@@ -132,16 +177,7 @@ async def list_users(
     from app.models.tenant import Tenant
     from app.models.user import ParentStudentLink
 
-    tenant_id = get_current_tenant_id()
-    if not tenant_id and school_code:
-        t_stmt = select(Tenant).where(Tenant.code == school_code.strip().upper(), Tenant.is_deleted.is_(False))
-        t_res = await db.execute(t_stmt)
-        t = t_res.scalars().first()
-        if t:
-            tenant_id = t.id
-
-    if not tenant_id:
-        raise NotFoundError("Okul bilgisi bulunamadı.")
+    tenant_id = await resolve_tenant_id(db, school_code)
 
     stmt = select(User).where(User.tenant_id == tenant_id, User.is_deleted.is_(False))
     if role and role != "all":
@@ -350,21 +386,7 @@ async def get_school_overview(
 ) -> dict[str, Any]:
     from app.models.tenant import Tenant
 
-    tenant: Tenant | None = None
-    if school_code:
-        t_stmt = select(Tenant).where(Tenant.code == school_code.strip().upper(), Tenant.is_deleted.is_(False))
-        t_res = await db.execute(t_stmt)
-        tenant = t_res.scalars().first()
-
-    if not tenant:
-        t_id = get_current_tenant_id()
-        if t_id:
-            t_stmt = select(Tenant).where(Tenant.id == t_id)
-            t_res = await db.execute(t_stmt)
-            tenant = t_res.scalars().first()
-
-    if not tenant:
-        raise NotFoundError("Okul bilgisi bulunamadı.")
+    tenant = await resolve_tenant(db, school_code)
 
     s_count = await db.scalar(
         select(func.count(User.id)).where(User.tenant_id == tenant.id, User.role == "student", User.is_deleted.is_(False))
@@ -414,15 +436,7 @@ async def create_student_direct(
 ) -> dict[str, Any]:
     from app.models.tenant import Tenant
 
-    tenant_id = get_current_tenant_id()
-    if not tenant_id and req.school_code:
-        t_res = await db.execute(select(Tenant).where(Tenant.code == req.school_code.strip().upper()))
-        t = t_res.scalars().first()
-        if t:
-            tenant_id = t.id
-
-    if not tenant_id:
-        raise AppError(status_code=400, detail="Okul kimliği tespit edilemedi.")
+    tenant_id = await resolve_tenant_id(db, req.school_code)
 
     user = User(
         tenant_id=tenant_id,
@@ -456,15 +470,7 @@ async def create_teacher_direct(
 ) -> dict[str, Any]:
     from app.models.tenant import Tenant
 
-    tenant_id = get_current_tenant_id()
-    if not tenant_id and req.school_code:
-        t_res = await db.execute(select(Tenant).where(Tenant.code == req.school_code.strip().upper()))
-        t = t_res.scalars().first()
-        if t:
-            tenant_id = t.id
-
-    if not tenant_id:
-        raise AppError(status_code=400, detail="Okul kimliği tespit edilemedi.")
+    tenant_id = await resolve_tenant_id(db, req.school_code)
 
     user = User(
         tenant_id=tenant_id,
@@ -497,15 +503,7 @@ async def create_parent_direct(
 ) -> dict[str, Any]:
     from app.models.tenant import Tenant
 
-    tenant_id = get_current_tenant_id()
-    if not tenant_id and req.school_code:
-        t_res = await db.execute(select(Tenant).where(Tenant.code == req.school_code.strip().upper()))
-        t = t_res.scalars().first()
-        if t:
-            tenant_id = t.id
-
-    if not tenant_id:
-        raise AppError(status_code=400, detail="Okul kimliği tespit edilemedi.")
+    tenant_id = await resolve_tenant_id(db, req.school_code)
 
     user = User(
         tenant_id=tenant_id,
@@ -608,18 +606,10 @@ async def get_admin_schedule(
     if not isinstance(school_code, str):
         school_code = None
 
-    tenant_id = get_current_tenant_id()
-    if not tenant_id and school_code:
-        t_res = await db.execute(select(Tenant).where(Tenant.code == school_code.strip().upper(), Tenant.is_deleted.is_(False)))
-        t = t_res.scalars().first()
-        if t:
-            tenant_id = t.id
-
-    if not tenant_id:
-        t_res = await db.execute(select(Tenant).where(Tenant.is_deleted.is_(False)).order_by(Tenant.created_at))
-        t = t_res.scalars().first()
-        if t:
-            tenant_id = t.id
+    # Tenant bağlamı YALNIZCA doğrulanmış JWT'den gelir (fail-closed).
+    # İstemciden gelen school_code bir yetki kanıtı değildir; veri okuma
+    # yollarında dikkate alınmaz (yalnızca giriş akışında geçerlidir).
+    tenant_id = require_tenant_id()
 
     branches_res = await db.execute(select(Branch).where(Branch.tenant_id == tenant_id).order_by(Branch.grade_level.desc(), Branch.name))
     branches = branches_res.scalars().all()
@@ -712,18 +702,10 @@ async def update_school_time_config(
     from app.models.time import SchoolTimeConfig, LessonTimeSlot
     from app.core.context import get_current_tenant_id
 
-    tenant_id = get_current_tenant_id()
-    if not tenant_id and req.school_code:
-        t_res = await db.execute(select(Tenant).where(Tenant.code == req.school_code.strip().upper(), Tenant.is_deleted.is_(False)))
-        t = t_res.scalars().first()
-        if t:
-            tenant_id = t.id
-
-    if not tenant_id:
-        t_res = await db.execute(select(Tenant).where(Tenant.is_deleted.is_(False)).order_by(Tenant.created_at))
-        t = t_res.scalars().first()
-        if t:
-            tenant_id = t.id
+    # Tenant bağlamı YALNIZCA doğrulanmış JWT'den gelir (fail-closed).
+    # İstemciden gelen school_code bir yetki kanıtı değildir; veri okuma
+    # yollarında dikkate alınmaz (yalnızca giriş akışında geçerlidir).
+    tenant_id = require_tenant_id()
 
     if not tenant_id:
         raise NotFoundError("Okul bilgisi bulunamadı.")
@@ -799,18 +781,10 @@ async def update_schedule_cell(
     from app.models.teacher_records import BranchSchedule
     from app.core.context import get_current_tenant_id
 
-    tenant_id = get_current_tenant_id()
-    if not tenant_id and req.school_code:
-        t_res = await db.execute(select(Tenant).where(Tenant.code == req.school_code.strip().upper(), Tenant.is_deleted.is_(False)))
-        t = t_res.scalars().first()
-        if t:
-            tenant_id = t.id
-
-    if not tenant_id:
-        t_res = await db.execute(select(Tenant).where(Tenant.is_deleted.is_(False)).order_by(Tenant.created_at))
-        t = t_res.scalars().first()
-        if t:
-            tenant_id = t.id
+    # Tenant bağlamı YALNIZCA doğrulanmış JWT'den gelir (fail-closed).
+    # İstemciden gelen school_code bir yetki kanıtı değildir; veri okuma
+    # yollarında dikkate alınmaz (yalnızca giriş akışında geçerlidir).
+    tenant_id = require_tenant_id()
 
     branch_id = req.branch_id
     if not branch_id:
