@@ -7,6 +7,8 @@
  * - GitHub tarzı aktiflik seviyeleri (dakika bazlı) ve profil avatar çerçevelerini yönetir.
  */
 
+import { authFetch } from './authFetch';
+
 export interface HistoryDayRecord {
   date: string;       // YYYY-MM-DD
   dayIndex: number;   // 1, 2, 3...
@@ -105,7 +107,7 @@ export async function syncStreakFromBackend(): Promise<StudentStreakData | null>
     if (activeSchoolCode) query.set('school_code', activeSchoolCode);
     if (emailParam) query.set('email', emailParam);
 
-    const res = await fetch(`${BACKEND_URL}/api/v1/student/streak?${query.toString()}`, {
+    const res = await authFetch(`${BACKEND_URL}/api/v1/student/streak?${query.toString()}`, {
       headers,
     });
 
@@ -381,7 +383,7 @@ export function setDailyTarget(target: number): StudentStreakData {
       // ignore
     }
 
-    fetch(`${BACKEND_URL}/api/v1/student/streak/target`, {
+    authFetch(`${BACKEND_URL}/api/v1/student/streak/target`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -417,7 +419,7 @@ export function equipAvatarFrame(frameId: string): StudentStreakData {
       // ignore
     }
 
-    fetch(`${BACKEND_URL}/api/v1/student/streak/frame`, {
+    authFetch(`${BACKEND_URL}/api/v1/student/streak/frame`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -461,7 +463,7 @@ export function recordSolvedQuestions(count: number = 1): StudentStreakData {
       // ignore
     }
 
-    fetch(`${BACKEND_URL}/api/v1/student/streak/solve`, {
+    authFetch(`${BACKEND_URL}/api/v1/student/streak/solve`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -503,7 +505,7 @@ export function recordActivityPing(minutes: number = 5): StudentStreakData {
       // ignore
     }
 
-    fetch(`${BACKEND_URL}/api/v1/student/streak/activity`, {
+    authFetch(`${BACKEND_URL}/api/v1/student/streak/activity`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({

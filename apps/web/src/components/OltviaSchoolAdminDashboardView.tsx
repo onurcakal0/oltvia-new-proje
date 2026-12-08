@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useMemo } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
+import { authFetch } from "@/lib/authFetch";
 import {
   GraduationCap,
   Users,
@@ -196,7 +197,7 @@ export default function OltviaSchoolAdminDashboardView() {
       setRefreshing(true);
 
       // 1. Overview & Stats
-      const overviewRes = await fetch(`${BACKEND_URL}/api/v1/school-admin/overview?school_code=${encodeURIComponent(schoolCode)}`);
+      const overviewRes = await authFetch(`${BACKEND_URL}/api/v1/school-admin/overview?school_code=${encodeURIComponent(schoolCode)}`);
       if (overviewRes.ok) {
         const overviewData = await overviewRes.json();
         setSchool(overviewData.school);
@@ -204,7 +205,7 @@ export default function OltviaSchoolAdminDashboardView() {
       }
 
       // 2. Users List
-      const usersRes = await fetch(`${BACKEND_URL}/api/v1/school-admin/users?school_code=${encodeURIComponent(schoolCode)}&role=all`);
+      const usersRes = await authFetch(`${BACKEND_URL}/api/v1/school-admin/users?school_code=${encodeURIComponent(schoolCode)}&role=all`);
       if (usersRes.ok) {
         const usersData = await usersRes.json();
         setStudents(usersData.students || []);
@@ -223,7 +224,7 @@ export default function OltviaSchoolAdminDashboardView() {
   const fetchSchedule = async () => {
     setScheduleLoading(true);
     try {
-      const res = await fetch(`${BACKEND_URL}/api/v1/school-admin/schedule?school_code=${encodeURIComponent(schoolCode)}`);
+      const res = await authFetch(`${BACKEND_URL}/api/v1/school-admin/schedule?school_code=${encodeURIComponent(schoolCode)}`);
       if (res.ok) {
         const sData = await res.json();
         setScheduleData(sData);
@@ -246,7 +247,7 @@ export default function OltviaSchoolAdminDashboardView() {
     e.preventDefault();
     setSavingTimeConfig(true);
     try {
-      const res = await fetch(`${BACKEND_URL}/api/v1/school-admin/schedule/time-config`, {
+      const res = await authFetch(`${BACKEND_URL}/api/v1/school-admin/schedule/time-config`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -276,7 +277,7 @@ export default function OltviaSchoolAdminDashboardView() {
     if (!editingCell) return;
     setSavingCell(true);
     try {
-      const res = await fetch(`${BACKEND_URL}/api/v1/school-admin/schedule/cell`, {
+      const res = await authFetch(`${BACKEND_URL}/api/v1/school-admin/schedule/cell`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -317,7 +318,7 @@ export default function OltviaSchoolAdminDashboardView() {
     setSubmitting(true);
     setModalError(null);
     try {
-      const res = await fetch(`${BACKEND_URL}/api/v1/school-admin/students`, {
+      const res = await authFetch(`${BACKEND_URL}/api/v1/school-admin/students`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -356,7 +357,7 @@ export default function OltviaSchoolAdminDashboardView() {
     setSubmitting(true);
     setModalError(null);
     try {
-      const res = await fetch(`${BACKEND_URL}/api/v1/school-admin/teachers`, {
+      const res = await authFetch(`${BACKEND_URL}/api/v1/school-admin/teachers`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -393,7 +394,7 @@ export default function OltviaSchoolAdminDashboardView() {
     setSubmitting(true);
     setModalError(null);
     try {
-      const res = await fetch(`${BACKEND_URL}/api/v1/school-admin/parents`, {
+      const res = await authFetch(`${BACKEND_URL}/api/v1/school-admin/parents`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -431,7 +432,7 @@ export default function OltviaSchoolAdminDashboardView() {
       return;
     }
     try {
-      const res = await fetch(
+      const res = await authFetch(
         `${BACKEND_URL}/api/v1/school-admin/users/${userId}?school_code=${encodeURIComponent(schoolCode)}`,
         { method: "DELETE" }
       );
