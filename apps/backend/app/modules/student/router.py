@@ -1493,3 +1493,218 @@ async def simulate_yks_ranking(payload: RankingSimulateRequest) -> dict[str, Any
 
 
 
+
+
+# ═══════════════════════════════════════════════════════════════════════════
+#  SINAV SONUÇLARI — Okul Karnesi + TYT/AYT Deneme Analizi
+# ═══════════════════════════════════════════════════════════════════════════
+
+@router.get("/exams/school", summary="Okul Karnesi (Yazılı + Performans, Sınıf Ortalaması, Belge Durumu)")
+async def get_school_report_card(
+    academic_year: str = Query(default="2026-2027"),
+    db: AsyncSession = Depends(get_db),
+) -> dict[str, Any]:
+    """
+    Öğrencinin okul sınavı karnesi.
+
+    Her ders için dönem başına 2 yazılı + 2 ders içi performans notu, her sınavın
+    sınıf ortalaması, dersin dönem ortalaması, dönem genel ortalaması ve MEB
+    belge durumu (Takdir / Teşekkür) döner.
+    """
+    from app.models.user import StudentProfile
+    from app.services.exam_analytics import build_school_report_card
+
+    user_id = require_user_id()
+    tenant_id = require_tenant_id()
+
+    sp = (
+        await db.execute(select(StudentProfile).where(StudentProfile.user_id == user_id))
+    ).scalars().first()
+
+    card = await build_school_report_card(
+        db,
+        tenant_id=tenant_id,
+        student_user_id=user_id,
+        branch_id=sp.branch_id if sp else None,
+        academic_year=academic_year,
+    )
+    return {"status": "success", **card.as_dict()}
+
+
+@router.get("/exams/trials", summary="TYT / AYT Deneme Listesi ve Net Gelişimi")
+async def list_trial_exams(
+    exam_type: str = Query(default="TYT", pattern="^(TYT|AYT)$"),
+    db: AsyncSession = Depends(get_db),
+) -> dict[str, Any]:
+    """Öğrencinin girdiği denemeler, tarihe göre eskiden yeniye."""
+    from app.models.exam_records import TrialExam, TrialExamResult
+
+    user_id = require_user_id()
+    tenant_id = require_tenant_id()
+
+    stmt = (
+        select(TrialExamResult, TrialExam)
+        .join(TrialExam, TrialExam.id == TrialExamResult.trial_exam_id)
+        .where(
+            TrialExamResult.tenant_id == tenant_id,
+            TrialExamResult.student_user_id == user_id,
+            TrialExam.exam_type == exam_type,
+        )
+        .order_by(TrialExam.exam_date)
+    )
+    rows = (await db.execute(stmt)).all()
+
+    items = [
+        {
+            "result_id": str(res.id),
+            "exam_id": str(ex.id),
+            "name": ex.name,
+            "publisher": ex.publisher,
+            "exam_date": ex.exam_date.isoformat(),
+            "total_net": res.total_net,
+            "score": res.score,
+            "rank_class": res.rank_class,
+            "rank_school": res.rank_school,
+            "rank_country": res.rank_country,
+            "rank_country_total": res.rank_country_total,
+        }
+        for res, ex in rows
+    ]
+
+    nets = [i["total_net"] for i in items]
+    return {
+        "status": "success",
+        "exam_type": exam_type,
+        "items": items,
+        "summary": {
+            "count": len(items),
+            "best_net": max(nets) if nets else None,
+            "last_net": nets[-1] if nets else None,
+            "average_net": round(sum(nets) / len(nets), 2) if nets else None,
+            "trend": round(nets[-1] - nets[-2], 2) if len(nets) >= 2 else None,
+        },
+    }
+
+
+@router.get("/exams/trials/{result_id}", summary="Deneme Detaylı Analizi (Sıralama, Kazanım, Risk)")
+async def get_trial_exam_analysis(
+    result_id: uuid.UUID,
+    db: AsyncSession = Depends(get_db),
+) -> dict[str, Any]:
+    """
+    Tek bir denemenin tam analizi.
+
+    Ders bazlı net dökümü, beş kademeli sıralama (sınıf / kurum / ilçe / il /
+    Türkiye), konu-kazanım bazlı yanlış analizi, en çok yanlış ve en çok doğru
+    yapılan konular, net gelişim eğrisi ve sınavın risk durumu.
+    """
+    from app.models.exam_records import TrialExam, TrialExamResult
+    from app.services.exam_analytics import build_trial_exam_analysis
+
+    user_id = require_user_id()
+    tenant_id = require_tenant_id()
+
+    # Sonuç HER ZAMAN öğrencinin kendi kaydı olmalı: başka öğrencinin
+    # sonucu istenirse kaynağın varlığı bile ifşa edilmeden 404 döner.
+    res = (
+        await db.execute(
+            select(TrialExamResult).where(
+                TrialExamResult.id == result_id,
+                TrialExamResult.tenant_id == tenant_id,
+                TrialExamResult.student_user_id == user_id,
+            )
+        )
+    ).scalars().first()
+    if not res:
+        raise NotFoundError("Deneme sonucu bulunamadı.")
+
+    exam = (
+        await db.execute(select(TrialExam).where(TrialExam.id == res.trial_exam_id))
+    ).scalars().first()
+    if not exam:
+        raise NotFoundError("Deneme bulunamadı.")
+
+    # Net gelişim eğrisi: aynı türdeki tüm denemelerin netleri, tarih sırasıyla.
+    trend_rows = (
+        await db.execute(
+            select(TrialExamResult.total_net)
+            .join(TrialExam, TrialExam.id == TrialExamResult.trial_exam_id)
+            .where(
+                TrialExamResult.tenant_id == tenant_id,
+                TrialExamResult.student_user_id == user_id,
+                TrialExam.exam_type == exam.exam_type,
+                TrialExam.exam_date <= exam.exam_date,
+            )
+            .order_by(TrialExam.exam_date)
+        )
+    ).scalars().all()
+
+    analysis = await build_trial_exam_analysis(
+        db,
+        tenant_id=tenant_id,
+        student_user_id=user_id,
+        result=res,
+        exam=exam,
+        net_trend=[float(n) for n in trend_rows],
+    )
+    return {"status": "success", **analysis}
+
+
+@router.get("/exams/report", summary="Sınav Karne Raporu (PDF çıktısı için birleşik veri)")
+async def get_exam_report_payload(
+    result_id: uuid.UUID | None = Query(default=None),
+    academic_year: str = Query(default="2026-2027"),
+    db: AsyncSession = Depends(get_db),
+) -> dict[str, Any]:
+    """
+    PDF çıktısının tek çağrıda alabileceği birleşik rapor verisi.
+
+    Öğrenci kimliği, okul karnesi ve (verilmişse) seçilen denemenin analizi
+    bir arada döner; böylece rapor sayfası tek istekle basılabilir.
+    """
+    from app.models.branch import Branch
+    from app.models.tenant import Tenant
+    from app.models.user import StudentProfile, User
+    from app.services.exam_analytics import build_school_report_card
+
+    user_id = require_user_id()
+    tenant_id = require_tenant_id()
+
+    user = (await db.execute(select(User).where(User.id == user_id))).scalars().first()
+    sp = (
+        await db.execute(select(StudentProfile).where(StudentProfile.user_id == user_id))
+    ).scalars().first()
+    tenant = (await db.execute(select(Tenant).where(Tenant.id == tenant_id))).scalars().first()
+    branch = None
+    if sp and sp.branch_id:
+        branch = (
+            await db.execute(select(Branch).where(Branch.id == sp.branch_id))
+        ).scalars().first()
+
+    card = await build_school_report_card(
+        db,
+        tenant_id=tenant_id,
+        student_user_id=user_id,
+        branch_id=sp.branch_id if sp else None,
+        academic_year=academic_year,
+    )
+
+    trial: dict[str, Any] | None = None
+    if result_id is not None:
+        trial = await get_trial_exam_analysis(result_id=result_id, db=db)
+
+    return {
+        "status": "success",
+        "student": {
+            "full_name": user.full_name if user else "",
+            "student_number": sp.student_number if sp else None,
+            "grade_level": sp.grade_level if sp else None,
+            "branch": branch.name if branch else None,
+        },
+        "school": {
+            "name": tenant.name if tenant else "",
+            "code": tenant.code if tenant else "",
+        },
+        "report_card": card.as_dict(),
+        "trial": trial,
+    }

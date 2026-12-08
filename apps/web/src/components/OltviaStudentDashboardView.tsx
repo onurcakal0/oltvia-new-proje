@@ -2,6 +2,7 @@
 import React, { useRef, useState, useEffect, useMemo } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { authFetch } from '@/lib/authFetch';
+import OltviaStudentSinavSonuclariView from '@/components/OltviaStudentSinavSonuclariView';
 import {
   AlertCircle,
   Bell,
@@ -1340,11 +1341,9 @@ function OltvaiAsistan({ ui }: { ui: Ui }) {
    6. SINAV SONUÇLARI
    ═══════════════════════════════════════════════════════════════════════════ */
 function SinavSonuclari({ ui }: { ui: Ui }) {
-  return (
-    <>
-      <PageHeader ui={ui} title="Sınav Sonuçları" sub="Son denemelerinin TYT / AYT net dökümü ve sıralamaların" right={<Pill ui={ui} tone="green">Aktif Dönem</Pill>} />
-    </>
-  );
+  // Tam ekran: okul karnesi (yazılı + performans), TYT/AYT deneme analizi,
+  // beş kademeli sıralama, kazanım bazlı yanlış dökümü ve PDF raporu.
+  return <OltviaStudentSinavSonuclariView ui={ui} />;
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
