@@ -14,3 +14,4 @@ venv/
 *.tsbuildinfo
 oltvia-new-proje/
 *.bak
+.claude/

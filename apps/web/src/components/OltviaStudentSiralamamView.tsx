@@ -1,6 +1,7 @@
 "use client";
 import React, { useState, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { authFetch } from '@/lib/authFetch';
 import {
   Trophy,
   Medal,
@@ -86,7 +87,7 @@ export default function OltviaStudentSiralamamView({ ui }: SiralamamProps) {
           } catch (e) {}
         }
 
-        const res = await fetch(`${backendUrl}/api/v1/student/rankings?school_code=${encodeURIComponent(schoolCode)}&email=${encodeURIComponent(email)}`);
+        const res = await authFetch(`${backendUrl}/api/v1/student/rankings?school_code=${encodeURIComponent(schoolCode)}&email=${encodeURIComponent(email)}`);
         if (res.ok) {
           const data = await res.json();
           if (isMounted) {
@@ -204,7 +205,7 @@ export default function OltviaStudentSiralamamView({ ui }: SiralamamProps) {
     // 2. Sync with backend API
     try {
       const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:8001';
-      const res = await fetch(`${backendUrl}/api/v1/student/rankings/simulate`, {
+      const res = await authFetch(`${backendUrl}/api/v1/student/rankings/simulate`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ tyt_net: tyt, ayt_net: ayt, obp }),

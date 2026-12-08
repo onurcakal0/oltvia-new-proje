@@ -1,6 +1,7 @@
 "use client";
 import React, { useEffect, useRef, useState, useMemo } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { authFetch } from '@/lib/authFetch';
 import {
   Bell,
   ChevronDown,
@@ -258,7 +259,7 @@ export default function OltviaStudentHeader({
       const activeSchoolCode =
         (typeof window !== "undefined" && localStorage.getItem("oltvia_active_school_code")) || "IST-101";
 
-      const res = await fetch(
+      const res = await authFetch(
         `${BACKEND_URL}/api/v1/student/notifications?school_code=${encodeURIComponent(activeSchoolCode)}&role=${role}`
       );
       if (res.ok) {
@@ -291,7 +292,7 @@ export default function OltviaStudentHeader({
       );
       setUnreadCount((prev) => Math.max(0, prev - 1));
 
-      await fetch(`${BACKEND_URL}/api/v1/student/notifications/${id}/read`, {
+      await authFetch(`${BACKEND_URL}/api/v1/student/notifications/${id}/read`, {
         method: "POST",
       });
     } catch (err) {
@@ -308,7 +309,7 @@ export default function OltviaStudentHeader({
       const activeSchoolCode =
         (typeof window !== "undefined" && localStorage.getItem("oltvia_active_school_code")) || "IST-101";
 
-      await fetch(
+      await authFetch(
         `${BACKEND_URL}/api/v1/student/notifications/read-all?school_code=${encodeURIComponent(activeSchoolCode)}`,
         { method: "POST" }
       );

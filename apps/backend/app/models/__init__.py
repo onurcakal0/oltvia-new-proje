@@ -49,6 +49,14 @@ from app.models.teacher_records import (
     TeacherDuty,
 )
 from app.models.notification import Notification
+from app.models.exam_records import (
+    SchoolExam,
+    SchoolExamResult,
+    TrialExam,
+    TrialExamResult,
+    TrialExamSectionResult,
+    TrialExamTopicStat,
+)
 from app.models.parent_records import ParentFinancialRecord, SchoolExamCalendar
 from app.models.chat import ChatConversation, ChatMessage
 from app.models.audit import ActivityAuditLog
@@ -98,4 +106,10 @@ __all__ = [
     "ChatConversation",
     "ChatMessage",
     "ActivityAuditLog",
+    "SchoolExam",
+    "SchoolExamResult",
+    "TrialExam",
+    "TrialExamResult",
+    "TrialExamSectionResult",
+    "TrialExamTopicStat",
 ]

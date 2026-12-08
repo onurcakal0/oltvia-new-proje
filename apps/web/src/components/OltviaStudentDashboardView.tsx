@@ -1,6 +1,8 @@
 "use client";
 import React, { useRef, useState, useEffect, useMemo } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { authFetch } from '@/lib/authFetch';
+import OltviaStudentSinavSonuclariView from '@/components/OltviaStudentSinavSonuclariView';
 import {
   AlertCircle,
   Bell,
@@ -372,7 +374,7 @@ export default function OltviaStudentDashboardView({ activeTab, theme, isExpande
     const token = localStorage.getItem('oltvia_token') || localStorage.getItem('edux_token');
     if (token) {
       const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:8001';
-      fetch(`${backendUrl}/api/v1/auth/me`, {
+      authFetch(`${backendUrl}/api/v1/auth/me`, {
         headers: { Authorization: `Bearer ${token}` }
       })
       .then(res => res.ok ? res.json() : null)
@@ -558,7 +560,7 @@ function DersProgrami({ ui }: { ui: Ui }) {
       let resData: TimetableData | null = null;
       for (const url of urls) {
         try {
-          const res = await fetch(url);
+          const res = await authFetch(url);
           if (res.ok) {
             resData = await res.json();
             break;
@@ -1339,11 +1341,9 @@ function OltvaiAsistan({ ui }: { ui: Ui }) {
    6. SINAV SONUÇLARI
    ═══════════════════════════════════════════════════════════════════════════ */
 function SinavSonuclari({ ui }: { ui: Ui }) {
-  return (
-    <>
-      <PageHeader ui={ui} title="Sınav Sonuçları" sub="Son denemelerinin TYT / AYT net dökümü ve sıralamaların" right={<Pill ui={ui} tone="green">Aktif Dönem</Pill>} />
-    </>
-  );
+  // Tam ekran: okul karnesi (yazılı + performans), TYT/AYT deneme analizi,
+  // beş kademeli sıralama, kazanım bazlı yanlış dökümü ve PDF raporu.
+  return <OltviaStudentSinavSonuclariView ui={ui} />;
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
@@ -1713,7 +1713,7 @@ function Okulum({ ui }: { ui: Ui }) {
       const activeSchoolCode =
         (typeof window !== "undefined" && localStorage.getItem("oltvia_active_school_code")) || "IST-101";
 
-      const res = await fetch(`${BACKEND_URL}/api/v1/student/school-portal?school_code=${encodeURIComponent(activeSchoolCode)}`);
+      const res = await authFetch(`${BACKEND_URL}/api/v1/student/school-portal?school_code=${encodeURIComponent(activeSchoolCode)}`);
       if (res.ok) {
         const d = await res.json();
         setPortalData({
@@ -1752,7 +1752,7 @@ function Okulum({ ui }: { ui: Ui }) {
       const activeSchoolCode =
         (typeof window !== "undefined" && localStorage.getItem("oltvia_active_school_code")) || "IST-101";
 
-      const res = await fetch(`${BACKEND_URL}/api/v1/student/cafeteria/vote`, {
+      const res = await authFetch(`${BACKEND_URL}/api/v1/student/cafeteria/vote`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
