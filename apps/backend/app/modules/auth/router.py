@@ -24,6 +24,7 @@ from app.core.permissions import require_authenticated
 from app.core.redis import (
     blacklist_token,
     is_token_blacklisted,
+    rate_limit,
     record_refresh_token,
     revoke_session_family,
     validate_refresh_token,
@@ -73,7 +74,22 @@ class AuthUserResponse(BaseModel):
     auto_save_state: dict[str, Any] | None = None
 
 
-@router.post("/login", summary="Güvenli Çok Kiracılı Giriş Yap", status_code=status.HTTP_200_OK)
+@router.post(
+    "/login",
+    summary="Güvenli Çok Kiracılı Giriş Yap",
+    status_code=status.HTTP_200_OK,
+    # Kaba kuvvet (brute-force) koruması: IP başına dakikada N deneme.
+    dependencies=[
+        Depends(
+            rate_limit(
+                "login",
+                limit=settings.RATE_LIMIT_LOGIN_PER_MINUTE,
+                window_seconds=60,
+                scope="ip",
+            )
+        )
+    ],
+)
 async def login(
     req: LoginRequest,
     response: Response,
@@ -221,7 +237,13 @@ async def login(
     )
 
 
-@router.post("/refresh", summary="Oturum Yenileme (Token Rotation & Replay Koruması)")
+@router.post(
+    "/refresh",
+    summary="Oturum Yenileme (Token Rotation & Replay Koruması)",
+    dependencies=[
+        Depends(rate_limit("refresh", limit=30, window_seconds=60, scope="ip"))
+    ],
+)
 async def refresh_session(
     response: Response,
     refresh_token: str | None = Cookie(None, alias=settings.REFRESH_COOKIE_NAME),
@@ -267,25 +289,41 @@ async def refresh_session(
 
 @router.post("/logout", summary="Güvenli Çıkış Yap (Token Blacklist & Session Revoke)")
 async def logout(
+    request: Request,
     response: Response,
     access_token: str | None = Cookie(None, alias=settings.ACCESS_COOKIE_NAME),
     refresh_token: str | None = Cookie(None, alias=settings.REFRESH_COOKIE_NAME),
 ) -> dict[str, str]:
-    # 1. Access Token'ı kara listeye al
+    # Token çerezde olmayabilir: istemci Authorization: Bearer başlığı da kullanabilir.
+    # (Bu başlık okunmadığı için logout, Bearer kullanan istemcilerde hiçbir şeyi
+    #  iptal etmiyordu.)
+    if not access_token:
+        auth_header = request.headers.get("authorization")
+        if auth_header and auth_header.lower().startswith("bearer "):
+            access_token = auth_header[7:].strip()
+
+    # 1. Access Token'ı kara listeye al + oturum ailesini feshet.
+    #    Geçersiz/süresi dolmuş token sessizce atlanır, ancak iptal servisinin
+    #    kendisi başarısız olursa hata YUTULMAZ (aksi halde "çıkış yapıldı" yanıtı
+    #    verilirken token geçerli kalmaya devam eder).
     if access_token:
+        payload = None
         try:
             payload = decode_token(access_token, expected_type=TokenType.ACCESS)
+        except AuthenticationError:
+            payload = None
+        if payload is not None:
             await blacklist_token(jti=payload.jti, remaining_seconds=payload.remaining_seconds)
-            await revoke_session_family(payload.sid)
-        except Exception:
-            pass
+            await revoke_session_family(payload.sid, payload.user_id)
 
     if refresh_token:
+        ref_payload = None
         try:
             ref_payload = decode_token(refresh_token, expected_type=TokenType.REFRESH)
-            await revoke_session_family(ref_payload.sid)
-        except Exception:
-            pass
+        except AuthenticationError:
+            ref_payload = None
+        if ref_payload is not None:
+            await revoke_session_family(ref_payload.sid, ref_payload.user_id)
 
     # 2. Çerezleri sil
     clear_auth_cookies(response)
@@ -307,10 +345,13 @@ async def get_current_user_profile(
         raise NotFoundError("Kullanıcı kaydı bulunamadı.")
 
     tenant_name: str | None = None
+    tenant_code: str | None = None
     if user.tenant_id:
-        t_stmt = select(Tenant.name).where(Tenant.id == user.tenant_id)
+        t_stmt = select(Tenant.name, Tenant.code).where(Tenant.id == user.tenant_id)
         t_res = await db.execute(t_stmt)
-        tenant_name = t_res.scalar_one_or_none()
+        row = t_res.first()
+        if row:
+            tenant_name, tenant_code = row
 
     settings_service = SharedSettingsService(db)
     perms = await settings_service.get_role_permissions(user.role)
@@ -326,7 +367,7 @@ async def get_current_user_profile(
         "role": user.role,
         "tenant_id": str(user.tenant_id) if user.tenant_id else None,
         "tenant_name": tenant_name,
-        "tenant_code": req.school_code,
+        "tenant_code": tenant_code,
     }
 
     return AuthUserResponse(
@@ -337,8 +378,9 @@ async def get_current_user_profile(
         role=user.role,
         tenant_id=user.tenant_id,
         tenant_name=tenant_name,
-        tenant_code=req.school_code,
-        access_token=token_pair.access.token,
+        tenant_code=tenant_code,
+        # /me bir oturum acma uc noktasi degildir: yeni token uretmez ve dondurmez.
+        access_token=None,
         token_type="bearer",
         user=user_dict,
         permissions=sorted(list(perms)),

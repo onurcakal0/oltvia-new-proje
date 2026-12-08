@@ -27,7 +27,7 @@ from app.core.context import (
     set_request_context,
 )
 from app.core.exceptions import AuthenticationError, TenantResolutionError
-from app.core.redis import client_ip
+from app.core.redis import client_ip, is_token_blacklisted
 from app.core.security import TokenType, decode_token
 
 logger = logging.getLogger("oltvia.middleware")
@@ -81,6 +81,13 @@ class TenantContextMiddleware(BaseHTTPMiddleware):
         if token_str:
             try:
                 payload = decode_token(token_str, TokenType.ACCESS, cfg=settings)
+
+                # İptal (logout / şifre değişimi / hesap askıya alma) denetimi.
+                # Bu kontrol olmadan logout, access token'ı ömrü (15 dk) boyunca
+                # geçerli bırakıyordu: blacklist'e yazılıyor ama hiç okunmuyordu.
+                if await is_token_blacklisted(payload.jti):
+                    raise AuthenticationError("Oturum iptal edilmiş.", code="token_revoked")
+
                 user_id = payload.user_id
                 tenant_id = payload.tenant_id
                 role = payload.role
