@@ -2,6 +2,7 @@
 import React, { useEffect, useRef, useState, useMemo } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { authFetch } from '@/lib/authFetch';
+import { OltviaFramedAvatar } from './OltviaMilestoneArcCarousel';
 import {
   Bell,
   ChevronDown,
@@ -638,15 +639,29 @@ export default function OltviaStudentHeader({
               >
                 {/* Popover Üst Başlık */}
                 <div className="flex items-center justify-between pb-3.5 border-b" style={{ borderColor: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.07)' }}>
-                  <div className="flex items-center gap-2.5">
+                  <div className="flex items-center gap-3">
                     <div
-                      className="w-8 h-8 rounded-xl flex items-center justify-center"
+                      className="w-9 h-9 rounded-2xl flex items-center justify-center relative"
                       style={{
-                        backgroundColor: isDark ? 'rgba(168, 85, 247, 0.2)' : 'rgba(168, 85, 247, 0.12)',
-                        color: isDark ? '#D8B4FE' : '#7E22CE',
+                        background: isDark
+                          ? 'linear-gradient(145deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.03) 100%)'
+                          : 'linear-gradient(145deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.62) 100%)',
+                        border: isDark ? '1px solid rgba(255,255,255,0.16)' : '1px solid rgba(26,29,36,0.08)',
+                        boxShadow: isDark
+                          ? 'inset 0 1px 0 rgba(255,255,255,0.24), 0 6px 16px -6px rgba(0,0,0,0.55)'
+                          : 'inset 0 1px 0 #FFFFFF, 0 6px 14px -6px rgba(26,29,36,0.12)',
+                        backdropFilter: 'blur(20px) saturate(180%)',
+                        WebkitBackdropFilter: 'blur(20px) saturate(180%)',
+                        color: isDark ? '#F3F5F8' : '#1A1D24',
                       }}
                     >
-                      <Bell size={16} strokeWidth={2.4} />
+                      <Bell size={16} strokeWidth={2.2} />
+                      {unreadCount > 0 && (
+                        <span
+                          className="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full"
+                          style={{ backgroundColor: '#FF5A4D', boxShadow: '0 0 6px #FF5A4D' }}
+                        />
+                      )}
                     </div>
                     <div>
                       <h3
@@ -665,10 +680,13 @@ export default function OltviaStudentHeader({
                     {unreadCount > 0 && (
                       <button
                         onClick={handleMarkAllAsRead}
-                        className="px-2.5 py-1 rounded-lg text-[11px] font-bold flex items-center gap-1 transition-all cursor-pointer"
+                        className="px-2.5 py-1 rounded-full text-[11px] font-semibold flex items-center gap-1 transition-all cursor-pointer hover:opacity-90"
                         style={{
-                          backgroundColor: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.05)',
-                          color: isDark ? '#C4B5FD' : '#6D28D9',
+                          background: isDark
+                            ? 'linear-gradient(135deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0.04) 100%)'
+                            : 'linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.6) 100%)',
+                          border: isDark ? '1px solid rgba(255,255,255,0.14)' : '1px solid rgba(26,29,36,0.08)',
+                          color: isDark ? '#F3F5F8' : '#1A1D24',
                         }}
                         title="Tümünü okundu yap"
                       >
@@ -678,57 +696,104 @@ export default function OltviaStudentHeader({
                     )}
                     <button
                       onClick={() => setIsOpenNotifications(false)}
-                      className="p-1 rounded-lg transition-colors cursor-pointer"
-                      style={{ color: isDark ? 'rgba(255,255,255,0.5)' : 'rgba(26,29,36,0.5)' }}
+                      className="p-1.5 rounded-full transition-colors cursor-pointer hover:bg-white/10"
+                      style={{ color: isDark ? 'rgba(255,255,255,0.55)' : 'rgba(26,29,36,0.55)' }}
                     >
-                      <X size={16} />
+                      <X size={15} />
                     </button>
                   </div>
                 </div>
 
-                {/* Filtre Sekmeleri: Tümü & Okunmamış */}
-                <div className="flex items-center gap-2 pt-3 pb-2">
-                  <button
-                    onClick={() => setNotifFilter('all')}
-                    className={`px-3 py-1 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                      notifFilter === 'all'
-                        ? 'bg-purple-600 text-white shadow-sm shadow-purple-600/30'
-                        : 'hover:bg-purple-500/10'
-                    }`}
-                    style={
-                      notifFilter !== 'all'
-                        ? {
-                            color: isDark ? 'rgba(243,245,248,0.6)' : 'rgba(26,29,36,0.6)',
-                            backgroundColor: isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.04)',
-                          }
-                        : undefined
-                    }
+                {/* Filtre Sekmeleri: Tümü & Okunmamış (Liquid Glass Segmented Pill) */}
+                <div className="pt-3 pb-2">
+                  <div
+                    className="inline-flex items-center p-1 rounded-full gap-1"
+                    style={{
+                      background: isDark
+                        ? 'linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%)'
+                        : 'rgba(26,29,36,0.05)',
+                      border: isDark ? '1px solid rgba(255,255,255,0.09)' : '1px solid rgba(26,29,36,0.07)',
+                      boxShadow: isDark ? 'inset 0 1px 2px rgba(0,0,0,0.35)' : 'inset 0 1px 2px rgba(0,0,0,0.04)',
+                    }}
                   >
-                    Tümü ({notifications.length})
-                  </button>
-                  <button
-                    onClick={() => setNotifFilter('unread')}
-                    className={`px-3 py-1 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
-                      notifFilter === 'unread'
-                        ? 'bg-purple-600 text-white shadow-sm shadow-purple-600/30'
-                        : 'hover:bg-purple-500/10'
-                    }`}
-                    style={
-                      notifFilter !== 'unread'
-                        ? {
-                            color: isDark ? 'rgba(243,245,248,0.6)' : 'rgba(26,29,36,0.6)',
-                            backgroundColor: isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.04)',
-                          }
-                        : undefined
-                    }
-                  >
-                    <span>Okunmamış</span>
-                    {unreadCount > 0 && (
-                      <span className="w-4 h-4 rounded-full bg-rose-500 text-white text-[9.5px] font-bold flex items-center justify-center">
-                        {unreadCount}
-                      </span>
-                    )}
-                  </button>
+                    <button
+                      onClick={() => setNotifFilter('all')}
+                      className="relative px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer"
+                      style={{
+                        color:
+                          notifFilter === 'all'
+                            ? isDark
+                              ? '#FFFFFF'
+                              : '#1A1D24'
+                            : isDark
+                            ? 'rgba(243,245,248,0.55)'
+                            : 'rgba(26,29,36,0.55)',
+                      }}
+                    >
+                      {notifFilter === 'all' && (
+                        <motion.span
+                          layoutId="notifFilterGlassPill"
+                          transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                          className="absolute inset-0 rounded-full"
+                          style={{
+                            background: isDark
+                              ? 'linear-gradient(135deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.06) 100%)'
+                              : 'linear-gradient(135deg, rgba(255,255,255,0.98) 0%, rgba(255,255,255,0.82) 100%)',
+                            border: isDark ? '1px solid rgba(255,255,255,0.22)' : '1px solid rgba(255,255,255,1)',
+                            boxShadow: isDark
+                              ? 'inset 0 1px 0 rgba(255,255,255,0.28), 0 4px 12px -4px rgba(0,0,0,0.55)'
+                              : 'inset 0 1px 0 #FFFFFF, 0 3px 10px -3px rgba(26,29,36,0.14)',
+                            backdropFilter: 'blur(16px)',
+                            WebkitBackdropFilter: 'blur(16px)',
+                          }}
+                        />
+                      )}
+                      <span className="relative z-10">Tümü ({notifications.length})</span>
+                    </button>
+
+                    <button
+                      onClick={() => setNotifFilter('unread')}
+                      className="relative px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer flex items-center gap-1.5"
+                      style={{
+                        color:
+                          notifFilter === 'unread'
+                            ? isDark
+                              ? '#FFFFFF'
+                              : '#1A1D24'
+                            : isDark
+                            ? 'rgba(243,245,248,0.55)'
+                            : 'rgba(26,29,36,0.55)',
+                      }}
+                    >
+                      {notifFilter === 'unread' && (
+                        <motion.span
+                          layoutId="notifFilterGlassPill"
+                          transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                          className="absolute inset-0 rounded-full"
+                          style={{
+                            background: isDark
+                              ? 'linear-gradient(135deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.06) 100%)'
+                              : 'linear-gradient(135deg, rgba(255,255,255,0.98) 0%, rgba(255,255,255,0.82) 100%)',
+                            border: isDark ? '1px solid rgba(255,255,255,0.22)' : '1px solid rgba(255,255,255,1)',
+                            boxShadow: isDark
+                              ? 'inset 0 1px 0 rgba(255,255,255,0.28), 0 4px 12px -4px rgba(0,0,0,0.55)'
+                              : 'inset 0 1px 0 #FFFFFF, 0 3px 10px -3px rgba(26,29,36,0.14)',
+                            backdropFilter: 'blur(16px)',
+                            WebkitBackdropFilter: 'blur(16px)',
+                          }}
+                        />
+                      )}
+                      <span className="relative z-10">Okunmamış</span>
+                      {unreadCount > 0 && (
+                        <span
+                          className="relative z-10 min-w-[16px] h-4 px-1 rounded-full text-white text-[9.5px] font-bold flex items-center justify-center"
+                          style={{ backgroundColor: '#FF5A4D', boxShadow: '0 0 8px rgba(255,90,77,0.55)' }}
+                        >
+                          {unreadCount}
+                        </span>
+                      )}
+                    </button>
+                  </div>
                 </div>
 
                 {/* Bildirim Kartları Listesi */}
@@ -897,29 +962,14 @@ export default function OltviaStudentHeader({
               WebkitBackdropFilter: 'blur(24px) saturate(180%)',
             }}
           >
-            {/* Arka planda filigran şeklinde orta soluklukta kayan emojiler (menü kapalıyken de kesintisiz görünür) */}
-            <ProfileWatermarkStream emojis={earnedEmojis} isDark={isDark} compact />
-
-            {/* Avatar (AK) + Çevrimiçi Göstergesi */}
+            {/* Avatar (AK) + Kuşanılan Çerçeve + Çevrimiçi Göstergesi */}
             <div className="relative z-10">
-              <div
-                className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs tracking-tight transition-all duration-300 ${getAvatarFrameStyle(equippedFrame)}`}
-                style={{
-                  backgroundColor: isDark ? '#14171F' : '#1A1D24',
-                  color: '#FFFFFF',
-                  boxShadow: isDark
-                    ? '0 0 0 1px rgba(255,255,255,0.2), 0 2px 6px rgba(0,0,0,0.4)'
-                    : '0 2px 6px rgba(26,29,36,0.25)',
-                }}
-              >
-                {userInitials}
-              </div>
-              {/* Çevrimiçi yeşil nokta */}
-              <span
-                className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-500 shadow-[0_0_6px_rgba(16,185,129,0.8)]"
-                style={{
-                  boxShadow: isDark ? '0 0 0 1.5px #0D0F14' : '0 0 0 1.5px #FFFFFF',
-                }}
+              <OltviaFramedAvatar
+                frameId={equippedFrame}
+                initials={userInitials}
+                size={34}
+                isDark={isDark}
+                showOnlineDot
               />
             </div>
 
@@ -955,178 +1005,212 @@ export default function OltviaStudentHeader({
               <motion.div
                 initial={{ opacity: 0, y: 10, scale: 0.95 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: 10, scale: 0.95 }}
-                transition={{ duration: 0.18, ease: "easeOut" }}
-                className="absolute right-0 top-14 w-80 sm:w-84 rounded-3xl p-4 border shadow-2xl z-50 select-none overflow-hidden"
+                exit={{ opacity: 0, y: 8, scale: 0.96 }}
+                transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                className="absolute right-0 top-14 w-[312px] sm:w-[328px] rounded-[26px] p-3 z-50 select-none overflow-hidden"
                 style={{
                   background: isDark
-                    ? 'linear-gradient(135deg, rgba(22, 17, 40, 0.98) 0%, rgba(13, 10, 24, 0.99) 100%)'
-                    : '#FFFFFF',
-                  borderColor: isDark ? 'rgba(168, 85, 247, 0.3)' : 'rgba(226, 232, 240, 0.9)',
+                    ? 'linear-gradient(145deg, rgba(24,27,38,0.86) 0%, rgba(13,15,22,0.92) 100%)'
+                    : 'linear-gradient(145deg, rgba(255,255,255,0.94) 0%, rgba(245,246,250,0.90) 100%)',
+                  border: isDark ? '1px solid rgba(255,255,255,0.14)' : '1px solid rgba(255,255,255,0.95)',
                   boxShadow: isDark
-                    ? '0 25px 50px -12px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(168, 85, 247, 0.2)'
-                    : '0 25px 50px -12px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(0, 0, 0, 0.06)',
+                    ? '0 28px 64px -14px rgba(0,0,0,0.82), inset 0 1px 0 rgba(255,255,255,0.22)'
+                    : '0 24px 56px -14px rgba(26,29,36,0.18), inset 0 1px 0 #FFFFFF',
+                  backdropFilter: 'blur(32px) saturate(200%)',
+                  WebkitBackdropFilter: 'blur(32px) saturate(200%)',
                 }}
               >
-                {/* 1. Üst Öğrenci Kimlik Kartı Özeti (Arkadan Filigran Şeklinde Kayan Emojiler) */}
+                {/* 1. Üst Öğrenci Kimlik Kartı (Saf Liquid Glass) */}
                 <div
-                  className="p-3.5 rounded-2xl border mb-3 flex items-center gap-3.5 relative overflow-hidden group shadow-sm"
+                  className="p-3.5 rounded-[20px] mb-2.5 flex items-center gap-3.5 relative overflow-hidden"
                   style={{
-                    backgroundColor: isDark ? 'rgba(255,255,255,0.04)' : 'rgba(248, 250, 252, 0.9)',
-                    borderColor: isDark ? 'rgba(255,255,255,0.09)' : 'rgba(0,0,0,0.06)',
+                    background: isDark
+                      ? 'linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.025) 100%)'
+                      : 'linear-gradient(135deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.62) 100%)',
+                    border: isDark ? '1px solid rgba(255,255,255,0.10)' : '1px solid rgba(26,29,36,0.07)',
+                    boxShadow: isDark ? 'inset 0 1px 0 rgba(255,255,255,0.16)' : 'inset 0 1px 0 #FFFFFF',
                   }}
                 >
-                  {/* Filigran Şeklinde Orta Soluklukta Kayan Emojiler */}
-                  <ProfileWatermarkStream emojis={earnedEmojis} isDark={isDark} />
+                  <OltviaFramedAvatar
+                    frameId={equippedFrame}
+                    initials={userInitials}
+                    size={48}
+                    isDark={isDark}
+                    showOnlineDot
+                  />
 
-                  <div className="relative z-10 flex items-center gap-3.5 w-full min-w-0">
-                    <div className="relative shrink-0">
-                      <div
-                        className={`w-11 h-11 rounded-2xl flex items-center justify-center font-black text-sm shadow-md transition-all duration-300 ${getAvatarFrameStyle(equippedFrame)}`}
-                        style={{
-                          background: 'linear-gradient(135deg, #7C3AED 0%, #4F46E5 100%)',
-                          color: '#FFFFFF',
-                        }}
-                      >
-                        {userInitials}
-                      </div>
-                      <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-500 border-2 border-white dark:border-slate-950" />
-                    </div>
-
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-center justify-between">
-                        <h4
-                          className="text-sm font-black tracking-tight truncate drop-shadow-sm"
-                          style={{ color: isDark ? '#F3F5F8' : '#1A1D24' }}
-                        >
-                          {userName}
-                        </h4>
-                        <span className="text-[10px] font-extrabold px-1.5 py-0.5 rounded-md bg-purple-500/15 text-purple-600 dark:text-purple-300">
-                          Öğrenci
-                        </span>
-                      </div>
-                      <p
-                        className="text-xs font-semibold truncate mt-0.5"
-                        style={{ color: isDark ? 'rgba(243,245,248,0.7)' : 'rgba(26,29,36,0.7)' }}
-                      >
-                        {userSubtitle}
-                      </p>
-                    </div>
+                  <div className="flex-1 min-w-0">
+                    <h4
+                      className="text-[14.5px] font-bold tracking-tight truncate"
+                      style={{ color: isDark ? '#F3F5F8' : '#1A1D24' }}
+                    >
+                      {userName}
+                    </h4>
+                    <p
+                      className="text-[11.5px] font-medium truncate mt-0.5"
+                      style={{ color: isDark ? 'rgba(243,245,248,0.55)' : 'rgba(26,29,36,0.58)' }}
+                    >
+                      {userSubtitle}
+                    </p>
                   </div>
                 </div>
 
-                {/* 2. Kullanıcının İstediği 3 Temel Bağımsız Menü Öğesi */}
-                <div className="space-y-1.5">
+                {/* 2. Minimal Liquid Glass Menü Öğeleri */}
+                <div className="space-y-1">
                   {/* Menü 1: Profilim */}
-                  <div
+                  <button
+                    type="button"
                     onClick={() => {
                       setIsOpenProfile(false);
                       if (onTabChange) onTabChange('profilim');
                       window.dispatchEvent(new CustomEvent('oltvia_switch_tab', { detail: { tab: 'profilim' } }));
                     }}
-                    className="p-3 rounded-2xl border transition-all duration-200 hover:scale-[1.01] cursor-pointer flex items-center justify-between group"
-                    style={{
-                      backgroundColor: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(255,255,255,0.8)',
-                      borderColor: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.05)',
-                    }}
+                    className="w-full p-2.5 rounded-2xl transition-all duration-200 cursor-pointer flex items-center justify-between gap-3 group text-left hover:bg-white/[0.06] dark:hover:bg-white/[0.06]"
                   >
-                    <div className="flex items-center gap-3">
-                      <div className="w-9 h-9 rounded-xl bg-purple-500/15 text-purple-600 dark:text-purple-400 border border-purple-500/30 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                        <User size={18} strokeWidth={2.4} />
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div
+                        className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105"
+                        style={{
+                          background: isDark
+                            ? 'linear-gradient(145deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0.03) 100%)'
+                            : 'linear-gradient(145deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.65) 100%)',
+                          border: isDark ? '1px solid rgba(255,255,255,0.12)' : '1px solid rgba(26,29,36,0.08)',
+                          boxShadow: isDark ? 'inset 0 1px 0 rgba(255,255,255,0.16)' : 'inset 0 1px 0 #FFFFFF',
+                          color: isDark ? '#E2E8F0' : '#1A1D24',
+                        }}
+                      >
+                        <User size={16} strokeWidth={2.1} />
                       </div>
-                      <div>
-                        <div className="text-xs font-black group-hover:text-purple-500 transition-colors" style={{ color: isDark ? '#F3F5F8' : '#1A1D24' }}>
+                      <div className="min-w-0">
+                        <div className="text-[13px] font-semibold tracking-tight truncate" style={{ color: isDark ? '#F3F5F8' : '#1A1D24' }}>
                           Profilim
                         </div>
-                        <div className="text-[11px] font-medium text-slate-400">
-                          Kişisel & Akademik Kayıtlarım
+                        <div className="text-[11px] font-medium truncate" style={{ color: isDark ? 'rgba(243,245,248,0.48)' : 'rgba(26,29,36,0.52)' }}>
+                          Kişisel & akademik kayıtlarım
                         </div>
                       </div>
                     </div>
-                    <ChevronRight size={15} className="text-slate-400 group-hover:text-purple-500 group-hover:translate-x-0.5 transition-all" />
-                  </div>
+                    <ChevronRight
+                      size={15}
+                      className="shrink-0 transition-transform duration-200 group-hover:translate-x-0.5"
+                      style={{ color: isDark ? 'rgba(243,245,248,0.4)' : 'rgba(26,29,36,0.4)' }}
+                    />
+                  </button>
 
-                  {/* Menü 2: Günlük Zincir Kırma ve Hedef */}
-                  <div
+                  {/* Menü 2: İstikrar Serisi */}
+                  <button
+                    type="button"
                     onClick={() => {
                       setIsOpenProfile(false);
                       if (onTabChange) onTabChange('zincir-ve-hedef');
                       window.dispatchEvent(new CustomEvent('oltvia_switch_tab', { detail: { tab: 'zincir-ve-hedef' } }));
                     }}
-                    className="p-3 rounded-2xl border transition-all duration-200 hover:scale-[1.01] cursor-pointer flex items-center justify-between group"
-                    style={{
-                      backgroundColor: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(255,255,255,0.8)',
-                      borderColor: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.05)',
-                    }}
+                    className="w-full p-2.5 rounded-2xl transition-all duration-200 cursor-pointer flex items-center justify-between gap-3 group text-left hover:bg-white/[0.06] dark:hover:bg-white/[0.06]"
                   >
-                    <div className="flex items-center gap-3">
-                      <div className="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-500 border border-amber-500/30 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                        <Flame size={18} strokeWidth={2.4} />
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div
+                        className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105"
+                        style={{
+                          background: isDark
+                            ? 'linear-gradient(145deg, rgba(255,90,77,0.16) 0%, rgba(255,255,255,0.03) 100%)'
+                            : 'linear-gradient(145deg, rgba(255,90,77,0.12) 0%, rgba(255,255,255,0.75) 100%)',
+                          border: '1px solid rgba(255,90,77,0.28)',
+                          boxShadow: isDark ? 'inset 0 1px 0 rgba(255,255,255,0.16)' : 'inset 0 1px 0 #FFFFFF',
+                          color: '#FF5A4D',
+                        }}
+                      >
+                        <Flame size={16} strokeWidth={2.1} />
                       </div>
-                      <div>
-                        <div className="text-xs font-black group-hover:text-amber-500 transition-colors" style={{ color: isDark ? '#F3F5F8' : '#1A1D24' }}>
-                          Günlük Zincir Kırma ve Hedef
+                      <div className="min-w-0">
+                        <div className="text-[13px] font-semibold tracking-tight truncate" style={{ color: isDark ? '#F3F5F8' : '#1A1D24' }}>
+                          İstikrar Serisi
                         </div>
-                        <div className="text-[11px] font-medium text-slate-400">
-                          Çalışma Serisi & Soru Hedefleri
+                        <div className="text-[11px] font-medium truncate" style={{ color: isDark ? 'rgba(243,245,248,0.48)' : 'rgba(26,29,36,0.52)' }}>
+                          Çalışma serisi & profil çerçeveleri
                         </div>
                       </div>
                     </div>
-                    <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-500 border border-amber-500/30 shrink-0">
-                      🔥 {streakCount} Gün
+                    <span
+                      className="inline-flex items-center gap-1.5 h-6 px-2.5 rounded-full text-[10.5px] font-semibold tabular-nums shrink-0"
+                      style={{
+                        color: isDark ? '#FFD2CD' : '#B91C1C',
+                        background: isDark ? 'rgba(255,90,77,0.12)' : 'rgba(255,90,77,0.08)',
+                        border: '1px solid rgba(255,90,77,0.28)',
+                      }}
+                    >
+                      <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: '#FF5A4D', boxShadow: '0 0 6px #FF5A4D' }} />
+                      {streakCount} Gün
                     </span>
-                  </div>
+                  </button>
 
                   {/* Menü 3: Sıralamam */}
-                  <div
+                  <button
+                    type="button"
                     onClick={() => {
                       setIsOpenProfile(false);
                       if (onTabChange) onTabChange('siralamam');
                       window.dispatchEvent(new CustomEvent('oltvia_switch_tab', { detail: { tab: 'siralamam' } }));
                     }}
-                    className="p-3 rounded-2xl border transition-all duration-200 hover:scale-[1.01] cursor-pointer flex items-center justify-between group"
-                    style={{
-                      backgroundColor: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(255,255,255,0.8)',
-                      borderColor: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.05)',
-                    }}
+                    className="w-full p-2.5 rounded-2xl transition-all duration-200 cursor-pointer flex items-center justify-between gap-3 group text-left hover:bg-white/[0.06] dark:hover:bg-white/[0.06]"
                   >
-                    <div className="flex items-center gap-3">
-                      <div className="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-500 border border-emerald-500/30 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                        <Trophy size={18} strokeWidth={2.4} />
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div
+                        className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105"
+                        style={{
+                          background: isDark
+                            ? 'linear-gradient(145deg, rgba(52,211,153,0.16) 0%, rgba(255,255,255,0.03) 100%)'
+                            : 'linear-gradient(145deg, rgba(16,185,129,0.12) 0%, rgba(255,255,255,0.75) 100%)',
+                          border: '1px solid rgba(52,211,153,0.28)',
+                          boxShadow: isDark ? 'inset 0 1px 0 rgba(255,255,255,0.16)' : 'inset 0 1px 0 #FFFFFF',
+                          color: isDark ? '#34D399' : '#059669',
+                        }}
+                      >
+                        <Trophy size={16} strokeWidth={2.1} />
                       </div>
-                      <div>
-                        <div className="text-xs font-black group-hover:text-emerald-500 transition-colors" style={{ color: isDark ? '#F3F5F8' : '#1A1D24' }}>
+                      <div className="min-w-0">
+                        <div className="text-[13px] font-semibold tracking-tight truncate" style={{ color: isDark ? '#F3F5F8' : '#1A1D24' }}>
                           Sıralamam
                         </div>
-                        <div className="text-[11px] font-medium text-slate-400">
-                          YKS & Şube Başarı Sıralaması
+                        <div className="text-[11px] font-medium truncate" style={{ color: isDark ? 'rgba(243,245,248,0.48)' : 'rgba(26,29,36,0.52)' }}>
+                          YKS & şube başarı sıralaması
                         </div>
                       </div>
                     </div>
-                    <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 shrink-0">
-                      #12. Sırada
+                    <span
+                      className="inline-flex items-center gap-1.5 h-6 px-2.5 rounded-full text-[10.5px] font-semibold tabular-nums shrink-0"
+                      style={{
+                        color: isDark ? '#D1FAE5' : '#065F46',
+                        background: isDark ? 'rgba(16,185,129,0.12)' : 'rgba(16,185,129,0.08)',
+                        border: '1px solid rgba(52,211,153,0.28)',
+                      }}
+                    >
+                      <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: '#34D399', boxShadow: '0 0 6px #34D399' }} />
+                      #12
                     </span>
-                  </div>
+                  </button>
                 </div>
 
-                {/* 3. Alt Kısım: Çıkış ve Hızlı Ayarlar */}
+                {/* 3. Alt Kısım: Ayarlar & Çıkış Yap */}
                 <div
-                  className="mt-3 pt-2.5 border-t flex items-center justify-between px-1"
-                  style={{ borderColor: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.06)' }}
+                  className="mt-2.5 pt-2.5 border-t flex items-center justify-between gap-2 px-1"
+                  style={{ borderColor: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(26,29,36,0.07)' }}
                 >
                   <button
+                    type="button"
                     onClick={() => {
                       setIsOpenProfile(false);
                       if (onTabChange) onTabChange('ayarlar');
                       window.dispatchEvent(new CustomEvent('oltvia_switch_tab', { detail: { tab: 'ayarlar' } }));
                     }}
-                    className="flex items-center gap-1.5 text-[11px] font-bold text-slate-400 hover:text-purple-500 transition-colors cursor-pointer"
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11.5px] font-semibold transition-colors cursor-pointer hover:bg-white/[0.07]"
+                    style={{ color: isDark ? 'rgba(243,245,248,0.72)' : 'rgba(26,29,36,0.72)' }}
                   >
                     <Settings size={13} />
                     <span>Ayarlar</span>
                   </button>
 
                   <button
+                    type="button"
                     onClick={() => {
                       setIsOpenProfile(false);
                       if (typeof window !== "undefined") {
@@ -1135,7 +1219,8 @@ export default function OltviaStudentHeader({
                         window.location.href = "/giris";
                       }
                     }}
-                    className="flex items-center gap-1.5 text-[11px] font-bold text-rose-500 hover:text-rose-400 transition-colors cursor-pointer"
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11.5px] font-semibold transition-colors cursor-pointer hover:bg-[#FF5A4D]/15"
+                    style={{ color: '#FF5A4D' }}
                   >
                     <LogOut size={13} />
                     <span>Çıkış Yap</span>

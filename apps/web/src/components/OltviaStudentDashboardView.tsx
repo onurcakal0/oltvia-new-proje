@@ -47,6 +47,7 @@ import OltviaZKitapPortal from './OltviaZKitapPortal';
 import OltviaStudentRehberlikView from './OltviaStudentRehberlikView';
 import OltviaStudentZincirVeHedefView from './OltviaStudentZincirVeHedefView';
 import OltviaStudentSiralamamView from './OltviaStudentSiralamamView';
+import OltviaDayScheduleFlow from './OltviaDayScheduleFlow';
 
 /* ═══════════════════════════════════════════════════════════════════════════
    ORTAK TASARIM ALTYAPISI (Liquid Glass + Kayan Çerçeve Işığı)
@@ -179,18 +180,67 @@ function Pill({
   tone?: 'purple' | 'coral' | 'green' | 'amber' | 'neutral';
 }) {
   const map = {
-    purple: { bg: ui.isDark ? 'rgba(139,92,246,0.18)' : 'rgba(91,63,217,0.10)', fg: ui.isDark ? '#C4B5FD' : '#5B3FD9' },
-    coral: { bg: 'rgba(255,90,77,0.14)', fg: '#FF5A4D' },
-    green: { bg: 'rgba(16,185,129,0.15)', fg: ui.isDark ? '#34D399' : '#059669' },
-    amber: { bg: 'rgba(245,158,11,0.15)', fg: ui.isDark ? '#FBBF24' : '#B45309' },
-    neutral: { bg: ui.soft, fg: ui.ts },
+    purple: {
+      dot: '#A78BFA',
+      border: ui.isDark ? 'rgba(167,139,250,0.28)' : 'rgba(91,63,217,0.20)',
+      tint: ui.isDark ? 'rgba(139,92,246,0.10)' : 'rgba(91,63,217,0.06)',
+      fg: ui.isDark ? '#E9E5FF' : '#4C1D95',
+    },
+    coral: {
+      dot: '#FF5A4D',
+      border: ui.isDark ? 'rgba(255,90,77,0.32)' : 'rgba(255,90,77,0.24)',
+      tint: ui.isDark ? 'rgba(255,90,77,0.10)' : 'rgba(255,90,77,0.06)',
+      fg: ui.isDark ? '#FFD2CD' : '#B91C1C',
+    },
+    green: {
+      dot: '#34D399',
+      border: ui.isDark ? 'rgba(52,211,153,0.28)' : 'rgba(16,185,129,0.22)',
+      tint: ui.isDark ? 'rgba(16,185,129,0.10)' : 'rgba(16,185,129,0.06)',
+      fg: ui.isDark ? '#D1FAE5' : '#065F46',
+    },
+    amber: {
+      dot: '#FBBF24',
+      border: ui.isDark ? 'rgba(251,191,36,0.28)' : 'rgba(217,119,6,0.22)',
+      tint: ui.isDark ? 'rgba(245,158,11,0.10)' : 'rgba(245,158,11,0.06)',
+      fg: ui.isDark ? '#FEF3C7' : '#92400E',
+    },
+    neutral: {
+      dot: ui.isDark ? '#CBD5E1' : '#64748B',
+      border: ui.isDark ? 'rgba(255,255,255,0.14)' : 'rgba(26,29,36,0.10)',
+      tint: 'transparent',
+      fg: ui.tp,
+    },
   }[tone];
+
+  const textStr = typeof children === 'string' ? children.trim() : '';
+  const hasLeadingDot = textStr.startsWith('●');
+
   return (
     <span
-      className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold whitespace-nowrap"
-      style={{ backgroundColor: map.bg, color: map.fg }}
+      className="inline-flex items-center justify-center gap-2 h-8 px-3.5 rounded-full text-[11.5px] font-semibold tracking-tight whitespace-nowrap select-none"
+      style={{
+        color: map.fg,
+        background: ui.isDark
+          ? `linear-gradient(135deg, ${map.tint} 0%, rgba(255,255,255,0.03) 100%), linear-gradient(135deg, rgba(255,255,255,0.09) 0%, rgba(255,255,255,0.025) 100%)`
+          : `linear-gradient(135deg, ${map.tint} 0%, rgba(255,255,255,0.4) 100%), linear-gradient(135deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.65) 100%)`,
+        border: `1px solid ${map.border}`,
+        boxShadow: ui.isDark
+          ? 'inset 0 1px 0 rgba(255,255,255,0.20), 0 6px 18px -6px rgba(0,0,0,0.45)'
+          : 'inset 0 1px 0 #FFFFFF, 0 4px 14px -4px rgba(26,29,36,0.08)',
+        backdropFilter: 'blur(20px) saturate(180%)',
+        WebkitBackdropFilter: 'blur(20px) saturate(180%)',
+      }}
     >
-      {children}
+      {!hasLeadingDot && (
+        <span
+          className="w-1.5 h-1.5 rounded-full shrink-0"
+          style={{
+            backgroundColor: map.dot,
+            boxShadow: `0 0 8px ${map.dot}`,
+          }}
+        />
+      )}
+      <span>{children}</span>
     </span>
   );
 }
@@ -207,8 +257,8 @@ function PageHeader({
   right?: React.ReactNode;
 }) {
   return (
-    <div className="flex items-end justify-between flex-wrap gap-3 mb-5">
-      <div>
+    <div className="flex items-center justify-between flex-wrap gap-4 mb-6">
+      <div className="min-w-0">
         <h1 className="text-[26px] font-black tracking-tight leading-tight" style={{ color: ui.tp }}>
           {title}
         </h1>
@@ -216,7 +266,7 @@ function PageHeader({
           {sub}
         </p>
       </div>
-      {right}
+      {right && <div className="flex items-center gap-2 shrink-0">{right}</div>}
     </div>
   );
 }
@@ -722,327 +772,179 @@ function DersProgrami({ ui }: { ui: Ui }) {
         }
       />
 
-      {/* ── 2. AKILLI GÖRÜNÜM VE FİLTRE ÇUBUĞU ── */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-4 rounded-3xl border shadow-sm transition-all"
-        style={{ backgroundColor: ui.soft, borderColor: ui.line }}
+      {/* ── 2. AKILLI GÖRÜNÜM VE FİLTRE ÇUBUĞU (LİQUİD GLASS) ── */}
+      <div
+        className="flex flex-col md:flex-row md:items-center justify-between gap-3 px-3.5 py-2.5 rounded-[24px] transition-all"
+        style={{
+          background: isDark
+            ? 'linear-gradient(135deg, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0.022) 100%)'
+            : 'linear-gradient(135deg, rgba(255,255,255,0.88) 0%, rgba(255,255,255,0.58) 100%)',
+          border: isDark ? '1px solid rgba(255,255,255,0.10)' : '1px solid rgba(255,255,255,0.95)',
+          boxShadow: isDark
+            ? '0 12px 32px -10px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.14)'
+            : '0 10px 28px -10px rgba(26,29,36,0.09), inset 0 1px 0 #FFFFFF',
+          backdropFilter: 'blur(26px) saturate(180%)',
+          WebkitBackdropFilter: 'blur(26px) saturate(180%)',
+        }}
       >
-        {/* Sol: Görünüm Modu Seçici (Günlük Akış vs Haftalık Tablo) */}
+        {/* Sol: Görünüm Modu Seçici (Kayan Liquid Glass Kapsül) + Yenile */}
         <div className="flex items-center gap-2">
-          <div className="p-1 rounded-2xl border flex items-center gap-1 bg-black/5 dark:bg-white/5" style={{ borderColor: ui.line }}>
-            <button
-              onClick={() => setViewMode("day")}
-              className={`px-4 py-2 rounded-xl text-xs font-black transition-all flex items-center gap-2 cursor-pointer ${
-                viewMode === "day"
-                  ? "bg-purple-600 text-white shadow-md shadow-purple-600/30 scale-102"
-                  : "text-slate-500 hover:text-slate-900 dark:hover:text-white"
-              }`}
-            >
-              <CalendarDays size={15} />
-              <span>Günün Akışı</span>
-            </button>
-            <button
-              onClick={() => setViewMode("week")}
-              className={`px-4 py-2 rounded-xl text-xs font-black transition-all flex items-center gap-2 cursor-pointer ${
-                viewMode === "week"
-                  ? "bg-purple-600 text-white shadow-md shadow-purple-600/30 scale-102"
-                  : "text-slate-500 hover:text-slate-900 dark:hover:text-white"
-              }`}
-            >
-              <Layers size={15} />
-              <span>Haftalık Genel Bakış</span>
-            </button>
-          </div>
-
-          <button
-            onClick={fetchTimetable}
-            className="p-2.5 rounded-2xl border hover:bg-black/5 dark:hover:bg-white/5 transition-all cursor-pointer"
-            style={{ borderColor: ui.line, color: ui.tp }}
-            title="Ders Programını Yenile"
+          <div
+            className="inline-flex items-center p-1 rounded-full gap-1"
+            style={{
+              background: isDark ? 'rgba(0,0,0,0.28)' : 'rgba(26,29,36,0.05)',
+              border: isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid rgba(26,29,36,0.07)',
+              boxShadow: isDark ? 'inset 0 1px 2px rgba(0,0,0,0.4)' : 'inset 0 1px 2px rgba(0,0,0,0.04)',
+            }}
           >
-            <RefreshCw size={14} className={loading ? "animate-spin text-purple-500" : "text-purple-500"} />
-          </button>
-        </div>
-
-        {/* Sağ: Filtre Butonları */}
-        <div className="flex flex-wrap items-center gap-1.5 text-xs">
-          <span className="text-[11px] font-bold mr-1" style={{ color: ui.ts }}>
-            Filtrele:
-          </span>
-          <button
-            onClick={() => setFilterType("all")}
-            className="px-3 py-1.5 rounded-xl font-black text-xs transition-all cursor-pointer shadow-sm hover:scale-102"
-            style={
-              filterType === "all"
-                ? { backgroundColor: "#7C3AED", color: "#FFFFFF", boxShadow: "0 4px 14px rgba(124, 58, 237, 0.4)" }
-                : { color: ui.ts, backgroundColor: ui.soft, border: `1px solid ${ui.line}` }
-            }
-          >
-            Tümü
-          </button>
-          <button
-            onClick={() => setFilterType("lecture")}
-            className="px-3 py-1.5 rounded-xl font-black text-xs transition-all cursor-pointer shadow-sm hover:scale-102"
-            style={
-              filterType === "lecture"
-                ? { backgroundColor: "#4F46E5", color: "#FFFFFF", boxShadow: "0 4px 14px rgba(79, 70, 229, 0.4)" }
-                : { color: ui.ts, backgroundColor: ui.soft, border: `1px solid ${ui.line}` }
-            }
-          >
-            Dersler
-          </button>
-          <button
-            onClick={() => setFilterType("study")}
-            className="px-3 py-1.5 rounded-xl font-black text-xs transition-all cursor-pointer shadow-sm hover:scale-102"
-            style={
-              filterType === "study"
-                ? { backgroundColor: "#D97706", color: "#FFFFFF", boxShadow: "0 4px 14px rgba(217, 119, 6, 0.4)" }
-                : { color: ui.ts, backgroundColor: ui.soft, border: `1px solid ${ui.line}` }
-            }
-          >
-            Etüt & Soru
-          </button>
-          <button
-            onClick={() => setFilterType("exam")}
-            className="px-3 py-1.5 rounded-xl font-black text-xs transition-all cursor-pointer shadow-sm hover:scale-102"
-            style={
-              filterType === "exam"
-                ? { backgroundColor: "#E11D48", color: "#FFFFFF", boxShadow: "0 4px 14px rgba(225, 29, 72, 0.4)" }
-                : { color: ui.ts, backgroundColor: ui.soft, border: `1px solid ${ui.line}` }
-            }
-          >
-            Denemeler
-          </button>
-        </div>
-      </div>
-
-      {/* ── 3. GÜNLÜK AKIŞ GÖRÜNÜMÜ (LİSE ÖĞRENCİSİNE ÖZEL RAHAT SEÇİLEBİLİR DİZAYN) ── */}
-      {viewMode === "day" && (
-        <div className="space-y-6">
-          {/* Gün Seçim Şeridi (7 Günlük Minimal Kartlar) */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5">
-            {days.map((d) => {
-              const isSelected = selectedDay === d.day_number;
-              const isToday = todayDay === d.day_number;
-
+            {(
+              [
+                { id: 'day', label: 'Günün Akışı', icon: CalendarDays },
+                { id: 'week', label: 'Haftalık Genel Bakış', icon: Layers },
+              ] as const
+            ).map((tab) => {
+              const Icon = tab.icon;
+              const isActive = viewMode === tab.id;
               return (
                 <button
-                  key={d.day_number}
-                  onClick={() => setSelectedDay(d.day_number)}
-                  className={`p-3.5 rounded-2xl border text-center transition-all cursor-pointer relative overflow-hidden flex flex-col items-center justify-between gap-1.5 ${
-                    isSelected
-                      ? "scale-103 shadow-lg"
-                      : "hover:scale-101 opacity-80 hover:opacity-100"
-                  }`}
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setViewMode(tab.id)}
+                  className="relative px-4 py-2 rounded-full text-xs font-semibold transition-colors duration-200 flex items-center gap-2 cursor-pointer"
                   style={{
-                    backgroundColor: isSelected
-                      ? isDark
-                        ? "rgba(124, 58, 237, 0.25)"
-                        : "#EDE9FE"
-                      : ui.soft,
-                    borderColor: isSelected
-                      ? isDark
-                        ? "#8B5CF6"
-                        : "#7C3AED"
-                      : ui.line,
+                    color: isActive ? (isDark ? '#FFFFFF' : '#1A1D24') : ui.ts,
                   }}
                 >
-                  {isToday && (
-                    <span className="absolute top-2 right-2 w-2 h-2 rounded-full bg-emerald-500 animate-pulse" title="Bugün" />
+                  {isActive && (
+                    <motion.span
+                      layoutId="scheduleViewModeGlassPill"
+                      transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                      className="absolute inset-0 rounded-full"
+                      style={{
+                        background: isDark
+                          ? 'linear-gradient(135deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.06) 100%)'
+                          : 'linear-gradient(135deg, rgba(255,255,255,0.98) 0%, rgba(255,255,255,0.84) 100%)',
+                        border: isDark ? '1px solid rgba(255,255,255,0.22)' : '1px solid rgba(255,255,255,1)',
+                        boxShadow: isDark
+                          ? 'inset 0 1px 0 rgba(255,255,255,0.28), 0 4px 14px -4px rgba(0,0,0,0.55)'
+                          : 'inset 0 1px 0 #FFFFFF, 0 3px 10px -3px rgba(26,29,36,0.14)',
+                        backdropFilter: 'blur(16px)',
+                        WebkitBackdropFilter: 'blur(16px)',
+                      }}
+                    />
                   )}
-                  <span className="text-[11px] font-black uppercase tracking-wider" style={{ color: isSelected ? (isDark ? "#D8B4FE" : "#6D28D9") : ui.ts }}>
-                    {d.short}
-                  </span>
-                  <span className="text-sm font-black tracking-tight" style={{ color: ui.tp }}>
-                    {d.name}
-                  </span>
-                  <span
-                    className={`text-[10px] font-black px-2 py-0.5 rounded-full ${
-                      d.is_weekend
-                        ? "bg-rose-500/15 text-rose-500"
-                        : isSelected
-                        ? "bg-purple-500/20 text-purple-600 dark:text-purple-300"
-                        : "text-slate-400"
-                    }`}
-                  >
-                    {d.is_weekend ? "Deneme / Kamp" : `${timeSlots.length} Saat`}
-                  </span>
+                  <Icon size={14} strokeWidth={isActive ? 2.3 : 1.9} className="relative z-10" />
+                  <span className="relative z-10">{tab.label}</span>
                 </button>
               );
             })}
           </div>
 
-          {/* Günlük Başlık & Durum Bannerı */}
-          <div
-            className="p-5 sm:p-6 rounded-3xl border shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+          <button
+            type="button"
+            onClick={fetchTimetable}
+            className="w-9 h-9 rounded-full flex items-center justify-center transition-all cursor-pointer hover:scale-105 active:scale-95"
             style={{
               background: isDark
-                ? "linear-gradient(135deg, rgba(30, 20, 55, 0.6) 0%, rgba(15, 12, 28, 0.8) 100%)"
-                : "linear-gradient(135deg, #FAF5FF 0%, #F5F3FF 100%)",
-              borderColor: isDark ? "rgba(168, 85, 247, 0.3)" : "rgba(168, 85, 247, 0.2)",
+                ? 'linear-gradient(135deg, rgba(255,255,255,0.09) 0%, rgba(255,255,255,0.03) 100%)'
+                : 'linear-gradient(135deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.65) 100%)',
+              border: isDark ? '1px solid rgba(255,255,255,0.12)' : '1px solid rgba(26,29,36,0.08)',
+              boxShadow: isDark ? 'inset 0 1px 0 rgba(255,255,255,0.16)' : 'inset 0 1px 0 #FFFFFF',
+              color: ui.tp,
+            }}
+            title="Ders Programını Yenile"
+          >
+            <RefreshCw size={14} className={loading ? 'animate-spin' : ''} style={{ opacity: 0.85 }} />
+          </button>
+        </div>
+
+        {/* Sağ: Filtre Kapsülü (Liquid Glass Segmented Filter) */}
+        <div className="flex items-center gap-2 overflow-x-auto">
+          <div
+            className="inline-flex items-center p-1 rounded-full gap-0.5"
+            style={{
+              background: isDark ? 'rgba(0,0,0,0.28)' : 'rgba(26,29,36,0.05)',
+              border: isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid rgba(26,29,36,0.07)',
+              boxShadow: isDark ? 'inset 0 1px 2px rgba(0,0,0,0.4)' : 'inset 0 1px 2px rgba(0,0,0,0.04)',
             }}
           >
-            <div className="flex items-center gap-3.5">
-              <div className="w-12 h-12 rounded-2xl bg-purple-600/20 text-purple-600 dark:text-purple-300 border border-purple-500/30 flex items-center justify-center shrink-0">
-                <CalendarDays size={24} />
-              </div>
-              <div>
-                <div className="flex items-center gap-2">
-                  <h3 className="text-lg font-black tracking-tight" style={{ color: ui.tp }}>
-                    {selectedDayInfo.name} Programı
-                  </h3>
-                  {selectedDay === todayDay && (
-                    <span className="px-2.5 py-0.5 rounded-full text-[10.5px] font-black bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">
-                      Bugün
-                    </span>
-                  )}
-                </div>
-                <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-0.5">
-                  Toplam {activeLessonCount} planlanmış ders/etüt • {startHour} - {endHour} arası
-                </p>
-              </div>
-            </div>
-
-            {selectedDay !== todayDay && (
-              <button
-                onClick={() => setSelectedDay(todayDay)}
-                className="px-4 py-2 rounded-xl text-xs font-black bg-purple-600 text-white hover:bg-purple-500 transition-all cursor-pointer self-start sm:self-auto shadow-md shadow-purple-600/25"
-              >
-                Bugüne Dön ({days.find((d) => d.day_number === todayDay)?.short})
-              </button>
-            )}
-          </div>
-
-          {/* Günün Ders Kartları Listesi (Gözü Yormayan Ferah Tasarım) */}
-          <div className="space-y-3.5">
-            {dayScheduleEntries.map((item, idx) => {
-              const { slot, lesson } = item;
-
-              // Öğle Arası Bannerı (4. dersten sonra)
-              const showLunchBreak = idx === 3;
-
+            {(
+              [
+                { id: 'all', label: 'Tümü', dot: null },
+                { id: 'lecture', label: 'Dersler', dot: '#818CF8' },
+                { id: 'study', label: 'Etüt & Soru', dot: '#F59E0B' },
+                { id: 'exam', label: 'Denemeler', dot: '#FF5A4D' },
+              ] as const
+            ).map((f) => {
+              const isActive = filterType === f.id;
               return (
-                <React.Fragment key={slot.slot_number}>
-                  {lesson ? (
-                    (() => {
-                      const theme = getSubjectColor(lesson.color || "indigo");
-                      const badge = getLessonTypeBadge(lesson.lesson_type);
-
-                      return (
-                        <div
-                          onClick={() => setSelectedLesson(lesson)}
-                          className="p-4 sm:p-5 rounded-2xl border transition-all duration-200 hover:scale-[1.01] hover:shadow-md cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-4 group"
-                          style={{
-                            backgroundColor: theme.cardBg,
-                            borderColor: theme.border,
-                            borderLeftWidth: "6px",
-                            borderLeftColor: theme.accent,
-                          }}
-                        >
-                          {/* Sol: Saat Dilimi ve Ders Sırası */}
-                          <div className="flex items-center gap-4 shrink-0 sm:w-48">
-                            <div
-                              className="w-12 h-12 rounded-2xl flex flex-col items-center justify-center font-black text-sm shrink-0 shadow-sm"
-                              style={{ backgroundColor: theme.pillBg, color: theme.text }}
-                            >
-                              <span className="text-[10px] uppercase font-bold opacity-75">Ders</span>
-                              <span>{slot.slot_number}</span>
-                            </div>
-                            <div>
-                              <span className="text-xs font-mono font-bold flex items-center gap-1.5" style={{ color: ui.tp }}>
-                                <Clock size={13} className="text-purple-500" />
-                                {slot.start_time} - {slot.end_time}
-                              </span>
-                              <span className="text-[11px] font-semibold text-slate-400 block mt-0.5">
-                                45 Dakika
-                              </span>
-                            </div>
-                          </div>
-
-                          {/* Orta: Ders Adı ve Öğretmen */}
-                          <div className="flex-1 min-w-0">
-                            <div className="flex items-center gap-2 mb-1">
-                              <h4 className="text-base font-black tracking-tight truncate group-hover:text-purple-500 transition-colors" style={{ color: ui.tp }}>
-                                {lesson.subject_name}
-                              </h4>
-                              <span className={`px-2.5 py-0.5 rounded-lg text-[10px] font-black uppercase ${badge.bg} ${badge.text}`}>
-                                {badge.label}
-                              </span>
-                            </div>
-
-                            <div className="flex flex-wrap items-center gap-3 text-xs font-semibold text-slate-400">
-                              <span className="flex items-center gap-1.5">
-                                <User size={13} className="text-indigo-400" />
-                                <span style={{ color: ui.ts }}>{lesson.teacher_name || "Ders Öğretmeni"}</span>
-                              </span>
-                              <span>•</span>
-                              <span className="flex items-center gap-1.5">
-                                <Building size={13} className="text-emerald-400" />
-                                <span style={{ color: ui.ts }}>{lesson.classroom || "Derslik -"}</span>
-                              </span>
-                            </div>
-                          </div>
-
-                          {/* Sağ: İncele Butonu */}
-                          <div className="flex items-center gap-2 shrink-0 self-end sm:self-auto">
-                            <span
-                              className="px-3.5 py-2 rounded-xl text-xs font-black transition-all flex items-center gap-1.5"
-                              style={{ backgroundColor: theme.pillBg, color: theme.text }}
-                            >
-                              <span>Ders Detayı</span>
-                              <ChevronRight size={14} />
-                            </span>
-                          </div>
-                        </div>
-                      );
-                    })()
-                  ) : (
-                    <div
-                      className="p-3.5 rounded-2xl border border-dashed flex items-center justify-between opacity-50 hover:opacity-80 transition-opacity"
-                      style={{ borderColor: ui.line, backgroundColor: ui.soft }}
-                    >
-                      <div className="flex items-center gap-3">
-                        <span className="w-8 h-8 rounded-xl bg-black/5 dark:bg-white/5 flex items-center justify-center text-xs font-mono font-bold text-slate-400">
-                          {slot.slot_number}
-                        </span>
-                        <span className="text-xs font-mono font-medium text-slate-400">
-                          {slot.start_time} - {slot.end_time}
-                        </span>
-                        <span className="text-xs font-semibold text-slate-400">
-                          Serbest Çalışma & Bireysel Etüt
-                        </span>
-                      </div>
-                    </div>
-                  )}
-
-                  {/* Öğle Arası Ayıracı */}
-                  {showLunchBreak && (
-                    <div
-                      className="p-3.5 rounded-2xl border flex items-center justify-between shadow-sm"
+                <button
+                  key={f.id}
+                  type="button"
+                  onClick={() => setFilterType(f.id)}
+                  className="relative px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors duration-200 flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+                  style={{
+                    color: isActive ? (isDark ? '#FFFFFF' : '#1A1D24') : ui.ts,
+                  }}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="scheduleFilterGlassPill"
+                      transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                      className="absolute inset-0 rounded-full"
                       style={{
-                        backgroundColor: isDark ? "rgba(245, 158, 11, 0.12)" : "#FEF3C7",
-                        borderColor: isDark ? "rgba(245, 158, 11, 0.3)" : "#FDE68A",
-                        color: isDark ? "#FCD34D" : "#92400E",
+                        background: isDark
+                          ? 'linear-gradient(135deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.06) 100%)'
+                          : 'linear-gradient(135deg, rgba(255,255,255,0.98) 0%, rgba(255,255,255,0.84) 100%)',
+                        border: isDark ? '1px solid rgba(255,255,255,0.22)' : '1px solid rgba(255,255,255,1)',
+                        boxShadow: isDark
+                          ? 'inset 0 1px 0 rgba(255,255,255,0.28), 0 4px 12px -4px rgba(0,0,0,0.55)'
+                          : 'inset 0 1px 0 #FFFFFF, 0 3px 10px -3px rgba(26,29,36,0.14)',
+                        backdropFilter: 'blur(16px)',
+                        WebkitBackdropFilter: 'blur(16px)',
                       }}
-                    >
-                      <div className="flex items-center gap-2.5 font-black text-xs">
-                        <Utensils size={16} />
-                        <span>12:45 - 13:30 • Öğle Yemeği & Kampüs Dinlenme Arası (45 dk)</span>
-                      </div>
-                      <span className="text-[11px] font-bold opacity-80 hidden sm:inline">
-                        Yemekhane Açık 🥣
-                      </span>
-                    </div>
+                    />
                   )}
-                </React.Fragment>
+                  {f.dot && (
+                    <span
+                      className="relative z-10 w-1.5 h-1.5 rounded-full shrink-0 transition-opacity"
+                      style={{
+                        backgroundColor: f.dot,
+                        opacity: isActive ? 1 : 0.55,
+                        boxShadow: isActive ? `0 0 6px ${f.dot}` : 'none',
+                      }}
+                    />
+                  )}
+                  <span className="relative z-10">{f.label}</span>
+                </button>
               );
             })}
           </div>
         </div>
+      </div>
+
+      {/* ── 3. GÜNLÜK AKIŞ GÖRÜNÜMÜ (2 ADIMLI ANİMASYONLU LİQUİD GLASS AKIŞ) ── */}
+      {viewMode === "day" && (
+        <OltviaDayScheduleFlow
+          ui={ui}
+          days={days}
+          todayDay={todayDay}
+          selectedDay={selectedDay}
+          onSelectDay={setSelectedDay}
+          entries={dayScheduleEntries}
+          allLessons={data?.schedule || []}
+          timeSlotsCount={timeSlots.length}
+          startHour={startHour}
+          endHour={endHour}
+          getSubjectColor={getSubjectColor}
+          getLessonTypeBadge={getLessonTypeBadge}
+          onOpenLesson={setSelectedLesson}
+        />
       )}
 
-      {/* ── 4. HAFTALIK KOMPAKT TABLO GÖRÜNÜMÜ (GÖZ YORMAYAN MİNİMAL MATRİS) ── */}
+      {/* ── 4. HAFTALIK KOMPAKT TABLO GÖRÜNÜMÜ (LED'SİZ SAF LİQUİD GLASS MATRİS) ── */}
       {viewMode === "week" && (
-        <Card ui={ui} className="p-4 sm:p-6 overflow-hidden">
+        <div className="relative rounded-[22px] p-4 sm:p-6 overflow-hidden" style={ui.glass}>
           <div className="overflow-x-auto">
             <table className="w-full border-collapse min-w-[900px]">
               <thead>
@@ -1058,27 +960,56 @@ function DersProgrami({ ui }: { ui: Ui }) {
                     return (
                       <th
                         key={d.day_number}
-                        className={`p-3 text-center text-xs font-black transition-all ${
-                          isToday ? "rounded-t-xl" : ""
+                        className={`p-3 text-center text-xs font-bold transition-all ${
+                          isToday ? "rounded-t-2xl" : ""
                         }`}
                         style={{
-                          backgroundColor: isToday
+                          background: isToday
                             ? isDark
-                              ? "rgba(139, 92, 246, 0.15)"
-                              : "#EDE9FE"
+                              ? "linear-gradient(180deg, rgba(255,90,77,0.14) 0%, rgba(255,255,255,0.03) 100%)"
+                              : "linear-gradient(180deg, rgba(255,255,255,0.92) 0%, rgba(255,90,77,0.06) 100%)"
+                            : undefined,
+                          boxShadow: isToday
+                            ? isDark
+                              ? "inset 0 1px 0 rgba(255,255,255,0.16)"
+                              : "inset 0 1px 0 #FFFFFF"
                             : undefined,
                           color: isToday
                             ? isDark
-                              ? "#C4B5FD"
-                              : "#6D28D9"
+                              ? "#F3F5F8"
+                              : "#1A1D24"
                             : ui.tp,
-                          borderBottom: `2px solid ${isToday ? "#8B5CF6" : ui.line}`,
+                          borderBottom: isToday
+                            ? "2px solid rgba(255,90,77,0.75)"
+                            : `2px solid ${ui.line}`,
                         }}
                       >
-                        <div className="flex flex-col items-center gap-0.5">
-                          <span>{d.name}</span>
+                        <div className="flex flex-col items-center gap-1">
+                          <span className="tracking-tight">{d.name}</span>
                           {isToday && (
-                            <span className="text-[10px] font-bold text-emerald-500">● Bugün</span>
+                            <span
+                              className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-semibold tracking-wide"
+                              style={{
+                                background: isDark
+                                  ? "rgba(255,90,77,0.14)"
+                                  : "rgba(255,90,77,0.08)",
+                                border: isDark
+                                  ? "1px solid rgba(255,90,77,0.28)"
+                                  : "1px solid rgba(255,90,77,0.22)",
+                                color: isDark ? "#FFD2CD" : "#C83226",
+                                backdropFilter: "blur(12px)",
+                                WebkitBackdropFilter: "blur(12px)",
+                              }}
+                            >
+                              <span
+                                className="w-1.5 h-1.5 rounded-full"
+                                style={{
+                                  backgroundColor: "#FF5A4D",
+                                  boxShadow: "0 0 6px #FF5A4D",
+                                }}
+                              />
+                              Bugün
+                            </span>
                           )}
                         </div>
                       </th>
@@ -1107,10 +1038,15 @@ function DersProgrami({ ui }: { ui: Ui }) {
                         return (
                           <td
                             key={d.day_number}
-                            className={`p-1.5 align-middle text-center ${
-                              isToday ? (isDark ? "bg-purple-600/[0.04]" : "bg-purple-600/[0.02]") : ""
-                            }`}
-                            style={{ borderRight: `1px solid ${ui.line}` }}
+                            className="p-1.5 align-middle text-center"
+                            style={{
+                              borderRight: `1px solid ${ui.line}`,
+                              backgroundColor: isToday
+                                ? isDark
+                                  ? "rgba(255,90,77,0.035)"
+                                  : "rgba(255,90,77,0.025)"
+                                : undefined,
+                            }}
                           >
                             <span className="text-[11px] text-slate-400 font-medium opacity-40">-</span>
                           </td>
@@ -1122,10 +1058,15 @@ function DersProgrami({ ui }: { ui: Ui }) {
                       return (
                         <td
                           key={d.day_number}
-                          className={`p-1.5 align-middle ${
-                            isToday ? (isDark ? "bg-purple-600/[0.05]" : "bg-purple-600/[0.03]") : ""
-                          }`}
-                          style={{ borderRight: `1px solid ${ui.line}` }}
+                          className="p-1.5 align-middle"
+                          style={{
+                            borderRight: `1px solid ${ui.line}`,
+                            backgroundColor: isToday
+                              ? isDark
+                                ? "rgba(255,90,77,0.045)"
+                                : "rgba(255,90,77,0.03)"
+                              : undefined,
+                          }}
                         >
                           <div
                             onClick={() => setSelectedLesson(cell)}
@@ -1153,7 +1094,7 @@ function DersProgrami({ ui }: { ui: Ui }) {
               </tbody>
             </table>
           </div>
-        </Card>
+        </div>
       )}
 
       {/* ── 5. AÇILIR PENCERE (LİSE ÖĞRENCİSİNE ÖZEL MİNİMAL DERS DETAY MODALI) ── */}

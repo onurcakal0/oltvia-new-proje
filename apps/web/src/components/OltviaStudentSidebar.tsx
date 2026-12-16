@@ -419,57 +419,35 @@ export default function OltviaStudentSidebar({
                       onMouseEnter={() => setHoveredTab(item.id)}
                       onMouseLeave={() => setHoveredTab(null)}
                     >
-                      {/* 1. ÖZEL OLTVIA BUTONU: Minimal & Profesyonel Liquid Glass + OLTVIΛ <-> OLTVΛI Animasyonu */}
+                      {/* 1. ÖZEL OLTVIA BUTONU: Yalnızca seçili/hover iken aktif hap görünür (diğer sekmelerle tek aktif durum) */}
                       {item.isOltvia ? (
                         <button
                           type="button"
                           onClick={() => selectTab(item.id)}
-                          className="relative w-full flex items-center rounded-xl pl-2 pr-2.5 focus:outline-none transition-all duration-200 hover:scale-[1.01] active:scale-[0.98] group/oltvia"
-                          style={{ height: rowH }}
+                          className="relative w-full flex items-center rounded-xl pl-2 pr-2.5 focus:outline-none transition-colors duration-200 group/oltvia"
+                          style={{ height: rowH, color: highlighted ? t.text : t.sub }}
                         >
-                          {/* Minimal ve Profesyonel Nötr Sıvı Cam Arka Plan */}
-                          <div
-                            className="pointer-events-none absolute inset-0 rounded-xl transition-all duration-300"
-                            style={{
-                              background: isDark
-                                ? highlighted
-                                  ? 'linear-gradient(135deg, rgba(255,255,255,0.11) 0%, rgba(255,255,255,0.04) 100%)'
-                                  : 'linear-gradient(135deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.02) 100%)'
-                                : highlighted
-                                  ? 'linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(246,247,250,0.90) 100%)'
-                                  : 'linear-gradient(135deg, rgba(255,255,255,0.80) 0%, rgba(248,249,252,0.70) 100%)',
-                              border: isDark
-                                ? highlighted
-                                  ? '1px solid rgba(255,255,255,0.22)'
-                                  : '1px solid rgba(255,255,255,0.12)'
-                                : highlighted
-                                  ? '1px solid rgba(255,255,255,1)'
-                                  : '1px solid rgba(255,255,255,0.85)',
-                              boxShadow: isDark
-                                ? highlighted
-                                  ? '0 4px 18px -4px rgba(0,0,0,0.40), inset 0 1px 0 rgba(255,255,255,0.20)'
-                                  : '0 2px 10px -2px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.12)'
-                                : highlighted
-                                  ? '0 4px 16px -2px rgba(26,29,36,0.08), inset 0 1px 0 rgba(255,255,255,1)'
-                                  : '0 2px 8px -2px rgba(26,29,36,0.05), inset 0 1px 0 rgba(255,255,255,0.8)',
-                              backdropFilter: 'blur(20px)',
-                              WebkitBackdropFilter: 'blur(20px)',
-                            }}
-                          />
-
-                          {/* Üst kenar boyunca zarif nötr sıvı cam parlaması */}
-                          <div
-                            className="pointer-events-none absolute inset-x-2 top-0 h-[1px]"
-                            style={{
-                              background: isDark
-                                ? 'linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.30) 50%, transparent 100%)'
-                                : 'linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.95) 50%, transparent 100%)',
-                            }}
-                          />
+                          {highlighted && (
+                            <motion.span
+                              layoutId="activeNav"
+                              className="absolute inset-0 rounded-xl"
+                              style={{
+                                backgroundColor: t.pill,
+                                border: `1px solid ${t.pillBorder}`,
+                                boxShadow: isDark
+                                  ? 'inset 0 1px 0 rgba(255,255,255,0.18)'
+                                  : '0 4px 14px rgba(26,29,36,0.06), inset 0 1px 0 rgba(255,255,255,1)',
+                              }}
+                              transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                            />
+                          )}
 
                           {/* İkon: Oltvia Amblemi */}
                           <span className="relative z-10 w-9 flex items-center justify-center shrink-0">
-                            <div className="relative flex items-center justify-center">
+                            <div
+                              className="relative flex items-center justify-center transition-opacity duration-200"
+                              style={{ opacity: highlighted ? 1 : 0.72 }}
+                            >
                               <OltviaEmblem size={20} isDark={isDark} />
                             </div>
                           </span>

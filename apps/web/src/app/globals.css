@@ -511,4 +511,45 @@
   animation: text-light-sweep 6.5s ease-in-out infinite;
 }
 
+/* OLTVIA Koleksiyon Profil Çerçeveleri Dönüş Animasyonları */
+@keyframes oltvia-ring-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes oltvia-ring-spin-rev {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+/* Kesintisiz, takılmasız, çok yavaş gümüş geçiş */
+@keyframes oltvia-silver-glide {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: 0% 0;
+  }
+}
+
+.oltvia-silver-text {
+  background-size: 200% 100%;
+  animation: oltvia-silver-glide 12s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oltvia-ring-anim,
+  .oltvia-silver-text {
+    animation: none !important;
+  }
+}
+
 

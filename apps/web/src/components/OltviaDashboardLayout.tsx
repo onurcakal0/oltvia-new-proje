@@ -60,17 +60,17 @@ function DashboardLayoutContent({
       className="relative w-full h-screen overflow-hidden font-sans antialiased transition-colors duration-300"
       style={{ backgroundColor: isDark ? '#0D0F14' : '#E9E3DE' }}
     >
-      {/* Cam ve liquid glass efektinin derinlik kazanması için atmosfer ışıkları */}
-      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-        <div
-          className="absolute -top-40 left-1/3 w-[42rem] h-[42rem] rounded-full blur-[140px] transition-opacity duration-500"
-          style={{ backgroundColor: 'rgba(91, 63, 217, ' + (isDark ? '0.16' : '0.10') + ')' }}
-        />
-        <div
-          className="absolute -bottom-48 right-0 w-[40rem] h-[40rem] rounded-full blur-[150px] transition-opacity duration-500"
-          style={{ backgroundColor: 'rgba(255, 90, 77, ' + (isDark ? '0.12' : '0.10') + ')' }}
-        />
-      </div>
+      {/* Cam ve liquid glass efektinin derinlik kazanması için atmosfer ışıkları (GPU blur kırpılması olmadan saf radial-gradient) */}
+      <div
+        className="pointer-events-none absolute inset-0 transition-opacity duration-500"
+        aria-hidden="true"
+        style={{
+          backgroundImage: [
+            `radial-gradient(58rem 58rem at 55% 10%, rgba(91, 63, 217, ${isDark ? '0.16' : '0.10'}) 0%, rgba(91, 63, 217, ${isDark ? '0.06' : '0.04'}) 38%, transparent 72%)`,
+            `radial-gradient(54rem 54rem at 88% 92%, rgba(255, 90, 77, ${isDark ? '0.12' : '0.09'}) 0%, rgba(255, 90, 77, ${isDark ? '0.04' : '0.03'}) 40%, transparent 72%)`,
+          ].join(', '),
+        }}
+      />
 
       {/* Üst Header Bar */}
       <OltviaStudentHeader
