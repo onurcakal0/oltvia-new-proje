@@ -192,29 +192,53 @@ export default function OltivaLandingPage() {
   }, []);
 
   useEffect(() => {
-    const handleScroll = () => {
+    const sectionIds = ['iletisim', 'sss', 'misyonumuz', 'ozellikler', 'girisler'];
+
+    // Bölüm konumları (offsetTop) yalnızca düzen değiştiğinde değişir; her
+    // scroll olayında okumak zorunlu layout hesabı (reflow) tetikliyordu.
+    // Burada önbelleğe alınır, resize/yeniden açılmada tazelenir.
+    let offsets: { id: string; top: number }[] = [];
+    const measure = () => {
+      offsets = sectionIds
+        .map((id) => {
+          const el = document.getElementById(id);
+          return el ? { id, top: el.offsetTop } : null;
+        })
+        .filter((s): s is { id: string; top: number } => s !== null);
+    };
+
+    // Scroll olayı saniyede onlarca kez gelir; iş bir sonraki kareye
+    // bağlanarak kare başına en fazla bir kez yapılır (rAF throttle).
+    let ticking = false;
+    const update = () => {
+      ticking = false;
       if (isClickScrollingRef.current) return;
 
       const scrollPos = window.scrollY + 250;
-      const sections = [
-        { id: 'iletisim', el: document.getElementById('iletisim') },
-        { id: 'sss', el: document.getElementById('sss') },
-        { id: 'misyonumuz', el: document.getElementById('misyonumuz') },
-        { id: 'ozellikler', el: document.getElementById('ozellikler') },
-        { id: 'girisler', el: document.getElementById('girisler') },
-      ];
-
-      for (const sec of sections) {
-        if (sec.el && sec.el.offsetTop <= scrollPos) {
-          setActiveNav(sec.id);
-          return;
-        }
-      }
-      setActiveNav('home');
+      const hit = offsets.find((s) => s.top <= scrollPos);
+      // Aynı değerle setState React tarafında zaten atlanır; yine de
+      // gereksiz çağrıyı hiç yapmamak için burada da kontrol edilir.
+      setActiveNav((prev) => {
+        const next = hit ? hit.id : 'home';
+        return prev === next ? prev : next;
+      });
     };
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(update);
+    };
+
+    measure();
+    update();
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', measure);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', measure);
+    };
   }, []);
 
   useEffect(() => {
@@ -307,29 +331,25 @@ export default function OltivaLandingPage() {
       rootMargin: '60px 0px 60px 0px' 
     });
 
-    const revealIfVisible = () => {
-      document.querySelectorAll('.reveal-on-scroll').forEach((el) => {
-        if (el.getAttribute('data-revealed') === 'true') {
-          el.classList.add('revealed');
-          return;
-        }
-        const rect = el.getBoundingClientRect();
-        if (rect.top < window.innerHeight + 80) {
-          el.setAttribute('data-revealed', 'true');
-          el.classList.add('revealed');
-        } else {
-          observer.observe(el);
-        }
-      });
-    };
+    // Açılışta görünür olanları hemen aç, geri kalanını observer'a devret.
+    // Bu yalnızca BİR kez çalışır; eskiden aynı iş her scroll olayında
+    // tekrarlanıyordu (querySelectorAll + her elemanda getBoundingClientRect),
+    // yani observer'ın zaten yaptığı işi tekrar ederek her karede gereksiz
+    // layout hesabı tetikliyordu. Açılma animasyonu aynen korunur.
+    document.querySelectorAll('.reveal-on-scroll').forEach((el) => {
+      if (el.getAttribute('data-revealed') === 'true') {
+        el.classList.add('revealed');
+        return;
+      }
+      if (el.getBoundingClientRect().top < window.innerHeight + 80) {
+        el.setAttribute('data-revealed', 'true');
+        el.classList.add('revealed');
+      } else {
+        observer.observe(el);
+      }
+    });
 
-    revealIfVisible();
-    window.addEventListener('scroll', revealIfVisible, { passive: true });
-
-    return () => {
-      observer.disconnect();
-      window.removeEventListener('scroll', revealIfVisible);
-    };
+    return () => observer.disconnect();
   }, []);
 
   return (

@@ -32,6 +32,15 @@ cd apps/web
 npm install
 npm run dev
 ```
+
+> **Hız notu:** `npm run dev` rotaları **ilk tıklandığında derler**; bu yüzden bir sayfaya ilk
+> gidişte 1-6 saniye bekleme olur (sayfanın kendisi değil, derleyici). Ölçüm: `/yonetim` soğuk
+> derleme 1441 modül / ~1.0 sn. Demo veya sunum yapacaksanız üretim derlemesi kullanın —
+> aynı geçişler 33-61 ms'ye iner:
+> ```bash
+> npm run build && npm run start
+> ```
+
 Backend farklı bir adreste çalışıyorsa `apps/web/.env.example` dosyasını `.env.local` olarak kopyalayıp
 `NEXT_PUBLIC_API_URL` değerini düzenleyin.
 
