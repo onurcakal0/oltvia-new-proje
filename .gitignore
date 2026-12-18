@@ -15,3 +15,6 @@ venv/
 oltvia-new-proje/
 *.bak
 .claude/
+uploads/
+.backend-*.log
+.web-*.log

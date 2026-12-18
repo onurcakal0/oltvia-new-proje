@@ -58,7 +58,9 @@ export async function authFetch(
   if (token) headers.set("Authorization", `Bearer ${token}`);
 
   // Gövdeli isteklerde çağıranın verdiği Content-Type korunur, yoksa JSON kabul edilir.
-  if (init.body !== undefined && !headers.has("Content-Type")) {
+  // FormData'da Content-Type'ı tarayıcı (multipart sınır değeriyle) kendisi koyar.
+  const isFormData = typeof FormData !== "undefined" && init.body instanceof FormData;
+  if (init.body !== undefined && !isFormData && !headers.has("Content-Type")) {
     headers.set("Content-Type", "application/json");
   }
 

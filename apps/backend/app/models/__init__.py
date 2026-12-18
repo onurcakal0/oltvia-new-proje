@@ -60,6 +60,7 @@ from app.models.exam_records import (
 from app.models.parent_records import ParentFinancialRecord, SchoolExamCalendar
 from app.models.chat import ChatConversation, ChatMessage
 from app.models.audit import ActivityAuditLog
+from app.models.messaging import DirectMessage, DirectThread
 
 __all__ = [
     "Base",
@@ -112,4 +113,6 @@ __all__ = [
     "TrialExamResult",
     "TrialExamSectionResult",
     "TrialExamTopicStat",
+    "DirectThread",
+    "DirectMessage",
 ]

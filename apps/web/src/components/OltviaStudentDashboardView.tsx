@@ -47,6 +47,7 @@ import OltviaZKitapPortal from './OltviaZKitapPortal';
 import OltviaStudentRehberlikView from './OltviaStudentRehberlikView';
 import OltviaStudentZincirVeHedefView from './OltviaStudentZincirVeHedefView';
 import OltviaStudentSiralamamView from './OltviaStudentSiralamamView';
+import OltviaStudentOgretmenlerView from './OltviaStudentOgretmenlerView';
 import OltviaDayScheduleFlow from './OltviaDayScheduleFlow';
 
 /* ═══════════════════════════════════════════════════════════════════════════
@@ -2957,11 +2958,7 @@ function Okulum({ ui }: { ui: Ui }) {
    10. ÖĞRETMENLER
    ═══════════════════════════════════════════════════════════════════════════ */
 function Ogretmenler({ ui }: { ui: Ui }) {
-  return (
-    <>
-      <PageHeader ui={ui} title="Öğretmenler" sub="Ders öğretmenlerin, ofis saatleri ve iletişim" right={<Pill ui={ui} tone="green">Öğretmen Kadrosu</Pill>} />
-    </>
-  );
+  return <OltviaStudentOgretmenlerView ui={ui} />;
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════

@@ -5,6 +5,7 @@ import OltviaStudentSidebar, { PortalRole, SidebarTheme } from './OltviaStudentS
 import OltviaStudentHeader from './OltviaStudentHeader';
 import OltviaStudentDashboardView from './OltviaStudentDashboardView';
 import OltviaSchoolAdminDashboardView from './OltviaSchoolAdminDashboardView';
+import OltviaTeacherPortalView from './OltviaTeacherPortalView';
 
 interface OltviaDashboardLayoutProps {
   role: PortalRole;
@@ -102,6 +103,8 @@ function DashboardLayoutContent({
           theme={theme}
           isExpanded={isExpanded}
         />
+      ) : role === 'ogretmen' ? (
+        <OltviaTeacherPortalView activeTab={activeTab} theme={theme} isExpanded={isExpanded} />
       ) : role === 'yonetim' || role === 'idare' ? (
         <main className={`relative z-10 w-full h-full pt-[88px] ${isExpanded ? 'pl-[332px]' : 'pl-[116px]'} pr-8 pb-6 overflow-y-auto transition-all duration-300`}>
           <OltviaSchoolAdminDashboardView />
