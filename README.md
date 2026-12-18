@@ -13,8 +13,18 @@ python -m venv venv
 pip install -r requirements.txt
 python run.py
 ```
-Veritabanı (`oltvia.db`, SQLite) ve demo kullanıcılar ilk açılışta **otomatik** oluşur. `oltvia.db` Git'e dahil
-değildir, bu yüzden her bilgisayarda kendi veritabanı üretilir.
+`oltvia.db` (SQLite) Git'e dahil **değildir**, bu yüzden her bilgisayarda kendi veritabanı üretilir.
+Veritabanı boşsa demo veri (okullar, kullanıcılar, ders programı, sınav sonuçları) ilk açılışta
+**otomatik** kurulur ve giriş bilgileri terminale yazdırılır. Var olan bir veritabanına dokunulmaz.
+
+Demo veriyi elle kurmak, sıfırlamak veya bilgileri tekrar görmek için:
+```bash
+python -m app.seeds.demo_seed            # kur / eksikleri tamamla (tekrar çalıştırılabilir)
+python -m app.seeds.demo_seed --reset    # demo veriyi silip sıfırdan kur
+python -m app.seeds.demo_seed --print    # yalnızca giriş bilgilerini yazdır
+```
+Giriş bilgileri tek bir yerde tanımlıdır: `apps/backend/app/seeds/demo_seed.py`.
+Ekipteki herkes bu sayede **aynı hesaplarla** çalışır.
 
 **2) Frontend (Next.js) - port 3005**
 ```bash
@@ -25,14 +35,19 @@ npm run dev
 Backend farklı bir adreste çalışıyorsa `apps/web/.env.example` dosyasını `.env.local` olarak kopyalayıp
 `NEXT_PUBLIC_API_URL` değerini düzenleyin.
 
-**Demo giriş bilgileri** (Kurum Kodu: `IST-1094`, Şifre: `oltvia2026`)
+**Demo giriş bilgileri**
 
-| Rol | Kimlik |
-|---|---|
-| Öğrenci | Öğrenci No: `20261048` |
-| Öğretmen | `ogretmen@fenlisesi.k12.tr` |
-| Okul İdaresi | `idare@fenlisesi.k12.tr` |
-| Veli | Telefon: `05321234567` (kurum kodu gerekmez) |
+| Rol | Okul Kodu | Kullanıcı | Parola |
+|---|---|---|---|
+| Öğrenci | `IST-101` | `arda` (ya da okul no `1094`) | `oltvia2026` |
+| Öğretmen | `IST-101` | `burak.aksoy` | `oltvia2026` |
+| Okul İdaresi | `IST-101` | `okuladmin` | `admin123` |
+| Veli | `IST-101` | `mehmet.yilmaz` | `oltvia2026` |
+| Süper Admin | — | `admin` | `admin123` |
+| Okul İdaresi (2. okul) | `ANK-102` | `mudur` | `admin123` |
+
+Kullanıcı adı yerine e-posta veya öğrenci numarası da kullanılabilir.
+Bu parolalar yalnızca yerel demo içindir; üretimde seed komutu çalışmaz.
 
 ---
 

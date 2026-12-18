@@ -32,6 +32,43 @@ from app.modules.teacher.router import router as teacher_router
 logger = logging.getLogger("oltvia.startup")
 
 
+async def _seed_demo_if_empty() -> None:
+    """
+    Kullanıcı tablosu boşsa demo veriyi kurar (yalnızca geliştirme/test).
+
+    Var olan bir veritabanına dokunmaz: tek bir kullanıcı bile varsa atlanır.
+    Seed başarısız olursa uygulama yine de açılır; nedeni loglanır.
+    """
+    if settings.is_production:
+        return
+
+    from sqlalchemy import func, select
+
+    from app.core.database import tenant_session
+    from app.models.user import User
+
+    try:
+        async with tenant_session(tenant_id=None) as db:
+            user_count = await db.scalar(select(func.count(User.id)))
+            if user_count:
+                return
+
+            print("[OLTVIA] Veritabanı boş — demo verisi kuruluyor...")
+            from app.seeds.demo_seed import print_credentials, seed_demo_data
+
+            await seed_demo_data(db, verbose=True)
+
+        # Sınav/deneme verisi kendi oturumunu açar; demo kayıtları yazıldıktan sonra.
+        from app.seeds.exam_seed import seed_exam_data
+
+        await seed_exam_data()
+        print_credentials()
+    except Exception as exc:  # noqa: BLE001 — seed hatası uygulamayı düşürmemeli
+        logger.warning("Demo verisi kurulamadı: %s", exc)
+        print(f"[OLTVIA] UYARI: Demo verisi kurulamadı ({exc}). "
+              f"Elle kurmak için: python -m app.seeds.demo_seed")
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     # ------------------------------------------------------------------ Başlangıç
@@ -46,6 +83,12 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         import app.models  # Modelleri yükle
         async with engine.begin() as conn:
             await conn.run_sync(Base.metadata.create_all)
+
+        # Depoyu yeni klonlayanda oltvia.db yoktur (.gitignore'da), yani tablolar
+        # boş oluşur ve hiç kimse giriş yapamaz. Bu yüzden geliştirme ortamında
+        # kullanıcı tablosu boşsa demo veri otomatik kurulur; böylece ekipteki
+        # herkes aynı hesaplarla aynı veriyi görür.
+        await _seed_demo_if_empty()
     else:
         print("[OLTVIA] Multi-Tenant Tek Şema + PostgreSQL RLS aktif.")
         # Uygulama rolünün RLS'i atlatamadığını doğrula (üretimde ihlalde başlatma durur).
