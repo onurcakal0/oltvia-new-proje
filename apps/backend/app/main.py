@@ -48,21 +48,41 @@ async def _seed_demo_if_empty() -> None:
     from app.models.user import User
 
     try:
+        from app.seeds.demo_seed import (
+            ensure_demo_accounts,
+            print_credentials,
+            seed_demo_data,
+        )
+
+        from app.models.exam_records import TrialExam
+
         async with tenant_session(tenant_id=None) as db:
-            user_count = await db.scalar(select(func.count(User.id)))
-            if user_count:
-                return
+            was_empty = not await db.scalar(select(func.count(User.id)))
+            if was_empty:
+                print("[OLTVIA] Veritabanı boş — demo verisi kuruluyor...")
 
-            print("[OLTVIA] Veritabanı boş — demo verisi kuruluyor...")
-            from app.seeds.demo_seed import print_credentials, seed_demo_data
+            # seed_demo_data idempotent'tir: var olan kaydı çoğaltmaz, yalnızca
+            # eksikleri tamamlar. Her açılışta çalıştırmanın sebebi, eksik
+            # kurulumun da düzelmesi: veritabanında başka bir kullanıcı varsa
+            # seed eskiden tamamen atlanıyor, demo okulları ve hesapları hiç
+            # oluşmuyordu. Ekip bu yüzden farklı giriş bilgileriyle çalışıyordu.
+            result = await seed_demo_data(db, verbose=was_empty)
+            changed = result.get("account_changes") or []
 
-            await seed_demo_data(db, verbose=True)
+            # Okullar eksikse yukarıdaki çağrı zaten kurar; bu ikinci geçiş,
+            # yalnızca hesap/parola sapmalarını yakalamak için.
+            changed += await ensure_demo_accounts(db, verbose=True)
 
-        # Sınav/deneme verisi kendi oturumunu açar; demo kayıtları yazıldıktan sonra.
-        from app.seeds.exam_seed import seed_exam_data
+        # Sınav/deneme verisi yoksa kurulur (kendi oturumunu açar).
+        async with tenant_session(tenant_id=None) as db:
+            has_trials = await db.scalar(select(func.count(TrialExam.id)))
+        if not has_trials:
+            from app.seeds.exam_seed import seed_exam_data
 
-        await seed_exam_data()
-        print_credentials()
+            await seed_exam_data()
+
+        if was_empty or changed:
+            print_credentials()
     except Exception as exc:  # noqa: BLE001 — seed hatası uygulamayı düşürmemeli
         logger.warning("Demo verisi kurulamadı: %s", exc)
         print(f"[OLTVIA] UYARI: Demo verisi kurulamadı ({exc}). "
