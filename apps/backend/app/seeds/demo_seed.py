@@ -32,7 +32,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
 from app.core.database import tenant_session
-from app.core.security import hash_password
+from app.core.security import hash_password, verify_password
 from app.models.branch import Branch
 from app.models.tenant import Tenant
 from app.models.time import LessonTimeSlot, SchoolTimeConfig
@@ -177,17 +177,33 @@ async def _get_or_create_tenant(db: AsyncSession, spec: dict) -> Tenant:
     return t
 
 
-async def _get_or_create_user(db: AsyncSession, tenant_id, spec: dict) -> User:
-    """Kullanıcıyı kullanıcı adına göre bulur; yoksa oluşturur, varsa parolasını tazeler."""
+async def _get_or_create_user(
+    db: AsyncSession, tenant_id, spec: dict, changes: list[str] | None = None
+) -> User:
+    """
+    Kullanıcıyı kullanıcı adına göre bulur; yoksa oluşturur, varsa parolasını
+    bu dosyadaki kanonik değere sabitler.
+
+    `changes` verilirse ne yapıldığı oraya yazılır; böylece açılışta hangi
+    hesabın düzeltildiği kullanıcıya gösterilebilir.
+    """
     q = select(User).where(User.username == spec["username"])
     q = q.where(User.tenant_id == tenant_id) if tenant_id else q.where(User.tenant_id.is_(None))
     u = (await db.execute(q)).scalars().first()
 
     if u:
         # Parola demo değerinden sapmışsa geri getir: ekip aynı bilgilerle girsin.
-        u.hashed_password = hash_password(spec["password"])
+        if not verify_password(spec["password"], u.hashed_password):
+            u.hashed_password = hash_password(spec["password"])
+            if changes is not None:
+                changes.append(f"{spec['username']} (parola ortak değere sıfırlandı)")
+        if not u.is_active and changes is not None:
+            changes.append(f"{spec['username']} (hesap yeniden etkinleştirildi)")
         u.is_active = True
         return u
+
+    if changes is not None:
+        changes.append(f"{spec['username']} (oluşturuldu)")
 
     u = User(
         tenant_id=tenant_id,
@@ -218,8 +234,11 @@ async def seed_demo_data(db: AsyncSession, *, verbose: bool = True) -> dict:
     await seed_global_data(db)
     log("  [1/6] Global şablonlar hazır.")
 
+    # Hesaplarda yapılan düzeltmeler burada toplanır ve sonunda raporlanır.
+    account_changes: list[str] = []
+
     # 2. Süperadmin (tenant'sız).
-    await _get_or_create_user(db, None, {**SUPERADMIN, "role": "superadmin"})
+    await _get_or_create_user(db, None, {**SUPERADMIN, "role": "superadmin"}, account_changes)
     log("  [2/6] Süperadmin hazır.")
 
     # 3. Okullar.
@@ -245,7 +264,7 @@ async def seed_demo_data(db: AsyncSession, *, verbose: bool = True) -> dict:
 
     created_users: dict[str, User] = {}
     for spec in IST_USERS:
-        u = await _get_or_create_user(db, ist.id, spec)
+        u = await _get_or_create_user(db, ist.id, spec, account_changes)
         created_users[spec["username"]] = u
 
         if "student" in spec:
@@ -273,7 +292,7 @@ async def seed_demo_data(db: AsyncSession, *, verbose: bool = True) -> dict:
                 ))
 
     for spec in ANK_USERS:
-        await _get_or_create_user(db, tenants["ANK-102"].id, spec)
+        await _get_or_create_user(db, tenants["ANK-102"].id, spec, account_changes)
     await db.flush()
 
     # Veli - öğrenci bağı.
@@ -340,7 +359,67 @@ async def seed_demo_data(db: AsyncSession, *, verbose: bool = True) -> dict:
             added += 1
     log(f"  [6/6] Ders programı hazır ({added} yeni satır).")
 
-    return {"tenant_id": ist.id, "branch_id": branch.id, "student_user_id": child.id if child else None}
+    if account_changes:
+        print("[OLTVIA] Demo hesapları bu depodaki ortak değerlere sabitlendi:")
+        for c in account_changes:
+            print(f"         - {c}")
+
+    return {
+        "tenant_id": ist.id,
+        "branch_id": branch.id,
+        "student_user_id": child.id if child else None,
+        "account_changes": account_changes,
+    }
+
+
+async def ensure_demo_accounts(db: AsyncSession, *, verbose: bool = True) -> list[str]:
+    """
+    Demo hesaplarının VAR ve parolalarının KANONİK olduğunu garanti eder.
+
+    `seed_demo_data` yalnızca veritabanı boşken çalışır. Veritabanında başka
+    kayıtlar varsa (ör. arayüzden elle açılmış kullanıcılar, yarım kalmış bir
+    kurulum) demo hesapları hiç oluşmuyor ve her geliştiricinin makinesinde
+    farklı giriş bilgileri oluşuyordu. Bu fonksiyon her açılışta çalışır,
+    yalnızca aşağıdaki listede tanımlı hesaplara dokunur ve onları bu dosyadaki
+    değerlere sabitler. Başka hiçbir kullanıcıya, veriye veya okula dokunmaz.
+
+    Döndürdüğü liste, oluşturulan veya parolası düzeltilen hesapları içerir.
+    """
+    if settings.is_production:
+        return []
+
+    changed: list[str] = []
+
+    # Süperadmin (tenant'sız)
+    before = (await db.execute(select(User).where(User.username == SUPERADMIN["username"], User.tenant_id.is_(None)))).scalars().first()
+    await _get_or_create_user(db, None, {**SUPERADMIN, "role": "superadmin"})
+    if before is None:
+        changed.append(f"superadmin/{SUPERADMIN['username']} (oluşturuldu)")
+    elif not verify_password(SUPERADMIN["password"], before.hashed_password):
+        changed.append(f"superadmin/{SUPERADMIN['username']} (parola sıfırlandı)")
+
+    # Okullar ve okul kullanıcıları
+    for spec, users in ((TENANTS[0], IST_USERS), (TENANTS[1], ANK_USERS)):
+        tenant = (await db.execute(select(Tenant).where(Tenant.code == spec["code"]))).scalars().first()
+        if tenant is None:
+            # Okul yoksa tam kurulum gerekir; burada sessizce atlanır.
+            continue
+        for u in users:
+            before = (
+                await db.execute(select(User).where(User.username == u["username"], User.tenant_id == tenant.id))
+            ).scalars().first()
+            await _get_or_create_user(db, tenant.id, u)
+            if before is None:
+                changed.append(f"{spec['code']}/{u['username']} (oluşturuldu)")
+            elif not verify_password(u["password"], before.hashed_password):
+                changed.append(f"{spec['code']}/{u['username']} (parola sıfırlandı)")
+
+    if changed and verbose:
+        print("[OLTVIA] Demo hesapları ortak değerlere sabitlendi:")
+        for c in changed:
+            print(f"         - {c}")
+
+    return changed
 
 
 async def reset_demo_data(db: AsyncSession) -> None:
