@@ -756,7 +756,10 @@ export default function OltviaMilestoneArcCarousel({
     if (!el) return;
 
     const onWheel = (e: WheelEvent) => {
-      const horiz = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.shiftKey ? e.deltaY : 0;
+      // Sadece belirgin yatay kaydırmada (veya Shift+tekerlek) çarkı çevir; dikey kaydırmaya asla direnme
+      const isStrongHorizontal =
+        Math.abs(e.deltaX) > Math.abs(e.deltaY) * 1.6 && Math.abs(e.deltaX) > 4;
+      const horiz = isStrongHorizontal ? e.deltaX : e.shiftKey ? e.deltaY : 0;
       if (horiz === 0) return;
 
       e.preventDefault();
@@ -850,8 +853,8 @@ export default function OltviaMilestoneArcCarousel({
               boxShadow: isDark
                 ? 'inset 0 1px 0 rgba(255,255,255,0.20), 0 6px 16px -6px rgba(0,0,0,0.45)'
                 : 'inset 0 1px 0 #FFFFFF, 0 4px 12px -4px rgba(26,29,36,0.08)',
-              backdropFilter: 'blur(20px) saturate(180%)',
-              WebkitBackdropFilter: 'blur(20px) saturate(180%)',
+              backdropFilter: 'blur(10px) saturate(135%)',
+              WebkitBackdropFilter: 'blur(10px) saturate(135%)',
             }}
           >
             <span
@@ -971,8 +974,8 @@ export default function OltviaMilestoneArcCarousel({
                   boxShadow: isDark
                     ? 'inset 0 1px 1px rgba(255,255,255,0.28), inset 0 -1px 2px rgba(0,0,0,0.45)'
                     : 'inset 0 1px 1px rgba(255,255,255,1), inset 0 -1px 2px rgba(26,29,36,0.08)',
-                  backdropFilter: 'blur(24px) saturate(190%)',
-                  WebkitBackdropFilter: 'blur(24px) saturate(190%)',
+                  backdropFilter: 'blur(14px) saturate(145%)',
+                  WebkitBackdropFilter: 'blur(14px) saturate(145%)',
                 }}
               >
                 {/* Diyagonal cam yansıması */}

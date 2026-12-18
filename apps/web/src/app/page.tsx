@@ -71,7 +71,7 @@ function BorderBeam({
           animationDuration: duration,
           animationDelay: delay,
           background: getGradient(),
-          filter: getFilter()
+          willChange: 'transform',
         }}
       />
     </div>
@@ -359,24 +359,18 @@ export default function OltivaLandingPage() {
       <div className="fixed inset-0 pointer-events-none -z-10 overflow-hidden" aria-hidden="true">
         {theme === 'dark' ? (
           <>
-            {/* 1. Atmosferik Işıklandırma (Referans fotoğraftaki gibi derin viyole & yumuşak parıltılar) */}
-            {/* Sol alt köşedeki belirgin viyole/erik ışıltısı */}
-            <div 
-              className="absolute -bottom-[15%] -left-[10%] w-[58vw] h-[58vw] max-w-[900px] max-h-[900px] rounded-full blur-[150px]" 
-              style={{ background: 'radial-gradient(circle, rgba(139,92,246,0.30) 0%, rgba(91,63,217,0.18) 42%, transparent 72%)' }} 
+            {/* 1. Atmosferik Işıklandırma (GPU-dostu saf radial-gradient — blur-[160px] yerine) */}
+            <div
+              className="absolute inset-0 pointer-events-none"
+              style={{
+                backgroundImage: [
+                  'radial-gradient(58vw 58vw at 12% 98%, rgba(139,92,246,0.24) 0%, rgba(91,63,217,0.12) 38%, transparent 70%)',
+                  'radial-gradient(55vw 55vw at 90% 6%, rgba(124,58,237,0.20) 0%, rgba(76,29,149,0.09) 42%, transparent 70%)',
+                  'radial-gradient(42vw 36vw at 26% 42%, rgba(99,102,241,0.09) 0%, transparent 68%)',
+                  'radial-gradient(28vw 28vw at 88% 55%, rgba(255,90,77,0.07) 0%, transparent 68%)',
+                ].join(', '),
+              }}
             />
-
-            {/* Sağ üst köşedeki derin mor nebula ışıltısı */}
-            <div 
-              className="absolute -top-[15%] -right-[8%] w-[55vw] h-[55vw] max-w-[850px] max-h-[850px] rounded-full blur-[160px]" 
-              style={{ background: 'radial-gradient(circle, rgba(124,58,237,0.24) 0%, rgba(76,29,149,0.12) 48%, transparent 72%)' }} 
-            />
-
-            {/* Orta-sol eksende süzülen hafif indigo aurası */}
-            <div className="absolute top-[26%] left-[6%] w-[42vw] h-[36vw] max-w-[650px] rounded-full blur-[160px] bg-[#6366F1]/[0.10]" />
-
-            {/* Sağ eksendeki sıcak mercan/altın tonlu mikro parıltı */}
-            <div className="absolute top-[42%] right-[4%] w-[28vw] h-[28vw] max-w-[420px] rounded-full blur-[140px] bg-[#FF5A4D]/[0.08]" />
 
             {/* Üst kenardan yumuşak kristal aydınlatma gradyanı */}
             <div className="absolute inset-x-0 top-0 h-[45vh]" style={{ background: 'linear-gradient(to bottom, rgba(255,255,255,0.03), transparent)' }} />
@@ -452,10 +446,17 @@ export default function OltivaLandingPage() {
           </>
         ) : (
           <>
-            {/* Açık mod için uyarlanmış zemin ışıkları ve çizgiler */}
-            <div className="absolute -top-[16%] -right-[8%] w-[56vw] h-[56vw] max-w-[900px] max-h-[900px] rounded-full blur-[170px]" style={{ background: 'radial-gradient(circle, rgba(91,63,217,0.14) 0%, transparent 70%)' }} />
-            <div className="absolute -bottom-[20%] -left-[10%] w-[52vw] h-[52vw] max-w-[820px] max-h-[820px] rounded-full blur-[170px]" style={{ background: 'radial-gradient(circle, rgba(255,90,77,0.12) 0%, transparent 70%)' }} />
-            <div className="absolute top-[34%] right-[2%] w-[20vw] h-[20vw] max-w-[320px] rounded-full blur-[150px] bg-[#5B3FD9]/[0.08]" />
+            {/* Açık mod için uyarlanmış zemin ışıkları (GPU-dostu saf radial-gradient) */}
+            <div
+              className="absolute inset-0 pointer-events-none"
+              style={{
+                backgroundImage: [
+                  'radial-gradient(56vw 56vw at 88% 8%, rgba(91,63,217,0.12) 0%, transparent 68%)',
+                  'radial-gradient(52vw 52vw at 10% 96%, rgba(255,90,77,0.10) 0%, transparent 68%)',
+                  'radial-gradient(24vw 24vw at 90% 45%, rgba(91,63,217,0.06) 0%, transparent 68%)',
+                ].join(', '),
+              }}
+            />
             <div className="absolute inset-x-0 top-0 h-[40vh]" style={{ background: 'linear-gradient(to bottom, rgba(255,255,255,0.4), transparent)' }} />
 
             <svg className="absolute inset-0 w-full h-full" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1440 900">
@@ -494,7 +495,7 @@ export default function OltivaLandingPage() {
         {/* Left: Brand Logo Capsule */}
         <Link 
           href="/"
-          className={"pointer-events-auto flex items-center gap-3 px-4 py-2 rounded-full backdrop-blur-2xl border transition-all duration-300 hover:scale-[1.02] " + (
+          className={"pointer-events-auto flex items-center gap-3 px-4 py-2 rounded-full backdrop-blur-md border transition-all duration-300 hover:scale-[1.02] " + (
             theme === 'dark' 
               ? "bg-[#140B25]/85 border-white/10 shadow-[0_8px_30px_rgba(0,0,0,0.45)] text-[#E2E8F0]" 
               : "bg-white/95 border-[#E3E6EB] shadow-md text-[#1A1D24]"
@@ -515,7 +516,7 @@ export default function OltivaLandingPage() {
         </Link>
         
         {/* Center: Floating Capsule Pill Nav with Sliding Active Indicator */}
-        <nav className={"hidden md:inline-flex items-center p-1.5 rounded-full backdrop-blur-2xl border pointer-events-auto relative transition-colors duration-300 " + (
+        <nav className={"hidden md:inline-flex items-center p-1.5 rounded-full backdrop-blur-md border pointer-events-auto relative transition-colors duration-300 " + (
           theme === 'dark'
             ? "bg-[#140B25]/85 border-white/10 shadow-[0_10px_35px_rgba(0,0,0,0.5)]"
             : "bg-white/95 border-[#E3E6EB] shadow-md"
@@ -679,7 +680,7 @@ export default function OltivaLandingPage() {
                 <BorderBeam theme={theme} duration="16s" delay={`-${idx * 4}s`} />
                 <Link 
                   href={'/giris?rol=' + portal.role} 
-                  className={"relative z-10 w-full h-full flex flex-col items-center justify-between p-8 sm:p-10 backdrop-blur-2xl rounded-[calc(2rem-1.5px)] text-center specular-top " + (theme === 'dark' ? "bg-[#130B24] border border-white/[0.08]" : "bg-white shadow-[0_4px_20px_rgba(0,0,0,0.05)] border border-[#E3E6EB]")}>
+                  className={"relative z-10 w-full h-full flex flex-col items-center justify-between p-8 sm:p-10 backdrop-blur-md rounded-[calc(2rem-1.5px)] text-center specular-top " + (theme === 'dark' ? "bg-[#130B24] border border-white/[0.08]" : "bg-white shadow-[0_4px_20px_rgba(0,0,0,0.05)] border border-[#E3E6EB]")}>
                   <div className="flex flex-col items-center">
                     <div className={"w-20 h-20 rounded-2xl flex items-center justify-center mb-6 transition-transform duration-500 group-hover:scale-110 shadow-inner " + (theme === 'dark' ? "bg-white/[0.04] border border-white/[0.08]" : "bg-[#E9E3DE]/40 border border-[#E3E6EB]")}>
                       <portal.icon size={36} className={(theme === 'dark' ? "text-[#E2E8F0]" : "text-[#1A1D24]") + " group-hover:text-[#FF5A4D] transition-colors duration-300"} strokeWidth={1.5} />
@@ -723,9 +724,9 @@ export default function OltivaLandingPage() {
             
             <div className="flex-1 w-full">
               <div className="relative rounded-3xl p-[1.5px] overflow-hidden group">
-                <div className="absolute inset-0 bg-[#8B6CFF]/20 blur-[80px] -z-10 rounded-full" />
+                <div className="absolute inset-0 -z-10 rounded-full pointer-events-none" style={{ background: 'radial-gradient(circle, rgba(139,108,255,0.18) 0%, transparent 68%)' }} />
                 <BorderBeam theme={theme} duration="18s" />
-                <div className={"rounded-[calc(1.5rem-1.5px)] backdrop-blur-2xl p-8 h-96 flex flex-col justify-end relative z-10 overflow-hidden border shadow-2xl specular-top " + (theme === 'dark' ? "bg-[#130B24] border-white/[0.08]" : "bg-white shadow-[0_4px_24px_rgba(0,0,0,0.06)] border-[#E3E6EB]")}>
+                <div className={"rounded-[calc(1.5rem-1.5px)] backdrop-blur-md p-8 h-96 flex flex-col justify-end relative z-10 overflow-hidden border shadow-2xl specular-top " + (theme === 'dark' ? "bg-[#130B24] border-white/[0.08]" : "bg-white shadow-[0_4px_24px_rgba(0,0,0,0.06)] border-[#E3E6EB]")}>
                   
                   <div className={"absolute top-4 left-4 right-4 flex items-center gap-4 border-b pb-6 backdrop-blur-md z-20 " + (theme === 'dark' ? "border-white/[0.08] bg-[#140B25]/60" : "border-[#E3E6EB] bg-white/80")}>
                     <div className={"w-10 h-10 rounded-full flex items-center justify-center shadow-[0_0_15px_rgba(139,108,255,0.4)] border " + (theme === 'dark' ? "bg-[#130B24] border-white/10" : "bg-white border-[#E3E6EB]")}>
@@ -793,7 +794,7 @@ export default function OltivaLandingPage() {
             
             <div className="flex-1 w-full flex items-center justify-center">
               <div className="relative w-full h-[400px] flex flex-col justify-center items-center group cursor-crosshair">
-                <div className="absolute inset-0 bg-[#8B6CFF]/15 blur-[90px] -z-10 rounded-full pointer-events-none" />
+                <div className="absolute inset-0 -z-10 rounded-full pointer-events-none" style={{ background: 'radial-gradient(circle, rgba(139,108,255,0.14) 0%, transparent 68%)' }} />
                 
                 {/* Header */}
                 <div className="absolute top-0 left-4 right-4 flex items-center z-20 transition-opacity duration-500 group-hover:opacity-0">
@@ -910,9 +911,10 @@ export default function OltivaLandingPage() {
             <div className="flex-1 w-full">
               <div className="relative group flex flex-col items-center">
                 {/* Çerçevesiz yumuşak ışık */}
-                <div className={"absolute inset-0 bg-gradient-to-br from-[#8B6CFF]/15 via-transparent to-[#FF5A4D]/15 blur-[90px] -z-10 pointer-events-none transition-opacity duration-500 " + (
-                  theme === 'dark' ? "opacity-100" : "opacity-60"
-                )} />
+                <div
+                  className={"absolute inset-0 -z-10 pointer-events-none transition-opacity duration-500 " + (theme === 'dark' ? "opacity-100" : "opacity-60")}
+                  style={{ background: 'radial-gradient(circle at 35% 35%, rgba(139,108,255,0.14) 0%, transparent 55%), radial-gradient(circle at 70% 70%, rgba(255,90,77,0.12) 0%, transparent 55%)' }}
+                />
 
                 {/* Flywheel Çark Sahnesi (büyütülmüş, sol metinle orantılı) */}
                 <div className="relative w-full h-[340px] sm:h-[440px] lg:h-[520px] select-none">
@@ -953,7 +955,7 @@ export default function OltivaLandingPage() {
                       
                       {/* Liquid Glass Organik Blok / Disk */}
                       <div 
-                        className={"relative w-28 h-28 rounded-[2rem] flex items-center justify-center p-3 backdrop-blur-2xl transition-transform duration-300 " + (
+                        className={"relative w-28 h-28 rounded-[2rem] flex items-center justify-center p-3 backdrop-blur-md transition-transform duration-300 " + (
                           theme === 'dark' 
                             ? "shadow-[0_16px_36px_rgba(0,0,0,0.65)]" 
                             : "shadow-[0_16px_36px_rgba(0,0,0,0.15)]"
@@ -1101,7 +1103,7 @@ export default function OltivaLandingPage() {
                     style={{ left: flywheelCard.left, top: flywheelCard.top, transform: 'translate(' + flywheelCard.tx + ', ' + flywheelCard.ty + ')' }}
                   >
                     <div
-                      className="animate-card-rise relative overflow-hidden rounded-2xl p-5 backdrop-blur-2xl"
+                      className="animate-card-rise relative overflow-hidden rounded-2xl p-5 backdrop-blur-md"
                       style={{
                         transformOrigin: flywheelCard.origin,
                         background: theme === 'dark'
@@ -1146,7 +1148,7 @@ export default function OltivaLandingPage() {
             <div className="col-span-1">
               <div className="relative rounded-[24px] p-[1.5px] overflow-hidden group">
                 <BorderBeam theme={theme} duration="16s" delay="-2s" glowColor="coral" />
-                <div className={"border rounded-[calc(1.5rem-1.5px)] p-8 h-[420px] flex flex-col justify-center items-center shadow-2xl relative z-10 overflow-hidden cursor-crosshair specular-top " + (theme === 'dark' ? "bg-[#130B24] border-white/[0.08] backdrop-blur-2xl" : "bg-white shadow-[0_4px_24px_rgba(0,0,0,0.06)] border-[#E3E6EB]")}>
+                <div className={"border rounded-[calc(1.5rem-1.5px)] p-8 h-[420px] flex flex-col justify-center items-center shadow-2xl relative z-10 overflow-hidden cursor-crosshair specular-top " + (theme === 'dark' ? "bg-[#130B24] border-white/[0.08] backdrop-blur-md" : "bg-white shadow-[0_4px_24px_rgba(0,0,0,0.06)] border-[#E3E6EB]")}>
                 <div className="absolute inset-0 bg-gradient-to-t from-[#FF5A4D]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-1000"></div>
                 
                 <div className={"text-sm sm:text-base font-sans font-black tracking-[0.25em] uppercase mb-8 z-10 " + (theme === 'dark' ? "text-[#E2E8F0]" : "text-[#1A1D24]")}>Günlük Seri</div>
@@ -1202,7 +1204,7 @@ export default function OltivaLandingPage() {
             <div className="col-span-1">
               <div className="relative rounded-[24px] p-[1.5px] overflow-hidden group">
                 <BorderBeam theme={theme} duration="16s" delay="-8s" glowColor="amber" />
-                <div className={"border rounded-[calc(1.5rem-1.5px)] p-8 h-[420px] flex flex-col justify-center shadow-2xl relative z-10 overflow-hidden cursor-crosshair specular-top " + (theme === 'dark' ? "bg-[#130B24] border-white/[0.08] backdrop-blur-2xl" : "bg-white shadow-[0_4px_24px_rgba(0,0,0,0.06)] border-[#E3E6EB]")}>
+                <div className={"border rounded-[calc(1.5rem-1.5px)] p-8 h-[420px] flex flex-col justify-center shadow-2xl relative z-10 overflow-hidden cursor-crosshair specular-top " + (theme === 'dark' ? "bg-[#130B24] border-white/[0.08] backdrop-blur-md" : "bg-white shadow-[0_4px_24px_rgba(0,0,0,0.06)] border-[#E3E6EB]")}>
                 <div className="absolute inset-0 bg-gradient-to-t from-[#F59E0B]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-1000"></div>
 
                 <div className={"flex justify-between items-center mb-8 border-b pb-4 z-10 " + (theme === 'dark' ? "border-white/5" : "border-[#E3E6EB]")}>
@@ -1263,9 +1265,9 @@ export default function OltivaLandingPage() {
         </section>
               {/* 1. MISYONUMUZ SECTION */}
         <section id="misyonumuz" className="scroll-mt-28 max-w-7xl mx-auto px-6 mb-44 relative reveal-on-scroll">
-          <div className={"relative rounded-3xl border p-8 md:p-16 overflow-hidden shadow-2xl transition-colors duration-300 specular-top " + (theme === 'dark' ? "bg-gradient-to-b from-[#130B24] via-[#0E061B] to-[#130B24] border-white/[0.08] backdrop-blur-2xl" : "bg-white shadow-[0_4px_24px_rgba(0,0,0,0.06)] border-[#E3E6EB]")}>
-            <div className="absolute -top-32 -left-32 w-96 h-96 bg-[#FF5A4D]/10 rounded-full blur-[120px] pointer-events-none" />
-            <div className="absolute -bottom-32 -right-32 w-96 h-96 bg-[#8B6CFF]/10 rounded-full blur-[120px] pointer-events-none" />
+          <div className={"relative rounded-3xl border p-8 md:p-16 overflow-hidden shadow-2xl transition-colors duration-300 specular-top " + (theme === 'dark' ? "bg-gradient-to-b from-[#130B24] via-[#0E061B] to-[#130B24] border-white/[0.08] backdrop-blur-md" : "bg-white shadow-[0_4px_24px_rgba(0,0,0,0.06)] border-[#E3E6EB]")}>
+            <div className="absolute -top-32 -left-32 w-96 h-96 rounded-full pointer-events-none" style={{ background: 'radial-gradient(circle, rgba(255,90,77,0.12) 0%, transparent 68%)' }} />
+            <div className="absolute -bottom-32 -right-32 w-96 h-96 rounded-full pointer-events-none" style={{ background: 'radial-gradient(circle, rgba(139,108,255,0.12) 0%, transparent 68%)' }} />
 
             <div className="text-center max-w-3xl mx-auto mb-16 relative z-10">
               <div className="mb-6 flex items-center justify-center">
@@ -1421,7 +1423,7 @@ export default function OltivaLandingPage() {
             </p>
           </div>
 
-          <div className={"rounded-3xl border overflow-hidden shadow-2xl backdrop-blur-2xl transition-colors duration-300 specular-top " + (theme === 'dark' ? "bg-[#130B24]/80 border-white/[0.08]" : "bg-white shadow-[0_4px_24px_rgba(0,0,0,0.06)] border-[#E3E6EB]")}>
+          <div className={"rounded-3xl border overflow-hidden shadow-2xl backdrop-blur-md transition-colors duration-300 specular-top " + (theme === 'dark' ? "bg-[#130B24]/80 border-white/[0.08]" : "bg-white shadow-[0_4px_24px_rgba(0,0,0,0.06)] border-[#E3E6EB]")}>
             {/* Interactive Tab Switcher */}
             <div className={"flex border-b overflow-x-auto " + (theme === 'dark' ? "border-white/[0.08] bg-[#0E061B]/80" : "border-[#E3E6EB] bg-[#E9E3DE]/30")}>
               <button
@@ -1657,7 +1659,7 @@ export default function OltivaLandingPage() {
               <div className="relative rounded-3xl p-[1.5px] overflow-hidden group shadow-2xl">
                 <BorderBeam theme={theme} duration="20s" />
                 <div className={"p-8 md:p-12 rounded-[calc(1.5rem-1.5px)] border relative z-10 transition-colors duration-300 specular-top " + (
-                  theme === 'dark' ? "bg-[#130B24] border-white/[0.08] backdrop-blur-2xl" : "bg-white shadow-[0_4px_24px_rgba(0,0,0,0.06)] border-[#E3E6EB]"
+                  theme === 'dark' ? "bg-[#130B24] border-white/[0.08] backdrop-blur-md" : "bg-white shadow-[0_4px_24px_rgba(0,0,0,0.06)] border-[#E3E6EB]"
                 )}>
                 {contactSubmitted ? (
                   <div className="text-center py-12 space-y-4">
@@ -1845,7 +1847,7 @@ export default function OltivaLandingPage() {
       </main>
 
       {/* FOOTER */}
-      <footer className={"border-t pt-20 pb-12 relative z-10 reveal-on-scroll " + (theme === 'dark' ? "border-white/[0.08] bg-[#0A0515]/95 backdrop-blur-2xl" : "border-[#E3E6EB] bg-white shadow-sm")}>
+      <footer className={"border-t pt-20 pb-12 relative z-10 reveal-on-scroll " + (theme === 'dark' ? "border-white/[0.08] bg-[#0A0515]/95 backdrop-blur-md" : "border-[#E3E6EB] bg-white shadow-sm")}>
         <div className="max-w-7xl mx-auto px-6">
           <div className={"grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 pb-16 border-b " + (theme === 'dark' ? "border-white/[0.06]" : "border-[#E3E6EB]")}>
             

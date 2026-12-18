@@ -358,8 +358,8 @@ export default function OltviaStudentZincirVeHedefView({ ui }: ZincirVeHedefProp
               boxShadow: isDark
                 ? 'inset 0 1px 0 rgba(255,255,255,0.22), 0 10px 26px -8px rgba(0,0,0,0.55)'
                 : 'inset 0 1px 0 #FFFFFF, 0 8px 20px -6px rgba(26,29,36,0.10)',
-              backdropFilter: 'blur(24px) saturate(190%)',
-              WebkitBackdropFilter: 'blur(24px) saturate(190%)',
+              backdropFilter: 'blur(14px) saturate(145%)',
+              WebkitBackdropFilter: 'blur(14px) saturate(145%)',
             }}
           >
             {/* İnce cam içi mercan parıltısı */}

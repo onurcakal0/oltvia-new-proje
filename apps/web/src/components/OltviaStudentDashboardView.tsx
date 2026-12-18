@@ -104,9 +104,7 @@ function BorderBeam({
           animationDuration: duration,
           animationDelay: delay,
           background: gradient,
-          filter: isDark
-            ? 'drop-shadow(0 0 6px rgba(139,92,246,0.5))'
-            : 'drop-shadow(0 0 4px rgba(91,63,217,0.3))',
+          willChange: 'transform',
         }}
       />
     </div>
@@ -227,8 +225,8 @@ function Pill({
         boxShadow: ui.isDark
           ? 'inset 0 1px 0 rgba(255,255,255,0.20), 0 6px 18px -6px rgba(0,0,0,0.45)'
           : 'inset 0 1px 0 #FFFFFF, 0 4px 14px -4px rgba(26,29,36,0.08)',
-        backdropFilter: 'blur(20px) saturate(180%)',
-        WebkitBackdropFilter: 'blur(20px) saturate(180%)',
+        backdropFilter: 'blur(10px) saturate(135%)',
+        WebkitBackdropFilter: 'blur(10px) saturate(135%)',
       }}
     >
       {!hasLeadingDot && (
@@ -450,8 +448,8 @@ export default function OltviaStudentDashboardView({ activeTab, theme, isExpande
       boxShadow: isDark
         ? '0 12px 36px -8px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.14)'
         : '0 10px 30px -8px rgba(26,29,36,0.09), inset 0 1px 0 rgba(255,255,255,1)',
-      backdropFilter: 'blur(26px) saturate(180%)',
-      WebkitBackdropFilter: 'blur(26px) saturate(180%)',
+      backdropFilter: 'blur(14px) saturate(145%)',
+      WebkitBackdropFilter: 'blur(14px) saturate(145%)',
     },
     tp: isDark ? '#F3F5F8' : '#1A1D24',
     ts: isDark ? 'rgba(243,245,248,0.58)' : 'rgba(26,29,36,0.58)',
@@ -783,8 +781,8 @@ function DersProgrami({ ui }: { ui: Ui }) {
           boxShadow: isDark
             ? '0 12px 32px -10px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.14)'
             : '0 10px 28px -10px rgba(26,29,36,0.09), inset 0 1px 0 #FFFFFF',
-          backdropFilter: 'blur(26px) saturate(180%)',
-          WebkitBackdropFilter: 'blur(26px) saturate(180%)',
+          backdropFilter: 'blur(14px) saturate(145%)',
+          WebkitBackdropFilter: 'blur(14px) saturate(145%)',
         }}
       >
         {/* Sol: Görünüm Modu Seçici (Kayan Liquid Glass Kapsül) + Yenile */}
@@ -828,8 +826,6 @@ function DersProgrami({ ui }: { ui: Ui }) {
                         boxShadow: isDark
                           ? 'inset 0 1px 0 rgba(255,255,255,0.28), 0 4px 14px -4px rgba(0,0,0,0.55)'
                           : 'inset 0 1px 0 #FFFFFF, 0 3px 10px -3px rgba(26,29,36,0.14)',
-                        backdropFilter: 'blur(16px)',
-                        WebkitBackdropFilter: 'blur(16px)',
                       }}
                     />
                   )}
@@ -900,8 +896,6 @@ function DersProgrami({ ui }: { ui: Ui }) {
                         boxShadow: isDark
                           ? 'inset 0 1px 0 rgba(255,255,255,0.28), 0 4px 12px -4px rgba(0,0,0,0.55)'
                           : 'inset 0 1px 0 #FFFFFF, 0 3px 10px -3px rgba(26,29,36,0.14)',
-                        backdropFilter: 'blur(16px)',
-                        WebkitBackdropFilter: 'blur(16px)',
                       }}
                     />
                   )}
@@ -997,8 +991,6 @@ function DersProgrami({ ui }: { ui: Ui }) {
                                   ? "1px solid rgba(255,90,77,0.28)"
                                   : "1px solid rgba(255,90,77,0.22)",
                                 color: isDark ? "#FFD2CD" : "#C83226",
-                                backdropFilter: "blur(12px)",
-                                WebkitBackdropFilter: "blur(12px)",
                               }}
                             >
                               <span
@@ -2427,9 +2419,15 @@ function Okulum({ ui }: { ui: Ui }) {
             borderColor: isDark ? 'rgba(139, 92, 246, 0.4)' : 'rgba(139, 92, 246, 0.25)',
           }}
         >
-          {/* Ambient Arka Plan Parıltısı */}
-          <div className="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-purple-600/20 blur-[100px] pointer-events-none group-hover:scale-125 transition-transform duration-700" />
-          <div className="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-indigo-600/15 blur-[100px] pointer-events-none" />
+          {/* Ambient Arka Plan Parıltısı (GPU-dostu saf radial-gradient) */}
+          <div
+            className="absolute -top-24 -right-24 w-96 h-96 rounded-full pointer-events-none group-hover:scale-110 transition-transform duration-700"
+            style={{ background: 'radial-gradient(circle, rgba(147,51,234,0.22) 0%, rgba(147,51,234,0.06) 45%, transparent 72%)' }}
+          />
+          <div
+            className="absolute -bottom-24 -left-24 w-96 h-96 rounded-full pointer-events-none"
+            style={{ background: 'radial-gradient(circle, rgba(79,70,229,0.18) 0%, rgba(79,70,229,0.04) 45%, transparent 72%)' }}
+          />
 
           <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
             {/* Sol: Logo + Başlık + Detaylar */}

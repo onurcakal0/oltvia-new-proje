@@ -437,8 +437,8 @@ function RhythmPanel({ ui, activity }: { ui: RhythmUi; activity: RhythmActivity 
           boxShadow: isDark
             ? '0 12px 36px -8px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.14)'
             : '0 10px 30px -8px rgba(26,29,36,0.09), inset 0 1px 0 rgba(255,255,255,1)',
-          backdropFilter: 'blur(26px) saturate(180%)',
-          WebkitBackdropFilter: 'blur(26px) saturate(180%)',
+          backdropFilter: 'blur(14px) saturate(145%)',
+          WebkitBackdropFilter: 'blur(14px) saturate(145%)',
         } as React.CSSProperties
       }
     >

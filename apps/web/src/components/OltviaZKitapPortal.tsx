@@ -818,8 +818,11 @@ export default function OltviaZKitapPortal({
                 : 'radial-gradient(circle at center, #EDE9FE 0%, #F8FAFC 65%, #F1F5F9 100%)',
             }}
           >
-            {/* Ambient ışık */}
-            <div className="absolute w-[500px] h-[500px] rounded-full bg-purple-600/20 blur-[130px] pointer-events-none animate-pulse" />
+            {/* Ambient ışık (GPU-dostu saf radial-gradient) */}
+            <div
+              className="absolute w-[620px] h-[620px] rounded-full pointer-events-none animate-pulse"
+              style={{ background: 'radial-gradient(circle, rgba(147,51,234,0.22) 0%, rgba(147,51,234,0.05) 45%, transparent 72%)' }}
+            />
 
             {/* Yan Yana Duran, Asla Üst Üste Binmeyen Flex Sahnesi */}
             <div className="relative flex items-center justify-center gap-5 sm:gap-7 px-4">

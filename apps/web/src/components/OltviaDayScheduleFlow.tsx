@@ -105,8 +105,8 @@ export default function OltviaDayScheduleFlow({
     boxShadow: isDark
       ? '0 16px 42px -12px rgba(0,0,0,0.58), inset 0 1px 0 rgba(255,255,255,0.14)'
       : '0 14px 36px -12px rgba(26,29,36,0.10), inset 0 1px 0 #FFFFFF',
-    backdropFilter: 'blur(26px) saturate(180%)',
-    WebkitBackdropFilter: 'blur(26px) saturate(180%)',
+    backdropFilter: 'blur(14px) saturate(145%)',
+    WebkitBackdropFilter: 'blur(14px) saturate(145%)',
   };
 
   const handlePickDay = (dayNum: number) => {
@@ -178,8 +178,8 @@ export default function OltviaDayScheduleFlow({
                       boxShadow: isToday
                         ? `0 22px 54px -14px rgba(255,90,77,${isDark ? 0.34 : 0.22}), inset 0 1px 0 ${isDark ? 'rgba(255,255,255,0.20)' : '#FFFFFF'}`
                         : glassCardStyle.boxShadow,
-                      backdropFilter: 'blur(26px) saturate(180%)',
-                      WebkitBackdropFilter: 'blur(26px) saturate(180%)',
+                      backdropFilter: 'blur(14px) saturate(145%)',
+                      WebkitBackdropFilter: 'blur(14px) saturate(145%)',
                     }}
                   >
                     {/* Üst: Kısa gün kodu + Bugün / Sıra */}

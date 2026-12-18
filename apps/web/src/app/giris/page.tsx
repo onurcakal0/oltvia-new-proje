@@ -294,7 +294,7 @@ function LiquidGlassLogo({ mousePos }: { mousePos: { x: number; y: number } }) {
 
         {/* Top Face: Solid Glass Block Surface where the OLTVIA Logo sits */}
         <div 
-          className="absolute inset-0 rounded-[2.5rem] flex items-center justify-center p-6 backdrop-blur-2xl"
+          className="absolute inset-0 rounded-[2.5rem] flex items-center justify-center p-6 backdrop-blur-md"
           style={{
             transform: 'translateZ(30px)',
             transformStyle: 'preserve-3d',
@@ -833,14 +833,20 @@ function GirisContent() {
       {/* 1. ACTUAL SITE IN THE BACKGROUND (Vividly blurred & clearly visible on the sides) */}
       <BlurredSiteBackdrop />
 
-      {/* Vibrant Ambient Glows to enrich the side spaces (Clean Indigo & Purple, zero brownish haze) */}
-      <div className="fixed top-1/3 -left-24 w-[28rem] h-[28rem] bg-[#6366F1]/20 rounded-full blur-[110px] pointer-events-none -z-15" />
-      <div className="fixed bottom-1/3 -right-24 w-[28rem] h-[28rem] bg-[#8B6CFF]/25 rounded-full blur-[110px] pointer-events-none -z-15" />
+      {/* Vibrant Ambient Glows (GPU-dostu saf radial-gradient) */}
+      <div
+        className="fixed top-1/3 -left-24 w-[28rem] h-[28rem] rounded-full pointer-events-none -z-15"
+        style={{ background: 'radial-gradient(circle, rgba(99,102,241,0.22) 0%, transparent 68%)' }}
+      />
+      <div
+        className="fixed bottom-1/3 -right-24 w-[28rem] h-[28rem] rounded-full pointer-events-none -z-15"
+        style={{ background: 'radial-gradient(circle, rgba(139,108,255,0.24) 0%, transparent 68%)' }}
+      />
 
-      {/* 2. TRANSLUCENT FROSTED GLASS BACKDROP (Soft tint so site is fully visible) */}
+      {/* 2. TRANSLUCENT DARK BACKDROP (Arka plan zaten blur-[8px] olduğu için ikinci backdrop-blur gerekmez) */}
       <Link 
         href="/"
-        className="fixed inset-0 bg-black/45 backdrop-blur-[3px] -z-10 cursor-default"
+        className="fixed inset-0 bg-black/50 -z-10 cursor-default"
         title="Kapatmak için dışarı tıklayın"
       />
 
@@ -850,7 +856,7 @@ function GirisContent() {
         {/* Floating Close (X) Button */}
         <Link 
           href="/"
-          className="absolute -top-3.5 -right-3.5 sm:-top-5 sm:-right-5 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/15 hover:bg-white/30 border border-white/30 text-white flex items-center justify-center backdrop-blur-2xl transition-all shadow-2xl hover:scale-110 z-50 group"
+          className="absolute -top-3.5 -right-3.5 sm:-top-5 sm:-right-5 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/15 hover:bg-white/30 border border-white/30 text-white flex items-center justify-center backdrop-blur-md transition-all shadow-2xl hover:scale-110 z-50 group"
           title="Ana Sayfaya Dön"
         >
           <X size={18} className="transition-transform group-hover:rotate-90 text-white" />
