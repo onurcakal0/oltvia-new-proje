@@ -9,6 +9,33 @@ import {
 } from 'lucide-react';
 import OltviaLandingPage from '../page';
 
+/**
+ * Giriş ekranının arkasında duran bulanık site görüntüsü.
+ *
+ * Bu katman tamamen dekoratiftir (aria-hidden + pointer-events-none) ve içeriği
+ * hiç değişmez. Ancak doğrudan sayfa gövdesinde dursaydı, formdaki HER state
+ * değişiminde (her tuş vuruşunda) React landing sayfasının ~700 düğümlük
+ * ağacını yeniden uzlaştırırdı.
+ *
+ * React.memo + propsuz kullanım sayesinde ağaç yalnızca BİR kez render edilir;
+ * sonraki tuş vuruşları bu alt ağaca hiç dokunmaz.
+ *
+ * `contain: paint` ise tarayıcıya bu katmanın dışarı boya taşırmadığını söyler:
+ * blur(8px) filtresi her boyamada yeniden hesaplanmak yerine kendi katmanında
+ * kalır. Görünüm birebir aynıdır.
+ */
+const BlurredSiteBackdrop = React.memo(function BlurredSiteBackdrop() {
+  return (
+    <div
+      className="fixed inset-0 pointer-events-none select-none overflow-hidden -z-20 filter blur-[8px] scale-[1.12] opacity-85 brightness-105"
+      aria-hidden="true"
+      style={{ contain: "paint" }}
+    >
+      <OltviaLandingPage />
+    </div>
+  );
+});
+
 type RoleType = 'ogrenci' | 'ogretmen' | 'veli' | 'idare';
 
 interface RoleConfig {
@@ -853,12 +880,7 @@ function GirisContent() {
     <div className="relative min-h-screen w-full flex items-center justify-center p-3 sm:p-6 lg:p-10 font-sans selection:bg-[#FF5A4D]/30 overflow-x-hidden">
       
       {/* 1. ACTUAL SITE IN THE BACKGROUND (Vividly blurred & clearly visible on the sides) */}
-      <div 
-        className="fixed inset-0 pointer-events-none select-none overflow-hidden -z-20 filter blur-[8px] scale-[1.12] opacity-85 brightness-105"
-        aria-hidden="true"
-      >
-        <OltviaLandingPage />
-      </div>
+      <BlurredSiteBackdrop />
 
       {/* Vibrant Ambient Glows to enrich the side spaces (Clean Indigo & Purple, zero brownish haze) */}
       <div className="fixed top-1/3 -left-24 w-[28rem] h-[28rem] bg-[#6366F1]/20 rounded-full blur-[110px] pointer-events-none -z-15" />
