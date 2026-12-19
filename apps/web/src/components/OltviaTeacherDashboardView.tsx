@@ -18,6 +18,7 @@ import {
   TrendingUp,
 } from 'lucide-react';
 import { SidebarTheme } from './OltviaStudentSidebar';
+import OltviaMessagesInbox from './OltviaMessaging';
 
 /* ═══════════════════════════════════════════════════════════════════════════
    ÖĞRETMEN PANELİ — ANA SAYFA
@@ -1840,6 +1841,23 @@ function Placeholder({ ui, label }: { ui: Ui; label: string }) {
   );
 }
 
+/** Mesajlar sekmesi: öğrencilerden gelen kutusu. */
+function TeacherMessages({ ui }: { ui: Ui }) {
+  return (
+    <div className="space-y-6">
+      <div>
+        <h1 className="text-2xl sm:text-3xl font-black tracking-tight" style={{ color: ui.tp }}>
+          Mesajlar
+        </h1>
+        <p className="text-xs sm:text-sm font-medium mt-1 max-w-2xl" style={{ color: ui.ts }}>
+          Öğrencilerinden gelen soruları yanıtla. Fotoğraf, video ve ses kaydı da gönderebilirsin.
+        </p>
+      </div>
+      <OltviaMessagesInbox ui={ui} viewer="teacher" />
+    </div>
+  );
+}
+
 const TAB_LABELS: Record<string, string> = {
   'ders-programi': 'Ders Programı',
   siniflarim: 'Sınıflarım & Öğrenciler',
@@ -1906,7 +1924,9 @@ export default function OltviaTeacherDashboardView({ activeTab, theme, isExpande
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.28, ease: EASE }}
           >
-            {activeTab === 'ana-sayfa' || !TAB_LABELS[activeTab] ? (
+            {activeTab === 'mesajlar' ? (
+              <TeacherMessages ui={ui} />
+            ) : activeTab === 'ana-sayfa' || !TAB_LABELS[activeTab] ? (
               <TeacherHome ui={ui} />
             ) : (
               <Placeholder ui={ui} label={TAB_LABELS[activeTab]} />

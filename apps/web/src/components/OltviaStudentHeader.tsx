@@ -473,8 +473,8 @@ export default function OltviaStudentHeader({
             boxShadow: isDark
               ? '0 8px 30px -8px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.22), inset 0 0 16px rgba(255,255,255,0.03)'
               : '0 8px 30px -8px rgba(26,29,36,0.08), inset 0 1px 0 rgba(255,255,255,1), inset 0 0 16px rgba(255,255,255,0.4)',
-            backdropFilter: 'blur(28px) saturate(190%)',
-            WebkitBackdropFilter: 'blur(28px) saturate(190%)',
+            backdropFilter: 'blur(14px) saturate(145%)',
+            WebkitBackdropFilter: 'blur(14px) saturate(145%)',
           }}
         >
           <Search
@@ -529,8 +529,8 @@ export default function OltviaStudentHeader({
               : 'bg-white/80 border-white hover:border-[#F59E0B]/60 text-[#1A1D24] shadow-sm hover:shadow-md')
           }
           style={{
-            backdropFilter: 'blur(20px) saturate(180%)',
-            WebkitBackdropFilter: 'blur(20px) saturate(180%)',
+            backdropFilter: 'blur(16px) saturate(150%)',
+            WebkitBackdropFilter: 'blur(16px) saturate(150%)',
           }}
         >
           <div className="relative w-6 h-6 flex items-center justify-center pointer-events-none">
@@ -599,8 +599,8 @@ export default function OltviaStudentHeader({
               boxShadow: isDark
                 ? '0 6px 20px -6px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.25)'
                 : '0 6px 20px -6px rgba(26,29,36,0.1), inset 0 1px 0 rgba(255,255,255,1)',
-              backdropFilter: 'blur(24px) saturate(180%)',
-              WebkitBackdropFilter: 'blur(24px) saturate(180%)',
+              backdropFilter: 'blur(12px) saturate(140%)',
+              WebkitBackdropFilter: 'blur(12px) saturate(140%)',
               color: isDark ? '#F3F5F8' : '#1A1D24',
             }}
           >
@@ -633,8 +633,8 @@ export default function OltviaStudentHeader({
                   boxShadow: isDark
                     ? '0 24px 60px -12px rgba(0,0,0,0.75), inset 0 1px 0 rgba(255,255,255,0.22)'
                     : '0 24px 50px -12px rgba(26,29,36,0.16), inset 0 1px 0 rgba(255,255,255,1)',
-                  backdropFilter: 'blur(32px) saturate(200%)',
-                  WebkitBackdropFilter: 'blur(32px) saturate(200%)',
+                  backdropFilter: 'blur(18px) saturate(155%)',
+                  WebkitBackdropFilter: 'blur(18px) saturate(155%)',
                 }}
               >
                 {/* Popover Üst Başlık */}
@@ -650,8 +650,6 @@ export default function OltviaStudentHeader({
                         boxShadow: isDark
                           ? 'inset 0 1px 0 rgba(255,255,255,0.24), 0 6px 16px -6px rgba(0,0,0,0.55)'
                           : 'inset 0 1px 0 #FFFFFF, 0 6px 14px -6px rgba(26,29,36,0.12)',
-                        backdropFilter: 'blur(20px) saturate(180%)',
-                        WebkitBackdropFilter: 'blur(20px) saturate(180%)',
                         color: isDark ? '#F3F5F8' : '#1A1D24',
                       }}
                     >
@@ -743,8 +741,6 @@ export default function OltviaStudentHeader({
                             boxShadow: isDark
                               ? 'inset 0 1px 0 rgba(255,255,255,0.28), 0 4px 12px -4px rgba(0,0,0,0.55)'
                               : 'inset 0 1px 0 #FFFFFF, 0 3px 10px -3px rgba(26,29,36,0.14)',
-                            backdropFilter: 'blur(16px)',
-                            WebkitBackdropFilter: 'blur(16px)',
                           }}
                         />
                       )}
@@ -778,8 +774,6 @@ export default function OltviaStudentHeader({
                             boxShadow: isDark
                               ? 'inset 0 1px 0 rgba(255,255,255,0.28), 0 4px 12px -4px rgba(0,0,0,0.55)'
                               : 'inset 0 1px 0 #FFFFFF, 0 3px 10px -3px rgba(26,29,36,0.14)',
-                            backdropFilter: 'blur(16px)',
-                            WebkitBackdropFilter: 'blur(16px)',
                           }}
                         />
                       )}
@@ -958,8 +952,8 @@ export default function OltviaStudentHeader({
               boxShadow: isDark
                 ? '0 6px 20px -6px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.25)'
                 : '0 6px 20px -6px rgba(26,29,36,0.1), inset 0 1px 0 rgba(255,255,255,1)',
-              backdropFilter: 'blur(24px) saturate(180%)',
-              WebkitBackdropFilter: 'blur(24px) saturate(180%)',
+              backdropFilter: 'blur(12px) saturate(140%)',
+              WebkitBackdropFilter: 'blur(12px) saturate(140%)',
             }}
           >
             {/* Avatar (AK) + Kuşanılan Çerçeve + Çevrimiçi Göstergesi */}
@@ -1016,8 +1010,8 @@ export default function OltviaStudentHeader({
                   boxShadow: isDark
                     ? '0 28px 64px -14px rgba(0,0,0,0.82), inset 0 1px 0 rgba(255,255,255,0.22)'
                     : '0 24px 56px -14px rgba(26,29,36,0.18), inset 0 1px 0 #FFFFFF',
-                  backdropFilter: 'blur(32px) saturate(200%)',
-                  WebkitBackdropFilter: 'blur(32px) saturate(200%)',
+                  backdropFilter: 'blur(18px) saturate(155%)',
+                  WebkitBackdropFilter: 'blur(18px) saturate(155%)',
                 }}
               >
                 {/* 1. Üst Öğrenci Kimlik Kartı (Saf Liquid Glass) */}

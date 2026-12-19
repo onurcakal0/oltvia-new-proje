@@ -126,8 +126,8 @@ function DayBox({
       : isDark
       ? '0 12px 32px -10px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.12)'
       : '0 10px 28px -10px rgba(26,29,36,0.12), inset 0 1px 0 #fff',
-    backdropFilter: 'blur(26px) saturate(180%)',
-    WebkitBackdropFilter: 'blur(26px) saturate(180%)',
+    backdropFilter: 'blur(14px) saturate(145%)',
+    WebkitBackdropFilter: 'blur(14px) saturate(145%)',
   };
 
   const icon = (

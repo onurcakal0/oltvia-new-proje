@@ -454,8 +454,8 @@ export default function SuperAdminPage() {
     return (
       <div className="min-h-screen bg-[#07090E] text-slate-100 flex items-center justify-center p-4 relative overflow-hidden font-sans selection:bg-purple-500/30">
         {/* Glow Arka Plan Efektleri */}
-        <div className="absolute top-1/4 -left-20 w-96 h-96 bg-purple-600/15 rounded-full blur-[120px] pointer-events-none" />
-        <div className="absolute bottom-1/4 -right-20 w-96 h-96 bg-indigo-600/15 rounded-full blur-[120px] pointer-events-none" />
+        <div className="absolute top-1/4 -left-20 w-96 h-96 rounded-full pointer-events-none" style={{ background: 'radial-gradient(circle, rgba(147,51,234,0.16) 0%, transparent 68%)' }} />
+        <div className="absolute bottom-1/4 -right-20 w-96 h-96 rounded-full pointer-events-none" style={{ background: 'radial-gradient(circle, rgba(79,70,229,0.16) 0%, transparent 68%)' }} />
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#1e1b4b08_1px,transparent_1px),linear-gradient(to_bottom,#1e1b4b08_1px,transparent_1px)] bg-[size:32px_32px] pointer-events-none" />
 
         <div className="w-full max-w-md relative z-10 animate-in fade-in zoom-in-95 duration-300">

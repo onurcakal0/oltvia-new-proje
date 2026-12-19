@@ -13,6 +13,7 @@ import {
   Home,
   LogOut,
   LucideIcon,
+  MessageSquareText,
   School,
   Settings,
   Sparkles,
@@ -72,6 +73,7 @@ export const ROLE_CONFIGS: Record<'ogrenci' | 'ogretmen' | 'veli' | 'yonetim', R
       { id: 'ders-programi', label: 'Ders Programı', icon: CalendarDays, badge: null },
       { id: 'siniflarim', label: 'Sınıflarım & Öğrenciler', icon: Users, badge: null },
       { id: 'odev-takip', label: 'Ödev & Görev Takibi', icon: CheckSquare, badge: null },
+      { id: 'mesajlar', label: 'Mesajlar', icon: MessageSquareText, badge: null },
       { id: 'oltvia', label: 'OLTVIA', icon: Sparkles, badge: null, isOltvia: true },
       { id: 'sinav-degerlendirme', label: 'Sınav Değerlendirme', icon: GraduationCap, badge: null },
       { id: 'kazanim-analizi', label: 'Başarı & Kazanım Analizi', icon: BarChart3, badge: null },
@@ -307,8 +309,9 @@ export default function OltviaStudentSidebar({
           background: t.surface,
           border: t.edge,
           boxShadow: t.shadow,
-          backdropFilter: 'blur(32px) saturate(190%) brightness(1.04)',
-          WebkitBackdropFilter: 'blur(32px) saturate(190%) brightness(1.04)',
+          backdropFilter: 'blur(16px) saturate(150%)',
+          WebkitBackdropFilter: 'blur(16px) saturate(150%)',
+          willChange: 'width',
         }}
       >
         {/* Liquid glass speküler parlama */}
@@ -664,8 +667,8 @@ export default function OltviaStudentSidebar({
                                 border: t.edge,
                                 color: t.text,
                                 boxShadow: t.shadow,
-                                backdropFilter: 'blur(24px) saturate(180%)',
-                                WebkitBackdropFilter: 'blur(24px) saturate(180%)',
+                                backdropFilter: 'blur(12px) saturate(140%)',
+                                WebkitBackdropFilter: 'blur(12px) saturate(140%)',
                               }}
                             >
                               {item.isOltvia ? (
@@ -782,8 +785,8 @@ export default function OltviaStudentSidebar({
                       border: t.edge,
                       color: t.text,
                       boxShadow: t.shadow,
-                      backdropFilter: 'blur(24px) saturate(180%)',
-                      WebkitBackdropFilter: 'blur(24px) saturate(180%)',
+                      backdropFilter: 'blur(12px) saturate(140%)',
+                      WebkitBackdropFilter: 'blur(12px) saturate(140%)',
                     }}
                   >
                     Ayarlar
@@ -876,8 +879,8 @@ export default function OltviaStudentSidebar({
                       background: t.surface,
                       border: '1px solid rgba(255, 90, 77, 0.4)',
                       boxShadow: '0 8px 24px rgba(255, 90, 77, 0.25)',
-                      backdropFilter: 'blur(24px) saturate(180%)',
-                      WebkitBackdropFilter: 'blur(24px) saturate(180%)',
+                      backdropFilter: 'blur(12px) saturate(140%)',
+                      WebkitBackdropFilter: 'blur(12px) saturate(140%)',
                     }}
                   >
                     Çıkış Yap

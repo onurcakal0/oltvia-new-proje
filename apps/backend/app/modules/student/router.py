@@ -371,6 +371,161 @@ async def get_weekly_timetable(
     }
 
 
+# ---------------------------------------------------------------------- Öğretmenler
+
+_DEFAULT_SLOT_TIMES = [
+    (1, "09:00", "09:45"), (2, "10:00", "10:45"), (3, "11:00", "11:45"),
+    (4, "12:00", "12:45"), (5, "13:30", "14:15"), (6, "14:30", "15:15"),
+    (7, "15:30", "16:15"), (8, "16:30", "17:15"), (9, "17:30", "18:15"),
+]
+
+
+async def _load_slot_times(db: AsyncSession, tenant_id: uuid.UUID) -> list[tuple[int, str, str]]:
+    """Okulun ders saatlerini (yoksa varsayılanı) (no, 'HH:MM', 'HH:MM') olarak döndürür."""
+    from app.models.time import LessonTimeSlot, SchoolTimeConfig
+
+    cfg = (await db.execute(select(SchoolTimeConfig).where(SchoolTimeConfig.tenant_id == tenant_id))).scalars().first()
+    if cfg:
+        rows = (
+            await db.execute(
+                select(LessonTimeSlot).where(LessonTimeSlot.config_id == cfg.id).order_by(LessonTimeSlot.slot_number)
+            )
+        ).scalars().all()
+        out = []
+        for s in rows:
+            st = s.start_time.strftime("%H:%M") if hasattr(s.start_time, "strftime") else str(s.start_time)[:5]
+            et = s.end_time.strftime("%H:%M") if hasattr(s.end_time, "strftime") else str(s.end_time)[:5]
+            out.append((s.slot_number, st, et))
+        if out:
+            return out
+    return list(_DEFAULT_SLOT_TIMES)
+
+
+@router.get("/teachers", summary="Sınıf Öğretmenleri ve Okuldaki Diğer Branş Öğretmenleri")
+async def get_student_teachers(db: AsyncSession = Depends(get_db)) -> dict[str, Any]:
+    """
+    Öğrencinin şubesinin ders programından 'sınıf öğretmenlerini', okulun geri kalan
+    öğretmenlerini ise 'diğer branşlar' olarak döndürür. Uygunluk durumu, ders programı
+    ve ders saatlerinden anlık türetilir (Derste / Müsait / Mesai dışı).
+    """
+    from app.models.teacher_records import BranchSchedule
+
+    tenant_id = require_tenant_id()
+    user_id = require_user_id()
+
+    sp = (await db.execute(select(StudentProfile).where(StudentProfile.user_id == user_id))).scalars().first()
+    branch = None
+    if sp and sp.branch_id:
+        branch = (
+            await db.execute(select(Branch).where(Branch.id == sp.branch_id, Branch.tenant_id == tenant_id))
+        ).scalars().first()
+
+    slots = await _load_slot_times(db, tenant_id)
+    slot_map = {n: (st, et) for n, st, et in slots}
+
+    now = datetime.now()
+    today_dow = now.isoweekday()
+    hhmm = now.strftime("%H:%M")
+    current_slot = next((n for n, st, et in slots if st <= hhmm < et), None)
+    school_open = bool(slots) and today_dow <= 5 and slots[0][1] <= hhmm < slots[-1][2]
+
+    # Okulun tüm öğretmenleri
+    t_rows = (
+        await db.execute(
+            select(User).where(User.tenant_id == tenant_id, User.role == "teacher", User.is_active.is_(True))
+        )
+    ).scalars().all()
+    teachers = {u.id: u for u in t_rows}
+
+    # Şu an derste olanlar (okul genelinde)
+    busy: dict[uuid.UUID, str] = {}
+    if current_slot is not None:
+        busy_rows = (
+            await db.execute(
+                select(BranchSchedule).where(
+                    BranchSchedule.tenant_id == tenant_id,
+                    BranchSchedule.day_of_week == today_dow,
+                    BranchSchedule.slot_number == current_slot,
+                    BranchSchedule.teacher_user_id.is_not(None),
+                )
+            )
+        ).scalars().all()
+        for b in busy_rows:
+            busy[b.teacher_user_id] = b.classroom or ""
+
+    def status_of(tid: uuid.UUID | None) -> tuple[str, str]:
+        if tid is not None and tid in busy:
+            return "in_class", "Şu an derste"
+        if school_open:
+            return "available", "Müsait"
+        return "offline", "Mesai dışı"
+
+    # Şubenin ders programı → sınıf öğretmenleri
+    groups: dict[str, dict[str, Any]] = {}
+    if branch:
+        sched = (
+            await db.execute(
+                select(BranchSchedule)
+                .where(BranchSchedule.tenant_id == tenant_id, BranchSchedule.branch_id == branch.id)
+                .order_by(BranchSchedule.day_of_week, BranchSchedule.slot_number)
+            )
+        ).scalars().all()
+        for it in sched:
+            tid = it.teacher_user_id
+            name = it.custom_teacher_name
+            if tid is None and not name:
+                continue
+            key = str(tid) if tid else f"custom:{(name or '').strip().lower()}"
+            g = groups.setdefault(key, {"tid": tid, "name": name, "subjects": [], "lessons": []})
+            subj = it.custom_subject_name or "Ders"
+            if subj not in g["subjects"]:
+                g["subjects"].append(subj)
+            st, et = slot_map.get(it.slot_number, ("", ""))
+            g["lessons"].append({
+                "day_of_week": it.day_of_week,
+                "slot_number": it.slot_number,
+                "start_time": st,
+                "end_time": et,
+                "subject_name": subj,
+                "classroom": it.classroom or "",
+            })
+
+    def build(tid: uuid.UUID | None, fallback_name: str | None, subjects: list[str], lessons: list[dict[str, Any]]) -> dict[str, Any]:
+        u = teachers.get(tid) if tid else None
+        tp = u.teacher_profile if u else None
+        stat, label = status_of(tid)
+        return {
+            "id": str(tid) if tid else None,
+            "full_name": u.full_name if u else (fallback_name or "Öğretmen"),
+            "title": (tp.title if tp and tp.title else "Öğretmen"),
+            "subject": (tp.branch_name if tp else (subjects[0] if subjects else "")),
+            "subjects": subjects,
+            "email": u.email if u else None,
+            "avatar_url": None,
+            "status": stat,
+            "status_label": label,
+            "weekly_hours": len(lessons),
+            "lessons": lessons,
+            "can_ask": u is not None,
+        }
+
+    class_teachers = [build(g["tid"], g["name"], g["subjects"], g["lessons"]) for g in groups.values()]
+    class_teachers.sort(key=lambda t: (-t["weekly_hours"], t["full_name"]))
+    class_ids = {g["tid"] for g in groups.values() if g["tid"]}
+
+    others = [
+        build(u.id, None, [], [])
+        for u in sorted(t_rows, key=lambda x: x.full_name)
+        if u.id not in class_ids
+    ]
+
+    return {
+        "status": "success",
+        "branch": {"id": str(branch.id) if branch else "", "name": branch.name if branch else ""},
+        "class_teachers": class_teachers,
+        "other_teachers": others,
+    }
+
 # ---------------------------------------------------------------------- Kişisel Çizelge
 @router.get("/schedule", summary="Öğrencinin Haftalık Kişisel Planı")
 async def get_personal_schedule(

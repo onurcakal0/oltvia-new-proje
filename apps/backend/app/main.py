@@ -21,6 +21,7 @@ from app.core.middleware import TenantContextMiddleware
 from app.core.redis import close_redis, init_redis
 from app.modules.auth.router import router as auth_router
 from app.modules.chat.router import router as chat_router
+from app.modules.messaging.router import router as messaging_router
 from app.modules.parent.router import router as parent_router
 from app.modules.school_admin.router import router as school_admin_router
 from app.modules.state_sync.router import router as state_sync_router
@@ -176,6 +177,7 @@ app.include_router(student_router, prefix=API_V1_PREFIX)
 app.include_router(teacher_router, prefix=API_V1_PREFIX)
 app.include_router(parent_router, prefix=API_V1_PREFIX)
 app.include_router(chat_router, prefix=API_V1_PREFIX)
+app.include_router(messaging_router, prefix=API_V1_PREFIX)
 app.include_router(state_sync_router, prefix=API_V1_PREFIX)
 
 # Frontend doğrudan /api/... çağıran rotalar için alias bağlamaları:
