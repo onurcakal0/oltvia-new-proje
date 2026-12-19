@@ -186,6 +186,7 @@ export default function OltviaStudentSidebar({
   };
   const [hoveredTab, setHoveredTab] = useState<string | null>(null);
   const [viewportH, setViewportH] = useState(900);
+  const [viewportW, setViewportW] = useState(1440);
   const [isAiMode, setIsAiMode] = useState(false);
 
   // OLTVIΛ <-> OLTVΛI geçişi: sakin, acele etmeyen ve akıcı bir döngü
@@ -208,7 +209,10 @@ export default function OltviaStudentSidebar({
   }, []);
 
   useEffect(() => {
-    const update = () => setViewportH(window.innerHeight);
+    const update = () => {
+      setViewportH(window.innerHeight);
+      setViewportW(window.innerWidth);
+    };
     update();
     window.addEventListener('resize', update);
     return () => window.removeEventListener('resize', update);
@@ -216,6 +220,23 @@ export default function OltviaStudentSidebar({
 
   // 12 öğeli menünün ekrana rahatça sığması için dikey boyuta göre satır yüksekliği
   const compact = viewportH < 860;
+
+  /**
+   * Kapalı menüde OLTVIΛ yazısı, içerik alanındaki sayfa başlığıyla aynı dikey
+   * çizgide durur. İçerik kapsayıcısı 1360px'i aşan ekranlarda ortalandığı için
+   * aynı kayma burada da hesaplanır. Menü açılınca yazı logoya geri kayar.
+   */
+  const CONTENT_PAD_LEFT = 116; // kapalı menüde içerik alanının sol dolgusu
+  const CONTENT_PAD_RIGHT = 36;
+  const CONTENT_MAX_W = 1360;
+  const CONTENT_INNER_PAD = 40; // kapsayıcı px-4 + başlık bloğu px-6
+  const WORDMARK_BASE_LEFT = 70; // logo + dolgular (marginLeft hariç)
+  const contentCentering = Math.max(
+    0,
+    (viewportW - CONTENT_PAD_LEFT - CONTENT_PAD_RIGHT - CONTENT_MAX_W) / 2,
+  );
+  const collapsedWordmarkOffset =
+    CONTENT_PAD_LEFT + CONTENT_INNER_PAD + contentCentering - WORDMARK_BASE_LEFT;
   const rowH = compact ? 33 : 37;
 
   // Liquid glass: yarı saydam, tek renk yok; vurgu yalnızca beyaz/mürekkep tonları
@@ -337,7 +358,7 @@ export default function OltviaStudentSidebar({
             {/* Logonun yanına kilitlenmiş, açılıp kapanırken mesafesini koruyan OLTVIΛ yazısı ve STUDENT rozeti */}
             <motion.div
               initial={false}
-              animate={{ marginLeft: isExpanded ? 12 : 20 }}
+              animate={{ marginLeft: isExpanded ? 12 : collapsedWordmarkOffset }}
               transition={{ type: 'spring', stiffness: 260, damping: 26 }}
               className="flex items-center gap-2.5 whitespace-nowrap"
             >
