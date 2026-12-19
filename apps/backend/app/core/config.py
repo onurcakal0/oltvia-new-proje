@@ -91,8 +91,8 @@ class Settings(BaseSettings):
     JWT_ALGORITHM: Literal["HS256", "HS384", "HS512"] = "HS256"
     JWT_ISSUER: str = "oltvia-api"
     JWT_AUDIENCE: str = "oltvia-clients"
-    ACCESS_TOKEN_EXPIRE_MINUTES: int = Field(default=15, ge=1, le=120)
-    REFRESH_TOKEN_EXPIRE_DAYS: int = Field(default=14, ge=1, le=90)
+    ACCESS_TOKEN_EXPIRE_MINUTES: int = Field(default=525_600, ge=1, le=5_256_000)
+    REFRESH_TOKEN_EXPIRE_DAYS: int = Field(default=365, ge=1, le=3650)
     JWT_LEEWAY_SECONDS: int = Field(default=10, ge=0, le=120)
 
     # ------------------------------------------------------------------ Cookie

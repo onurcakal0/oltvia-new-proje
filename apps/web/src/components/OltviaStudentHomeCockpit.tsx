@@ -1,0 +1,825 @@
+"use client";
+import React, { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import {
+  ArrowUpRight,
+  CheckSquare,
+} from 'lucide-react';
+import OltviaDailyRoadmap from './OltviaDailyRoadmap';
+import OltviaAiChatCard from './OltviaAiChatCard';
+import { authFetch } from '@/lib/authFetch';
+
+/**
+ * YKS Kokpit — Öğrenci Ana Sayfası
+ * ──────────────────────────────────────────────────────────────────────────────
+ * 1. Çerçevesiz Üst Sahne : Sol YKS 2027 geri sayım + Sağ geniş TYT/AYT & Hedef grafiği
+ *    (hover'da son deneme, TYT neti, AYT neti ve hedefler anlık Liquid Glass kartta görünür).
+ * 2. Orta Sahne           : Çerçevesiz Günlük İlerleme Yol Haritası (OltviaDailyRoadmap).
+ * 3. Alt 2 Kart           : Bugünün Programı · Kritik Ödevler (simetrik 2 sütun).
+ * 4. Alt İnce Şerit       : Duyuru + Günün Menüsü.
+ */
+
+interface CockpitUi {
+  isDark: boolean;
+  glass: React.CSSProperties;
+  tp: string;
+  ts: string;
+  tm: string;
+  line: string;
+  soft: string;
+}
+
+const CORAL = '#FF5A4D';
+const VIOLET = '#8B5CF6';
+const VIOLET_LIGHT = '#A78BFA';
+const EMERALD = '#34D399';
+const AMBER = '#FBBF24';
+
+const YKS_DATE = new Date(2027, 5, 19); // 19 Haziran 2027
+const TARGET_PROGRAM = 'Bilgisayar Mühendisliği';
+const TYT_FINAL_TARGET = 105;
+const AYT_FINAL_TARGET = 70;
+
+const TRIAL_SERIES = [
+  { label: 'D1', full: 'Deneme 1', date: '12 Eki', tyt: 64.5, ayt: 38.0, tytTarget: 78, aytTarget: 48 },
+  { label: 'D2', full: 'Deneme 2', date: '26 Eki', tyt: 71.0, ayt: 42.5, tytTarget: 84, aytTarget: 52 },
+  { label: 'D3', full: 'Deneme 3', date: '9 Kas', tyt: 68.5, ayt: 44.0, tytTarget: 89, aytTarget: 56 },
+  { label: 'D4', full: 'Deneme 4', date: '23 Kas', tyt: 79.5, ayt: 49.5, tytTarget: 95, aytTarget: 61 },
+  { label: 'D5', full: 'Deneme 5', date: '7 Ara', tyt: 80.0, ayt: 52.0, tytTarget: 100, aytTarget: 65 },
+  { label: 'D6', full: 'Deneme 6', date: '18 Ara', tyt: 84.25, ayt: 56.5, tytTarget: 105, aytTarget: 70 },
+];
+
+interface CockpitLessonRow {
+  id: string;
+  slot: number;
+  time: string;
+  title: string;
+  meta: string;
+  badge: string;
+  tone: 'emerald' | 'violet' | 'coral' | 'amber';
+}
+
+const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:8001';
+
+const FALLBACK_TODAY_LESSONS: CockpitLessonRow[] = [
+  { id: 'f1', slot: 1, time: '09:00 – 09:45', title: 'Fizik', meta: 'D-204 · Dalga Mekaniği', badge: '1. Ders', tone: 'emerald' },
+  { id: 'f2', slot: 2, time: '10:00 – 10:45', title: 'İleri Matematik', meta: 'D-112 · İntegral', badge: '2. Ders', tone: 'violet' },
+  { id: 'f3', slot: 3, time: '11:00 – 11:45', title: 'Kimya', meta: 'Lab-2 · Asit-Baz Dengesi', badge: '3. Ders', tone: 'violet' },
+  { id: 'f4', slot: 4, time: '12:00 – 12:45', title: 'Biyoloji', meta: 'D-108 · Fotosentez', badge: '4. Ders', tone: 'violet' },
+  { id: 'f5', slot: 5, time: '13:30 – 14:15', title: 'Türk Dili ve Edebiyatı', meta: 'D-201 · Paragraf', badge: '5. Ders', tone: 'violet' },
+];
+
+const TR_DAYS_FULL = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
+const TR_DAYS_SHORT = ['PAZ', 'PZT', 'SAL', 'ÇAR', 'PER', 'CUM', 'CMT'];
+
+const URGENT_TASKS = [
+  { title: 'Dalga Mekaniği Soru Seti', course: 'Fizik', due: 'Yarın', tone: 'coral' as const },
+  { title: 'Asit-Baz Çalışma Föyü', course: 'Kimya', due: '2 gün', tone: 'amber' as const },
+];
+
+/** Catmull-Rom → Cubic Bezier yumuşak eğri üretici */
+function buildSmoothPath(pts: Array<{ x: number; y: number }>): string {
+  if (pts.length < 2) return '';
+  let d = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[Math.max(0, i - 1)];
+    const p1 = pts[i];
+    const p2 = pts[i + 1];
+    const p3 = pts[Math.min(pts.length - 1, i + 2)];
+    const cp1x = p1.x + (p2.x - p0.x) / 6;
+    const cp1y = p1.y + (p2.y - p0.y) / 6;
+    const cp2x = p2.x - (p3.x - p1.x) / 6;
+    const cp2y = p2.y - (p3.y - p1.y) / 6;
+    d += ` C ${cp1x.toFixed(1)} ${cp1y.toFixed(1)}, ${cp2x.toFixed(1)} ${cp2y.toFixed(1)}, ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
+  }
+  return d;
+}
+
+function goTo(tab: string) {
+  window.dispatchEvent(new CustomEvent('oltvia_switch_tab', { detail: { tab } }));
+}
+
+function IconChip({ ui, color, children }: { ui: CockpitUi; color: string; children: React.ReactNode }) {
+  return (
+    <div
+      className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0"
+      style={{
+        color,
+        background: ui.isDark
+          ? `linear-gradient(145deg, ${color}2B 0%, rgba(255,255,255,0.03) 100%)`
+          : `linear-gradient(145deg, ${color}1F 0%, rgba(255,255,255,0.8) 100%)`,
+        border: `1px solid ${color}47`,
+        boxShadow: ui.isDark ? 'inset 0 1px 0 rgba(255,255,255,0.14)' : 'inset 0 1px 0 #fff',
+      }}
+    >
+      {children}
+    </div>
+  );
+}
+
+function StatusBadge({
+  ui,
+  tone,
+  children,
+}: {
+  ui: CockpitUi;
+  tone: 'coral' | 'amber' | 'emerald' | 'violet';
+  children: React.ReactNode;
+}) {
+  const color = { coral: CORAL, amber: AMBER, emerald: EMERALD, violet: VIOLET }[tone];
+  return (
+    <span
+      className="inline-flex items-center gap-1.5 h-6 px-2.5 rounded-full text-[10.5px] font-semibold tabular-nums shrink-0"
+      style={{
+        color: ui.isDark
+          ? color
+          : tone === 'amber'
+          ? '#92400E'
+          : tone === 'emerald'
+          ? '#065F46'
+          : tone === 'coral'
+          ? '#B91C1C'
+          : '#4C1D95',
+        background: `${color}1A`,
+        border: `1px solid ${color}47`,
+      }}
+    >
+      <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: color, boxShadow: `0 0 6px ${color}` }} />
+      {children}
+    </span>
+  );
+}
+
+function CardHeader({
+  ui,
+  icon,
+  color,
+  title,
+  sub,
+  to,
+}: {
+  ui: CockpitUi;
+  icon: React.ReactNode;
+  color: string;
+  title: string;
+  sub: string;
+  to: string;
+}) {
+  return (
+    <div className="flex items-center justify-between gap-3 mb-5">
+      <div className="flex items-center gap-3 min-w-0">
+        <IconChip ui={ui} color={color}>
+          {icon}
+        </IconChip>
+        <div className="min-w-0">
+          <h3 className="text-[14px] font-bold tracking-tight truncate" style={{ color: ui.tp }}>
+            {title}
+          </h3>
+          <p className="text-[11px] font-medium truncate" style={{ color: ui.ts }}>
+            {sub}
+          </p>
+        </div>
+      </div>
+      <button
+        type="button"
+        onClick={() => goTo(to)}
+        aria-label={`${title} sayfasını aç`}
+        className="w-8 h-8 rounded-full flex items-center justify-center shrink-0 cursor-pointer transition-transform duration-200 hover:scale-105 active:scale-95"
+        style={{
+          color: ui.ts,
+          background: ui.soft,
+          border: `1px solid ${ui.line}`,
+        }}
+      >
+        <ArrowUpRight size={14} strokeWidth={2.2} />
+      </button>
+    </div>
+  );
+}
+
+const rise = (i: number) => ({
+  initial: { opacity: 0, y: 16 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.5, delay: 0.06 * i, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] },
+});
+
+export default function OltviaStudentHomeCockpit({ ui }: { ui: CockpitUi }) {
+  const [daysLeft, setDaysLeft] = useState<number | null>(null);
+  const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
+  const [todayMeta, setTodayMeta] = useState({ short: 'CMT', full: 'Cumartesi', isWeekend: true });
+  const [todayLessons, setTodayLessons] = useState<CockpitLessonRow[]>(FALLBACK_TODAY_LESSONS);
+
+  useEffect(() => {
+    const now = new Date();
+    const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    setDaysLeft(Math.max(0, Math.round((YKS_DATE.getTime() - startOfToday.getTime()) / 86_400_000)));
+    const dow = now.getDay();
+    const todayDayNum = dow === 0 ? 7 : dow;
+    setTodayMeta({
+      short: TR_DAYS_SHORT[dow] ?? 'CMT',
+      full: TR_DAYS_FULL[dow] ?? 'Cumartesi',
+      isWeekend: dow === 0 || dow === 6,
+    });
+
+    let cancelled = false;
+    (async () => {
+      try {
+        const schoolCode =
+          (typeof window !== 'undefined' && localStorage.getItem('oltvia_active_school_code')) || 'IST-101';
+        const res = await authFetch(
+          `${BACKEND_URL}/api/v1/student/timetable?school_code=${encodeURIComponent(schoolCode)}`
+        );
+        if (!res.ok || cancelled) return;
+        const data = await res.json();
+        const slots: Array<{ slot_number: number; start_time: string; end_time: string; label?: string }> =
+          Array.isArray(data?.time_slots) ? data.time_slots : [];
+        const slotMap = new Map(slots.map((s) => [s.slot_number, s]));
+        const rawSchedule: Array<{
+          id: string;
+          day_of_week: number;
+          slot_number: number;
+          subject_name: string;
+          teacher_name?: string;
+          classroom?: string;
+          lesson_type?: string;
+        }> = Array.isArray(data?.schedule) ? data.schedule : [];
+
+        const dayEntries = rawSchedule
+          .filter((entry) => entry.day_of_week === todayDayNum)
+          .sort((a, b) => (a.slot_number || 0) - (b.slot_number || 0));
+
+        if (!cancelled && dayEntries.length > 0) {
+          const nowMin = now.getHours() * 60 + now.getMinutes();
+          const toMin = (hhmm?: string) => {
+            if (!hhmm || !hhmm.includes(':')) return -1;
+            const [h, m] = hhmm.split(':').map(Number);
+            return h * 60 + m;
+          };
+          let foundNext = false;
+          const mapped: CockpitLessonRow[] = dayEntries.map((entry) => {
+            const slot = slotMap.get(entry.slot_number);
+            const startMin = toMin(slot?.start_time);
+            const endMin = toMin(slot?.end_time);
+            const isNow = startMin >= 0 && endMin >= 0 && nowMin >= startMin && nowMin <= endMin;
+            let isNext = false;
+            if (!isNow && !foundNext && startMin > nowMin) {
+              isNext = true;
+              foundNext = true;
+            }
+            const metaParts = [entry.classroom, entry.teacher_name].filter(Boolean);
+            return {
+              id: entry.id || `${entry.day_of_week}_${entry.slot_number}`,
+              slot: entry.slot_number,
+              time: slot ? `${slot.start_time} – ${slot.end_time}` : `${entry.slot_number}. Ders`,
+              title: entry.subject_name,
+              meta: metaParts.join(' · ') || 'Derslik',
+              badge: isNow ? 'Şimdi' : isNext ? 'Sıradaki' : `${entry.slot_number}. Ders`,
+              tone: isNow ? 'emerald' : isNext ? 'coral' : 'violet',
+            };
+          });
+          setTodayLessons(mapped);
+        }
+      } catch {
+        // Fallback ders programı korunur
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const surface: React.CSSProperties = { ...ui.glass, borderRadius: 28 };
+  const innerRow: React.CSSProperties = {
+    background: ui.isDark ? 'rgba(255,255,255,0.035)' : 'rgba(26,29,36,0.035)',
+    border: `1px solid ${ui.line}`,
+  };
+
+  // Grafik geometrisi (tam genişlik, sıfır yatay kayma — başlık ve tablo sol/sağ kenarları hizalı)
+  const W = 680;
+  const H = 186;
+  const padL = 26;
+  const padR = 16;
+  const padT = 14;
+  const padB = 24;
+  const minV = 25;
+  const maxV = 115;
+  const baselineY = H - padB;
+  const mapX = (i: number) => padL + (i / (TRIAL_SERIES.length - 1)) * (W - padL - padR);
+  const mapY = (v: number) => padT + ((maxV - v) / (maxV - minV)) * (baselineY - padT);
+
+  const tytPts = TRIAL_SERIES.map((d, i) => ({ x: mapX(i), y: mapY(d.tyt) }));
+  const aytPts = TRIAL_SERIES.map((d, i) => ({ x: mapX(i), y: mapY(d.ayt) }));
+  const tytTargetPts = TRIAL_SERIES.map((d, i) => ({ x: mapX(i), y: mapY(d.tytTarget) }));
+  const aytTargetPts = TRIAL_SERIES.map((d, i) => ({ x: mapX(i), y: mapY(d.aytTarget) }));
+
+  const tytPath = buildSmoothPath(tytPts);
+  const aytPath = buildSmoothPath(aytPts);
+  const tytTargetPath = buildSmoothPath(tytTargetPts);
+  const aytTargetPath = buildSmoothPath(aytTargetPts);
+  const tytAreaPath = `${tytPath} L ${tytPts[tytPts.length - 1].x.toFixed(1)} ${baselineY} L ${tytPts[0].x.toFixed(1)} ${baselineY} Z`;
+
+  const latest = TRIAL_SERIES[TRIAL_SERIES.length - 1];
+  const activeIdx = hoveredIdx ?? TRIAL_SERIES.length - 1;
+  const activeTrial = TRIAL_SERIES[activeIdx];
+  const tytLineColor = ui.isDark ? '#F3F5F8' : '#1A1D24';
+  const aytLineColor = ui.isDark ? VIOLET_LIGHT : '#5B3FD9';
+
+  return (
+    <div className="space-y-6 pb-4">
+      {/* ── 1. BİRLEŞİK LİQUİD GLASS HERO: Sol YKS Geri Sayım + Sağ TYT/AYT Grafiği (Eşit Hizalı) ── */}
+      <motion.section
+        {...rise(0)}
+        className="relative overflow-hidden p-6 sm:p-7"
+        style={surface}
+      >
+        <div className="grid grid-cols-1 lg:grid-cols-[0.86fr_1.94fr] gap-7 lg:gap-0 items-stretch">
+          {/* Sol: YKS 2027 Geri Sayım & Son Netler (sağ tarafla üst-alt birebir hizalı) */}
+          <div
+            className="flex flex-col justify-between lg:pr-8 lg:border-r"
+            style={{ borderColor: ui.line }}
+          >
+            {/* Üst satır — sağdaki TYT · AYT DENEMELERİ ile aynı h-7 hizasında */}
+            <div className="h-7 flex items-center text-[11px] font-bold uppercase tracking-[0.2em]" style={{ color: ui.tm }}>
+              YKS <span className="font-numeral mx-1">2027</span> · <span className="font-numeral mx-1">19</span> HAZİRAN
+            </div>
+
+            {/* Orta: Büyük 182 gün kaldı + Hedef bölüm */}
+            <div className="my-5">
+              <div className="flex items-end gap-3">
+                <span
+                  className="font-numeral text-[66px] leading-none font-bold tracking-tight tabular-nums"
+                  style={{ color: ui.tp }}
+                >
+                  {daysLeft === null ? '—' : daysLeft}
+                </span>
+                <span className="pb-2 text-[13.5px] font-semibold" style={{ color: ui.ts }}>
+                  gün kaldı
+                </span>
+              </div>
+              <p className="text-[12.5px] font-medium mt-3 leading-relaxed" style={{ color: ui.ts }}>
+                Hedef: <span className="font-semibold" style={{ color: ui.tp }}>{TARGET_PROGRAM}</span>
+              </p>
+            </div>
+
+            {/* Alt satır — sağdaki Deneme 1..6 taban çizgisiyle dengeli */}
+            <div className="flex items-center gap-5 pt-4 border-t" style={{ borderColor: ui.line }}>
+              <div>
+                <div className="text-[10px] font-semibold uppercase tracking-[0.16em]" style={{ color: ui.tm }}>
+                  SON TYT
+                </div>
+                <div className="flex items-baseline gap-1 mt-0.5">
+                  <span className="text-[18px] font-bold tabular-nums" style={{ color: ui.tp }}>
+                    {latest.tyt.toFixed(2)}
+                  </span>
+                  <span className="text-[11px] font-medium tabular-nums" style={{ color: ui.tm }}>
+                    / {TYT_FINAL_TARGET}
+                  </span>
+                </div>
+              </div>
+              <div className="w-px h-7" style={{ backgroundColor: ui.line }} />
+              <div>
+                <div className="text-[10px] font-semibold uppercase tracking-[0.16em]" style={{ color: ui.tm }}>
+                  SON AYT
+                </div>
+                <div className="flex items-baseline gap-1 mt-0.5">
+                  <span className="text-[18px] font-bold tabular-nums" style={{ color: aytLineColor }}>
+                    {latest.ayt.toFixed(2)}
+                  </span>
+                  <span className="text-[11px] font-medium tabular-nums" style={{ color: ui.tm }}>
+                    / {AYT_FINAL_TARGET}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Sağ: Hizalı TYT + AYT + Kısa Kırmızı Hedef Grafiği */}
+          <div className="relative flex flex-col justify-between lg:pl-8">
+            {/* Üst satır — soldaki YKS 2027 · 19 HAZİRAN ile aynı h-7 hizasında */}
+            <div className="h-7 flex flex-wrap items-center justify-between gap-3 mb-4">
+              <div className="text-[11px] font-bold uppercase tracking-[0.2em]" style={{ color: ui.tp }}>
+                TYT · AYT DENEMELERİ
+              </div>
+
+              <div className="flex items-center gap-4 text-[11px] font-medium">
+                <span className="inline-flex items-center gap-1.5" style={{ color: ui.ts }}>
+                  <span className="w-2 h-2 rounded-full" style={{ backgroundColor: tytLineColor }} />
+                  TYT
+                </span>
+                <span className="inline-flex items-center gap-1.5" style={{ color: ui.ts }}>
+                  <span className="w-2 h-2 rounded-full" style={{ backgroundColor: aytLineColor }} />
+                  AYT
+                </span>
+                <span className="inline-flex items-center gap-1.5" style={{ color: ui.ts }}>
+                  <span className="w-3.5 h-0 border-t-[1.5px] border-dashed" style={{ borderColor: CORAL }} />
+                  Hedef
+                </span>
+                <button
+                  type="button"
+                  onClick={() => goTo('sinav-sonuclari')}
+                  aria-label="Sınav Sonuçları sayfasını aç"
+                  className="w-7 h-7 rounded-full flex items-center justify-center cursor-pointer transition-transform duration-200 hover:scale-105"
+                  style={{ color: ui.ts, background: ui.soft, border: `1px solid ${ui.line}` }}
+                >
+                  <ArrowUpRight size={13} strokeWidth={2.2} />
+                </button>
+              </div>
+            </div>
+
+            {/* SVG Grafik Sahnesi (w-full h-auto ile sıfır orantısızlık, soldan sağa animasyonlu açılış) */}
+            <div className="relative w-full mt-auto">
+              <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto block overflow-visible select-none">
+                <defs>
+                  <linearGradient id="heroTytArea" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stopColor={ui.isDark ? '#FFFFFF' : '#1A1D24'} stopOpacity={ui.isDark ? '0.10' : '0.07'} />
+                    <stop offset="100%" stopColor="transparent" stopOpacity="0" />
+                  </linearGradient>
+                  <clipPath id="heroChartSweep">
+                    <motion.rect
+                      x={padL - 6}
+                      y={0}
+                      height={H}
+                      initial={{ width: 0 }}
+                      animate={{ width: W - padL + 24 }}
+                      transition={{ duration: 1.25, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
+                    />
+                  </clipPath>
+                </defs>
+
+                {/* Y ekseni değerleri + ince yatay çizgiler */}
+                {[110, 85, 60, 35].map((val) => {
+                  const y = mapY(val);
+                  return (
+                    <g key={val}>
+                      <line
+                        x1={padL}
+                        y1={y}
+                        x2={W - padR}
+                        y2={y}
+                        stroke={ui.isDark ? 'rgba(255,255,255,0.06)' : 'rgba(26,29,36,0.07)'}
+                        strokeWidth="1"
+                        strokeDasharray="2 5"
+                      />
+                      <text
+                        data-numeral="true"
+                        x={padL - 8}
+                        y={y + 3.5}
+                        textAnchor="end"
+                        fontSize="10.5"
+                        fontWeight="700"
+                        fill={ui.tm}
+                      >
+                        {val}
+                      </text>
+                    </g>
+                  );
+                })}
+
+                {/* Dikey hover kılavuz çizgisi */}
+                {hoveredIdx !== null && (
+                  <line
+                    x1={tytPts[hoveredIdx].x}
+                    y1={padT}
+                    x2={tytPts[hoveredIdx].x}
+                    y2={baselineY}
+                    stroke={ui.isDark ? 'rgba(255,255,255,0.20)' : 'rgba(26,29,36,0.18)'}
+                    strokeWidth="1"
+                    strokeDasharray="3 4"
+                  />
+                )}
+
+                {/* Soldan sağa tek parça halinde açılan tüm eğriler, hedef çizgileri ve dolgu */}
+                <g clipPath="url(#heroChartSweep)">
+                  {/* 1. Hedef çizgileri — kısa kırmızı/mercan kesikli çizgiler */}
+                  <path
+                    d={tytTargetPath}
+                    fill="none"
+                    stroke={CORAL}
+                    strokeWidth="1.5"
+                    strokeDasharray="4 6"
+                    opacity={ui.isDark ? 0.62 : 0.7}
+                  />
+                  <path
+                    d={aytTargetPath}
+                    fill="none"
+                    stroke={CORAL}
+                    strokeWidth="1.3"
+                    strokeDasharray="3 6"
+                    opacity={ui.isDark ? 0.42 : 0.5}
+                  />
+
+                  {/* 2. TYT alt cam dolgusu + ana eğri */}
+                  <path d={tytAreaPath} fill="url(#heroTytArea)" />
+                  <path
+                    d={tytPath}
+                    fill="none"
+                    stroke={tytLineColor}
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                  />
+
+                  {/* 3. AYT ana eğri (rafine OLTVIA moru) */}
+                  <path
+                    d={aytPath}
+                    fill="none"
+                    stroke={aytLineColor}
+                    strokeWidth="2.1"
+                    strokeLinecap="round"
+                  />
+                </g>
+
+                {/* Etkileşimli veri noktaları — çizgi ilerledikçe soldan sağa sırayla belirir */}
+                {TRIAL_SERIES.map((d, i) => {
+                  const tPt = tytPts[i];
+                  const aPt = aytPts[i];
+                  const ttPt = tytTargetPts[i];
+                  const atPt = aytTargetPts[i];
+                  const isFocused = activeIdx === i;
+                  const dotDelay = 0.22 + i * 0.14;
+                  return (
+                    <motion.g
+                      key={d.label}
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      transition={{ duration: 0.35, delay: dotDelay, ease: [0.16, 1, 0.3, 1] }}
+                      className="cursor-pointer"
+                      onMouseEnter={() => setHoveredIdx(i)}
+                      onMouseLeave={() => setHoveredIdx(null)}
+                      onClick={() => goTo('sinav-sonuclari')}
+                    >
+                      <rect x={tPt.x - 42} y={0} width={84} height={H} fill="transparent" />
+
+                      {/* Hover'da kısa hedef çizgilerinin üzerindeki hedef noktaları */}
+                      {hoveredIdx === i && (
+                        <>
+                          <circle cx={ttPt.x} cy={ttPt.y} r="3" fill={ui.isDark ? '#0D0F14' : '#FFF'} stroke={CORAL} strokeWidth="1.5" />
+                          <circle cx={atPt.x} cy={atPt.y} r="2.6" fill={ui.isDark ? '#0D0F14' : '#FFF'} stroke={CORAL} strokeWidth="1.4" />
+                        </>
+                      )}
+
+                      {/* TYT noktası */}
+                      {isFocused && (
+                        <circle
+                          cx={tPt.x}
+                          cy={tPt.y}
+                          r="7"
+                          fill={ui.isDark ? 'rgba(255,255,255,0.12)' : 'rgba(26,29,36,0.10)'}
+                          stroke={ui.isDark ? 'rgba(255,255,255,0.22)' : 'rgba(26,29,36,0.18)'}
+                          strokeWidth="1"
+                        />
+                      )}
+                      <circle
+                        cx={tPt.x}
+                        cy={tPt.y}
+                        r={isFocused ? 3.8 : 2.6}
+                        fill={tytLineColor}
+                        stroke={ui.isDark ? '#0D0F14' : '#FFFFFF'}
+                        strokeWidth="1.5"
+                      />
+
+                      {/* AYT noktası */}
+                      {isFocused && (
+                        <circle
+                          cx={aPt.x}
+                          cy={aPt.y}
+                          r="6.5"
+                          fill={ui.isDark ? 'rgba(167,139,250,0.18)' : 'rgba(91,63,217,0.14)'}
+                        />
+                      )}
+                      <circle
+                        cx={aPt.x}
+                        cy={aPt.y}
+                        r={isFocused ? 3.5 : 2.5}
+                        fill={aytLineColor}
+                        stroke={ui.isDark ? '#0D0F14' : '#FFFFFF'}
+                        strokeWidth="1.5"
+                      />
+
+                      {/* X ekseni etiketi */}
+                      <text
+                        x={tPt.x}
+                        y={H - 5}
+                        textAnchor="middle"
+                        fontSize="10"
+                        fontWeight={isFocused ? 700 : 500}
+                        fill={isFocused ? ui.tp : ui.tm}
+                      >
+                        {d.full}
+                      </text>
+                    </motion.g>
+                  );
+                })}
+              </svg>
+
+              {/* Hover'da açılan animasyonlu Liquid Glass bilgi kutusu */}
+              <AnimatePresence>
+                {hoveredIdx !== null && (
+                  <motion.div
+                    key={hoveredIdx}
+                    initial={{ opacity: 0, y: 6, scale: 0.96 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: 4, scale: 0.96 }}
+                    transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
+                    className="pointer-events-none absolute top-2 z-20 rounded-2xl px-3.5 py-2.5 min-w-[205px]"
+                    style={{
+                      left: hoveredIdx >= 4 ? undefined : `${Math.min(62, (hoveredIdx / (TRIAL_SERIES.length - 1)) * 74 + 6)}%`,
+                      right: hoveredIdx >= 4 ? '6%' : undefined,
+                      background: ui.isDark
+                        ? 'linear-gradient(145deg, rgba(20,23,34,0.92) 0%, rgba(12,14,22,0.96) 100%)'
+                        : 'linear-gradient(145deg, rgba(255,255,255,0.96) 0%, rgba(246,247,251,0.94) 100%)',
+                      border: ui.isDark ? '1px solid rgba(255,255,255,0.14)' : '1px solid rgba(26,29,36,0.10)',
+                      boxShadow: ui.isDark
+                        ? '0 16px 36px -10px rgba(0,0,0,0.75), inset 0 1px 0 rgba(255,255,255,0.18)'
+                        : '0 14px 32px -10px rgba(26,29,36,0.16), inset 0 1px 0 #FFFFFF',
+                    }}
+                  >
+                    <div className="flex items-center justify-between gap-3 mb-2">
+                      <span className="text-[11px] font-bold tracking-tight" style={{ color: ui.tp }}>
+                        {activeTrial.full}
+                      </span>
+                      <span className="text-[10px] font-medium" style={{ color: ui.tm }}>
+                        {activeTrial.date}
+                      </span>
+                    </div>
+                    <div className="space-y-1.5 text-[11px] tabular-nums">
+                      <div className="flex items-center justify-between gap-4">
+                        <span className="inline-flex items-center gap-1.5" style={{ color: ui.ts }}>
+                          <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: tytLineColor }} />
+                          TYT Neti
+                        </span>
+                        <span className="font-bold" style={{ color: ui.tp }}>
+                          {activeTrial.tyt.toFixed(2)}{' '}
+                          <span className="font-medium text-[10px]" style={{ color: CORAL }}>
+                            / {activeTrial.tytTarget}
+                          </span>
+                        </span>
+                      </div>
+                      <div className="flex items-center justify-between gap-4">
+                        <span className="inline-flex items-center gap-1.5" style={{ color: ui.ts }}>
+                          <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: aytLineColor }} />
+                          AYT Neti
+                        </span>
+                        <span className="font-bold" style={{ color: ui.tp }}>
+                          {activeTrial.ayt.toFixed(2)}{' '}
+                          <span className="font-medium text-[10px]" style={{ color: CORAL }}>
+                            / {activeTrial.aytTarget}
+                          </span>
+                        </span>
+                      </div>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          </div>
+        </div>
+      </motion.section>
+
+      {/* ── 2. GÜNLÜK GÖREV YOL HARİTASI + SAĞDA GÜNÜN DERS PROGRAMI (120FPS CSS GPU HOVER) ── */}
+      <OltviaDailyRoadmap
+        ui={ui}
+        rightSlot={
+          <div
+            tabIndex={0}
+            className="group relative w-full h-full min-h-[300px] rounded-[24px] p-6 flex flex-col justify-between text-left focus:outline-none overflow-hidden"
+            style={{
+              background: ui.isDark
+                ? 'radial-gradient(115% 65% at 50% 100%, rgba(255,90,77,0.17) 0%, transparent 66%), linear-gradient(155deg, rgba(255,255,255,0.085) 0%, rgba(255,255,255,0.024) 100%)'
+                : 'radial-gradient(115% 65% at 50% 100%, rgba(255,90,77,0.11) 0%, transparent 66%), linear-gradient(155deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.68) 100%)',
+              border: `1px solid rgba(255,90,77,${ui.isDark ? 0.38 : 0.42})`,
+              boxShadow: `0 20px 48px -14px rgba(255,90,77,${ui.isDark ? 0.30 : 0.20}), inset 0 1px 0 ${ui.isDark ? 'rgba(255,255,255,0.20)' : '#FFFFFF'}`,
+              backdropFilter: 'blur(10px)',
+              WebkitBackdropFilter: 'blur(10px)',
+              contain: 'layout paint',
+            }}
+          >
+            {/* Üst satır: Kısa gün kodu */}
+            <div className="flex items-center justify-between gap-2 w-full shrink-0">
+              <span
+                className="text-[10.5px] font-bold uppercase tracking-[0.16em]"
+                style={{ color: ui.isDark ? '#FFB4AC' : '#E0483C' }}
+              >
+                {todayMeta.short}
+              </span>
+            </div>
+
+            {/* Orta sahne: 0 React re-render, saf GPU opacity+transform crossfade */}
+            <div className="relative flex-1 my-3 min-h-[182px] w-full">
+              {/* Katman 1 (Varsayılan): Silver Hologram Gün Adı + Ders Sayısı */}
+              <div
+                className="absolute inset-0 flex flex-col items-center justify-center text-center transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] opacity-100 translate-y-0 scale-100 group-hover:opacity-0 group-hover:-translate-y-2.5 group-hover:scale-[0.97] group-focus-within:opacity-0 group-focus-within:-translate-y-2.5 pointer-events-none"
+                style={{ willChange: 'transform, opacity' }}
+              >
+                <h3
+                  className="oltvia-silver-text font-black tracking-[-0.025em] leading-tight select-none"
+                  style={{
+                    fontSize: 'clamp(1.75rem, 2.2vw, 2.15rem)',
+                    backgroundImage: ui.isDark
+                      ? 'linear-gradient(105deg, rgba(226,232,240,0.82) 0%, rgba(226,232,240,0.82) 40%, rgba(255,255,255,0.98) 50%, rgba(226,232,240,0.82) 60%, rgba(226,232,240,0.82) 100%)'
+                      : 'linear-gradient(105deg, rgba(26,29,36,0.86) 0%, rgba(26,29,36,0.86) 40%, rgba(100,116,139,0.95) 50%, rgba(26,29,36,0.86) 60%, rgba(26,29,36,0.86) 100%)',
+                    WebkitBackgroundClip: 'text',
+                    WebkitTextFillColor: 'transparent',
+                  }}
+                >
+                  {todayMeta.full}
+                </h3>
+                <p className="text-[12.5px] font-medium mt-2 tracking-wide" style={{ color: ui.ts }}>
+                  <span className="font-numeral">{todayLessons.length}</span> {todayMeta.isWeekend ? 'Etkinlik' : 'Ders'} · Ders Programı
+                </p>
+              </div>
+
+              {/* Katman 2 (Hover): Günün Tam Ders Programı (Kaydırılabilir) */}
+              <div
+                className="absolute inset-0 overflow-y-auto pr-1 space-y-2 transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] opacity-0 translate-y-3 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto group-focus-within:opacity-100 group-focus-within:translate-y-0 group-focus-within:pointer-events-auto"
+                style={{ willChange: 'transform, opacity' }}
+              >
+                {todayLessons.map((l) => (
+                  <div
+                    key={l.id}
+                    className="rounded-xl px-3 py-2 flex items-center justify-between gap-2.5"
+                    style={{
+                      background: ui.isDark ? 'rgba(255,255,255,0.055)' : 'rgba(255,255,255,0.74)',
+                      border: ui.isDark ? '1px solid rgba(255,255,255,0.10)' : '1px solid rgba(26,29,36,0.08)',
+                      boxShadow: ui.isDark ? 'inset 0 1px 0 rgba(255,255,255,0.10)' : 'inset 0 1px 0 #FFFFFF',
+                    }}
+                  >
+                    <div className="min-w-0">
+                      <div className="text-[10px] font-semibold tabular-nums leading-none mb-1" style={{ color: ui.tm }}>
+                        {l.time}
+                      </div>
+                      <div className="text-[12.5px] font-bold tracking-tight truncate" style={{ color: ui.tp }}>
+                        {l.title}
+                      </div>
+                      <div className="text-[10.5px] font-medium truncate mt-0.5" style={{ color: ui.ts }}>
+                        {l.meta}
+                      </div>
+                    </div>
+                    <StatusBadge ui={ui} tone={l.tone}>
+                      {l.badge}
+                    </StatusBadge>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Alt satır: İnce ayraç + Programı Aç ↗ */}
+            <button
+              type="button"
+              onClick={() => goTo('ders-programi')}
+              className="pt-3.5 flex items-center justify-between text-[11.5px] font-semibold w-full shrink-0 cursor-pointer"
+              style={{
+                borderTop: `1px solid ${ui.line}`,
+                color: ui.isDark ? '#FFB4AC' : '#E0483C',
+              }}
+            >
+              <span className="transition-opacity duration-200 group-hover:opacity-100 opacity-85">
+                Programı Aç
+              </span>
+              <ArrowUpRight
+                size={14}
+                strokeWidth={2.2}
+                className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              />
+            </button>
+          </div>
+        }
+      />
+
+      {/* ── 3. ALT SIRA: Sol Kritik Ödevler + Sağ OLTVAI Liquid Glass Sohbet ─── */}
+      <div className="grid grid-cols-1 lg:grid-cols-[0.92fr_1.48fr] gap-5 items-stretch">
+        {/* Sol: Kritik Ödevler */}
+        <motion.section {...rise(1)} className="p-6 flex flex-col justify-between" style={surface}>
+          <CardHeader
+            ui={ui}
+            icon={<CheckSquare size={16} strokeWidth={2.1} />}
+            color={AMBER}
+            title="Kritik Ödevler"
+            sub="Teslimi en yakın 2 görev"
+            to="gorevler-odevler"
+          />
+          <div className="space-y-3 my-auto">
+            {URGENT_TASKS.map((t) => (
+              <div key={t.title} className="rounded-2xl p-4 flex items-center justify-between gap-3" style={innerRow}>
+                <div className="min-w-0">
+                  <div className="text-[10.5px] font-semibold mb-0.5" style={{ color: ui.tm }}>
+                    {t.course}
+                  </div>
+                  <div className="text-[13.5px] font-bold tracking-tight truncate" style={{ color: ui.tp }}>
+                    {t.title}
+                  </div>
+                </div>
+                <StatusBadge ui={ui} tone={t.tone}>{t.due}</StatusBadge>
+              </div>
+            ))}
+          </div>
+        </motion.section>
+
+        {/* Sağ: OLTVAI Liquid Glass Kartı (Animasyonlu OLTVIΛ ⇄ OLTVΛI + Chat) */}
+        <motion.section {...rise(2)} className="h-full">
+          <OltviaAiChatCard ui={ui} variant="compact" onOpenFull={() => goTo('oltvai')} />
+        </motion.section>
+      </div>
+    </div>
+  );
+}

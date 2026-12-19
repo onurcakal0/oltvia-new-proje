@@ -144,22 +144,44 @@ async def seed_exam_data(tenant_code: str = "IST-101") -> None:
             print("[seed] Şube yok, atlanıyor.")
             return
 
-        # Hedef öğrenci: şubedeki ilk gerçek öğrenci.
-        target_profile = (
+        # Hedef öğrenci: her makinede aynı deterministik sonuç için öncelik ortak demo öğrenci 'arda'.
+        real_profiles = (
             await db.execute(
                 select(StudentProfile).where(
                     StudentProfile.tenant_id == tenant.id,
                     StudentProfile.branch_id == branch.id,
                 )
             )
-        ).scalars().first()
-        if not target_profile:
+        ).scalars().all()
+        if not real_profiles:
             print("[seed] Şubede öğrenci yok, atlanıyor.")
             return
-        target_user_id = target_profile.user_id
+        virtual_numbers = {num for _, num in VIRTUAL_CLASSMATES}
+        real_student_ids = [
+            p.user_id for p in real_profiles if p.student_number not in virtual_numbers
+        ] or [real_profiles[0].user_id]
+
+        arda_user = (
+            await db.execute(
+                select(User).where(
+                    User.tenant_id == tenant.id,
+                    User.role == "student",
+                    User.username == "arda",
+                )
+            )
+        ).scalars().first()
+        if arda_user and arda_user.id in real_student_ids:
+            target_user_id = arda_user.id
+        else:
+            target_user_id = real_student_ids[0]
+        other_real_ids = [uid for uid in real_student_ids if uid != target_user_id]
 
         # ---------------------------------------------------------- temizlik
-        # Seed tekrar çalıştırılabilir olmalı: bu tenant'ın sınav verisi silinir.
+        # Seed tekrar çalıştırılabilir olmalı (SQLite'ta cascade kapalı olabileceğinden alt tabloları da temizle).
+        await db.execute(delete(TrialExamTopicStat).where(TrialExamTopicStat.tenant_id == tenant.id))
+        await db.execute(delete(TrialExamSectionResult).where(TrialExamSectionResult.tenant_id == tenant.id))
+        await db.execute(delete(TrialExamResult).where(TrialExamResult.tenant_id == tenant.id))
+        await db.execute(delete(SchoolExamResult).where(SchoolExamResult.tenant_id == tenant.id))
         await db.execute(delete(TrialExam).where(TrialExam.tenant_id == tenant.id))
         await db.execute(delete(SchoolExam).where(SchoolExam.tenant_id == tenant.id))
         await db.flush()
@@ -198,7 +220,9 @@ async def seed_exam_data(tenant_code: str = "IST-101") -> None:
             classmate_ids.append(u.id)
         await db.flush()
 
-        all_student_ids = [target_user_id] + classmate_ids
+        other_real_set = set(other_real_ids)
+        extra_rng = random.Random(20262028)
+        all_student_ids = list(dict.fromkeys([target_user_id] + classmate_ids + other_real_ids))
 
         # ---------------------------------------------------------- okul sınavları
         exam_count = 0
@@ -229,6 +253,8 @@ async def seed_exam_data(tenant_code: str = "IST-101") -> None:
                             # Hedef öğrenci dersin merkez puanı civarında; diğerleri daha geniş dağılır.
                             if sid == target_user_id:
                                 score = _score_around(center, 6)
+                            elif sid in other_real_set:
+                                score = max(35.0, min(100.0, round(extra_rng.gauss(center - 6, 12) * 2) / 2))
                             else:
                                 score = _score_around(center - 8, 14)
                             db.add(SchoolExamResult(

@@ -49,6 +49,8 @@ import OltviaStudentZincirVeHedefView from './OltviaStudentZincirVeHedefView';
 import OltviaStudentSiralamamView from './OltviaStudentSiralamamView';
 import OltviaStudentOgretmenlerView from './OltviaStudentOgretmenlerView';
 import OltviaDayScheduleFlow from './OltviaDayScheduleFlow';
+import OltviaStudentHomeCockpit from './OltviaStudentHomeCockpit';
+import OltviaAiChatCard from './OltviaAiChatCard';
 
 /* ═══════════════════════════════════════════════════════════════════════════
    ORTAK TASARIM ALTYAPISI (Liquid Glass + Kayan Çerçeve Işığı)
@@ -480,6 +482,7 @@ export default function OltviaStudentDashboardView({ activeTab, theme, isExpande
 
   return (
     <div
+      data-oltvia-scroller="true"
       className="absolute top-[84px] bottom-0 left-0 right-0 overflow-y-auto overflow-x-hidden pt-4 pb-10 transition-all duration-300 [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-thumb]:rounded-full"
       style={{
         paddingLeft: isExpanded ? '332px' : '116px',
@@ -487,7 +490,7 @@ export default function OltviaStudentDashboardView({ activeTab, theme, isExpande
         scrollbarColor: isDark ? 'rgba(255,255,255,0.15) transparent' : 'rgba(0,0,0,0.12) transparent',
       }}
     >
-      <div className="max-w-[1360px] mx-auto w-full px-2 sm:px-4">
+      <div data-oltvia-content-anchor="true" className="max-w-[1360px] mx-auto w-full px-2 sm:px-4">
         <AnimatePresence mode="wait">
           <motion.div
             key={activeTab}
@@ -514,18 +517,17 @@ function AnaSayfa({ ui, user }: { ui: Ui; user: StudentUser | null }) {
     .map(w => w.charAt(0).toLocaleUpperCase('tr-TR') + w.slice(1).toLocaleLowerCase('tr-TR'));
   const firstName = formattedWords[0] || 'Öğrenci';
 
-  const className = user?.class_name || '12-A';
-  const schoolName = user?.tenant_name || 'İstanbul Oltvia Lisesi';
-  const onlineSubtitle = `● Çevrimiçi • ${className} • ${schoolName}`;
-
   return (
     <>
-      <PageHeader
-        ui={ui}
-        title={`Hoş geldin, ${firstName} 👋`}
-        sub="Bugün hedeflerine odaklanmaya hazırsın. Çalışmalarını ve derslerini buradan takip edebilirsin."
-        right={<Pill ui={ui} tone="green">{onlineSubtitle}</Pill>}
-      />
+      <div className="mb-6">
+        <h1
+          className="text-[34px] sm:text-[38px] font-black tracking-[-0.025em] leading-[1.12]"
+          style={{ color: ui.tp }}
+        >
+          Hoş geldin, {firstName}
+        </h1>
+      </div>
+      <OltviaStudentHomeCockpit ui={ui} />
     </>
   );
 }
@@ -1260,14 +1262,9 @@ function GorevlerOdevler({ ui }: { ui: Ui }) {
    ═══════════════════════════════════════════════════════════════════════════ */
 function OltvaiAsistan({ ui }: { ui: Ui }) {
   return (
-    <>
-      <PageHeader
-        ui={ui}
-        title="OLTVAI Asistan"
-        sub="Sokratik yöntemle çalışan kişisel akademik yapay zeka mentörün"
-        right={<Pill ui={ui} tone="green">● Hazır</Pill>}
-      />
-    </>
+    <div className="space-y-5">
+      <OltviaAiChatCard ui={ui} variant="full" />
+    </div>
   );
 }
 

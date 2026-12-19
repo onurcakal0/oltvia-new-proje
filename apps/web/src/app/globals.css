@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Allison&family=Birthstone+Bounce:wght@400;500&family=Bodoni+Moda:ital,opsz,wght@0,6..96,600;0,6..96,700;0,6..96,800;0,6..96,900&family=Cinzel:wght@400;500;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;0,900;1,600;1,700&family=WindSong:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Allison&family=Birthstone+Bounce:wght@400;500&family=Bodoni+Moda:ital,opsz,wght@0,6..96,600;0,6..96,700;0,6..96,800;0,6..96,900&family=Cinzel:wght@400;500;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;0,900;1,600;1,700&family=WindSong:wght@400;500&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -117,6 +117,15 @@
     font-family: 'Cormorant Garamond', 'Cinzel', serif;
   }
   .font-numeral {
+    font-family: 'Playfair Display', 'Bodoni Moda', 'Bodoni 72', 'Didot', Georgia, serif !important;
+    font-variant-numeric: lining-nums tabular-nums !important;
+    font-feature-settings: "lnum" 1, "tnum" 1 !important;
+  }
+  /* Dashboard genelindeki tüm sayısal göstergeler, tablolar ve grafik eksenleri */
+  .oltvia-dashboard-numerals .tabular-nums,
+  .oltvia-dashboard-numerals .tnum,
+  .oltvia-dashboard-numerals .font-mono,
+  .oltvia-dashboard-numerals svg text[data-numeral="true"] {
     font-family: 'Playfair Display', 'Bodoni Moda', 'Bodoni 72', 'Didot', Georgia, serif !important;
     font-variant-numeric: lining-nums tabular-nums !important;
     font-feature-settings: "lnum" 1, "tnum" 1 !important;

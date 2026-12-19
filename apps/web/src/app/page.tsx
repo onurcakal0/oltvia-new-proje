@@ -355,88 +355,25 @@ export default function OltivaLandingPage() {
   return (
     <div className={"min-h-screen font-serif selection:bg-[#FF5A4D]/30 overflow-x-hidden transition-colors duration-300 " + (theme === 'dark' ? "bg-[#080411] text-[#E2E8F0]" : "bg-[#E9E3DE] text-[#1A1D24]")}>
 
-      {/* Arka plan: referans görseldeki derin minimalist ışıklandırma ve kenardan ortaya süzülen geometrik çizgiler */}
-      <div className="fixed inset-0 pointer-events-none -z-10 overflow-hidden" aria-hidden="true">
+      {/* Arka plan: derin minimalist ışıklandırma ve kenardan ortaya süzülen geometrik çizgiler */}
+      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
         {theme === 'dark' ? (
           <>
-            {/* 1. Atmosferik Işıklandırma (GPU-dostu saf radial-gradient — blur-[160px] yerine) */}
+            {/* 1. Atmosferik Işıklandırma (GPU-dostu saf radial-gradient — kenarsız, yumuşak geçiş) */}
             <div
               className="absolute inset-0 pointer-events-none"
               style={{
                 backgroundImage: [
-                  'radial-gradient(58vw 58vw at 12% 98%, rgba(139,92,246,0.24) 0%, rgba(91,63,217,0.12) 38%, transparent 70%)',
-                  'radial-gradient(55vw 55vw at 90% 6%, rgba(124,58,237,0.20) 0%, rgba(76,29,149,0.09) 42%, transparent 70%)',
-                  'radial-gradient(42vw 36vw at 26% 42%, rgba(99,102,241,0.09) 0%, transparent 68%)',
-                  'radial-gradient(28vw 28vw at 88% 55%, rgba(255,90,77,0.07) 0%, transparent 68%)',
+                  'radial-gradient(62vw 62vw at 12% 96%, rgba(139,92,246,0.28) 0%, rgba(91,63,217,0.14) 38%, transparent 72%)',
+                  'radial-gradient(58vw 58vw at 90% 8%, rgba(124,58,237,0.24) 0%, rgba(76,29,149,0.11) 42%, transparent 72%)',
+                  'radial-gradient(46vw 40vw at 24% 40%, rgba(99,102,241,0.13) 0%, transparent 70%)',
+                  'radial-gradient(36vw 36vw at 86% 56%, rgba(255,90,77,0.11) 0%, transparent 70%)',
                 ].join(', '),
               }}
             />
 
             {/* Üst kenardan yumuşak kristal aydınlatma gradyanı */}
             <div className="absolute inset-x-0 top-0 h-[45vh]" style={{ background: 'linear-gradient(to bottom, rgba(255,255,255,0.03), transparent)' }} />
-
-            {/* 2. Kenarlardan başlayıp ortaya doğru kaybolan mimari çizgiler (SVG) */}
-            <svg className="absolute inset-0 w-full h-full" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1440 900">
-              <defs>
-                {/* Sol kenardan ortaya doğru süzülen gradyan */}
-                <linearGradient id="cyberFadeLeft" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="680" y2="0">
-                  <stop offset="0%" stopColor="rgba(216,180,254,0.36)" />
-                  <stop offset="35%" stopColor="rgba(167,139,250,0.24)" />
-                  <stop offset="70%" stopColor="rgba(139,92,246,0.08)" />
-                  <stop offset="100%" stopColor="rgba(139,92,246,0)" />
-                </linearGradient>
-
-                {/* Sağ kenardan ortaya doğru süzülen gradyan */}
-                <linearGradient id="cyberFadeRight" gradientUnits="userSpaceOnUse" x1="1440" y1="0" x2="760" y2="0">
-                  <stop offset="0%" stopColor="rgba(216,180,254,0.36)" />
-                  <stop offset="35%" stopColor="rgba(167,139,250,0.24)" />
-                  <stop offset="70%" stopColor="rgba(139,92,246,0.08)" />
-                  <stop offset="100%" stopColor="rgba(139,92,246,0)" />
-                </linearGradient>
-
-                {/* Dikey süzülen hafif çizgiler için gradyan */}
-                <linearGradient id="cyberFadeVert" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="500">
-                  <stop offset="0%" stopColor="rgba(216,180,254,0.28)" />
-                  <stop offset="60%" stopColor="rgba(139,92,246,0.10)" />
-                  <stop offset="100%" stopColor="rgba(139,92,246,0)" />
-                </linearGradient>
-              </defs>
-
-              {/* SOL TARAF ÇİZGİLERİ (Kenardan başlayıp ortaya doğru akıcı şekilde kaybolur) */}
-              {/* Üst yatay ve 45 derece kırılan hat (Logo altından süzülen hat) */}
-              <path d="M -20 140 L 160 140 L 280 260 L 460 260 L 560 160" fill="none" stroke="url(#cyberFadeLeft)" strokeWidth="1.2" />
-              
-              {/* Çapraz kesen ana faset çizgisi */}
-              <path d="M -20 380 L 120 280 L 320 160 L 520 80" fill="none" stroke="url(#cyberFadeLeft)" strokeWidth="1.2" />
-              
-              {/* Kesişimden aşağı uzanan faset rotası */}
-              <path d="M 280 260 L 340 380 L 260 520 L 140 640 L -20 740" fill="none" stroke="url(#cyberFadeLeft)" strokeWidth="1.1" />
-              
-              {/* Orta-alt geometrik elmas faset (Kartların üstünde kaybolan hat) */}
-              <path d="M -20 520 L 90 520 L 220 410 L 360 520 L 500 520" fill="none" stroke="url(#cyberFadeLeft)" strokeWidth="1.2" />
-              
-              {/* Üst sol köşegen destek hattı */}
-              <path d="M 40 40 L 180 180 L 280 260" fill="none" stroke="url(#cyberFadeLeft)" strokeWidth="1.0" opacity="0.8" />
-              
-              {/* Sol alt yatay tamamlayıcı çizgi */}
-              <path d="M -20 680 L 120 680 L 220 780" fill="none" stroke="url(#cyberFadeLeft)" strokeWidth="1.0" opacity="0.7" />
-
-              {/* SAĞ TARAF ÇİZGİLERİ (Kenardan başlayıp ortaya doğru simetrik ve dengeli kaybolur) */}
-              {/* Sağ üst yatay ve 45 derece kırılan hat */}
-              <path d="M 1460 150 L 1280 150 L 1160 270 L 980 270 L 880 170" fill="none" stroke="url(#cyberFadeRight)" strokeWidth="1.2" />
-              
-              {/* Sağ çapraz ana hat */}
-              <path d="M 1460 390 L 1320 290 L 1120 170 L 920 90" fill="none" stroke="url(#cyberFadeRight)" strokeWidth="1.2" />
-              
-              {/* Sağ kesişimden aşağı uzanan hat */}
-              <path d="M 1160 270 L 1100 390 L 1180 530 L 1300 650 L 1460 750" fill="none" stroke="url(#cyberFadeRight)" strokeWidth="1.1" />
-              
-              {/* Sağ orta-alt geometrik faset */}
-              <path d="M 1460 530 L 1350 530 L 1220 420 L 1080 530 L 940 530" fill="none" stroke="url(#cyberFadeRight)" strokeWidth="1.2" />
-              
-              {/* Sağ üst köşegen destek hattı */}
-              <path d="M 1400 50 L 1260 190 L 1160 270" fill="none" stroke="url(#cyberFadeRight)" strokeWidth="1.0" opacity="0.8" />
-            </svg>
 
             {/* Köşeleri ve tabanı doğal olarak eriten sinematik vinyet */}
             <div 
@@ -458,33 +395,6 @@ export default function OltivaLandingPage() {
               }}
             />
             <div className="absolute inset-x-0 top-0 h-[40vh]" style={{ background: 'linear-gradient(to bottom, rgba(255,255,255,0.4), transparent)' }} />
-
-            <svg className="absolute inset-0 w-full h-full" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1440 900">
-              <defs>
-                <linearGradient id="cyberFadeLeftL" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="680" y2="0">
-                  <stop offset="0%" stopColor="rgba(91,63,217,0.28)" />
-                  <stop offset="35%" stopColor="rgba(91,63,217,0.18)" />
-                  <stop offset="70%" stopColor="rgba(91,63,217,0.06)" />
-                  <stop offset="100%" stopColor="rgba(91,63,217,0)" />
-                </linearGradient>
-                <linearGradient id="cyberFadeRightL" gradientUnits="userSpaceOnUse" x1="1440" y1="0" x2="760" y2="0">
-                  <stop offset="0%" stopColor="rgba(91,63,217,0.28)" />
-                  <stop offset="35%" stopColor="rgba(91,63,217,0.18)" />
-                  <stop offset="70%" stopColor="rgba(91,63,217,0.06)" />
-                  <stop offset="100%" stopColor="rgba(91,63,217,0)" />
-                </linearGradient>
-              </defs>
-
-              <path d="M -20 140 L 160 140 L 280 260 L 460 260 L 560 160" fill="none" stroke="url(#cyberFadeLeftL)" strokeWidth="1.2" />
-              <path d="M -20 380 L 120 280 L 320 160 L 520 80" fill="none" stroke="url(#cyberFadeLeftL)" strokeWidth="1.2" />
-              <path d="M 280 260 L 340 380 L 260 520 L 140 640 L -20 740" fill="none" stroke="url(#cyberFadeLeftL)" strokeWidth="1.1" />
-              <path d="M -20 520 L 90 520 L 220 410 L 360 520 L 500 520" fill="none" stroke="url(#cyberFadeLeftL)" strokeWidth="1.2" />
-
-              <path d="M 1460 150 L 1280 150 L 1160 270 L 980 270 L 880 170" fill="none" stroke="url(#cyberFadeRightL)" strokeWidth="1.2" />
-              <path d="M 1460 390 L 1320 290 L 1120 170 L 920 90" fill="none" stroke="url(#cyberFadeRightL)" strokeWidth="1.2" />
-              <path d="M 1160 270 L 1100 390 L 1180 530 L 1300 650 L 1460 750" fill="none" stroke="url(#cyberFadeRightL)" strokeWidth="1.1" />
-              <path d="M 1460 530 L 1350 530 L 1220 420 L 1080 530 L 940 530" fill="none" stroke="url(#cyberFadeRightL)" strokeWidth="1.2" />
-            </svg>
           </>
         )}
       </div>
@@ -910,10 +820,13 @@ export default function OltivaLandingPage() {
             {/* Sağ: OLTVIA 360° Performans Çarkı (System Flywheel) */}
             <div className="flex-1 w-full">
               <div className="relative group flex flex-col items-center">
-                {/* Çerçevesiz yumuşak ışık */}
+                {/* Çerçevesiz yumuşak dairesel ışık (closest-side ile sıfır kare/köşe kesilmesi) */}
                 <div
-                  className={"absolute inset-0 -z-10 pointer-events-none transition-opacity duration-500 " + (theme === 'dark' ? "opacity-100" : "opacity-60")}
-                  style={{ background: 'radial-gradient(circle at 35% 35%, rgba(139,108,255,0.14) 0%, transparent 55%), radial-gradient(circle at 70% 70%, rgba(255,90,77,0.12) 0%, transparent 55%)' }}
+                  className={"absolute -inset-16 -z-10 pointer-events-none transition-opacity duration-500 " + (theme === 'dark' ? "opacity-100" : "opacity-60")}
+                  style={{
+                    background:
+                      'radial-gradient(closest-side at 44% 44%, rgba(139,108,255,0.20) 0%, rgba(139,108,255,0.06) 48%, transparent 100%), radial-gradient(closest-side at 58% 58%, rgba(255,90,77,0.15) 0%, rgba(255,90,77,0.04) 48%, transparent 100%)',
+                  }}
                 />
 
                 {/* Flywheel Çark Sahnesi (büyütülmüş, sol metinle orantılı) */}

@@ -58,7 +58,7 @@ function DashboardLayoutContent({
 
   return (
     <div
-      className="relative w-full h-screen overflow-hidden font-sans antialiased transition-colors duration-300"
+      className="oltvia-dashboard-numerals relative w-full h-screen overflow-hidden font-sans antialiased transition-colors duration-300"
       style={{ backgroundColor: isDark ? '#0D0F14' : '#E9E3DE' }}
     >
       {/* Cam ve liquid glass efektinin derinlik kazanması için atmosfer ışıkları (GPU blur kırpılması olmadan saf radial-gradient) */}

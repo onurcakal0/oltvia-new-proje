@@ -241,6 +241,40 @@ export default function OltviaStudentSidebar({
     CONTENT_PAD_LEFT + CONTENT_INNER_PAD + contentCentering - WORDMARK_BASE_LEFT;
   const rowH = compact ? 33 : 37;
 
+  // Menü kapalıyken OLTVIΛ yazısı, sayfa içeriğinin ("Hoş geldin, ..." başlığının) sol kenarına hizalanır.
+  // Değer sabit piksel değildir: içerik kabuğunun gerçek ölçüsünden (pencere genişliği, kaydırma çubuğu,
+  // menü kapalı iken ayrılan sol/sağ boşluk) hesaplanır ve pencere değişince yeniden ölçülür.
+  const [wordmarkOffset, setWordmarkOffset] = useState<number>(0);
+  useEffect(() => {
+    const COLLAPSED_PAD_LEFT = 116; // menü kapalıyken içerik sol boşluğu (OltviaStudentDashboardView ile aynı)
+    const COLLAPSED_PAD_RIGHT = 36;
+    const EMBLEM_RIGHT_EDGE = 70; // 12 (kapsayıcı) + 1 (kenarlık) + 8 (px-2) + 5 (pl) + 44 (amblem)
+    const EXPANDED_GAP = 12;
+
+    const measure = () => {
+      const anchor = document.querySelector<HTMLElement>('[data-oltvia-content-anchor]');
+      const scroller = document.querySelector<HTMLElement>('[data-oltvia-scroller]');
+      let titleLeft = COLLAPSED_PAD_LEFT + 16; // içerik kabuğu bulunamazsa güvenli varsayılan
+      if (anchor && scroller) {
+        const inner = parseFloat(getComputedStyle(anchor).paddingLeft) || 0;
+        const avail = scroller.clientWidth - COLLAPSED_PAD_LEFT - COLLAPSED_PAD_RIGHT;
+        const maxW = parseFloat(getComputedStyle(anchor).maxWidth) || avail;
+        const innerW = Math.min(maxW, avail);
+        titleLeft = COLLAPSED_PAD_LEFT + Math.max(0, (avail - innerW) / 2) + inner;
+      }
+      // Menü açıkken sabit marginLeft(12) kullanılır; kapalıyken bu farkla sağa kaydırılır.
+      setWordmarkOffset(Math.max(0, Math.round(titleLeft - EMBLEM_RIGHT_EDGE - EXPANDED_GAP)));
+    };
+
+    measure();
+    const raf = requestAnimationFrame(measure);
+    window.addEventListener('resize', measure);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('resize', measure);
+    };
+  }, [activeTab]);
+
   // Liquid glass: yarı saydam, tek renk yok; vurgu yalnızca beyaz/mürekkep tonları
   const t = isDark
     ? {
@@ -359,9 +393,11 @@ export default function OltviaStudentSidebar({
             </motion.div>
 
             {/* Logonun yanına kilitlenmiş, açılıp kapanırken mesafesini koruyan OLTVIΛ yazısı ve STUDENT rozeti */}
+            {/* OLTVIΛ yazısı: menü kapalıyken sayfa başlığının sol kenarına hizalı, açılırken menü çubuğuna süzülür.
+                Yalnızca GPU transform (x) animasyonu: layout hesabı yok, takılma yok. */}
             <motion.div
               initial={false}
-              animate={{ marginLeft: isExpanded ? 12 : collapsedWordmarkOffset }}
+              animate={{ marginLeft: isExpanded ? 12 : 20 }}
               transition={{ type: 'spring', stiffness: 260, damping: 26 }}
               className="flex items-center gap-2.5 whitespace-nowrap"
             >

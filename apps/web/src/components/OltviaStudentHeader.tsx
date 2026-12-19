@@ -27,7 +27,13 @@ import {
   LogOut,
   Settings,
   ChevronRight,
-  Award
+  Award,
+  Users,
+  CheckSquare,
+  MessageSquareText,
+  BarChart3,
+  TrendingUp,
+  School
 } from 'lucide-react';
 import { PortalRole, ROLE_CONFIGS, SidebarTheme } from './OltviaStudentSidebar';
 import { recordStudentLogin, getEquippedAvatarFrame, MILESTONES } from '../lib/streakManager';
@@ -181,7 +187,10 @@ export default function OltviaStudentHeader({
   const [userName, setUserName] = useState(roleConfig.userName);
   const [userSubtitle, setUserSubtitle] = useState(roleConfig.userSubtitle);
   const [userInitials, setUserInitials] = useState(roleConfig.userInitials);
-  const [streakCount, setStreakCount] = useState<number>(5);
+  const [streakCount, setStreakCount] = useState<number>(0);
+  const [studentRank, setStudentRank] = useState<number | null>(null);
+  const [teacherBranchCount, setTeacherBranchCount] = useState<number | null>(null);
+  const [teacherHomeworkCount, setTeacherHomeworkCount] = useState<number | null>(null);
   const [equippedFrame, setEquippedFrame] = useState<string>('spark_bronze');
 
   // Çerçeve stilini belirle
@@ -357,28 +366,277 @@ export default function OltviaStudentHeader({
     return () => document.removeEventListener('mousedown', handleOutsideClick);
   }, [isOpenNotifications, isOpenProfile]);
 
+  // Rol eşleştirme yardımcısı (backend İngilizce rolleri ↔ frontend Türkçe rolleri)
+  const matchesRole = (backendRole: string | undefined | null, targetRole: string): boolean => {
+    if (!backendRole) return targetRole === 'ogrenci';
+    const r = backendRole.toLowerCase();
+    if (targetRole === 'ogrenci') return r === 'student' || r === 'ogrenci';
+    if (targetRole === 'ogretmen') return r === 'teacher' || r === 'ogretmen';
+    if (targetRole === 'veli') return r === 'parent' || r === 'veli';
+    if (targetRole === 'yonetim' || targetRole === 'idare') {
+      return r === 'school_admin' || r === 'admin' || r === 'yonetim' || r === 'idare' || r === 'superadmin';
+    }
+    return false;
+  };
+
+  // Gerçek kullanıcı bilgisi + role özel canlı backend metrikleri
   useEffect(() => {
+    let cancelled = false;
     setUserName(roleConfig.userName);
     setUserSubtitle(roleConfig.userSubtitle);
     setUserInitials(roleConfig.userInitials);
+
+    const applyName = (fullName: string, subtitle?: string) => {
+      const clean = fullName.trim();
+      if (!clean) return;
+      setUserName(clean);
+      const parts = clean.split(/\s+/);
+      const initials =
+        parts.length >= 2
+          ? (parts[0][0] + parts[parts.length - 1][0]).toUpperCase()
+          : clean.slice(0, 2).toUpperCase();
+      setUserInitials(initials);
+      if (subtitle) setUserSubtitle(subtitle);
+    };
 
     try {
       const raw = localStorage.getItem('oltvia_user');
       if (raw) {
         const parsed = JSON.parse(raw);
-        if (parsed.full_name && (parsed.role === role || (!parsed.role && role === 'ogrenci'))) {
-          setUserName(parsed.full_name);
-          const parts = parsed.full_name.trim().split(/\s+/);
-          const initials = parts.length >= 2
-            ? (parts[0][0] + parts[parts.length - 1][0]).toUpperCase()
-            : parsed.full_name.slice(0, 2).toUpperCase();
-          setUserInitials(initials);
+        if (parsed.full_name && matchesRole(parsed.role, roleKey)) {
+          const sub =
+            parsed.class_name && parsed.tenant_name
+              ? `${parsed.class_name} • ${parsed.tenant_name}`
+              : parsed.tenant_name || roleConfig.userSubtitle;
+          applyName(parsed.full_name, sub);
         }
       }
     } catch {
       // ignore
     }
-  }, [role, roleConfig]);
+
+    const fetchRoleBackendData = async () => {
+      try {
+        // 1. Canlı oturum kullanıcısını çek (/api/v1/auth/me)
+        const meRes = await authFetch(`${BACKEND_URL}/api/v1/auth/me`);
+        if (!cancelled && meRes.ok) {
+          const meData = await meRes.json();
+          const u = meData?.user || meData;
+          if (u?.full_name && matchesRole(u.role, roleKey)) {
+            const roleLabel =
+              roleKey === 'ogretmen'
+                ? 'Öğretmen'
+                : roleKey === 'veli'
+                ? 'Veli'
+                : roleKey === 'yonetim'
+                ? 'Okul İdaresi'
+                : 'Öğrenci';
+            const sub = u.tenant_name ? `${roleLabel} • ${u.tenant_name}` : roleConfig.userSubtitle;
+            applyName(u.full_name, sub);
+          }
+        }
+
+        // 2. Role özel canlı profil menü metrikleri
+        if (roleKey === 'ogrenci') {
+          const [streakRes, rankRes] = await Promise.all([
+            authFetch(`${BACKEND_URL}/api/v1/student/streak`).catch(() => null),
+            authFetch(`${BACKEND_URL}/api/v1/student/rankings`).catch(() => null),
+          ]);
+          if (!cancelled && streakRes?.ok) {
+            const sData = await streakRes.json();
+            if (typeof sData?.current_streak === 'number') setStreakCount(sData.current_streak);
+            if (typeof sData?.equipped_avatar_frame === 'string') setEquippedFrame(sData.equipped_avatar_frame);
+          }
+          if (!cancelled && rankRes?.ok) {
+            const rData = await rankRes.json();
+            const myRow = Array.isArray(rData?.class_leaderboard)
+              ? rData.class_leaderboard.find((x: any) => x?.is_current_user)
+              : null;
+            const rankVal = myRow?.rank ?? rData?.summary?.class_rank ?? rData?.class_rank ?? null;
+            if (typeof rankVal === 'number') setStudentRank(rankVal);
+          }
+        } else if (roleKey === 'ogretmen') {
+          const [branchRes, hwRes] = await Promise.all([
+            authFetch(`${BACKEND_URL}/api/v1/teacher/branches`).catch(() => null),
+            authFetch(`${BACKEND_URL}/api/v1/teacher/homeworks`).catch(() => null),
+          ]);
+          if (!cancelled && branchRes?.ok) {
+            const branches = await branchRes.json();
+            if (Array.isArray(branches)) setTeacherBranchCount(branches.length);
+          }
+          if (!cancelled && hwRes?.ok) {
+            const hws = await hwRes.json();
+            if (Array.isArray(hws)) setTeacherHomeworkCount(hws.length);
+          }
+        }
+      } catch {
+        // Backend erişilemezse mevcut değerlerle sessizce devam et
+      }
+    };
+
+    fetchRoleBackendData();
+    return () => {
+      cancelled = true;
+    };
+  }, [roleKey, roleConfig]);
+
+  const renderRoleAvatar = (size: number) => {
+    if (roleKey === 'ogrenci') {
+      return (
+        <OltviaFramedAvatar
+          frameId={equippedFrame}
+          initials={userInitials}
+          size={size}
+          isDark={isDark}
+          showOnlineDot
+        />
+      );
+    }
+    return (
+      <div
+        className="relative rounded-full flex items-center justify-center shrink-0 select-none font-bold tracking-tight"
+        style={{
+          width: size,
+          height: size,
+          fontSize: size >= 44 ? 15 : 12,
+          background: isDark
+            ? 'linear-gradient(145deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.04) 100%)'
+            : 'linear-gradient(145deg, rgba(255,255,255,0.96) 0%, rgba(235,238,245,0.85) 100%)',
+          border: isDark ? '1px solid rgba(255,255,255,0.20)' : '1px solid rgba(26,29,36,0.12)',
+          boxShadow: isDark
+            ? 'inset 0 1px 0 rgba(255,255,255,0.22), 0 4px 12px -4px rgba(0,0,0,0.55)'
+            : 'inset 0 1px 0 #FFFFFF, 0 4px 12px -4px rgba(26,29,36,0.12)',
+          color: isDark ? '#F3F5F8' : '#1A1D24',
+        }}
+      >
+        {userInitials}
+        <span
+          className="absolute -bottom-0.5 -right-0.5 rounded-full"
+          style={{
+            width: size >= 44 ? 11 : 9,
+            height: size >= 44 ? 11 : 9,
+            backgroundColor: '#10B981',
+            border: `2px solid ${isDark ? '#121520' : '#FFFFFF'}`,
+            boxShadow: '0 0 6px rgba(16,185,129,0.55)',
+          }}
+        />
+      </div>
+    );
+  };
+
+  type ProfileMenuItem = {
+    tab: string;
+    title: string;
+    subtitle: string;
+    icon: React.ComponentType<{ size?: number | string; strokeWidth?: number | string }>;
+    accent?: 'neutral' | 'coral' | 'emerald' | 'violet' | 'amber';
+    badge?: string | null;
+  };
+
+  const profileMenuItems: ProfileMenuItem[] = useMemo(() => {
+    if (roleKey === 'ogrenci') {
+      return [
+        {
+          tab: 'profilim',
+          title: 'Profilim',
+          subtitle: 'Kişisel & akademik kayıtlarım',
+          icon: User,
+          accent: 'neutral',
+        },
+        {
+          tab: 'zincir-ve-hedef',
+          title: 'İstikrar Serisi',
+          subtitle: 'Çalışma serisi & profil çerçeveleri',
+          icon: Flame,
+          accent: 'coral',
+          badge: `${streakCount} Gün`,
+        },
+        {
+          tab: 'siralamam',
+          title: 'Sıralamam',
+          subtitle: 'YKS & şube başarı sıralaması',
+          icon: Trophy,
+          accent: 'emerald',
+          badge: studentRank !== null ? `#${studentRank}` : null,
+        },
+      ];
+    }
+    if (roleKey === 'ogretmen') {
+      return [
+        {
+          tab: 'siniflarim',
+          title: 'Sınıflarım & Öğrenciler',
+          subtitle: 'Atandığın şubeler ve öğrenci listesi',
+          icon: Users,
+          accent: 'violet',
+          badge: teacherBranchCount !== null ? `${teacherBranchCount} Şube` : null,
+        },
+        {
+          tab: 'odev-takip',
+          title: 'Ödev & Görev Takibi',
+          subtitle: 'Verilen ödevler ve teslim durumu',
+          icon: CheckSquare,
+          accent: 'amber',
+          badge: teacherHomeworkCount !== null ? `${teacherHomeworkCount} Ödev` : null,
+        },
+        {
+          tab: 'mesajlar',
+          title: 'Mesajlar',
+          subtitle: 'Öğrenci ve veli iletişim kutusu',
+          icon: MessageSquareText,
+          accent: 'neutral',
+        },
+      ];
+    }
+    if (roleKey === 'veli') {
+      return [
+        {
+          tab: 'gunluk-takip',
+          title: 'Günlük İlerleme & Takip',
+          subtitle: 'Öğrencinin günlük çalışma ritmi',
+          icon: TrendingUp,
+          accent: 'emerald',
+        },
+        {
+          tab: 'sinav-sonuclari',
+          title: 'Sınav & Deneme Sonuçları',
+          subtitle: 'Yazılı notları ve TYT/AYT analizi',
+          icon: GraduationCap,
+          accent: 'violet',
+        },
+        {
+          tab: 'ogretmen-iletisim',
+          title: 'Öğretmen İletişim',
+          subtitle: 'Branş öğretmenleri ile görüşme',
+          icon: MessageSquareText,
+          accent: 'neutral',
+        },
+      ];
+    }
+    return [
+      {
+        tab: 'kurumsal-genel-bakis',
+        title: 'Kurumsal Genel Bakış',
+        subtitle: 'Okul geneli performans ve özet',
+        icon: BarChart3,
+        accent: 'violet',
+      },
+      {
+        tab: 'siniflar-subeler',
+        title: 'Sınıflar & Şubeler',
+        subtitle: 'Şube yapısı ve öğrenci dağılımı',
+        icon: School,
+        accent: 'emerald',
+      },
+      {
+        tab: 'ogretmen-zumre-takip',
+        title: 'Öğretmen & Zümre Takibi',
+        subtitle: 'Branş kadrosu ve müfredat ilerlemesi',
+        icon: Users,
+        accent: 'neutral',
+      },
+    ];
+  }, [roleKey, streakCount, studentRank, teacherBranchCount, teacherHomeworkCount]);
 
   // ⌘K veya Ctrl+K kısayolu ile arama çubuğuna odaklanma
   useEffect(() => {
@@ -956,16 +1214,8 @@ export default function OltviaStudentHeader({
               WebkitBackdropFilter: 'blur(12px) saturate(140%)',
             }}
           >
-            {/* Avatar (AK) + Kuşanılan Çerçeve + Çevrimiçi Göstergesi */}
-            <div className="relative z-10">
-              <OltviaFramedAvatar
-                frameId={equippedFrame}
-                initials={userInitials}
-                size={34}
-                isDark={isDark}
-                showOnlineDot
-              />
-            </div>
+            {/* Avatar + Çevrimiçi Göstergesi (Öğrencide çerçeveli, diğer rollerde saf cam) */}
+            <div className="relative z-10">{renderRoleAvatar(34)}</div>
 
             {/* İsim ve Ünvan/Sınıf Bilgisi */}
             <div className="hidden sm:flex flex-col text-left leading-tight relative z-10">
@@ -993,7 +1243,7 @@ export default function OltviaStudentHeader({
             />
           </div>
 
-          {/* Açılır / Sürüklenen Öğrenci Menü Alanı */}
+          {/* Açılır Role Duyarlı Liquid Glass Profil Menüsü */}
           <AnimatePresence>
             {isOpenProfile && (
               <motion.div
@@ -1014,7 +1264,7 @@ export default function OltviaStudentHeader({
                   WebkitBackdropFilter: 'blur(18px) saturate(155%)',
                 }}
               >
-                {/* 1. Üst Öğrenci Kimlik Kartı (Saf Liquid Glass) */}
+                {/* 1. Üst Kimlik Kartı (Saf Liquid Glass) */}
                 <div
                   className="p-3.5 rounded-[20px] mb-2.5 flex items-center gap-3.5 relative overflow-hidden"
                   style={{
@@ -1025,13 +1275,7 @@ export default function OltviaStudentHeader({
                     boxShadow: isDark ? 'inset 0 1px 0 rgba(255,255,255,0.16)' : 'inset 0 1px 0 #FFFFFF',
                   }}
                 >
-                  <OltviaFramedAvatar
-                    frameId={equippedFrame}
-                    initials={userInitials}
-                    size={48}
-                    isDark={isDark}
-                    showOnlineDot
-                  />
+                  {renderRoleAvatar(48)}
 
                   <div className="flex-1 min-w-0">
                     <h4
@@ -1049,139 +1293,132 @@ export default function OltviaStudentHeader({
                   </div>
                 </div>
 
-                {/* 2. Minimal Liquid Glass Menü Öğeleri */}
+                {/* 2. Role Duyarlı Minimal Liquid Glass Menü Öğeleri */}
                 <div className="space-y-1">
-                  {/* Menü 1: Profilim */}
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setIsOpenProfile(false);
-                      if (onTabChange) onTabChange('profilim');
-                      window.dispatchEvent(new CustomEvent('oltvia_switch_tab', { detail: { tab: 'profilim' } }));
-                    }}
-                    className="w-full p-2.5 rounded-2xl transition-all duration-200 cursor-pointer flex items-center justify-between gap-3 group text-left hover:bg-white/[0.06] dark:hover:bg-white/[0.06]"
-                  >
-                    <div className="flex items-center gap-3 min-w-0">
-                      <div
-                        className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105"
-                        style={{
-                          background: isDark
-                            ? 'linear-gradient(145deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0.03) 100%)'
-                            : 'linear-gradient(145deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.65) 100%)',
-                          border: isDark ? '1px solid rgba(255,255,255,0.12)' : '1px solid rgba(26,29,36,0.08)',
-                          boxShadow: isDark ? 'inset 0 1px 0 rgba(255,255,255,0.16)' : 'inset 0 1px 0 #FFFFFF',
-                          color: isDark ? '#E2E8F0' : '#1A1D24',
-                        }}
-                      >
-                        <User size={16} strokeWidth={2.1} />
-                      </div>
-                      <div className="min-w-0">
-                        <div className="text-[13px] font-semibold tracking-tight truncate" style={{ color: isDark ? '#F3F5F8' : '#1A1D24' }}>
-                          Profilim
-                        </div>
-                        <div className="text-[11px] font-medium truncate" style={{ color: isDark ? 'rgba(243,245,248,0.48)' : 'rgba(26,29,36,0.52)' }}>
-                          Kişisel & akademik kayıtlarım
-                        </div>
-                      </div>
-                    </div>
-                    <ChevronRight
-                      size={15}
-                      className="shrink-0 transition-transform duration-200 group-hover:translate-x-0.5"
-                      style={{ color: isDark ? 'rgba(243,245,248,0.4)' : 'rgba(26,29,36,0.4)' }}
-                    />
-                  </button>
-
-                  {/* Menü 2: İstikrar Serisi */}
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setIsOpenProfile(false);
-                      if (onTabChange) onTabChange('zincir-ve-hedef');
-                      window.dispatchEvent(new CustomEvent('oltvia_switch_tab', { detail: { tab: 'zincir-ve-hedef' } }));
-                    }}
-                    className="w-full p-2.5 rounded-2xl transition-all duration-200 cursor-pointer flex items-center justify-between gap-3 group text-left hover:bg-white/[0.06] dark:hover:bg-white/[0.06]"
-                  >
-                    <div className="flex items-center gap-3 min-w-0">
-                      <div
-                        className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105"
-                        style={{
-                          background: isDark
-                            ? 'linear-gradient(145deg, rgba(255,90,77,0.16) 0%, rgba(255,255,255,0.03) 100%)'
-                            : 'linear-gradient(145deg, rgba(255,90,77,0.12) 0%, rgba(255,255,255,0.75) 100%)',
-                          border: '1px solid rgba(255,90,77,0.28)',
-                          boxShadow: isDark ? 'inset 0 1px 0 rgba(255,255,255,0.16)' : 'inset 0 1px 0 #FFFFFF',
-                          color: '#FF5A4D',
-                        }}
-                      >
-                        <Flame size={16} strokeWidth={2.1} />
-                      </div>
-                      <div className="min-w-0">
-                        <div className="text-[13px] font-semibold tracking-tight truncate" style={{ color: isDark ? '#F3F5F8' : '#1A1D24' }}>
-                          İstikrar Serisi
-                        </div>
-                        <div className="text-[11px] font-medium truncate" style={{ color: isDark ? 'rgba(243,245,248,0.48)' : 'rgba(26,29,36,0.52)' }}>
-                          Çalışma serisi & profil çerçeveleri
-                        </div>
-                      </div>
-                    </div>
-                    <span
-                      className="inline-flex items-center gap-1.5 h-6 px-2.5 rounded-full text-[10.5px] font-semibold tabular-nums shrink-0"
-                      style={{
-                        color: isDark ? '#FFD2CD' : '#B91C1C',
-                        background: isDark ? 'rgba(255,90,77,0.12)' : 'rgba(255,90,77,0.08)',
+                  {profileMenuItems.map((item) => {
+                    const Icon = item.icon;
+                    const accentStyles = {
+                      neutral: {
+                        bg: isDark
+                          ? 'linear-gradient(145deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0.03) 100%)'
+                          : 'linear-gradient(145deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.65) 100%)',
+                        border: isDark ? '1px solid rgba(255,255,255,0.12)' : '1px solid rgba(26,29,36,0.08)',
+                        color: isDark ? '#E2E8F0' : '#1A1D24',
+                        dot: '#94A3B8',
+                        badgeText: isDark ? '#E2E8F0' : '#1A1D24',
+                        badgeBg: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(26,29,36,0.06)',
+                        badgeBorder: isDark ? 'rgba(255,255,255,0.14)' : 'rgba(26,29,36,0.10)',
+                      },
+                      coral: {
+                        bg: isDark
+                          ? 'linear-gradient(145deg, rgba(255,90,77,0.16) 0%, rgba(255,255,255,0.03) 100%)'
+                          : 'linear-gradient(145deg, rgba(255,90,77,0.12) 0%, rgba(255,255,255,0.75) 100%)',
                         border: '1px solid rgba(255,90,77,0.28)',
-                      }}
-                    >
-                      <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: '#FF5A4D', boxShadow: '0 0 6px #FF5A4D' }} />
-                      {streakCount} Gün
-                    </span>
-                  </button>
-
-                  {/* Menü 3: Sıralamam */}
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setIsOpenProfile(false);
-                      if (onTabChange) onTabChange('siralamam');
-                      window.dispatchEvent(new CustomEvent('oltvia_switch_tab', { detail: { tab: 'siralamam' } }));
-                    }}
-                    className="w-full p-2.5 rounded-2xl transition-all duration-200 cursor-pointer flex items-center justify-between gap-3 group text-left hover:bg-white/[0.06] dark:hover:bg-white/[0.06]"
-                  >
-                    <div className="flex items-center gap-3 min-w-0">
-                      <div
-                        className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105"
-                        style={{
-                          background: isDark
-                            ? 'linear-gradient(145deg, rgba(52,211,153,0.16) 0%, rgba(255,255,255,0.03) 100%)'
-                            : 'linear-gradient(145deg, rgba(16,185,129,0.12) 0%, rgba(255,255,255,0.75) 100%)',
-                          border: '1px solid rgba(52,211,153,0.28)',
-                          boxShadow: isDark ? 'inset 0 1px 0 rgba(255,255,255,0.16)' : 'inset 0 1px 0 #FFFFFF',
-                          color: isDark ? '#34D399' : '#059669',
-                        }}
-                      >
-                        <Trophy size={16} strokeWidth={2.1} />
-                      </div>
-                      <div className="min-w-0">
-                        <div className="text-[13px] font-semibold tracking-tight truncate" style={{ color: isDark ? '#F3F5F8' : '#1A1D24' }}>
-                          Sıralamam
-                        </div>
-                        <div className="text-[11px] font-medium truncate" style={{ color: isDark ? 'rgba(243,245,248,0.48)' : 'rgba(26,29,36,0.52)' }}>
-                          YKS & şube başarı sıralaması
-                        </div>
-                      </div>
-                    </div>
-                    <span
-                      className="inline-flex items-center gap-1.5 h-6 px-2.5 rounded-full text-[10.5px] font-semibold tabular-nums shrink-0"
-                      style={{
-                        color: isDark ? '#D1FAE5' : '#065F46',
-                        background: isDark ? 'rgba(16,185,129,0.12)' : 'rgba(16,185,129,0.08)',
+                        color: '#FF5A4D',
+                        dot: '#FF5A4D',
+                        badgeText: isDark ? '#FFD2CD' : '#B91C1C',
+                        badgeBg: isDark ? 'rgba(255,90,77,0.12)' : 'rgba(255,90,77,0.08)',
+                        badgeBorder: 'rgba(255,90,77,0.28)',
+                      },
+                      emerald: {
+                        bg: isDark
+                          ? 'linear-gradient(145deg, rgba(52,211,153,0.16) 0%, rgba(255,255,255,0.03) 100%)'
+                          : 'linear-gradient(145deg, rgba(16,185,129,0.12) 0%, rgba(255,255,255,0.75) 100%)',
                         border: '1px solid rgba(52,211,153,0.28)',
-                      }}
-                    >
-                      <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: '#34D399', boxShadow: '0 0 6px #34D399' }} />
-                      #12
-                    </span>
-                  </button>
+                        color: isDark ? '#34D399' : '#059669',
+                        dot: '#34D399',
+                        badgeText: isDark ? '#D1FAE5' : '#065F46',
+                        badgeBg: isDark ? 'rgba(16,185,129,0.12)' : 'rgba(16,185,129,0.08)',
+                        badgeBorder: 'rgba(52,211,153,0.28)',
+                      },
+                      violet: {
+                        bg: isDark
+                          ? 'linear-gradient(145deg, rgba(139,92,246,0.18) 0%, rgba(255,255,255,0.03) 100%)'
+                          : 'linear-gradient(145deg, rgba(91,63,217,0.10) 0%, rgba(255,255,255,0.75) 100%)',
+                        border: isDark ? '1px solid rgba(167,139,250,0.30)' : '1px solid rgba(91,63,217,0.22)',
+                        color: isDark ? '#C4B5FD' : '#5B3FD9',
+                        dot: '#A78BFA',
+                        badgeText: isDark ? '#EDE9FE' : '#4C1D95',
+                        badgeBg: isDark ? 'rgba(139,92,246,0.14)' : 'rgba(91,63,217,0.08)',
+                        badgeBorder: isDark ? 'rgba(167,139,250,0.30)' : 'rgba(91,63,217,0.22)',
+                      },
+                      amber: {
+                        bg: isDark
+                          ? 'linear-gradient(145deg, rgba(245,158,11,0.18) 0%, rgba(255,255,255,0.03) 100%)'
+                          : 'linear-gradient(145deg, rgba(245,158,11,0.12) 0%, rgba(255,255,255,0.75) 100%)',
+                        border: '1px solid rgba(251,191,36,0.30)',
+                        color: isDark ? '#FBBF24' : '#B45309',
+                        dot: '#FBBF24',
+                        badgeText: isDark ? '#FEF3C7' : '#92400E',
+                        badgeBg: isDark ? 'rgba(245,158,11,0.14)' : 'rgba(245,158,11,0.08)',
+                        badgeBorder: 'rgba(251,191,36,0.30)',
+                      },
+                    }[item.accent || 'neutral'];
+
+                    return (
+                      <button
+                        key={item.tab}
+                        type="button"
+                        onClick={() => {
+                          setIsOpenProfile(false);
+                          if (onTabChange) onTabChange(item.tab);
+                          window.dispatchEvent(new CustomEvent('oltvia_switch_tab', { detail: { tab: item.tab } }));
+                        }}
+                        className="w-full p-2.5 rounded-2xl transition-all duration-200 cursor-pointer flex items-center justify-between gap-3 group text-left hover:bg-white/[0.06] dark:hover:bg-white/[0.06]"
+                      >
+                        <div className="flex items-center gap-3 min-w-0">
+                          <div
+                            className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105"
+                            style={{
+                              background: accentStyles.bg,
+                              border: accentStyles.border,
+                              boxShadow: isDark ? 'inset 0 1px 0 rgba(255,255,255,0.16)' : 'inset 0 1px 0 #FFFFFF',
+                              color: accentStyles.color,
+                            }}
+                          >
+                            <Icon size={16} strokeWidth={2.1} />
+                          </div>
+                          <div className="min-w-0">
+                            <div
+                              className="text-[13px] font-semibold tracking-tight truncate"
+                              style={{ color: isDark ? '#F3F5F8' : '#1A1D24' }}
+                            >
+                              {item.title}
+                            </div>
+                            <div
+                              className="text-[11px] font-medium truncate"
+                              style={{ color: isDark ? 'rgba(243,245,248,0.48)' : 'rgba(26,29,36,0.52)' }}
+                            >
+                              {item.subtitle}
+                            </div>
+                          </div>
+                        </div>
+
+                        {item.badge ? (
+                          <span
+                            className="inline-flex items-center gap-1.5 h-6 px-2.5 rounded-full text-[10.5px] font-semibold tabular-nums shrink-0"
+                            style={{
+                              color: accentStyles.badgeText,
+                              background: accentStyles.badgeBg,
+                              border: `1px solid ${accentStyles.badgeBorder}`,
+                            }}
+                          >
+                            <span
+                              className="w-1.5 h-1.5 rounded-full"
+                              style={{ backgroundColor: accentStyles.dot, boxShadow: `0 0 6px ${accentStyles.dot}` }}
+                            />
+                            {item.badge}
+                          </span>
+                        ) : (
+                          <ChevronRight
+                            size={15}
+                            className="shrink-0 transition-transform duration-200 group-hover:translate-x-0.5"
+                            style={{ color: isDark ? 'rgba(243,245,248,0.4)' : 'rgba(26,29,36,0.4)' }}
+                          />
+                        )}
+                      </button>
+                    );
+                  })}
                 </div>
 
                 {/* 3. Alt Kısım: Ayarlar & Çıkış Yap */}
