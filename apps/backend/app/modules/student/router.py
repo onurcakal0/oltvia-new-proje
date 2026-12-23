@@ -1686,6 +1686,64 @@ async def get_school_report_card(
     return {"status": "success", **card.as_dict()}
 
 
+@router.get("/exams/overview", summary="Ana Sayfa Özeti (TYT / AYT Netleri ve Kişisel Hedefler)")
+async def get_exam_overview(db: AsyncSession = Depends(get_db)) -> dict[str, Any]:
+    """Öğrencinin bugüne kadar girdiği denemelerin netleri, hedef bölümü ve net hedefleri."""
+    from app.models.exam_records import TrialExam, TrialExamResult
+    from app.models.student_records import StudentGoal
+
+    user_id = require_user_id()
+    tenant_id = require_tenant_id()
+
+    rows = (
+        await db.execute(
+            select(TrialExam.exam_type, TrialExam.name, TrialExam.exam_date, TrialExamResult.total_net)
+            .join(TrialExamResult, TrialExamResult.trial_exam_id == TrialExam.id)
+            .where(
+                TrialExamResult.tenant_id == tenant_id,
+                TrialExamResult.student_user_id == user_id,
+                TrialExam.exam_date <= date.today(),
+            )
+            .order_by(TrialExam.exam_date)
+        )
+    ).all()
+    goals = (
+        await db.execute(
+            select(StudentGoal.goal_type, StudentGoal.target_value)
+            .where(
+                StudentGoal.tenant_id == tenant_id,
+                StudentGoal.student_user_id == user_id,
+                StudentGoal.goal_type.in_(("tyt_net", "ayt_net")),
+                StudentGoal.status == "active",
+            )
+            .order_by(StudentGoal.created_at)
+        )
+    ).all()
+    targets = {g.goal_type: g.target_value for g in goals}
+    target_major = (
+        await db.execute(
+            select(StudentProfile.target_major).where(
+                StudentProfile.tenant_id == tenant_id, StudentProfile.user_id == user_id
+            )
+        )
+    ).scalar_one_or_none()
+
+    def series(exam_type: str) -> list[dict[str, Any]]:
+        return [
+            {"name": r.name, "exam_date": r.exam_date.isoformat(), "net": r.total_net}
+            for r in rows
+            if r.exam_type == exam_type
+        ]
+
+    return {
+        "target_major": target_major,
+        "tyt_target": targets.get("tyt_net"),
+        "ayt_target": targets.get("ayt_net"),
+        "tyt": series("TYT"),
+        "ayt": series("AYT"),
+    }
+
+
 @router.get("/exams/trials", summary="TYT / AYT Deneme Listesi ve Net Gelişimi")
 async def list_trial_exams(
     exam_type: str = Query(default="TYT", pattern="^(TYT|AYT)$"),

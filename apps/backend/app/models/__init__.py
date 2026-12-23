@@ -61,6 +61,7 @@ from app.models.parent_records import ParentFinancialRecord, SchoolExamCalendar
 from app.models.chat import ChatConversation, ChatMessage
 from app.models.audit import ActivityAuditLog
 from app.models.messaging import DirectMessage, DirectThread
+from app.models.user_state import UserStateEntry
 
 __all__ = [
     "Base",
@@ -115,4 +116,5 @@ __all__ = [
     "TrialExamTopicStat",
     "DirectThread",
     "DirectMessage",
+    "UserStateEntry",
 ]
