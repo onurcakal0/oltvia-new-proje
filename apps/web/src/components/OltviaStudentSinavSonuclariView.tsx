@@ -216,7 +216,7 @@ function SectionTitle({
         {Icon && (
           <span
             className="grid place-items-center w-8 h-8 rounded-xl shrink-0"
-            style={{ background: ui.soft, color: ui.isDark ? "#C4B5FD" : "#5B3FD9" }}
+            style={{ background: ui.soft, color: ui.isDark ? "#B5C3D0" : "var(--c-steel)" }}
           >
             <Icon size={16} />
           </span>
@@ -248,11 +248,11 @@ function Tag({
 }) {
   // Açık temada kontrast korunur: soluk gri metinden kaçınılır.
   const map = {
-    purple: { bg: ui.isDark ? "rgba(139,92,246,0.20)" : "rgba(91,63,217,0.12)", fg: ui.isDark ? "#C4B5FD" : "#4C32C4" },
-    green: { bg: ui.isDark ? "rgba(16,185,129,0.20)" : "rgba(5,150,105,0.12)", fg: ui.isDark ? "#34D399" : "#047857" },
-    amber: { bg: ui.isDark ? "rgba(245,158,11,0.20)" : "rgba(180,83,9,0.12)", fg: ui.isDark ? "#FBBF24" : "#92400E" },
-    red: { bg: ui.isDark ? "rgba(239,68,68,0.20)" : "rgba(220,38,38,0.12)", fg: ui.isDark ? "#FCA5A5" : "#B91C1C" },
-    neutral: { bg: ui.soft, fg: ui.isDark ? ui.ts : "#1A1D24" },
+    purple: { bg: ui.isDark ? "rgba(107,133,159,0.20)" : "rgba(65,90,119,0.12)", fg: ui.isDark ? "#B5C3D0" : "#3F5773" },
+    green: { bg: ui.isDark ? "rgba(143,164,145,0.20)" : "rgba(112,134,115,0.12)", fg: ui.isDark ? "var(--c-sage)" : "#576C5B" },
+    amber: { bg: ui.isDark ? "rgba(209,174,116,0.20)" : "rgba(147,107,47,0.12)", fg: ui.isDark ? "var(--c-ochre)" : "#8D4331" },
+    red: { bg: ui.isDark ? "rgba(196,114,91,0.20)" : "rgba(179,94,71,0.12)", fg: ui.isDark ? "#E3B4A5" : "#9A4A36" },
+    neutral: { bg: ui.soft, fg: ui.isDark ? ui.ts : "#0D1B2A" },
   }[tone];
   return (
     <span
@@ -280,10 +280,10 @@ function StatTile({
   icon?: React.ElementType;
 }) {
   const accent = {
-    purple: ui.isDark ? "#C4B5FD" : "#4C32C4",
-    green: ui.isDark ? "#34D399" : "#047857",
-    amber: ui.isDark ? "#FBBF24" : "#92400E",
-    red: ui.isDark ? "#FCA5A5" : "#B91C1C",
+    purple: ui.isDark ? "#B5C3D0" : "#3F5773",
+    green: ui.isDark ? "var(--c-sage)" : "#576C5B",
+    amber: ui.isDark ? "var(--c-ochre)" : "#8D4331",
+    red: ui.isDark ? "#E3B4A5" : "#9A4A36",
     neutral: ui.tp,
   }[tone];
   return (
@@ -353,7 +353,7 @@ function TrendChart({ ui, values, label }: { ui: ExamUi; values: number[]; label
   });
   const line = pts.map(([x, y], i) => `${i === 0 ? "M" : "L"}${x.toFixed(1)},${y.toFixed(1)}`).join(" ");
   const area = `${line} L${pts[pts.length - 1][0].toFixed(1)},${h - pad} L${pts[0][0].toFixed(1)},${h - pad} Z`;
-  const stroke = ui.isDark ? "#A78BFA" : "#5B3FD9";
+  const stroke = ui.isDark ? "var(--c-steel-soft)" : "var(--c-steel)";
 
   return (
     <div>
@@ -386,7 +386,7 @@ function TrendChart({ ui, values, label }: { ui: ExamUi; values: number[]; label
               textAnchor="middle"
               fontSize={10}
               fontWeight={700}
-              fill={ui.isDark ? "#F3F5F8" : "#1A1D24"}
+              fill={ui.isDark ? "#F4F1DE" : "#0D1B2A"}
             >
               {values[i].toFixed(1)}
             </text>
@@ -417,17 +417,17 @@ function ScoreChip({ ui, entry }: { ui: ExamUi; entry: ExamEntry | undefined }) 
   if (entry.is_absent || entry.score === null) {
     return (
       <span className="inline-grid place-items-center w-[52px] h-8 rounded-lg text-[11px] font-bold"
-        style={{ background: ui.isDark ? "rgba(239,68,68,0.16)" : "rgba(220,38,38,0.10)", color: ui.isDark ? "#FCA5A5" : "#B91C1C" }}>
+        style={{ background: ui.isDark ? "rgba(196,114,91,0.16)" : "rgba(179,94,71,0.10)", color: ui.isDark ? "#E3B4A5" : "#9A4A36" }}>
         G/M
       </span>
     );
   }
   const s = entry.score;
   const tone =
-    s >= 85 ? { bg: ui.isDark ? "rgba(16,185,129,0.20)" : "rgba(5,150,105,0.12)", fg: ui.isDark ? "#34D399" : "#047857" }
-      : s >= 70 ? { bg: ui.isDark ? "rgba(139,92,246,0.20)" : "rgba(91,63,217,0.12)", fg: ui.isDark ? "#C4B5FD" : "#4C32C4" }
-      : s >= 50 ? { bg: ui.isDark ? "rgba(245,158,11,0.20)" : "rgba(180,83,9,0.12)", fg: ui.isDark ? "#FBBF24" : "#92400E" }
-      : { bg: ui.isDark ? "rgba(239,68,68,0.20)" : "rgba(220,38,38,0.12)", fg: ui.isDark ? "#FCA5A5" : "#B91C1C" };
+    s >= 85 ? { bg: ui.isDark ? "rgba(143,164,145,0.20)" : "rgba(112,134,115,0.12)", fg: ui.isDark ? "var(--c-sage)" : "#576C5B" }
+      : s >= 70 ? { bg: ui.isDark ? "rgba(107,133,159,0.20)" : "rgba(65,90,119,0.12)", fg: ui.isDark ? "#B5C3D0" : "#3F5773" }
+      : s >= 50 ? { bg: ui.isDark ? "rgba(209,174,116,0.20)" : "rgba(147,107,47,0.12)", fg: ui.isDark ? "var(--c-ochre)" : "#8D4331" }
+      : { bg: ui.isDark ? "rgba(196,114,91,0.20)" : "rgba(179,94,71,0.12)", fg: ui.isDark ? "#E3B4A5" : "#9A4A36" };
   return (
     <span
       className="inline-grid place-items-center w-[52px] h-8 rounded-lg text-[13px] font-black tabular-nums"
@@ -441,9 +441,9 @@ function ScoreChip({ ui, entry }: { ui: ExamUi; entry: ExamEntry | undefined }) 
 
 function CertificateCard({ ui, cert, average }: { ui: ExamUi; cert: Certificate; average: number | null }) {
   const tone = cert.code === "takdir" ? "green" : cert.code === "tesekkur" ? "purple" : "amber";
-  const accent = cert.code === "takdir" ? (ui.isDark ? "#34D399" : "#047857")
-    : cert.code === "tesekkur" ? (ui.isDark ? "#C4B5FD" : "#4C32C4")
-    : (ui.isDark ? "#FBBF24" : "#92400E");
+  const accent = cert.code === "takdir" ? (ui.isDark ? "var(--c-sage)" : "#576C5B")
+    : cert.code === "tesekkur" ? (ui.isDark ? "#B5C3D0" : "#3F5773")
+    : (ui.isDark ? "var(--c-ochre)" : "#8D4331");
   return (
     <Panel ui={ui} className="p-5">
       <div className="flex items-start gap-3">
@@ -503,8 +503,8 @@ function OkulSinavlari({ ui, data, loading }: { ui: ExamUi; data: ReportCard | n
               onClick={() => setActiveTerm(t.term)}
               className="px-4 py-2 rounded-xl text-[13px] font-bold transition-all"
               style={{
-                background: active ? (ui.isDark ? "rgba(139,92,246,0.26)" : "#5B3FD9") : ui.soft,
-                color: active ? (ui.isDark ? "#EDE9FE" : "#FFFFFF") : ui.tp,
+                background: active ? (ui.isDark ? "rgba(107,133,159,0.26)" : "var(--c-steel)") : ui.soft,
+                color: active ? (ui.isDark ? "#F1EDD9" : "#FFFFFF") : ui.tp,
               }}
             >
               {t.label}
@@ -599,8 +599,8 @@ function OkulSinavlari({ ui, data, loading }: { ui: ExamUi; data: ReportCard | n
 function RankCard({ ui, block }: { ui: ExamUi; block: RankBlock }) {
   const pct = block.percentile;
   const tone = pct === null ? "neutral" : pct <= 5 ? "green" : pct <= 20 ? "purple" : pct <= 50 ? "amber" : "red";
-  const accent = { green: ui.isDark ? "#34D399" : "#047857", purple: ui.isDark ? "#C4B5FD" : "#4C32C4",
-    amber: ui.isDark ? "#FBBF24" : "#92400E", red: ui.isDark ? "#FCA5A5" : "#B91C1C", neutral: ui.tp }[tone];
+  const accent = { green: ui.isDark ? "var(--c-sage)" : "#576C5B", purple: ui.isDark ? "#B5C3D0" : "#3F5773",
+    amber: ui.isDark ? "var(--c-ochre)" : "#8D4331", red: ui.isDark ? "#E3B4A5" : "#9A4A36", neutral: ui.tp }[tone];
   return (
     <Panel ui={ui} className="p-4">
       <div className="text-[11px] font-bold uppercase tracking-wide mb-1" style={{ color: ui.ts }}>{block.label}</div>
@@ -622,7 +622,7 @@ function RankCard({ ui, block }: { ui: ExamUi; block: RankBlock }) {
 
 function RiskCard({ ui, risk }: { ui: ExamUi; risk: RiskBlock }) {
   const tone = risk.level === "low" ? "green" : risk.level === "medium" ? "amber" : "red";
-  const accent = { green: ui.isDark ? "#34D399" : "#047857", amber: ui.isDark ? "#FBBF24" : "#92400E", red: ui.isDark ? "#FCA5A5" : "#B91C1C" }[tone];
+  const accent = { green: ui.isDark ? "var(--c-sage)" : "#576C5B", amber: ui.isDark ? "var(--c-ochre)" : "#8D4331", red: ui.isDark ? "#E3B4A5" : "#9A4A36" }[tone];
   return (
     <Panel ui={ui} className="p-5">
       <SectionTitle
@@ -653,9 +653,9 @@ function InspectButton({ ui, topic }: { ui: ExamUi; topic: TopicRow }) {
       aria-label={`${topic.topic_name} konusunu OLTVAI ile incele`}
       className="h-8 px-3 rounded-full text-[12.5px] font-semibold whitespace-nowrap cursor-pointer active:scale-[0.98] transition-transform"
       style={{
-        color: ui.isDark ? "#C4B5FD" : "#4C32C4",
-        background: ui.isDark ? "rgba(139,92,246,0.14)" : "rgba(91,63,217,0.07)",
-        border: `1px solid ${ui.isDark ? "rgba(139,92,246,0.32)" : "rgba(91,63,217,0.22)"}`,
+        color: ui.isDark ? "#B5C3D0" : "#3F5773",
+        background: ui.isDark ? "rgba(107,133,159,0.14)" : "rgba(65,90,119,0.07)",
+        border: `1px solid ${ui.isDark ? "rgba(107,133,159,0.32)" : "rgba(65,90,119,0.22)"}`,
       }}
     >
       OLTVAI ile İncele
@@ -675,7 +675,7 @@ function TopicTable({
   if (rows.length === 0) {
     return <p className="text-[12px] py-4" style={{ color: ui.ts }}>Kayıt yok.</p>;
   }
-  const accent = variant === "wrong" ? (ui.isDark ? "#FCA5A5" : "#B91C1C") : (ui.isDark ? "#34D399" : "#047857");
+  const accent = variant === "wrong" ? (ui.isDark ? "#E3B4A5" : "#9A4A36") : (ui.isDark ? "var(--c-sage)" : "#576C5B");
   return (
     <div className="space-y-2.5">
       {rows.map((t, i) => (
@@ -782,15 +782,15 @@ function DenemeAnalizi({
                 className="shrink-0 text-left rounded-2xl p-3.5 transition-all"
                 style={{
                   minWidth: 182,
-                  background: active ? (ui.isDark ? "rgba(139,92,246,0.22)" : "rgba(91,63,217,0.10)") : ui.soft,
-                  border: `1.5px solid ${active ? (ui.isDark ? "rgba(167,139,250,0.65)" : "#5B3FD9") : "transparent"}`,
+                  background: active ? (ui.isDark ? "rgba(107,133,159,0.22)" : "rgba(65,90,119,0.10)") : ui.soft,
+                  border: `1.5px solid ${active ? (ui.isDark ? "rgba(143,164,184,0.65)" : "var(--c-steel)") : "transparent"}`,
                 }}
               >
                 <div className="text-[12.5px] font-bold truncate" style={{ color: ui.tp }}>{it.name}</div>
                 <div className="text-[10.5px] mt-0.5 truncate" style={{ color: ui.ts }}>
                   {new Date(it.exam_date).toLocaleDateString("tr-TR")} • {it.publisher ?? "—"}
                 </div>
-                <div className="text-[20px] font-black mt-1.5 tabular-nums" style={{ color: ui.isDark ? "#C4B5FD" : "#4C32C4" }}>
+                <div className="text-[20px] font-black mt-1.5 tabular-nums" style={{ color: ui.isDark ? "#B5C3D0" : "#3F5773" }}>
                   {it.total_net.toFixed(2)}
                   <span className="text-[11px] font-bold ml-1" style={{ color: ui.ts }}>net</span>
                 </div>
@@ -820,7 +820,7 @@ function DenemeAnalizi({
                   type="button"
                   onClick={onPrint}
                   className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-[12px] font-bold transition-all hover:opacity-85"
-                  style={{ background: ui.isDark ? "rgba(139,92,246,0.26)" : "#5B3FD9", color: ui.isDark ? "#EDE9FE" : "#FFFFFF" }}
+                  style={{ background: ui.isDark ? "rgba(107,133,159,0.26)" : "var(--c-steel)", color: ui.isDark ? "#F1EDD9" : "#FFFFFF" }}
                 >
                   <Printer size={14} /> PDF Oluştur
                 </button>
@@ -859,7 +859,7 @@ function DenemeAnalizi({
                       </span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <span className="text-[14px] font-black tabular-nums" style={{ color: ui.isDark ? "#C4B5FD" : "#4C32C4" }}>
+                      <span className="text-[14px] font-black tabular-nums" style={{ color: ui.isDark ? "#B5C3D0" : "#3F5773" }}>
                         {s.net.toFixed(2)}
                       </span>
                       {s.delta_to_class !== null && (
@@ -869,7 +869,7 @@ function DenemeAnalizi({
                       )}
                     </div>
                   </div>
-                  <Bar ui={ui} ratio={s.max_net ? s.net / s.max_net : 0} color={ui.isDark ? "#A78BFA" : "#5B3FD9"} />
+                  <Bar ui={ui} ratio={s.max_net ? s.net / s.max_net : 0} color={ui.isDark ? "var(--c-steel-soft)" : "var(--c-steel)"} />
                 </div>
               ))}
             </div>
@@ -929,9 +929,9 @@ function DenemeAnalizi({
                       <td className="py-2 pr-3 text-[12.5px] font-semibold" style={{ color: ui.tp }}>{t.topic_name}</td>
                       <td className="py-2 pr-3 text-[11px] font-mono" style={{ color: ui.ts }}>{t.outcome_code ?? "—"}</td>
                       <td className="py-2 pr-3 text-[12px] tabular-nums" style={{ color: ui.tp }}>{t.total_questions}</td>
-                      <td className="py-2 pr-3 text-[12px] font-bold tabular-nums" style={{ color: ui.isDark ? "#34D399" : "#047857" }}>{t.correct_count}</td>
-                      <td className="py-2 pr-3 text-[12px] font-bold tabular-nums" style={{ color: ui.isDark ? "#FCA5A5" : "#B91C1C" }}>{t.wrong_count}</td>
-                      <td className="py-2 pr-3 text-[12px] font-bold tabular-nums" style={{ color: ui.isDark ? "#FBBF24" : "#92400E" }}>{t.blank_count}</td>
+                      <td className="py-2 pr-3 text-[12px] font-bold tabular-nums" style={{ color: ui.isDark ? "var(--c-sage)" : "#576C5B" }}>{t.correct_count}</td>
+                      <td className="py-2 pr-3 text-[12px] font-bold tabular-nums" style={{ color: ui.isDark ? "#E3B4A5" : "#9A4A36" }}>{t.wrong_count}</td>
+                      <td className="py-2 pr-3 text-[12px] font-bold tabular-nums" style={{ color: ui.isDark ? "var(--c-ochre)" : "#8D4331" }}>{t.blank_count}</td>
                       <td className="py-2 pr-3 text-[12px] font-bold tabular-nums" style={{ color: ui.tp }}>%{t.accuracy}</td>
                       <td className="py-2 text-right">{(t.wrong_count > 0 || t.blank_count > 0) && <InspectButton ui={ui} topic={t} />}</td>
                     </tr>
@@ -1111,49 +1111,49 @@ const PRINT_STYLES = `
   @page { size: A4; margin: 14mm 12mm; }
   #oltvia-print-root {
     font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-    color: #111827; background: #fff; font-size: 10.5pt; line-height: 1.45;
+    color: #0D1B2A; background: #fff; font-size: 10.5pt; line-height: 1.45;
   }
   #oltvia-print-root .op-head {
     display: flex; justify-content: space-between; align-items: flex-start;
-    border-bottom: 2.5pt solid #5B3FD9; padding-bottom: 7pt; margin-bottom: 14pt;
+    border-bottom: 2.5pt solid #415A77; padding-bottom: 7pt; margin-bottom: 14pt;
   }
   #oltvia-print-root .op-logo {
-    display: block; font-size: 21pt; font-weight: 900; letter-spacing: 2pt; color: #5B3FD9;
+    display: block; font-size: 21pt; font-weight: 900; letter-spacing: 2pt; color: #415A77;
   }
   #oltvia-print-root .op-tagline {
-    display: block; font-size: 6.5pt; font-weight: 700; letter-spacing: 2.6pt; color: #6B7280; margin-top: 1pt;
+    display: block; font-size: 6.5pt; font-weight: 700; letter-spacing: 2.6pt; color: #677381; margin-top: 1pt;
   }
-  #oltvia-print-root .op-meta { text-align: right; font-size: 8.5pt; color: #374151; }
-  #oltvia-print-root .op-title { font-size: 15pt; font-weight: 800; margin: 0 0 10pt; color: #111827; }
+  #oltvia-print-root .op-meta { text-align: right; font-size: 8.5pt; color: #2E425A; }
+  #oltvia-print-root .op-title { font-size: 15pt; font-weight: 800; margin: 0 0 10pt; color: #0D1B2A; }
   #oltvia-print-root .op-ident { width: 100%; border-collapse: collapse; margin-bottom: 14pt; }
   #oltvia-print-root .op-ident td {
-    border: 0.75pt solid #D1D5DB; padding: 5pt 7pt; width: 25%; vertical-align: top;
+    border: 0.75pt solid #DBD5C0; padding: 5pt 7pt; width: 25%; vertical-align: top;
   }
   #oltvia-print-root .op-ident span {
-    display: block; font-size: 7pt; text-transform: uppercase; letter-spacing: 0.6pt; color: #6B7280; margin-bottom: 1.5pt;
+    display: block; font-size: 7pt; text-transform: uppercase; letter-spacing: 0.6pt; color: #677381; margin-bottom: 1.5pt;
   }
   #oltvia-print-root .op-ident strong { font-size: 10pt; }
   #oltvia-print-root .op-section { margin-bottom: 15pt; break-inside: avoid; }
   #oltvia-print-root .op-break { break-before: page; }
   #oltvia-print-root h2 {
     font-size: 11.5pt; font-weight: 800; margin: 0 0 6pt; padding-bottom: 3pt;
-    border-bottom: 1pt solid #E5E7EB; color: #5B3FD9;
+    border-bottom: 1pt solid #ECE7D3; color: #415A77;
   }
-  #oltvia-print-root h3 { font-size: 10pt; font-weight: 700; margin: 11pt 0 4pt; color: #111827; }
+  #oltvia-print-root h3 { font-size: 10pt; font-weight: 700; margin: 11pt 0 4pt; color: #0D1B2A; }
   #oltvia-print-root .op-table { width: 100%; border-collapse: collapse; font-size: 9pt; }
   #oltvia-print-root .op-table th {
-    background: #F3F4F6; border: 0.75pt solid #D1D5DB; padding: 4pt 5pt; font-weight: 700; text-align: center;
+    background: #F7F5E6; border: 0.75pt solid #DBD5C0; padding: 4pt 5pt; font-weight: 700; text-align: center;
   }
   #oltvia-print-root .op-table td {
-    border: 0.75pt solid #D1D5DB; padding: 3.5pt 5pt; text-align: center;
+    border: 0.75pt solid #DBD5C0; padding: 3.5pt 5pt; text-align: center;
   }
   #oltvia-print-root .op-table .op-left { text-align: left; }
-  #oltvia-print-root .op-table tfoot td { background: #F9FAFB; font-weight: 700; }
+  #oltvia-print-root .op-table tfoot td { background: #FBF9F0; font-weight: 700; }
   #oltvia-print-root .op-note { font-size: 9pt; margin: 6pt 0 0; }
   #oltvia-print-root .op-list { font-size: 9pt; margin: 4pt 0 0 14pt; padding: 0; }
   #oltvia-print-root .op-foot {
-    margin-top: 16pt; padding-top: 6pt; border-top: 0.75pt solid #E5E7EB;
-    font-size: 7.5pt; color: #6B7280; text-align: center;
+    margin-top: 16pt; padding-top: 6pt; border-top: 0.75pt solid #ECE7D3;
+    font-size: 7.5pt; color: #677381; text-align: center;
   }
 }
 `;
@@ -1336,7 +1336,7 @@ export default function OltviaStudentSinavSonuclariView({ ui }: { ui: ExamUi }) 
             onClick={handlePrint}
             disabled={printing}
             className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-[12px] font-bold transition-all hover:opacity-85 disabled:opacity-60"
-            style={{ background: ui.isDark ? "rgba(139,92,246,0.26)" : "#5B3FD9", color: ui.isDark ? "#EDE9FE" : "#FFFFFF" }}
+            style={{ background: ui.isDark ? "rgba(107,133,159,0.26)" : "var(--c-steel)", color: ui.isDark ? "#F1EDD9" : "#FFFFFF" }}
           >
             {printing ? <Loader2 size={14} className="animate-spin" /> : <Download size={14} />}
             Sınav Analizi Çıkar (PDF)
@@ -1356,8 +1356,8 @@ export default function OltviaStudentSinavSonuclariView({ ui }: { ui: ExamUi }) 
               onClick={() => setTab(t.key)}
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-[13px] font-bold transition-all"
               style={{
-                background: active ? (ui.isDark ? "rgba(139,92,246,0.26)" : "#5B3FD9") : ui.soft,
-                color: active ? (ui.isDark ? "#EDE9FE" : "#FFFFFF") : ui.tp,
+                background: active ? (ui.isDark ? "rgba(107,133,159,0.26)" : "var(--c-steel)") : ui.soft,
+                color: active ? (ui.isDark ? "#F1EDD9" : "#FFFFFF") : ui.tp,
               }}
             >
               <Icon size={15} /> {t.label}
@@ -1368,7 +1368,7 @@ export default function OltviaStudentSinavSonuclariView({ ui }: { ui: ExamUi }) 
 
       {sessionExpired && (
         <Panel ui={ui} className="p-10 text-center">
-          <ShieldAlert size={28} className="mx-auto mb-3" style={{ color: ui.isDark ? "#FBBF24" : "#92400E" }} />
+          <ShieldAlert size={28} className="mx-auto mb-3" style={{ color: ui.isDark ? "var(--c-ochre)" : "#8D4331" }} />
           <p className="text-[15px] font-bold" style={{ color: ui.tp }}>Oturumunun süresi doldu</p>
           <p className="text-[12.5px] mt-1.5 leading-relaxed" style={{ color: ui.ts }}>
             Sonuçların duruyor, ancak görüntülemek için yeniden giriş yapman gerekiyor.
@@ -1386,7 +1386,7 @@ export default function OltviaStudentSinavSonuclariView({ ui }: { ui: ExamUi }) 
             <a
               href="/giris?rol=ogrenci"
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-[12.5px] font-bold"
-              style={{ background: ui.isDark ? "rgba(139,92,246,0.26)" : "#5B3FD9", color: ui.isDark ? "#EDE9FE" : "#FFFFFF" }}
+              style={{ background: ui.isDark ? "rgba(107,133,159,0.26)" : "var(--c-steel)", color: ui.isDark ? "#F1EDD9" : "#FFFFFF" }}
             >
               Giriş yap
             </a>

@@ -217,7 +217,7 @@ const INITIAL_RESOURCES: LibraryResource[] = [
     type: 'deneme',
     typeBadge: 'Kurumsal Deneme',
     subject: 'Matematik',
-    subjectColor: '#7C3AED',
+    subjectColor: '#57728F',
     author: 'OLTVIA Matematik Zümresi (Burak Aksoy)',
     teacherEmail: 'burak.aksoy@oltvia.k12.tr',
     pages: 18,
@@ -235,7 +235,7 @@ const INITIAL_RESOURCES: LibraryResource[] = [
     type: 'deneme',
     typeBadge: 'Hız Denemesi',
     subject: 'Türkçe',
-    subjectColor: '#EC4899',
+    subjectColor: '#C97962',
     author: 'Türk Dili & Edebiyatı Bölümü (Mehmet Hoca)',
     teacherEmail: 'mehmet.hoca@oltvia.k12.tr',
     pages: 12,
@@ -253,7 +253,7 @@ const INITIAL_RESOURCES: LibraryResource[] = [
     type: 'soru-bankasi',
     typeBadge: 'Z-Soru Bankası',
     subject: 'Fizik',
-    subjectColor: '#0EA5E9',
+    subjectColor: '#869DB2',
     author: 'Fizik Zümresi (Selin Demir)',
     teacherEmail: 'selin.demir@oltvia.k12.tr',
     pages: 48,
@@ -271,7 +271,7 @@ const INITIAL_RESOURCES: LibraryResource[] = [
     type: 'fasikul',
     typeBadge: 'Konu Fasikülü',
     subject: 'Kimya',
-    subjectColor: '#10B981',
+    subjectColor: 'var(--c-sage)',
     author: 'Kimya Zümresi (Emre Can)',
     teacherEmail: 'emre.can@oltvia.k12.tr',
     pages: 36,
@@ -289,7 +289,7 @@ const INITIAL_RESOURCES: LibraryResource[] = [
     type: 'soru-bankasi',
     typeBadge: 'Z-Soru Bankası',
     subject: 'Biyoloji',
-    subjectColor: '#14B8A6',
+    subjectColor: '#91A693',
     author: 'Biyoloji Zümresi (Ayşe Öztürk)',
     teacherEmail: 'ayse.ozturk@oltvia.k12.tr',
     pages: 28,
@@ -307,7 +307,7 @@ const INITIAL_RESOURCES: LibraryResource[] = [
     type: 'deneme',
     typeBadge: 'Yazılıya Hazırlık',
     subject: 'Matematik',
-    subjectColor: '#6366F1',
+    subjectColor: '#647F9A',
     author: 'Ölçme & Değerlendirme Merkezi',
     teacherEmail: 'olçme@oltvia.k12.tr',
     pages: 22,
@@ -324,12 +324,12 @@ const INITIAL_RESOURCES: LibraryResource[] = [
 // ============================================================================
 
 function OltviaEmblemLarge({ isDark = true }: { isDark?: boolean }) {
-  const ink = isDark ? '#FFFFFF' : '#0F172A';
+  const ink = isDark ? '#FFFFFF' : '#0D1B2A';
   return (
     <svg width="100%" height="100%" viewBox="0 0 100 100" fill="none" aria-hidden="true">
       <path d="M 78 28 A 36 36 0 1 0 78 72" stroke={ink} strokeWidth="14" strokeLinecap="round" />
-      <circle cx="78" cy="28" r="9.5" fill="#7C3AED" />
-      <circle cx="78" cy="72" r="9.5" fill="#FF5A4D" />
+      <circle cx="78" cy="28" r="9.5" fill="#57728F" />
+      <circle cx="78" cy="72" r="9.5" fill="var(--c-sand)" />
       <circle cx="45" cy="40" r="11" fill={ink} />
       <path d="M 25 68 A 20 20 0 0 1 65 68 Z" fill={ink} />
     </svg>
@@ -387,7 +387,7 @@ export default function OltviaZKitapPortal({
 
   // Çizim & Kalem Araç Çubuğu (Drawing Canvas Tooling)
   const [drawTool, setDrawTool] = useState<DrawTool>('none');
-  const [penColor, setPenColor] = useState<string>('#A855F7'); // mor
+  const [penColor, setPenColor] = useState<string>('#728BA4'); // mor
   const [penSize, setPenSize] = useState<number>(3);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [isDrawing, setIsDrawing] = useState(false);
@@ -628,7 +628,7 @@ export default function OltviaZKitapPortal({
     if (drawTool === 'eraser') {
       ctx.clearRect(x - 14, y - 14, 28, 28);
     } else if (drawTool === 'highlighter') {
-      ctx.strokeStyle = 'rgba(250, 204, 21, 0.35)'; // fosforlu sarı
+      ctx.strokeStyle = 'rgba(229, 206, 165, 0.35)'; // fosforlu sarı
       ctx.lineWidth = 16;
       ctx.lineCap = 'square';
       ctx.lineTo(x, y);
@@ -797,14 +797,14 @@ export default function OltviaZKitapPortal({
             className="absolute inset-0 z-50 flex flex-col items-center justify-center select-none overflow-hidden"
             style={{
               background: isDark
-                ? 'radial-gradient(circle at center, #1E1B4B 0%, #0B0D17 65%, #05060A 100%)'
-                : 'radial-gradient(circle at center, #EDE9FE 0%, #F8FAFC 65%, #F1F5F9 100%)',
+                ? 'radial-gradient(circle at center, #162437 0%, #0D1B2A 65%, #0D1B2A 100%)'
+                : 'radial-gradient(circle at center, #F1EDD9 0%, #FBF9F0 65%, #F7F5E7 100%)',
             }}
           >
             {/* Ambient ışık (GPU-dostu saf radial-gradient) */}
             <div
               className="absolute w-[620px] h-[620px] rounded-full pointer-events-none animate-pulse"
-              style={{ background: 'radial-gradient(circle, rgba(147,51,234,0.22) 0%, rgba(147,51,234,0.05) 45%, transparent 72%)' }}
+              style={{ background: 'radial-gradient(circle, rgba(91,118,147,0.22) 0%, rgba(91,118,147,0.05) 45%, transparent 72%)' }}
             />
 
             {/* Yan Yana Duran, Asla Üst Üste Binmeyen Flex Sahnesi */}
@@ -821,7 +821,7 @@ export default function OltviaZKitapPortal({
                   duration: 0.65,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="w-20 h-20 sm:w-28 sm:h-28 drop-shadow-[0_0_40px_rgba(124,58,237,0.6)] shrink-0"
+                className="w-20 h-20 sm:w-28 sm:h-28 drop-shadow-[0_0_40px_rgba(87,114,143,0.6)] shrink-0"
               >
                 <OltviaEmblemLarge isDark={isDark} />
               </motion.div>
@@ -839,7 +839,7 @@ export default function OltviaZKitapPortal({
                     <div className="flex items-center gap-2.5">
                       <span
                         className="text-3xl sm:text-5xl font-black tracking-[0.25em]"
-                        style={{ color: isDark ? '#FFFFFF' : '#0F172A' }}
+                        style={{ color: isDark ? '#FFFFFF' : '#0D1B2A' }}
                       >
                         OLTVIA
                       </span>
@@ -888,11 +888,7 @@ export default function OltviaZKitapPortal({
         animate={{ opacity: 1, scale: 1 }}
         exit={{ opacity: 0, scale: 0.96 }}
         transition={{ duration: 0.28 }}
-        className="relative w-full h-full max-w-[1500px] max-h-[95vh] m-2 sm:m-4 rounded-3xl overflow-hidden shadow-2xl flex flex-col border"
-        style={{
-          backgroundColor: isDark ? '#0D0F17' : '#FFFFFF',
-          borderColor: isDark ? 'rgba(255,255,255,0.12)' : 'rgba(0,0,0,0.08)',
-        }}
+        className="relative w-full h-full max-w-[1500px] max-h-[95vh] m-2 sm:m-4 rounded-3xl overflow-hidden shadow-2xl flex flex-col liquid-glass-solid"
       >
         {/* Toast Bildirimi */}
         <AnimatePresence>
@@ -914,7 +910,7 @@ export default function OltviaZKitapPortal({
           className="h-16 px-6 border-b flex items-center justify-between shrink-0 select-none"
           style={{
             borderColor: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.06)',
-            backgroundColor: isDark ? 'rgba(20,24,38,0.7)' : 'rgba(248,250,252,0.95)',
+            backgroundColor: isDark ? 'rgba(13,27,42,0.7)' : 'rgba(251,249,240,0.95)',
           }}
         >
           {/* Sol: Logo & Başlık */}
@@ -924,7 +920,7 @@ export default function OltviaZKitapPortal({
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-base font-black tracking-tight" style={{ color: isDark ? '#FFFFFF' : '#0F172A' }}>
+                <span className="text-base font-black tracking-tight" style={{ color: isDark ? '#FFFFFF' : '#0D1B2A' }}>
                   OLTVIA Kütüphane
                 </span>
                 <span className="px-2 py-0.5 rounded-md text-[10px] font-black uppercase bg-purple-100 dark:bg-purple-500/15 text-purple-700 dark:text-purple-400 border border-purple-200 dark:border-purple-500/30">
@@ -957,7 +953,7 @@ export default function OltviaZKitapPortal({
                   ) : (
                     <Clock size={15} className={secondsLeft < 300 ? 'text-rose-500 animate-pulse' : 'text-purple-600 dark:text-purple-400'} />
                   )}
-                  <span className="font-mono font-black text-xs sm:text-sm" style={{ color: secondsLeft < 300 ? '#F43F5E' : (isDark ? '#FFF' : '#0F172A') }}>
+                  <span className="font-mono font-black text-xs sm:text-sm" style={{ color: secondsLeft < 300 ? '#C6755E' : (isDark ? '#FFF' : '#0D1B2A') }}>
                     {formatTimer(secondsLeft)}
                   </span>
                   <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-purple-100 dark:bg-purple-500/20 text-purple-700 dark:text-purple-400 uppercase hidden md:inline">
@@ -1042,7 +1038,7 @@ export default function OltviaZKitapPortal({
               style={{
                 backgroundColor: isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.04)',
                 borderColor: isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)',
-                color: isDark ? '#F59E0B' : '#6366F1',
+                color: isDark ? 'var(--c-ochre)' : '#647F9A',
               }}
               title={isDark ? 'Aydınlık Moda Geç' : 'Karanlık Moda Geç'}
             >
@@ -1072,7 +1068,7 @@ export default function OltviaZKitapPortal({
                 className="flex-1 flex flex-col border-r overflow-y-auto p-5 sm:p-8 relative select-none"
                 style={{
                   borderColor: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.06)',
-                  backgroundColor: isDark ? '#0D0F17' : '#FAF5FF/20',
+                  backgroundColor: isDark ? '#0D1B2A' : '#FAF8ED/20',
                 }}
               >
                 {/* HTML5 Çizim Katmanı (Canvas Overlay) */}
@@ -1152,7 +1148,7 @@ export default function OltviaZKitapPortal({
                     {/* Soru Metni */}
                     <div
                       className="text-base sm:text-lg font-bold leading-relaxed mb-6 select-text"
-                      style={{ color: isDark ? '#F1F5F9' : '#0F172A' }}
+                      style={{ color: isDark ? '#F7F5E7' : '#0D1B2A' }}
                     >
                       {activeTestResource.questions[activeQuestionIdx].text}
                     </div>
@@ -1168,37 +1164,37 @@ export default function OltviaZKitapPortal({
                       >
                         <svg width="280" height="150" viewBox="0 0 280 150">
                           {/* x ve y eksenleri */}
-                          <line x1="20" y1="110" x2="260" y2="110" stroke={isDark ? '#64748B' : '#94A3B8'} strokeWidth="1.5" />
-                          <polygon points="260,107 266,110 260,113" fill={isDark ? '#64748B' : '#94A3B8'} />
-                          <text x="260" y="125" fill={isDark ? '#94A3B8' : '#64748B'} fontSize="11" fontWeight="bold">x</text>
+                          <line x1="20" y1="110" x2="260" y2="110" stroke={isDark ? '#5B7693' : '#90A4B8'} strokeWidth="1.5" />
+                          <polygon points="260,107 266,110 260,113" fill={isDark ? '#5B7693' : '#90A4B8'} />
+                          <text x="260" y="125" fill={isDark ? '#90A4B8' : '#5B7693'} fontSize="11" fontWeight="bold">x</text>
 
-                          <line x1="90" y1="140" x2="90" y2="15" stroke={isDark ? '#64748B' : '#94A3B8'} strokeWidth="1.5" />
-                          <polygon points="87,15 90,9 93,15" fill={isDark ? '#64748B' : '#94A3B8'} />
-                          <text x="75" y="22" fill={isDark ? '#94A3B8' : '#64748B'} fontSize="11" fontWeight="bold">y</text>
+                          <line x1="90" y1="140" x2="90" y2="15" stroke={isDark ? '#5B7693' : '#90A4B8'} strokeWidth="1.5" />
+                          <polygon points="87,15 90,9 93,15" fill={isDark ? '#5B7693' : '#90A4B8'} />
+                          <text x="75" y="22" fill={isDark ? '#90A4B8' : '#5B7693'} fontSize="11" fontWeight="bold">y</text>
 
                           {/* f(x) = x³ - 3x² + 4 Kübik Fonksiyon Eğrisi */}
                           <path
                             d="M 30 145 C 60 125, 75 40, 90 40 C 115 40, 160 110, 190 110 C 215 110, 235 70, 250 25"
                             fill="none"
-                            stroke="#A855F7"
+                            stroke="#728BA4"
                             strokeWidth="3.5"
                           />
 
                           {/* Yerel maksimum noktası (0, 4) */}
-                          <circle cx="90" cy="40" r="4.5" fill="#EC4899" />
-                          <text x="98" y="44" fill={isDark ? '#FFF' : '#0F172A'} fontSize="11" fontWeight="black">(0, 4)</text>
+                          <circle cx="90" cy="40" r="4.5" fill="#C97962" />
+                          <text x="98" y="44" fill={isDark ? '#FFF' : '#0D1B2A'} fontSize="11" fontWeight="black">(0, 4)</text>
 
                           {/* x = 2 apsisli teğet noktası (2, 0) */}
-                          <circle cx="190" cy="110" r="5" fill="#10B981" />
-                          <text x="184" y="127" fill={isDark ? '#FFF' : '#0F172A'} fontSize="11" fontWeight="black">x = 2</text>
+                          <circle cx="190" cy="110" r="5" fill="var(--c-sage)" />
+                          <text x="184" y="127" fill={isDark ? '#FFF' : '#0D1B2A'} fontSize="11" fontWeight="black">x = 2</text>
 
                           {/* Teğet Doğrusu (y = 0, yatay teğet d doğrusu) */}
-                          <line x1="140" y1="110" x2="240" y2="110" stroke="#10B981" strokeWidth="2.5" strokeDasharray="4 3" />
-                          <text x="200" y="103" fill="#10B981" fontSize="10.5" fontWeight="black">d: y = 0 (teğet)</text>
+                          <line x1="140" y1="110" x2="240" y2="110" stroke="var(--c-sage)" strokeWidth="2.5" strokeDasharray="4 3" />
+                          <text x="200" y="103" fill="var(--c-sage)" fontSize="10.5" fontWeight="black">d: y = 0 (teğet)</text>
 
                           {/* x = -1 kökü */}
-                          <circle cx="50" cy="110" r="3" fill={isDark ? '#94A3B8' : '#64748B'} />
-                          <text x="44" y="125" fill={isDark ? '#94A3B8' : '#64748B'} fontSize="10">-1</text>
+                          <circle cx="50" cy="110" r="3" fill={isDark ? '#90A4B8' : '#5B7693'} />
+                          <text x="44" y="125" fill={isDark ? '#90A4B8' : '#5B7693'} fontSize="10">-1</text>
                         </svg>
                         <span className="text-[11px] font-semibold text-slate-400 mt-2">
                           Şekil 1: f(x) = x³ - 3x² + 4 grafiği ve x = 2 noktasındaki yatay d teğet doğrusu
@@ -1216,20 +1212,20 @@ export default function OltviaZKitapPortal({
                         }}
                       >
                         <svg width="280" height="150" viewBox="0 0 280 150">
-                          <line x1="20" y1="120" x2="260" y2="120" stroke={isDark ? '#64748B' : '#94A3B8'} strokeWidth="1.5" />
-                          <line x1="140" y1="140" x2="140" y2="20" stroke={isDark ? '#64748B' : '#94A3B8'} strokeWidth="1.5" />
+                          <line x1="20" y1="120" x2="260" y2="120" stroke={isDark ? '#5B7693' : '#90A4B8'} strokeWidth="1.5" />
+                          <line x1="140" y1="140" x2="140" y2="20" stroke={isDark ? '#5B7693' : '#90A4B8'} strokeWidth="1.5" />
                           {/* Taranan Alan */}
                           <path
                             d="M 60 120 Q 140 20 220 120 Z"
-                            fill="rgba(168, 85, 247, 0.2)"
-                            stroke="#A855F7"
+                            fill="rgba(114, 139, 164, 0.2)"
+                            stroke="#728BA4"
                             strokeWidth="3"
                           />
-                          <circle cx="140" cy="30" r="4" fill="#EC4899" />
-                          <text x="148" y="34" fill={isDark ? '#FFF' : '#0F172A'} fontSize="11" fontWeight="black">T(0, 4)</text>
-                          <text x="52" y="135" fill={isDark ? '#94A3B8' : '#64748B'} fontSize="10.5" fontWeight="bold">-2</text>
-                          <text x="215" y="135" fill={isDark ? '#94A3B8' : '#64748B'} fontSize="10.5" fontWeight="bold">2</text>
-                          <text x="125" y="85" fill="#A855F7" fontSize="12" fontWeight="black">Alan = ?</text>
+                          <circle cx="140" cy="30" r="4" fill="#C97962" />
+                          <text x="148" y="34" fill={isDark ? '#FFF' : '#0D1B2A'} fontSize="11" fontWeight="black">T(0, 4)</text>
+                          <text x="52" y="135" fill={isDark ? '#90A4B8' : '#5B7693'} fontSize="10.5" fontWeight="bold">-2</text>
+                          <text x="215" y="135" fill={isDark ? '#90A4B8' : '#5B7693'} fontSize="10.5" fontWeight="bold">2</text>
+                          <text x="125" y="85" fill="#728BA4" fontSize="12" fontWeight="black">Alan = ?</text>
                         </svg>
                         <span className="text-[11px] font-semibold text-slate-400 mt-2">
                           Şekil 2: f(x) = 4 - x² parabolü ve x-ekseni arasında kalan kapalı boyalı alan
@@ -1280,7 +1276,7 @@ export default function OltviaZKitapPortal({
                             </span>
                             <span
                               className="text-sm sm:text-base font-semibold"
-                              style={{ color: isDark ? '#E2E8F0' : '#1E293B' }}
+                              style={{ color: isDark ? '#F4F1DE' : '#1D293E' }}
                             >
                               {opt.text}
                             </span>
@@ -1326,7 +1322,7 @@ export default function OltviaZKitapPortal({
               <div
                 className="w-full lg:w-80 shrink-0 p-5 overflow-y-auto select-none border-t lg:border-t-0 flex flex-col justify-between"
                 style={{
-                  backgroundColor: isDark ? 'rgba(15,18,28,0.7)' : 'rgba(248,250,252,0.95)',
+                  backgroundColor: isDark ? 'rgba(13,27,42,0.7)' : 'rgba(251,249,240,0.95)',
                   borderColor: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.06)',
                 }}
               >
@@ -1334,7 +1330,7 @@ export default function OltviaZKitapPortal({
                   <div className="flex items-center justify-between pb-3 border-b mb-4" style={{ borderColor: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.06)' }}>
                     <div className="flex items-center gap-2">
                       <Layers size={16} className="text-purple-600 dark:text-purple-400" />
-                      <span className="text-xs font-black uppercase tracking-wider" style={{ color: isDark ? '#FFF' : '#0F172A' }}>
+                      <span className="text-xs font-black uppercase tracking-wider" style={{ color: isDark ? '#FFF' : '#0D1B2A' }}>
                         Optik Form
                       </span>
                     </div>
@@ -1378,11 +1374,11 @@ export default function OltviaZKitapPortal({
                                   title={`Soru ${q.questionNumber} - ${optKey}`}
                                   className={`w-6 h-6 rounded-full border text-[10px] font-black flex items-center justify-center transition-all cursor-pointer ${
                                     isChecked
-                                      ? 'bg-purple-600 text-white border-purple-300 shadow-[0_0_10px_rgba(124,58,237,0.8)] scale-110'
+                                      ? 'bg-purple-600 text-white border-purple-300 shadow-[0_0_10px_rgba(87,114,143,0.8)] scale-110'
                                       : 'border-slate-300 dark:border-slate-500/50 text-slate-700 dark:text-slate-400 hover:border-purple-500'
                                   }`}
                                   style={{
-                                    backgroundColor: isChecked ? undefined : isDark ? '#141824' : '#FFFFFF',
+                                    backgroundColor: isChecked ? undefined : isDark ? '#0D1B2A' : '#FFFFFF',
                                   }}
                                 >
                                   {optKey}
@@ -1421,20 +1417,14 @@ export default function OltviaZKitapPortal({
               <div className="max-w-4xl mx-auto space-y-6">
                 {/* Sonuç Kartı Başlığı */}
                 <div
-                  className="rounded-3xl p-6 sm:p-8 border shadow-xl relative overflow-hidden"
-                  style={{
-                    background: isDark
-                      ? 'linear-gradient(135deg, rgba(30, 27, 75, 0.8) 0%, rgba(15, 23, 42, 0.95) 100%)'
-                      : 'linear-gradient(135deg, rgba(238, 242, 255, 0.9) 0%, rgba(248, 250, 252, 0.95) 100%)',
-                    borderColor: isDark ? 'rgba(124, 58, 237, 0.35)' : 'rgba(124, 58, 237, 0.2)',
-                  }}
+                  className="rounded-3xl p-6 sm:p-8 relative overflow-hidden liquid-glass"
                 >
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
                     <div>
                       <span className="px-3 py-1 rounded-full text-xs font-black bg-purple-100 dark:bg-purple-500/20 text-purple-800 dark:text-purple-300 border border-purple-200 dark:border-purple-500/30 uppercase tracking-wider">
                         Optik Değerlendirme Tamamlandı
                       </span>
-                      <h2 className="text-xl sm:text-2xl font-black mt-2" style={{ color: isDark ? '#FFF' : '#0F172A' }}>
+                      <h2 className="text-xl sm:text-2xl font-black mt-2" style={{ color: isDark ? '#FFF' : '#0D1B2A' }}>
                         {testResult.resourceTitle}
                       </h2>
                       <p className="text-xs font-semibold text-slate-700 dark:text-slate-400 mt-1">
@@ -1477,13 +1467,9 @@ export default function OltviaZKitapPortal({
 
                 {/* Soru Başına Harcanan Süreler Karnesi */}
                 <div
-                  className="rounded-3xl p-6 border shadow-sm"
-                  style={{
-                    backgroundColor: isDark ? '#141824' : '#FFFFFF',
-                    borderColor: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.06)',
-                  }}
+                  className="rounded-3xl p-6 liquid-glass"
                 >
-                  <h3 className="text-sm font-black uppercase tracking-wider mb-4 pb-3 border-b" style={{ borderColor: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.06)', color: isDark ? '#FFF' : '#0F172A' }}>
+                  <h3 className="text-sm font-black uppercase tracking-wider mb-4 pb-3 border-b" style={{ borderColor: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.06)', color: isDark ? '#FFF' : '#0D1B2A' }}>
                     ⏱️ Soru Başına Çözüm Hızı (ÖSYM Hız Analizi)
                   </h3>
 
@@ -1511,15 +1497,11 @@ export default function OltviaZKitapPortal({
 
                 {/* Konu & Kazanım Analizi */}
                 <div
-                  className="rounded-3xl p-6 border shadow-sm"
-                  style={{
-                    backgroundColor: isDark ? '#141824' : '#FFFFFF',
-                    borderColor: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.06)',
-                  }}
+                  className="rounded-3xl p-6 liquid-glass"
                 >
                   <div className="flex items-center gap-2 mb-4 pb-3 border-b" style={{ borderColor: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.06)' }}>
                     <BarChart3 size={18} className="text-purple-600 dark:text-purple-400" />
-                    <h3 className="text-sm font-black uppercase tracking-wider" style={{ color: isDark ? '#FFF' : '#0F172A' }}>
+                    <h3 className="text-sm font-black uppercase tracking-wider" style={{ color: isDark ? '#FFF' : '#0D1B2A' }}>
                       Kazanım & Konu Analizi (Gelişim Raporu)
                     </h3>
                   </div>
@@ -1536,7 +1518,7 @@ export default function OltviaZKitapPortal({
                           style={{
                             backgroundColor: isDark ? 'rgba(255,255,255,0.02)' : 'rgba(0,0,0,0.02)',
                             borderColor: isWeak
-                              ? 'rgba(244, 63, 94, 0.3)'
+                              ? 'rgba(198, 117, 94, 0.3)'
                               : isDark
                               ? 'rgba(255,255,255,0.06)'
                               : 'rgba(0,0,0,0.05)',
@@ -1544,7 +1526,7 @@ export default function OltviaZKitapPortal({
                         >
                           <div>
                             <div className="flex items-center gap-2">
-                              <span className="font-bold text-xs" style={{ color: isDark ? '#FFF' : '#0F172A' }}>
+                              <span className="font-bold text-xs" style={{ color: isDark ? '#FFF' : '#0D1B2A' }}>
                                 {t.topic}
                               </span>
                               {isWeak && (
@@ -1597,7 +1579,7 @@ export default function OltviaZKitapPortal({
               <div
                 className="w-56 sm:w-64 shrink-0 border-r p-4 overflow-y-auto select-none flex flex-col justify-between"
                 style={{
-                  backgroundColor: isDark ? 'rgba(15,18,28,0.6)' : 'rgba(248,250,252,0.85)',
+                  backgroundColor: isDark ? 'rgba(13,27,42,0.6)' : 'rgba(251,249,240,0.85)',
                   borderColor: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.06)',
                 }}
               >
@@ -1682,7 +1664,7 @@ export default function OltviaZKitapPortal({
                   <div className="max-w-4xl space-y-6">
                     <div className="flex items-center justify-between pb-4 border-b" style={{ borderColor: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.06)' }}>
                       <div>
-                        <h2 className="text-xl font-black" style={{ color: isDark ? '#FFF' : '#0F172A' }}>
+                        <h2 className="text-xl font-black" style={{ color: isDark ? '#FFF' : '#0D1B2A' }}>
                           Kütüphane Çözüm Geçmişi & Başarı Karnem
                         </h2>
                         <p className="text-xs font-semibold text-slate-600 dark:text-slate-400">
@@ -1738,7 +1720,7 @@ export default function OltviaZKitapPortal({
                                 <span className="px-2 py-0.5 rounded-md text-[10px] font-black uppercase bg-purple-600 text-white">
                                   {rec.gradeBadge}
                                 </span>
-                                <h4 className="text-sm font-black" style={{ color: isDark ? '#FFF' : '#0F172A' }}>
+                                <h4 className="text-sm font-black" style={{ color: isDark ? '#FFF' : '#0D1B2A' }}>
                                   {rec.resourceTitle}
                                 </h4>
                               </div>
@@ -1776,7 +1758,7 @@ export default function OltviaZKitapPortal({
                           onChange={(e) => setSearchQuery(e.target.value)}
                           placeholder="Deneme, konu, soru veya yazar ara..."
                           className="bg-transparent text-xs sm:text-sm font-semibold outline-none w-full"
-                          style={{ color: isDark ? '#FFF' : '#0F172A' }}
+                          style={{ color: isDark ? '#FFF' : '#0D1B2A' }}
                         />
                         {searchQuery && (
                           <button onClick={() => setSearchQuery('')} className="text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white">
@@ -1812,18 +1794,14 @@ export default function OltviaZKitapPortal({
                       {filteredResources.map((item) => (
                         <div
                           key={item.id}
-                          className="p-5 rounded-3xl border flex flex-col justify-between transition-all duration-200 hover:scale-[1.01] shadow-sm group"
-                          style={{
-                            backgroundColor: isDark ? 'rgba(255,255,255,0.02)' : '#FFFFFF',
-                            borderColor: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)',
-                          }}
+                          className="p-5 rounded-3xl flex flex-col justify-between transition-all duration-200 hover:scale-[1.01] group liquid-glass"
                         >
                           <div>
                             <div className="flex items-center justify-between text-xs mb-3 font-bold">
                               <div className="flex items-center gap-2">
                                 <span
                                   className="px-2.5 py-1 rounded-xl text-[10px] font-black text-white uppercase shadow-sm"
-                                  style={{ backgroundColor: item.subjectColor }}
+                                  style={{ backgroundColor: `color-mix(in srgb, ${item.subjectColor} 58%, #0D1B2A)` }}
                                 >
                                   {item.subject}
                                 </span>
@@ -1838,7 +1816,7 @@ export default function OltviaZKitapPortal({
 
                             <h3
                               className="text-sm font-black leading-snug line-clamp-2 group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors"
-                              style={{ color: isDark ? '#FFF' : '#0F172A' }}
+                              style={{ color: isDark ? '#FFF' : '#0D1B2A' }}
                             >
                               {item.title}
                             </h3>
@@ -1891,16 +1869,12 @@ export default function OltviaZKitapPortal({
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="w-full max-w-md rounded-3xl p-6 sm:p-7 border shadow-2xl space-y-5"
-              style={{
-                backgroundColor: isDark ? '#141824' : '#FFFFFF',
-                borderColor: isDark ? 'rgba(255,255,255,0.15)' : 'rgba(0,0,0,0.1)',
-              }}
+              className="w-full max-w-md rounded-3xl p-6 sm:p-7 space-y-5 liquid-glass-solid"
             >
               <div className="flex items-center justify-between pb-3 border-b" style={{ borderColor: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)' }}>
                 <div className="flex items-center gap-2.5">
                   <Timer className="text-purple-600 dark:text-purple-400" size={20} />
-                  <h3 className="text-base font-black" style={{ color: isDark ? '#FFF' : '#0F172A' }}>
+                  <h3 className="text-base font-black" style={{ color: isDark ? '#FFF' : '#0D1B2A' }}>
                     Süre & Pomodoro İstasyonu
                   </h3>
                 </div>
@@ -1923,7 +1897,7 @@ export default function OltviaZKitapPortal({
                     🍅
                   </div>
                   <div>
-                    <h4 className="text-xs sm:text-sm font-black" style={{ color: isDark ? '#FFF' : '#0F172A' }}>
+                    <h4 className="text-xs sm:text-sm font-black" style={{ color: isDark ? '#FFF' : '#0D1B2A' }}>
                       Pomodoro Tekniği (25 dk + 5 dk)
                     </h4>
                     <p className="text-[11px] text-slate-600 dark:text-slate-400 font-medium">
@@ -1943,7 +1917,7 @@ export default function OltviaZKitapPortal({
                 }}
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-black" style={{ color: isDark ? '#FFF' : '#0F172A' }}>
+                  <span className="text-xs font-black" style={{ color: isDark ? '#FFF' : '#0D1B2A' }}>
                     Özel Sınav / Test Süresi (Dakika)
                   </span>
                   <span className="text-sm font-mono font-black text-purple-700 dark:text-purple-400">
@@ -1990,16 +1964,12 @@ export default function OltviaZKitapPortal({
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="w-full max-w-md rounded-3xl p-6 sm:p-7 border shadow-2xl space-y-5"
-              style={{
-                backgroundColor: isDark ? '#141824' : '#FFFFFF',
-                borderColor: isDark ? 'rgba(255,255,255,0.15)' : 'rgba(0,0,0,0.1)',
-              }}
+              className="w-full max-w-md rounded-3xl p-6 sm:p-7 space-y-5 liquid-glass-solid"
             >
               <div className="flex items-center justify-between pb-3 border-b" style={{ borderColor: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)' }}>
                 <div className="flex items-center gap-2.5">
                   <Send className="text-purple-600 dark:text-purple-400" size={20} />
-                  <h3 className="text-base font-black" style={{ color: isDark ? '#FFF' : '#0F172A' }}>
+                  <h3 className="text-base font-black" style={{ color: isDark ? '#FFF' : '#0D1B2A' }}>
                     Çözümü Öğretmene İlet
                   </h3>
                 </div>
@@ -2016,9 +1986,9 @@ export default function OltviaZKitapPortal({
                     onChange={(e) => setSelectedTeacher(e.target.value)}
                     className="w-full p-3 rounded-xl border outline-none font-semibold"
                     style={{
-                      backgroundColor: isDark ? '#0D0F17' : '#F1F5F9',
+                      backgroundColor: isDark ? '#0D1B2A' : '#F7F5E7',
                       borderColor: isDark ? 'rgba(255,255,255,0.12)' : 'rgba(0,0,0,0.1)',
-                      color: isDark ? '#FFF' : '#0F172A',
+                      color: isDark ? '#FFF' : '#0D1B2A',
                     }}
                   >
                     <option value="Burak Aksoy (Matematik)">Burak Aksoy — Matematik Zümre Başkanı</option>
@@ -2038,9 +2008,9 @@ export default function OltviaZKitapPortal({
                     placeholder="Örn: Hocam 2. ve 4. sorunun teğet ve integral çözüm adımlarını PDF üzerine çizdim, bakar mısınız?"
                     className="w-full p-3 rounded-xl border outline-none font-medium resize-none text-xs"
                     style={{
-                      backgroundColor: isDark ? '#0D0F17' : '#F1F5F9',
+                      backgroundColor: isDark ? '#0D1B2A' : '#F7F5E7',
                       borderColor: isDark ? 'rgba(255,255,255,0.12)' : 'rgba(0,0,0,0.1)',
-                      color: isDark ? '#FFF' : '#0F172A',
+                      color: isDark ? '#FFF' : '#0D1B2A',
                     }}
                   />
                 </div>

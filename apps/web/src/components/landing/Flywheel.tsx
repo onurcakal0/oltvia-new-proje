@@ -5,13 +5,13 @@ import { Activity, Brain, CheckCircle2, Flame, Pause, Play, Target } from 'lucid
 import { EASE, Logo } from './motion';
 
 const MODULES = [
-  { step: '01', title: 'Bireysel Veri Analizi', badge: 'Bilişsel Telemetri', color: '#8B6CFF', text: 'var(--violet-t)', icon: Activity, metric: '50+ Bilişsel Parametre',
+  { step: '01', title: 'Bireysel Veri Analizi', badge: 'Bilişsel Telemetri', color: '#758EA7', text: 'var(--violet-t)', icon: Activity, metric: '50+ Bilişsel Parametre',
     detail: 'Öğrencinin anlık anlama hızı, bilişsel eğrisi ve soru çözme paternlerini mikro düzeyde analiz ederek benzersiz bir zihinsel profil oluşturur.' },
-  { step: '02', title: 'Akıllı Müfredat', badge: 'Dinamik Sokratik AI', color: '#FF5A4D', text: 'var(--coral-t)', icon: Brain, metric: 'Kişiye Özel Rota',
+  { step: '02', title: 'Akıllı Müfredat', badge: 'Dinamik Sokratik AI', color: 'var(--sand-ink)', text: 'var(--coral-t)', icon: Brain, metric: 'Kişiye Özel Rota',
     detail: 'Ezberci kalıpları yıkar; eksik kazanımlara göre adapte olan, doğrudan cevap yerine doğru sorularla kavratan Sokratik bir içerik hattı sunar.' },
-  { step: '03', title: 'Disiplin Takibi', badge: 'Oyunlaştırılmış Rutin', color: '#F59E0B', text: 'var(--amber-t)', icon: Flame, metric: '%100 Odak ve Süreklilik',
+  { step: '03', title: 'Disiplin Takibi', badge: 'Oyunlaştırılmış Rutin', color: 'var(--ochre-ink)', text: 'var(--amber-t)', icon: Flame, metric: '%100 Odak ve Süreklilik',
     detail: 'Öğrenme motivasyonunu anlık heveslere bırakmaz; streak sayaçları, odak kilitleri ve ritim analizleriyle kırılmaz bir çalışma disiplini inşa eder.' },
-  { step: '04', title: 'Hedef Odaklı Çıktı', badge: 'Sıfır Sapma ile Sonuç', color: '#10B981', text: 'var(--emerald-t)', icon: Target, metric: 'Maksimum Net & Derece',
+  { step: '04', title: 'Hedef Odaklı Çıktı', badge: 'Sıfır Sapma ile Sonuç', color: 'var(--sage-ink)', text: 'var(--emerald-t)', icon: Target, metric: 'Maksimum Net & Derece',
     detail: 'Bireysel hedefleri ve sınav netlerini tesadüflere değil; baştan sona veriyle beslenen 360° ekosistemin kaçınılmaz ve ölçülebilir zaferine dönüştürür.' },
 ];
 const HOLD = 5000;
@@ -33,7 +33,7 @@ function Node({ i, rot, active, onPick }: { i: number; rot: MotionValue<number>;
       <span className="absolute flex flex-col items-center gap-2 w-max">
         <motion.span
           className="grid place-items-center rounded-full border-[1.5px]"
-          animate={{ width: active ? 92 : 64, height: active ? 92 : 64, backgroundColor: 'var(--card)', borderColor: active ? m.color : 'rgba(139,108,255,0.22)', color: active ? m.text : 'var(--muted)', boxShadow: active ? `0 12px 40px -10px ${m.color}` : `0 0 0px 0px ${m.color}` }}
+          animate={{ width: active ? 92 : 64, height: active ? 92 : 64, backgroundColor: 'var(--card)', borderColor: active ? m.color : 'rgba(117,142,167,0.22)', color: active ? m.text : 'var(--muted)', boxShadow: active ? `0 12px 40px -10px ${m.color}` : `0 0 0px 0px ${m.color}` }}
           transition={{ type: 'spring', duration: 0.7, bounce: 0.25 }}
         >
           <m.icon className={'lp-line ' + (active ? 'w-9 h-9' : 'w-7 h-7')} />
@@ -86,7 +86,7 @@ export default function Flywheel() {
       ref={stage}
       className="lp-card relative overflow-hidden rounded-[2rem] grid lg:grid-cols-[1.15fr_1fr] items-center gap-4 lg:gap-0 p-5 sm:p-10"
     >
-      <motion.div aria-hidden="true" className="absolute inset-0 opacity-[0.12]" animate={{ background: `radial-gradient(60% 90% at 32% 50%, ${m.color}, ${m.color}00)` }} transition={{ duration: 0.9 }} />
+      <motion.div aria-hidden="true" className="absolute inset-0 opacity-[0.12]" animate={{ background: `radial-gradient(60% 90% at 32% 50%, ${m.color}, color-mix(in srgb, ${m.color} 0%, transparent))` }} transition={{ duration: 0.9 }} />
 
       <div className="relative w-full max-w-[34rem] mx-auto aspect-square">
         <svg viewBox="0 0 400 400" className="absolute inset-0 w-full h-full overflow-visible" aria-hidden="true">
@@ -94,7 +94,7 @@ export default function Flywheel() {
           <circle cx="200" cy="200" r="104" fill="none" stroke="var(--line)" strokeWidth="1.5" strokeDasharray="2 9" strokeLinecap="round" />
           <g className="lp-comet" style={{ transformOrigin: '200px 200px' }}>
             {Array.from({ length: 22 }, (_, k) => (
-              <circle key={k} cx="200" cy="200" r="152" fill="none" stroke={k > 11 ? '#FF5A4D' : '#8B6CFF'} strokeWidth={1 + k * 0.17} strokeOpacity={k / 22} strokeDasharray={`${955 / 100} ${955 - 955 / 100}`} transform={`rotate(${k * 3.6} 200 200)`} />
+              <circle key={k} cx="200" cy="200" r="152" fill="none" stroke={k > 11 ? 'var(--c-sand)' : '#758EA7'} strokeWidth={1 + k * 0.17} strokeOpacity={k / 22} strokeDasharray={`${955 / 100} ${955 - 955 / 100}`} transform={`rotate(${k * 3.6} 200 200)`} />
             ))}
           </g>
           <motion.line

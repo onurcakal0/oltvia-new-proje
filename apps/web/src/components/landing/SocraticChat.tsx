@@ -24,7 +24,7 @@ function UnitCircle() {
       <path d="M134 128 A120 120 0 0 0 14 8" stroke="var(--line)" strokeWidth="2" />
       <motion.path d={ray} stroke="var(--ink)" strokeWidth="2.5" />
       <motion.path d={arc} stroke="var(--violet)" strokeWidth="5" />
-      <motion.path d={sin} stroke="#FF5A4D" strokeWidth="5" />
+      <motion.path d={sin} stroke="var(--c-sand)" strokeWidth="5" />
     </svg>
   );
 }

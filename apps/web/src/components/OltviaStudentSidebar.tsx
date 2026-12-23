@@ -136,8 +136,8 @@ interface OltviaStudentSidebarProps {
   onTabChange?: (tab: string) => void;
 }
 
-const PURPLE = '#5B3FD9';
-const CORAL = '#FF5A4D';
+const PURPLE = 'var(--c-steel)';
+const CORAL = 'var(--c-sand)';
 
 /** OLTVIA yuvarlak amblem (koyu daire veya cam üzerinde O/C + mor & mercan noktalar) */
 function OltviaEmblem({
@@ -147,7 +147,7 @@ function OltviaEmblem({
   size?: number;
   isDark?: boolean;
 }) {
-  const ink = isDark ? '#FFFFFF' : '#1A1D24';
+  const ink = isDark ? '#FFFFFF' : '#0D1B2A';
   return (
     <svg width={size} height={size} viewBox="0 0 100 100" fill="none" aria-hidden="true">
       <path d="M 78 28 A 36 36 0 1 0 78 72" stroke={ink} strokeWidth="15" />
@@ -264,40 +264,32 @@ export default function OltviaStudentSidebar({
   // Liquid glass: yarı saydam, tek renk yok; vurgu yalnızca beyaz/mürekkep tonları
   const t = isDark
     ? {
-        surface: 'linear-gradient(145deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.05) 55%, rgba(255,255,255,0.09) 100%)',
-        edge: '1px solid rgba(255,255,255,0.18)',
-        text: '#F3F5F8',
-        sub: 'rgba(243,245,248,0.68)',
+        text: '#F4F1DE',
+        sub: 'rgba(244,241,222,0.68)',
         divider: 'rgba(255,255,255,0.10)',
         card: 'rgba(255,255,255,0.06)',
         cardBorder: 'rgba(255,255,255,0.12)',
         pill: 'rgba(255,255,255,0.12)',
         pillBorder: 'rgba(255,255,255,0.22)',
         chip: 'rgba(255,255,255,0.14)',
-        chipText: '#F3F5F8',
+        chipText: '#F4F1DE',
         ink: 'rgba(255,255,255,0.92)',
-        inkText: '#14171F',
+        inkText: '#0D1B2A',
         ring: 'rgba(255,255,255,0.25)',
-        shadow:
-          '0 30px 80px -16px rgba(0,0,0,0.6), 0 2px 8px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.30), inset 0 -1px 0 rgba(255,255,255,0.06), inset 0 0 24px rgba(255,255,255,0.04)',
       }
     : {
-        surface: 'linear-gradient(145deg, rgba(255,255,255,0.62) 0%, rgba(255,255,255,0.28) 55%, rgba(255,255,255,0.46) 100%)',
-        edge: '1px solid rgba(255,255,255,0.75)',
-        text: '#1A1D24',
-        sub: 'rgba(26,29,36,0.68)',
-        divider: 'rgba(26,29,36,0.08)',
+        text: '#0D1B2A',
+        sub: 'rgba(13,27,42,0.68)',
+        divider: 'rgba(13,27,42,0.08)',
         card: 'rgba(255,255,255,0.40)',
         cardBorder: 'rgba(255,255,255,0.7)',
         pill: 'rgba(255,255,255,0.62)',
         pillBorder: 'rgba(255,255,255,0.9)',
-        chip: 'rgba(26,29,36,0.08)',
-        chipText: '#1A1D24',
-        ink: '#1A1D24',
+        chip: 'rgba(13,27,42,0.08)',
+        chipText: '#0D1B2A',
+        ink: '#0D1B2A',
         inkText: '#FFFFFF',
         ring: 'rgba(255,255,255,0.9)',
-        shadow:
-          '0 30px 70px -18px rgba(26,29,36,0.22), 0 2px 8px rgba(26,29,36,0.06), inset 0 1px 0 rgba(255,255,255,1), inset 0 -1px 0 rgba(255,255,255,0.5), inset 0 0 24px rgba(255,255,255,0.35)',
       };
 
   return (
@@ -326,11 +318,11 @@ export default function OltviaStudentSidebar({
           height: '100%',
           borderRadius: 24,
           pointerEvents: 'auto',
-          background: t.surface,
-          border: t.edge,
-          boxShadow: t.shadow,
-          backdropFilter: 'blur(16px) saturate(150%)',
-          WebkitBackdropFilter: 'blur(16px) saturate(150%)',
+          background: 'var(--glass-bg)',
+          border: 'var(--glass-border)',
+          boxShadow: 'var(--glass-shadow)',
+          backdropFilter: 'var(--glass-filter)',
+          WebkitBackdropFilter: 'var(--glass-filter)',
           willChange: 'width',
         }}
       >
@@ -369,10 +361,10 @@ export default function OltviaStudentSidebar({
               whileTap={{ scale: 0.95 }}
               className="w-11 h-11 rounded-full flex items-center justify-center shrink-0 relative z-10"
               style={{
-                backgroundColor: isDark ? 'rgba(14,16,22,0.85)' : '#1A1D24',
+                backgroundColor: isDark ? 'rgba(13,27,42,0.85)' : '#0D1B2A',
                 boxShadow: isDark
                   ? '0 0 0 1px rgba(255,255,255,0.18), 0 6px 16px rgba(0,0,0,0.4)'
-                  : '0 6px 16px rgba(26,29,36,0.25)',
+                  : '0 6px 16px rgba(13,27,42,0.25)',
               }}
             >
               <OltviaEmblem size={23} />
@@ -390,8 +382,8 @@ export default function OltviaStudentSidebar({
                 className="animate-text-shimmer font-black text-[21px] tracking-[0.20em] font-sans inline-block cursor-default leading-none"
                 style={{
                   backgroundImage: isDark
-                    ? 'linear-gradient(90deg, rgba(255,255,255,0.40) 0%, rgba(255,255,255,0.40) 35%, rgba(255,255,255,1) 50%, rgba(196,181,253,0.95) 53%, rgba(255,255,255,1) 56%, rgba(255,255,255,0.40) 70%, rgba(255,255,255,0.40) 100%)'
-                    : 'linear-gradient(90deg, rgba(26,29,36,0.42) 0%, rgba(26,29,36,0.42) 35%, rgba(26,29,36,1) 50%, rgba(91,63,217,0.95) 53%, rgba(26,29,36,1) 56%, rgba(26,29,36,0.42) 70%, rgba(26,29,36,0.42) 100%)',
+                    ? 'linear-gradient(90deg, rgba(255,255,255,0.40) 0%, rgba(255,255,255,0.40) 35%, rgba(255,255,255,1) 50%, rgba(181,195,208,0.95) 53%, rgba(255,255,255,1) 56%, rgba(255,255,255,0.40) 70%, rgba(255,255,255,0.40) 100%)'
+                    : 'linear-gradient(90deg, rgba(13,27,42,0.42) 0%, rgba(13,27,42,0.42) 35%, rgba(13,27,42,1) 50%, rgba(65,90,119,0.95) 53%, rgba(13,27,42,1) 56%, rgba(13,27,42,0.42) 70%, rgba(13,27,42,0.42) 100%)',
                   backgroundSize: '380px 100%',
                   WebkitBackgroundClip: 'text',
                   WebkitTextFillColor: 'transparent',
@@ -416,7 +408,7 @@ export default function OltviaStudentSidebar({
                       color: t.chipText,
                       border: isDark
                         ? '1px solid rgba(255,255,255,0.14)'
-                        : '1px solid rgba(26,29,36,0.12)',
+                        : '1px solid rgba(13,27,42,0.12)',
                     }}
                   >
                     {roleConfig.badge}
@@ -481,7 +473,7 @@ export default function OltviaStudentSidebar({
                                 border: `1px solid ${t.pillBorder}`,
                                 boxShadow: isDark
                                   ? 'inset 0 1px 0 rgba(255,255,255,0.18)'
-                                  : '0 4px 14px rgba(26,29,36,0.06), inset 0 1px 0 rgba(255,255,255,1)',
+                                  : '0 4px 14px rgba(13,27,42,0.06), inset 0 1px 0 rgba(255,255,255,1)',
                               }}
                               transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                             />
@@ -514,7 +506,7 @@ export default function OltviaStudentSidebar({
                                     style={{
                                       backgroundImage: isDark
                                         ? 'linear-gradient(90deg, #FFFFFF 0%, #FFFFFF 35%, rgba(255,255,255,0.6) 50%, #FFFFFF 65%, #FFFFFF 100%)'
-                                        : 'linear-gradient(90deg, #1A1D24 0%, #1A1D24 35%, #4B5563 50%, #1A1D24 65%, #1A1D24 100%)',
+                                        : 'linear-gradient(90deg, #0D1B2A 0%, #0D1B2A 35%, #465668 50%, #0D1B2A 65%, #0D1B2A 100%)',
                                       backgroundSize: '250% 100%',
                                       WebkitBackgroundClip: 'text',
                                       WebkitTextFillColor: 'transparent',
@@ -536,8 +528,8 @@ export default function OltviaStudentSidebar({
                                             className="animate-text-shimmer inline-block"
                                             style={{
                                               backgroundImage: isDark
-                                                ? 'linear-gradient(90deg, #C4B5FD 0%, #A78BFA 50%, #8B5CF6 100%)'
-                                                : 'linear-gradient(90deg, #5B3FD9 0%, #7C5DFA 50%, #5B3FD9 100%)',
+                                                ? 'linear-gradient(90deg, #B5C3D0 0%, #8FA4B8 50%, #6B859F 100%)'
+                                                : 'linear-gradient(90deg, #415A77 0%, #68829D 50%, #415A77 100%)',
                                               backgroundSize: '200% 100%',
                                               WebkitBackgroundClip: 'text',
                                               WebkitTextFillColor: 'transparent',
@@ -552,8 +544,8 @@ export default function OltviaStudentSidebar({
                                             className="animate-text-shimmer inline-block ml-[0.12em]"
                                             style={{
                                               backgroundImage: isDark
-                                                ? 'linear-gradient(90deg, #C4B5FD 0%, #A78BFA 50%, #8B5CF6 100%)'
-                                                : 'linear-gradient(90deg, #5B3FD9 0%, #7C5DFA 50%, #5B3FD9 100%)',
+                                                ? 'linear-gradient(90deg, #B5C3D0 0%, #8FA4B8 50%, #6B859F 100%)'
+                                                : 'linear-gradient(90deg, #415A77 0%, #68829D 50%, #415A77 100%)',
                                               backgroundSize: '200% 100%',
                                               WebkitBackgroundClip: 'text',
                                               WebkitTextFillColor: 'transparent',
@@ -573,7 +565,7 @@ export default function OltviaStudentSidebar({
                                             style={{
                                               backgroundImage: isDark
                                                 ? 'linear-gradient(90deg, #FFFFFF 0%, #FFFFFF 35%, rgba(255,255,255,0.6) 50%, #FFFFFF 65%, #FFFFFF 100%)'
-                                                : 'linear-gradient(90deg, #1A1D24 0%, #1A1D24 35%, #4B5563 50%, #1A1D24 65%, #1A1D24 100%)',
+                                                : 'linear-gradient(90deg, #0D1B2A 0%, #0D1B2A 35%, #465668 50%, #0D1B2A 65%, #0D1B2A 100%)',
                                               backgroundSize: '250% 100%',
                                               WebkitBackgroundClip: 'text',
                                               WebkitTextFillColor: 'transparent',
@@ -589,7 +581,7 @@ export default function OltviaStudentSidebar({
                                             style={{
                                               backgroundImage: isDark
                                                 ? 'linear-gradient(90deg, #FFFFFF 0%, #FFFFFF 35%, rgba(255,255,255,0.6) 50%, #FFFFFF 65%, #FFFFFF 100%)'
-                                                : 'linear-gradient(90deg, #1A1D24 0%, #1A1D24 35%, #4B5563 50%, #1A1D24 65%, #1A1D24 100%)',
+                                                : 'linear-gradient(90deg, #0D1B2A 0%, #0D1B2A 35%, #465668 50%, #0D1B2A 65%, #0D1B2A 100%)',
                                               backgroundSize: '250% 100%',
                                               WebkitBackgroundClip: 'text',
                                               WebkitTextFillColor: 'transparent',
@@ -623,7 +615,7 @@ export default function OltviaStudentSidebar({
                                 border: `1px solid ${t.pillBorder}`,
                                 boxShadow: isDark
                                   ? 'inset 0 1px 0 rgba(255,255,255,0.18)'
-                                  : '0 4px 14px rgba(26,29,36,0.06), inset 0 1px 0 rgba(255,255,255,1)',
+                                  : '0 4px 14px rgba(13,27,42,0.06), inset 0 1px 0 rgba(255,255,255,1)',
                               }}
                               transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                             />
@@ -684,19 +676,19 @@ export default function OltviaStudentSidebar({
                             <div
                               className="px-3.5 h-8 rounded-full flex items-center gap-2 text-xs font-semibold whitespace-nowrap"
                               style={{
-                                background: t.surface,
-                                border: t.edge,
+                                background: 'var(--glass-bg-solid)',
+                                border: 'var(--glass-border)',
                                 color: t.text,
-                                boxShadow: t.shadow,
-                                backdropFilter: 'blur(12px) saturate(140%)',
-                                WebkitBackdropFilter: 'blur(12px) saturate(140%)',
+                                boxShadow: 'var(--glass-shadow)',
+                                backdropFilter: 'var(--glass-filter)',
+                                WebkitBackdropFilter: 'var(--glass-filter)',
                               }}
                             >
                               {item.isOltvia ? (
                                 <span className="font-black tracking-[0.14em]">
                                   <span>OLTV</span>
                                   {isAiMode ? (
-                                    <span style={{ color: isDark ? '#A78BFA' : '#5B3FD9' }}>ΛI</span>
+                                    <span style={{ color: isDark ? 'var(--c-steel-soft)' : 'var(--c-steel)' }}>ΛI</span>
                                   ) : (
                                     <span>IΛ</span>
                                   )}
@@ -750,7 +742,7 @@ export default function OltviaStudentSidebar({
                     border: `1px solid ${t.pillBorder}`,
                     boxShadow: isDark
                       ? 'inset 0 1px 0 rgba(255,255,255,0.18)'
-                      : '0 4px 14px rgba(26,29,36,0.06), inset 0 1px 0 rgba(255,255,255,1)',
+                      : '0 4px 14px rgba(13,27,42,0.06), inset 0 1px 0 rgba(255,255,255,1)',
                   }}
                   transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                 />
@@ -802,12 +794,12 @@ export default function OltviaStudentSidebar({
                   <div
                     className="px-3.5 h-8 rounded-full flex items-center gap-2 text-xs font-semibold whitespace-nowrap"
                     style={{
-                      background: t.surface,
-                      border: t.edge,
+                      background: 'var(--glass-bg-solid)',
+                      border: 'var(--glass-border)',
                       color: t.text,
-                      boxShadow: t.shadow,
-                      backdropFilter: 'blur(12px) saturate(140%)',
-                      WebkitBackdropFilter: 'blur(12px) saturate(140%)',
+                      boxShadow: 'var(--glass-shadow)',
+                      backdropFilter: 'var(--glass-filter)',
+                      WebkitBackdropFilter: 'var(--glass-filter)',
                     }}
                   >
                     Ayarlar
@@ -829,22 +821,22 @@ export default function OltviaStudentSidebar({
               className="relative w-full flex items-center rounded-xl pl-2 pr-2.5 focus:outline-none transition-colors duration-200 group/logout"
               style={{
                 height: rowH,
-                color: hoveredTab === 'cikis' ? '#FF5A4D' : t.sub,
+                color: hoveredTab === 'cikis' ? 'var(--c-sand)' : t.sub,
               }}
             >
               {hoveredTab === 'cikis' && (
                 <motion.span
                   className="absolute inset-0 rounded-xl"
                   style={{
-                    backgroundColor: 'rgba(255, 90, 77, 0.12)',
-                    border: '1px solid rgba(255, 90, 77, 0.35)',
+                    backgroundColor: 'rgba(183, 154, 102, 0.12)',
+                    border: '1px solid rgba(183, 154, 102, 0.35)',
                   }}
                   transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                 />
               )}
 
               <span className="relative z-10 w-9 flex items-center justify-center shrink-0">
-                <LogOut size={18} strokeWidth={hoveredTab === 'cikis' ? 2.3 : 1.9} className="group-hover/logout:text-[#FF5A4D] transition-colors" />
+                <LogOut size={18} strokeWidth={hoveredTab === 'cikis' ? 2.3 : 1.9} className="group-hover/logout:text-[#B79A66] transition-colors" />
               </span>
 
               <AnimatePresence initial={false}>
@@ -857,8 +849,8 @@ export default function OltviaStudentSidebar({
                     className="relative z-10 flex-1 min-w-0 flex items-center justify-between ml-1"
                   >
                     <span
-                      className="text-[13px] font-semibold tracking-tight truncate group-hover/logout:text-[#FF5A4D] transition-colors"
-                      style={{ color: hoveredTab === 'cikis' ? '#FF5A4D' : t.text }}
+                      className="text-[13px] font-semibold tracking-tight truncate group-hover/logout:text-[#B79A66] transition-colors"
+                      style={{ color: hoveredTab === 'cikis' ? 'var(--c-sand)' : t.text }}
                     >
                       Çıkış Yap
                     </span>
@@ -887,13 +879,13 @@ export default function OltviaStudentSidebar({
                   }}
                 >
                   <div
-                    className="px-3.5 h-8 rounded-full flex items-center gap-2 text-xs font-semibold whitespace-nowrap text-[#FF5A4D]"
+                    className="px-3.5 h-8 rounded-full flex items-center gap-2 text-xs font-semibold whitespace-nowrap text-[#B79A66]"
                     style={{
-                      background: t.surface,
-                      border: '1px solid rgba(255, 90, 77, 0.4)',
-                      boxShadow: '0 8px 24px rgba(255, 90, 77, 0.25)',
-                      backdropFilter: 'blur(12px) saturate(140%)',
-                      WebkitBackdropFilter: 'blur(12px) saturate(140%)',
+                      background: 'var(--glass-bg-solid)',
+                      border: 'var(--glass-border)',
+                      boxShadow: 'var(--glass-shadow)',
+                      backdropFilter: 'var(--glass-filter)',
+                      WebkitBackdropFilter: 'var(--glass-filter)',
                     }}
                   >
                     Çıkış Yap

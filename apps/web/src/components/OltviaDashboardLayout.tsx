@@ -56,26 +56,16 @@ function DashboardLayoutContent({
   };
 
   // Kayıtlı tema okunmadan panel çizilmez; koyu temada açık renkli bir an görünmesin.
-  if (!theme) return <div className="h-screen bg-[#E9E3DE] dark:bg-[#0D0F14]" />;
+  if (!theme) return <div className="h-screen bg-[#F4F1DE] dark:bg-[#0D1B2A]" />;
 
   const isDark = theme === 'dark';
 
   return (
     <div
       className="oltvia-dashboard-numerals relative w-full h-screen overflow-hidden font-sans antialiased transition-colors duration-300"
-      style={{ backgroundColor: isDark ? '#0D0F14' : '#E9E3DE' }}
+      style={{ backgroundColor: isDark ? '#0D1B2A' : '#F4F1DE' }}
     >
-      {/* Cam ve liquid glass efektinin derinlik kazanması için atmosfer ışıkları (GPU blur kırpılması olmadan saf radial-gradient) */}
-      <div
-        className="pointer-events-none absolute inset-0 transition-opacity duration-500"
-        aria-hidden="true"
-        style={{
-          backgroundImage: [
-            `radial-gradient(58rem 58rem at 55% 10%, rgba(91, 63, 217, ${isDark ? '0.16' : '0.10'}) 0%, rgba(91, 63, 217, ${isDark ? '0.06' : '0.04'}) 38%, transparent 72%)`,
-            `radial-gradient(54rem 54rem at 88% 92%, rgba(255, 90, 77, ${isDark ? '0.12' : '0.09'}) 0%, rgba(255, 90, 77, ${isDark ? '0.04' : '0.03'}) 40%, transparent 72%)`,
-          ].join(', '),
-        }}
-      />
+      <div className="oltvia-wave absolute inset-0" aria-hidden="true" />
 
       <OltviaPanelTools role={role} isDark={isDark} onFocusChange={setFocused} />
 
@@ -129,7 +119,7 @@ function DashboardLayoutContent({
 
 export default function OltviaDashboardLayout(props: OltviaDashboardLayoutProps) {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#0D0F14]" />}>
+    <Suspense fallback={<div className="min-h-screen bg-[#0D1B2A]" />}>
       <DashboardLayoutContent {...props} />
     </Suspense>
   );

@@ -21,7 +21,7 @@ import {
  *         içinde kademeli (staggered) zaman akışıyla açılır.
  */
 
-const CORAL = '#FF5A4D';
+const CORAL = 'var(--c-sand)';
 
 export interface ScheduleDayMeta {
   day_number: number;
@@ -98,15 +98,11 @@ export default function OltviaDayScheduleFlow({
   const activeLessonCount = entries.filter((e) => e.lesson).length;
 
   const glassCardStyle: React.CSSProperties = {
-    background: isDark
-      ? 'linear-gradient(135deg, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0.022) 100%)'
-      : 'linear-gradient(135deg, rgba(255,255,255,0.88) 0%, rgba(255,255,255,0.58) 100%)',
-    border: isDark ? '1px solid rgba(255,255,255,0.10)' : '1px solid rgba(255,255,255,0.95)',
-    boxShadow: isDark
-      ? '0 16px 42px -12px rgba(0,0,0,0.58), inset 0 1px 0 rgba(255,255,255,0.14)'
-      : '0 14px 36px -12px rgba(26,29,36,0.10), inset 0 1px 0 #FFFFFF',
-    backdropFilter: 'blur(14px) saturate(145%)',
-    WebkitBackdropFilter: 'blur(14px) saturate(145%)',
+    background: 'var(--glass-bg)',
+    border: 'var(--glass-border)',
+    boxShadow: 'var(--glass-shadow)',
+    backdropFilter: 'var(--glass-filter)',
+    WebkitBackdropFilter: 'var(--glass-filter)',
   };
 
   const handlePickDay = (dayNum: number) => {
@@ -167,26 +163,18 @@ export default function OltviaDayScheduleFlow({
                     onClick={() => handlePickDay(d.day_number)}
                     className="group relative rounded-[24px] p-5 min-h-[260px] lg:min-h-[calc(100vh-310px)] max-h-[460px] flex flex-col justify-between text-left cursor-pointer focus:outline-none overflow-hidden transition-colors duration-300"
                     style={{
-                      background: isToday
-                        ? isDark
-                          ? 'radial-gradient(115% 65% at 50% 100%, rgba(255,90,77,0.17) 0%, transparent 66%), linear-gradient(155deg, rgba(255,255,255,0.09) 0%, rgba(255,255,255,0.025) 100%)'
-                          : 'radial-gradient(115% 65% at 50% 100%, rgba(255,90,77,0.11) 0%, transparent 66%), linear-gradient(155deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.68) 100%)'
-                        : glassCardStyle.background,
-                      border: isToday
-                        ? `1px solid rgba(255,90,77,${isDark ? 0.38 : 0.42})`
-                        : glassCardStyle.border,
-                      boxShadow: isToday
-                        ? `0 22px 54px -14px rgba(255,90,77,${isDark ? 0.34 : 0.22}), inset 0 1px 0 ${isDark ? 'rgba(255,255,255,0.20)' : '#FFFFFF'}`
-                        : glassCardStyle.boxShadow,
-                      backdropFilter: 'blur(14px) saturate(145%)',
-                      WebkitBackdropFilter: 'blur(14px) saturate(145%)',
+                      background: isToday ? 'radial-gradient(115% 65% at 50% 100%, color-mix(in srgb, var(--c-sand) 20%, transparent) 0%, transparent 66%), var(--glass-bg)' : 'var(--glass-bg)',
+                      border: isToday ? 'var(--glass-border-sand)' : 'var(--glass-border)',
+                      boxShadow: 'var(--glass-shadow)',
+                      backdropFilter: 'var(--glass-filter)',
+                      WebkitBackdropFilter: 'var(--glass-filter)',
                     }}
                   >
                     {/* Üst: Kısa gün kodu + Bugün / Sıra */}
                     <div className="flex items-center justify-between gap-2 w-full">
                       <span
                         className="text-[10.5px] font-bold uppercase tracking-[0.16em]"
-                        style={{ color: isToday ? (isDark ? '#FFB4AC' : '#E0483C') : ui.ts }}
+                        style={{ color: isToday ? (isDark ? '#DCCDB2' : '#6A5228') : ui.ts }}
                       >
                         {d.short}
                       </span>
@@ -194,9 +182,9 @@ export default function OltviaDayScheduleFlow({
                         <span
                           className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[9.5px] font-bold uppercase tracking-wider"
                           style={{
-                            color: isDark ? '#FFB4AC' : '#E0483C',
-                            background: 'rgba(255,90,77,0.14)',
-                            border: '1px solid rgba(255,90,77,0.32)',
+                            color: isDark ? '#DCCDB2' : '#6A5228',
+                            background: 'rgba(183,154,102,0.14)',
+                            border: '1px solid rgba(183,154,102,0.32)',
                           }}
                         >
                           <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: CORAL }} />
@@ -216,8 +204,8 @@ export default function OltviaDayScheduleFlow({
                         style={{
                           fontSize: 'clamp(1.22rem, 1.55vw, 1.5rem)',
                           backgroundImage: isDark
-                            ? 'linear-gradient(105deg, rgba(226,232,240,0.82) 0%, rgba(226,232,240,0.82) 40%, rgba(255,255,255,0.98) 50%, rgba(226,232,240,0.82) 60%, rgba(226,232,240,0.82) 100%)'
-                            : 'linear-gradient(105deg, rgba(26,29,36,0.86) 0%, rgba(26,29,36,0.86) 40%, rgba(100,116,139,0.95) 50%, rgba(26,29,36,0.86) 60%, rgba(26,29,36,0.86) 100%)',
+                            ? 'linear-gradient(105deg, rgba(244,241,222,0.82) 0%, rgba(244,241,222,0.82) 40%, rgba(255,255,255,0.98) 50%, rgba(244,241,222,0.82) 60%, rgba(244,241,222,0.82) 100%)'
+                            : 'linear-gradient(105deg, rgba(13,27,42,0.86) 0%, rgba(13,27,42,0.86) 40%, rgba(91,118,147,0.95) 50%, rgba(13,27,42,0.86) 60%, rgba(13,27,42,0.86) 100%)',
                           animationDelay: `-${(idx * 1.4).toFixed(2)}s`,
                           WebkitBackgroundClip: 'text',
                           WebkitTextFillColor: 'transparent',
@@ -235,7 +223,7 @@ export default function OltviaDayScheduleFlow({
                       className="pt-3.5 flex items-center justify-between text-[11.5px] font-semibold"
                       style={{
                         borderTop: `1px solid ${ui.line}`,
-                        color: isToday ? (isDark ? '#FFB4AC' : '#E0483C') : ui.ts,
+                        color: isToday ? (isDark ? '#DCCDB2' : '#6A5228') : ui.ts,
                       }}
                     >
                       <span className="transition-opacity duration-200 group-hover:opacity-100 opacity-80">
@@ -280,7 +268,7 @@ export default function OltviaDayScheduleFlow({
                   background: isDark
                     ? 'linear-gradient(135deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0.03) 100%)'
                     : 'linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.65) 100%)',
-                  border: isDark ? '1px solid rgba(255,255,255,0.14)' : '1px solid rgba(26,29,36,0.09)',
+                  border: isDark ? '1px solid rgba(255,255,255,0.14)' : '1px solid rgba(13,27,42,0.09)',
                   boxShadow: isDark ? 'inset 0 1px 0 rgba(255,255,255,0.18)' : 'inset 0 1px 0 #FFFFFF',
                 }}
               >
@@ -305,9 +293,9 @@ export default function OltviaDayScheduleFlow({
                     <span
                       className="px-2 py-0.5 rounded-full text-[9.5px] font-bold uppercase tracking-wider"
                       style={{
-                        color: isDark ? '#FFB4AC' : '#E0483C',
-                        background: 'rgba(255,90,77,0.12)',
-                        border: '1px solid rgba(255,90,77,0.3)',
+                        color: isDark ? '#DCCDB2' : '#6A5228',
+                        background: 'rgba(183,154,102,0.12)',
+                        border: '1px solid rgba(183,154,102,0.3)',
                       }}
                     >
                       Bugün
@@ -327,9 +315,9 @@ export default function OltviaDayScheduleFlow({
                     onClick={() => onSelectDay(todayDay)}
                     className="px-3 py-1.5 rounded-full text-[11px] font-semibold transition-all cursor-pointer mr-1"
                     style={{
-                      color: isDark ? '#FFB4AC' : '#E0483C',
-                      background: 'rgba(255,90,77,0.10)',
-                      border: '1px solid rgba(255,90,77,0.28)',
+                      color: isDark ? '#DCCDB2' : '#6A5228',
+                      background: 'rgba(183,154,102,0.10)',
+                      border: '1px solid rgba(183,154,102,0.28)',
                     }}
                   >
                     Bugün
@@ -342,7 +330,7 @@ export default function OltviaDayScheduleFlow({
                   className="w-8 h-8 rounded-full flex items-center justify-center transition-all cursor-pointer hover:scale-105 active:scale-95"
                   style={{
                     color: ui.tp,
-                    background: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(26,29,36,0.06)',
+                    background: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(13,27,42,0.06)',
                     border: `1px solid ${ui.line}`,
                   }}
                 >
@@ -355,7 +343,7 @@ export default function OltviaDayScheduleFlow({
                   className="w-8 h-8 rounded-full flex items-center justify-center transition-all cursor-pointer hover:scale-105 active:scale-95"
                   style={{
                     color: ui.tp,
-                    background: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(26,29,36,0.06)',
+                    background: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(13,27,42,0.06)',
                     border: `1px solid ${ui.line}`,
                   }}
                 >
@@ -396,7 +384,7 @@ export default function OltviaDayScheduleFlow({
                                 background: isDark
                                   ? 'linear-gradient(135deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.02) 100%)'
                                   : 'linear-gradient(135deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.72) 100%)',
-                                border: `1px solid ${isDark ? 'rgba(255,255,255,0.09)' : 'rgba(26,29,36,0.07)'}`,
+                                border: `1px solid ${isDark ? 'rgba(255,255,255,0.09)' : 'rgba(13,27,42,0.07)'}`,
                                 boxShadow: isDark ? 'inset 0 1px 0 rgba(255,255,255,0.08)' : 'inset 0 1px 0 #FFFFFF',
                               }}
                             >
@@ -412,9 +400,9 @@ export default function OltviaDayScheduleFlow({
                                 <span
                                   className="w-7 h-7 rounded-full flex items-center justify-center text-[11px] font-bold tabular-nums shrink-0"
                                   style={{
-                                    background: `${theme.accent}1E`,
-                                    color: theme.accent,
-                                    border: `1px solid ${theme.accent}35`,
+                                    background: `color-mix(in srgb, ${theme.accent} 12%, transparent)`,
+                                    color: `color-mix(in srgb, ${theme.accent} 45%, ${ui.tp})`,
+                                    border: `1px solid color-mix(in srgb, ${theme.accent} 21%, transparent)`,
                                   }}
                                 >
                                   {slot.slot_number}
@@ -434,9 +422,9 @@ export default function OltviaDayScheduleFlow({
                                   <span
                                     className="px-2 py-0.5 rounded-full text-[10px] font-semibold"
                                     style={{
-                                      background: `${theme.accent}18`,
-                                      color: theme.accent,
-                                      border: `1px solid ${theme.accent}30`,
+                                      background: `color-mix(in srgb, ${theme.accent} 9%, transparent)`,
+                                      color: `color-mix(in srgb, ${theme.accent} 45%, ${ui.tp})`,
+                                      border: `1px solid color-mix(in srgb, ${theme.accent} 19%, transparent)`,
                                     }}
                                   >
                                     {badge.label}
@@ -472,13 +460,13 @@ export default function OltviaDayScheduleFlow({
                           className="rounded-xl px-4 py-2.5 flex items-center gap-3.5 transition-opacity duration-200 opacity-55 hover:opacity-85"
                           style={{
                             border: `1px dashed ${ui.line}`,
-                            background: isDark ? 'rgba(255,255,255,0.015)' : 'rgba(26,29,36,0.02)',
+                            background: isDark ? 'rgba(255,255,255,0.015)' : 'rgba(13,27,42,0.02)',
                           }}
                         >
                           <span
                             className="w-7 h-7 rounded-full flex items-center justify-center text-[11px] font-mono font-semibold shrink-0"
                             style={{
-                              background: isDark ? 'rgba(255,255,255,0.04)' : 'rgba(26,29,36,0.05)',
+                              background: isDark ? 'rgba(255,255,255,0.04)' : 'rgba(13,27,42,0.05)',
                               color: ui.ts,
                             }}
                           >
@@ -507,11 +495,11 @@ export default function OltviaDayScheduleFlow({
                           className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold"
                           style={{
                             color: ui.ts,
-                            background: isDark ? 'rgba(255,255,255,0.04)' : 'rgba(26,29,36,0.04)',
+                            background: isDark ? 'rgba(255,255,255,0.04)' : 'rgba(13,27,42,0.04)',
                             border: `1px solid ${ui.line}`,
                           }}
                         >
-                          <Utensils size={11.5} style={{ color: CORAL }} />
+                          <Utensils size={11.5} style={{ color: 'var(--sand-ink)' }} />
                           <span>12:45 – 13:30 • Öğle Arası</span>
                         </span>
                         <div className="flex-1 h-px" style={{ background: ui.line }} />

@@ -73,18 +73,18 @@ interface Msg {
   read: boolean;
 }
 
-const CORAL = '#FF5A4D';
-const PURPLE_GRAD = 'linear-gradient(135deg, #5B3FD9 0%, #8B5CF6 100%)';
+const CORAL = 'var(--c-sand)';
+const PURPLE_GRAD = 'linear-gradient(135deg, #3A5170 0%, #52708F 100%)';
 const MAX_BYTES = 25 * 1024 * 1024;
 const TOPICS = ['Ders konusu', 'Ödev', 'Sınav', 'Genel'];
 
 const AVATAR_GRADIENTS = [
-  ['#5B3FD9', '#8B5CF6'],
-  ['#FF5A4D', '#FB923C'],
-  ['#059669', '#34D399'],
-  ['#0284C7', '#38BDF8'],
-  ['#D97706', '#FBBF24'],
-  ['#DB2777', '#F472B6'],
+  ['#3A5170', '#52708F'],
+  ['#6A5228', '#8F7547'],
+  ['#4C6150', '#5F7763'],
+  ['#1B263B', '#415A77'],
+  ['#6E4D1C', '#93682A'],
+  ['#7D3B2B', '#A9523B'],
 ];
 
 function initialsOf(name: string) {
@@ -110,7 +110,7 @@ export function PeerAvatar({ peer, size = 44 }: { peer: ThreadPeer; size?: numbe
         height: size,
         fontSize: size * 0.34,
         background: `linear-gradient(135deg, ${g1} 0%, ${g2} 100%)`,
-        boxShadow: `0 8px 20px -8px ${g1}99, inset 0 1px 0 rgba(255,255,255,0.35)`,
+        boxShadow: `0 8px 20px -8px color-mix(in srgb, ${g1} 60%, transparent), inset 0 1px 0 rgba(255,255,255,0.35)`,
       }}
     >
       {peer.avatar_url ? (
@@ -213,7 +213,7 @@ function VideoAttachment({ att }: { att: Attachment }) {
       type="button"
       onClick={() => setWanted(true)}
       className="relative w-[240px] h-[150px] rounded-2xl overflow-hidden flex items-center justify-center cursor-pointer"
-      style={{ background: 'linear-gradient(135deg,#1e1b3a 0%,#3b2a7a 100%)' }}
+      style={{ background: 'linear-gradient(135deg,#122133 0%,#2A3D54 100%)' }}
     >
       <span className="w-12 h-12 rounded-full bg-white/20 backdrop-blur flex items-center justify-center text-white">
         {wanted && !failed ? <Loader2 size={20} className="animate-spin" /> : <Play size={20} fill="white" />}
@@ -250,7 +250,7 @@ function AudioAttachment({ att, mine }: { att: Attachment; mine: boolean }) {
         onClick={toggle}
         disabled={!src}
         className="w-10 h-10 rounded-full flex items-center justify-center shrink-0 cursor-pointer disabled:opacity-50"
-        style={{ background: mine ? 'rgba(255,255,255,0.22)' : 'rgba(255,90,77,0.14)', color: fg }}
+        style={{ background: mine ? 'rgba(255,255,255,0.22)' : 'rgba(183,154,102,0.14)', color: fg }}
         aria-label={playing ? 'Duraklat' : 'Oynat'}
       >
         {!src && !failed ? <Loader2 size={16} className="animate-spin" /> : playing ? <Pause size={16} fill="currentColor" /> : <Play size={16} fill="currentColor" />}
@@ -309,15 +309,15 @@ function Bubble({ m, ui, onImage }: { m: Msg; ui: MessagingUi; onImage: (src: st
         className="max-w-[78%] px-3.5 py-2.5 text-[13px] font-medium leading-relaxed"
         style={{
           color: mine ? '#fff' : ui.tp,
-          background: mine ? PURPLE_GRAD : ui.isDark ? 'rgba(255,255,255,0.08)' : 'rgba(26,29,36,0.06)',
+          background: mine ? PURPLE_GRAD : ui.isDark ? 'rgba(255,255,255,0.08)' : 'rgba(13,27,42,0.06)',
           borderRadius: mine ? '20px 20px 6px 20px' : '20px 20px 20px 6px',
-          boxShadow: mine ? '0 8px 22px -10px rgba(91,63,217,0.7)' : 'none',
+          boxShadow: mine ? '0 8px 22px -10px rgba(65,90,119,0.7)' : 'none',
         }}
       >
         {m.topic && (
           <div
             className="inline-block text-[9.5px] font-bold uppercase tracking-[0.12em] px-2 py-0.5 rounded-full mb-1.5"
-            style={{ background: mine ? 'rgba(255,255,255,0.2)' : 'rgba(139,92,246,0.16)', color: mine ? '#fff' : '#8B5CF6' }}
+            style={{ background: mine ? 'rgba(255,255,255,0.2)' : 'rgba(107,133,159,0.16)', color: mine ? '#fff' : 'var(--c-steel)' }}
           >
             {m.topic}
           </div>
@@ -593,7 +593,7 @@ export function ChatPanel({
           <div className="h-full flex flex-col items-center justify-center text-center gap-2 py-10">
             <div
               className="w-14 h-14 rounded-full flex items-center justify-center"
-              style={{ background: 'rgba(255,90,77,0.12)', color: CORAL }}
+              style={{ background: 'rgba(183,154,102,0.12)', color: 'var(--sand-ink)' }}
             >
               <MessageSquareText size={22} />
             </div>
@@ -657,7 +657,7 @@ export function ChatPanel({
               ) : (
                 <div
                   className="w-12 h-12 rounded-xl flex items-center justify-center"
-                  style={{ background: 'rgba(139,92,246,0.16)', color: '#8B5CF6' }}
+                  style={{ background: 'rgba(107,133,159,0.16)', color: 'var(--steel-ink)' }}
                 >
                   {pending.kind === 'video' ? <Video size={20} /> : <Mic size={20} />}
                 </div>
@@ -678,7 +678,7 @@ export function ChatPanel({
         </AnimatePresence>
 
         {error && (
-          <p className="text-[11.5px] font-bold px-1" style={{ color: CORAL }}>
+          <p className="text-[11.5px] font-bold px-1" style={{ color: 'var(--sand-ink)' }}>
             {error}
           </p>
         )}
@@ -703,7 +703,7 @@ export function ChatPanel({
             <button
               onClick={() => stopRecording(false)}
               className="h-9 px-4 rounded-full text-[12px] font-bold text-white cursor-pointer"
-              style={{ background: `linear-gradient(135deg, ${CORAL} 0%, #FB7C6E 100%)` }}
+              style={{ background: 'var(--c-action)' }}
             >
               Bitir
             </button>
@@ -761,7 +761,7 @@ export function ChatPanel({
               <button
                 onClick={send}
                 className="w-9 h-9 rounded-full flex items-center justify-center shrink-0 text-white cursor-pointer transition-transform hover:scale-105 active:scale-95"
-                style={{ background: PURPLE_GRAD, boxShadow: '0 6px 16px -6px rgba(91,63,217,0.8)' }}
+                style={{ background: PURPLE_GRAD, boxShadow: '0 6px 16px -6px rgba(65,90,119,0.8)' }}
                 aria-label="Gönder"
               >
                 <Send size={15} />
@@ -774,7 +774,7 @@ export function ChatPanel({
               <button
                 onClick={startRecording}
                 className="w-9 h-9 rounded-full flex items-center justify-center shrink-0 cursor-pointer"
-                style={{ color: CORAL, background: 'rgba(255,90,77,0.12)' }}
+                style={{ color: 'var(--sand-ink)', background: 'rgba(183,154,102,0.12)' }}
                 aria-label="Ses kaydı al"
                 title="Ses kaydı al"
               >
@@ -789,7 +789,7 @@ export function ChatPanel({
         {lightbox && (
           <motion.div
             className="fixed inset-0 z-[90] flex items-center justify-center p-6 cursor-zoom-out"
-            style={{ background: 'rgba(6,5,12,0.88)' }}
+            style={{ background: 'rgba(13,27,42,0.88)' }}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -876,7 +876,7 @@ export default function OltviaMessagesInbox({
           )}
           {threads !== null && filtered.length === 0 && (
             <div className="text-center px-6 py-12">
-              <div className="w-12 h-12 mx-auto rounded-full flex items-center justify-center mb-3" style={{ background: 'rgba(255,90,77,0.12)', color: CORAL }}>
+              <div className="w-12 h-12 mx-auto rounded-full flex items-center justify-center mb-3" style={{ background: 'rgba(183,154,102,0.12)', color: 'var(--sand-ink)' }}>
                 <MessageSquareText size={20} />
               </div>
               <p className="text-[13px] font-bold" style={{ color: ui.tp }}>
@@ -897,7 +897,7 @@ export default function OltviaMessagesInbox({
                 onClick={() => setSelected(t.id)}
                 className="w-full flex items-center gap-3 text-left rounded-2xl px-3 py-3 transition-colors cursor-pointer"
                 style={{
-                  background: active ? (ui.isDark ? 'rgba(139,92,246,0.18)' : 'rgba(91,63,217,0.09)') : 'transparent',
+                  background: active ? (ui.isDark ? 'rgba(107,133,159,0.18)' : 'rgba(65,90,119,0.09)') : 'transparent',
                 }}
               >
                 <PeerAvatar peer={t.peer} size={44} />
@@ -916,8 +916,8 @@ export default function OltviaMessagesInbox({
                     </span>
                     {t.unread > 0 && (
                       <span
-                        className="min-w-[20px] h-5 px-1.5 rounded-full text-[10.5px] font-black text-white inline-flex items-center justify-center shrink-0"
-                        style={{ background: CORAL, boxShadow: '0 4px 10px -3px rgba(255,90,77,0.7)' }}
+                        className="min-w-[20px] h-5 px-1.5 rounded-full text-[10.5px] font-black text-[#0D1B2A] inline-flex items-center justify-center shrink-0"
+                        style={{ background: CORAL, boxShadow: '0 4px 10px -3px rgba(183,154,102,0.7)' }}
                       >
                         {t.unread}
                       </span>
@@ -945,7 +945,7 @@ export default function OltviaMessagesInbox({
           <div className="h-full flex flex-col items-center justify-center text-center gap-3 px-8">
             <div
               className="w-16 h-16 rounded-full flex items-center justify-center"
-              style={{ background: 'rgba(139,92,246,0.14)', color: '#8B5CF6' }}
+              style={{ background: 'rgba(107,133,159,0.14)', color: 'var(--steel-ink)' }}
             >
               <ImageIcon size={26} />
             </div>

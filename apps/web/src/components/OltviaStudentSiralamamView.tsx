@@ -376,16 +376,7 @@ export default function OltviaStudentSiralamamView({ ui }: SiralamamProps) {
         initial={{ opacity: 0, y: 15 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.3 }}
-        style={{
-          background: isDark
-            ? 'linear-gradient(135deg, rgba(30, 24, 54, 0.9) 0%, rgba(18, 20, 32, 0.95) 100%)'
-            : 'linear-gradient(135deg, #FAF7FF 0%, #FFFFFF 100%)',
-          borderColor: isDark ? 'rgba(147, 51, 234, 0.3)' : 'rgba(147, 51, 234, 0.25)',
-          boxShadow: isDark
-            ? '0 12px 35px -8px rgba(124, 58, 237, 0.2), inset 0 1px 0 rgba(255,255,255,0.08)'
-            : '0 10px 30px -10px rgba(124, 58, 237, 0.12), inset 0 1px 0 #FFFFFF',
-        }}
-        className="relative overflow-hidden rounded-3xl border p-6 md:p-8"
+        className="relative overflow-hidden rounded-3xl p-6 md:p-8 liquid-glass"
       >
         <div className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-purple-500/10 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-16 -left-16 h-64 w-64 rounded-full bg-amber-500/10 blur-3xl" />
@@ -394,7 +385,7 @@ export default function OltviaStudentSiralamamView({ ui }: SiralamamProps) {
           {/* Sol: Profil & Lig Bilgisi */}
           <div className="flex items-start gap-4 sm:gap-5">
             <div className="relative flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-purple-600 via-indigo-600 to-amber-500 p-[2px] shadow-lg shadow-purple-500/25">
-              <div className="flex h-full w-full items-center justify-center rounded-[14px] bg-[#12131A]">
+              <div className="flex h-full w-full items-center justify-center rounded-[14px] bg-[#0D1B2A]">
                 <span className="text-3xl">💎</span>
               </div>
               <motion.div
@@ -434,12 +425,12 @@ export default function OltviaStudentSiralamamView({ ui }: SiralamamProps) {
             className="relative flex flex-col gap-3 min-w-[310px] sm:min-w-[340px] rounded-2xl p-4 sm:p-5 border shadow-lg transition-all"
             style={{
               background: isDark
-                ? 'linear-gradient(135deg, rgba(22, 25, 42, 0.85) 0%, rgba(15, 17, 28, 0.95) 100%)'
-                : 'linear-gradient(135deg, #FFFFFF 0%, #F8FAFC 100%)',
-              borderColor: isDark ? 'rgba(168, 85, 247, 0.35)' : 'rgba(168, 85, 247, 0.25)',
+                ? 'linear-gradient(135deg, rgba(13, 27, 43, 0.85) 0%, rgba(13, 27, 42, 0.95) 100%)'
+                : 'linear-gradient(135deg, #FFFFFF 0%, #FBF9F0 100%)',
+              borderColor: isDark ? 'rgba(114, 139, 164, 0.35)' : 'rgba(114, 139, 164, 0.25)',
               boxShadow: isDark
-                ? '0 10px 30px -8px rgba(124, 58, 237, 0.25), inset 0 1px 0 rgba(255,255,255,0.08)'
-                : '0 8px 24px -6px rgba(124, 58, 237, 0.12), inset 0 1px 0 #FFFFFF',
+                ? '0 10px 30px -8px rgba(87, 114, 143, 0.25), inset 0 1px 0 rgba(255,255,255,0.08)'
+                : '0 8px 24px -6px rgba(87, 114, 143, 0.12), inset 0 1px 0 #FFFFFF',
             }}
           >
             {/* Üst Satır: Etiket ve Tamamlanma Yüzdesi */}
@@ -502,7 +493,7 @@ export default function OltviaStudentSiralamamView({ ui }: SiralamamProps) {
             {/* Alt Bilgi Şeridi: Kalan Süre ve Gereken XP */}
             <div
               className="mt-1 pt-2.5 border-t flex items-center justify-between text-xs font-semibold"
-              style={{ borderColor: isDark ? 'rgba(255, 255, 255, 0.08)' : '#E2E8F0' }}
+              style={{ borderColor: isDark ? 'rgba(255, 255, 255, 0.08)' : '#F4F1DE' }}
             >
               <div className="flex items-center gap-1.5 text-slate-600 dark:text-zinc-300">
                 <Clock className="h-3.5 w-3.5 text-amber-500" />
@@ -522,7 +513,7 @@ export default function OltviaStudentSiralamamView({ ui }: SiralamamProps) {
         {/* Lig Seviyeleri (Ligler) Ayak İzi */}
         <div
           className="mt-6 pt-5 border-t flex items-center gap-2.5 overflow-x-auto no-scrollbar text-xs"
-          style={{ borderColor: isDark ? 'rgba(255, 255, 255, 0.1)' : '#E2E8F0' }}
+          style={{ borderColor: isDark ? 'rgba(255, 255, 255, 0.1)' : '#F4F1DE' }}
         >
           <span className="text-xs font-black uppercase tracking-wider text-slate-700 dark:text-zinc-300 shrink-0">
             LİGLER:
@@ -563,8 +554,7 @@ export default function OltviaStudentSiralamamView({ ui }: SiralamamProps) {
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3, delay: 0.05 }}
-          style={{ backgroundColor: isDark ? ui.card : '#FFFFFF', borderColor: isDark ? ui.cardBorder : '#E2E8F0' }}
-          className="relative rounded-2xl border p-5 shadow-sm overflow-hidden group hover:border-purple-500/50 transition-all"
+          className="relative rounded-2xl p-5 overflow-hidden group transition-all liquid-glass"
         >
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
@@ -599,8 +589,7 @@ export default function OltviaStudentSiralamamView({ ui }: SiralamamProps) {
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3, delay: 0.1 }}
-          style={{ backgroundColor: isDark ? ui.card : '#FFFFFF', borderColor: isDark ? ui.cardBorder : '#E2E8F0' }}
-          className="relative rounded-2xl border p-5 shadow-sm overflow-hidden group hover:border-indigo-500/50 transition-all"
+          className="relative rounded-2xl p-5 overflow-hidden group transition-all liquid-glass"
         >
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
@@ -635,8 +624,7 @@ export default function OltviaStudentSiralamamView({ ui }: SiralamamProps) {
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3, delay: 0.15 }}
-          style={{ backgroundColor: isDark ? ui.card : '#FFFFFF', borderColor: isDark ? ui.cardBorder : '#E2E8F0' }}
-          className="relative rounded-2xl border p-5 shadow-sm overflow-hidden group hover:border-amber-500/50 transition-all"
+          className="relative rounded-2xl p-5 overflow-hidden group transition-all liquid-glass"
         >
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
@@ -671,8 +659,7 @@ export default function OltviaStudentSiralamamView({ ui }: SiralamamProps) {
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3, delay: 0.2 }}
-          style={{ backgroundColor: isDark ? ui.card : '#FFFFFF', borderColor: isDark ? ui.cardBorder : '#E2E8F0' }}
-          className="relative rounded-2xl border p-5 shadow-sm overflow-hidden group hover:border-rose-500/50 transition-all"
+          className="relative rounded-2xl p-5 overflow-hidden group transition-all liquid-glass"
         >
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
@@ -708,7 +695,7 @@ export default function OltviaStudentSiralamamView({ ui }: SiralamamProps) {
           ────────────────────────────────────────────────────────────────────────── */}
       <div
         className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar border-b"
-        style={{ borderColor: isDark ? 'rgba(255, 255, 255, 0.1)' : '#E2E8F0' }}
+        style={{ borderColor: isDark ? 'rgba(255, 255, 255, 0.1)' : '#F4F1DE' }}
       >
         {[
           { id: 'class', label: 'Sınıf İçi Sıralama (12-A)', icon: Users },
@@ -749,8 +736,7 @@ export default function OltviaStudentSiralamamView({ ui }: SiralamamProps) {
         >
           {/* FİZİKİ PODYUM (1., 2. ve 3. Dereceler) */}
           <div
-            style={{ backgroundColor: isDark ? ui.card : '#FFFFFF', borderColor: isDark ? ui.cardBorder : '#E2E8F0' }}
-            className="rounded-3xl border p-6 md:p-8 shadow-sm"
+            className="rounded-3xl p-6 md:p-8 liquid-glass"
           >
             <div className="flex items-center justify-between mb-6">
               <div>
@@ -773,7 +759,7 @@ export default function OltviaStudentSiralamamView({ ui }: SiralamamProps) {
                 <div className="flex flex-col items-center flex-1 max-w-[170px]">
                   <div className="relative mb-2">
                     <div className="h-16 w-16 sm:h-20 sm:w-20 rounded-2xl bg-gradient-to-tr from-slate-400 to-slate-200 p-[2px] shadow-lg">
-                      <div className="h-full w-full rounded-[14px] bg-[#1a1c23] flex items-center justify-center text-xl sm:text-2xl font-black text-slate-200">
+                      <div className="h-full w-full rounded-[14px] bg-[#0F1D2D] flex items-center justify-center text-xl sm:text-2xl font-black text-slate-200">
                         {podiumStudents.second.student_name.slice(0, 2).toUpperCase()}
                       </div>
                     </div>
@@ -812,7 +798,7 @@ export default function OltviaStudentSiralamamView({ ui }: SiralamamProps) {
                       👑
                     </motion.div>
                     <div className="h-20 w-20 sm:h-24 sm:w-24 rounded-2xl bg-gradient-to-tr from-amber-500 via-yellow-400 to-amber-200 p-[2px] shadow-xl shadow-amber-500/25">
-                      <div className="h-full w-full rounded-[14px] bg-[#1a1710] flex items-center justify-center text-2xl sm:text-3xl font-black text-amber-300">
+                      <div className="h-full w-full rounded-[14px] bg-[#0D1B2A] flex items-center justify-center text-2xl sm:text-3xl font-black text-amber-300">
                         {podiumStudents.first.student_name.slice(0, 2).toUpperCase()}
                       </div>
                     </div>
@@ -844,7 +830,7 @@ export default function OltviaStudentSiralamamView({ ui }: SiralamamProps) {
                 <div className="flex flex-col items-center flex-1 max-w-[170px]">
                   <div className="relative mb-2">
                     <div className="h-16 w-16 sm:h-20 sm:w-20 rounded-2xl bg-gradient-to-tr from-amber-700 to-orange-400 p-[2px] shadow-lg">
-                      <div className="h-full w-full rounded-[14px] bg-[#1d1714] flex items-center justify-center text-xl sm:text-2xl font-black text-orange-300">
+                      <div className="h-full w-full rounded-[14px] bg-[#0D1B2A] flex items-center justify-center text-xl sm:text-2xl font-black text-orange-300">
                         {podiumStudents.third.student_name.slice(0, 2).toUpperCase()}
                       </div>
                     </div>
@@ -880,10 +866,9 @@ export default function OltviaStudentSiralamamView({ ui }: SiralamamProps) {
 
           {/* TÜM SINIF LİSTESİ TABLOSU */}
           <div
-            style={{ backgroundColor: isDark ? ui.card : '#FFFFFF', borderColor: isDark ? ui.cardBorder : '#E2E8F0' }}
-            className="rounded-3xl border overflow-hidden shadow-sm"
+            className="rounded-3xl overflow-hidden liquid-glass"
           >
-            <div className="p-5 border-b flex items-center justify-between" style={{ borderColor: isDark ? ui.line : '#E2E8F0' }}>
+            <div className="p-5 border-b flex items-center justify-between" style={{ borderColor: isDark ? ui.line : '#F4F1DE' }}>
               <div className="flex items-center gap-2">
                 <Users className="h-5 w-5 text-purple-600 dark:text-purple-400" />
                 <h4 className="font-black text-sm sm:text-base text-slate-900 dark:text-white">
@@ -901,8 +886,8 @@ export default function OltviaStudentSiralamamView({ ui }: SiralamamProps) {
                   <tr
                     className="border-b text-xs font-black uppercase tracking-wider text-slate-700 dark:text-zinc-300"
                     style={{
-                      borderColor: isDark ? ui.line : '#E2E8F0',
-                      backgroundColor: isDark ? 'rgba(0,0,0,0.2)' : '#F8FAFC',
+                      borderColor: isDark ? ui.line : '#F4F1DE',
+                      backgroundColor: isDark ? 'rgba(0,0,0,0.2)' : '#FBF9F0',
                     }}
                   >
                     <th className="py-3.5 px-4">Sıra</th>
@@ -914,7 +899,7 @@ export default function OltviaStudentSiralamamView({ ui }: SiralamamProps) {
                     <th className="py-3.5 px-4 text-center">Trend</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y" style={{ borderColor: isDark ? ui.line : '#E2E8F0' }}>
+                <tbody className="divide-y" style={{ borderColor: isDark ? ui.line : '#F4F1DE' }}>
                   {classList.map((st: any) => {
                     const isSelf = st.is_current_user;
                     return (
@@ -1014,8 +999,7 @@ export default function OltviaStudentSiralamamView({ ui }: SiralamamProps) {
         >
           {/* Header Banner */}
           <div
-            style={{ backgroundColor: isDark ? ui.card : '#FFFFFF', borderColor: isDark ? ui.cardBorder : '#E2E8F0' }}
-            className="rounded-3xl border p-6 shadow-sm"
+            className="rounded-3xl p-6 liquid-glass"
           >
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div>
@@ -1056,8 +1040,8 @@ export default function OltviaStudentSiralamamView({ ui }: SiralamamProps) {
                   style={{
                     backgroundColor: isDark ? ui.card : '#FFFFFF',
                     borderColor: isUserBranch
-                      ? isDark ? 'rgba(147, 51, 234, 0.6)' : '#A855F7'
-                      : isDark ? ui.cardBorder : '#E2E8F0',
+                      ? isDark ? 'rgba(91, 118, 147, 0.6)' : '#728BA4'
+                      : isDark ? ui.cardBorder : '#F4F1DE',
                   }}
                   className={`rounded-2xl border p-5 shadow-sm transition-all relative overflow-hidden ${
                     isUserBranch ? 'ring-2 ring-purple-500/40 shadow-purple-500/15' : ''
@@ -1090,7 +1074,7 @@ export default function OltviaStudentSiralamamView({ ui }: SiralamamProps) {
                     </div>
                   </div>
 
-                  <div className="mt-5 grid grid-cols-2 gap-3 pt-4 border-t" style={{ borderColor: isDark ? ui.line : '#E2E8F0' }}>
+                  <div className="mt-5 grid grid-cols-2 gap-3 pt-4 border-t" style={{ borderColor: isDark ? ui.line : '#F4F1DE' }}>
                     <div>
                       <span className="text-xs text-slate-600 dark:text-zinc-400 font-bold block">Ortalama Net</span>
                       <span className="text-xl font-black font-mono text-amber-800 dark:text-amber-400">
@@ -1105,7 +1089,7 @@ export default function OltviaStudentSiralamamView({ ui }: SiralamamProps) {
                     </div>
                   </div>
 
-                  <div className="mt-4 pt-3 border-t flex items-center justify-between text-xs" style={{ borderColor: isDark ? ui.line : '#E2E8F0' }}>
+                  <div className="mt-4 pt-3 border-t flex items-center justify-between text-xs" style={{ borderColor: isDark ? ui.line : '#F4F1DE' }}>
                     <span className="text-slate-700 dark:text-zinc-300 flex items-center gap-1 font-bold">
                       <Flame className="h-4 w-4 text-orange-500" /> Toplam Çözülen:
                     </span>
@@ -1146,7 +1130,7 @@ export default function OltviaStudentSiralamamView({ ui }: SiralamamProps) {
           {/* Sub Tab Switcher */}
           <div
             className="flex items-center gap-2 p-1.5 rounded-2xl bg-white dark:bg-zinc-800/40 border max-w-fit shadow-sm"
-            style={{ borderColor: isDark ? ui.line : '#E2E8F0' }}
+            style={{ borderColor: isDark ? ui.line : '#F4F1DE' }}
           >
             {[
               { id: 'yks_combined', label: 'YKS Birleşik Sıralama (TYT + AYT + OBP)' },
@@ -1172,14 +1156,13 @@ export default function OltviaStudentSiralamamView({ ui }: SiralamamProps) {
 
           {/* Sınav Detay ve Sıralama Matrisi */}
           <div
-            style={{ backgroundColor: isDark ? ui.card : '#FFFFFF', borderColor: isDark ? ui.cardBorder : '#E2E8F0' }}
-            className="rounded-3xl border p-6 md:p-8 shadow-sm space-y-6"
+            className="rounded-3xl p-6 md:p-8 space-y-6 liquid-glass"
           >
             {examSubTab === 'yks_combined' && (
               <div>
                 <div
                   className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 pb-5 border-b"
-                  style={{ borderColor: isDark ? ui.line : '#E2E8F0' }}
+                  style={{ borderColor: isDark ? ui.line : '#F4F1DE' }}
                 >
                   <div>
                     <h3 className="text-xl font-black tracking-tight text-slate-900 dark:text-white">
@@ -1199,7 +1182,7 @@ export default function OltviaStudentSiralamamView({ ui }: SiralamamProps) {
 
                 {/* 4 Seviyeli Derece Matrisi */}
                 <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                  <div className="rounded-2xl border p-4 bg-slate-50 dark:bg-zinc-800/20" style={{ borderColor: isDark ? ui.line : '#E2E8F0' }}>
+                  <div className="rounded-2xl border p-4 bg-slate-50 dark:bg-zinc-800/20" style={{ borderColor: isDark ? ui.line : '#F4F1DE' }}>
                     <span className="text-xs font-black text-slate-700 dark:text-zinc-300 uppercase tracking-wider block">Sınıf Sıralaması</span>
                     <span className="text-3xl font-black font-mono mt-1 block text-slate-900 dark:text-white">
                       #{mockRankings.yks_combined?.class_rank}
@@ -1207,7 +1190,7 @@ export default function OltviaStudentSiralamamView({ ui }: SiralamamProps) {
                     <span className="text-xs font-bold text-slate-500 dark:text-zinc-400">Toplam {mockRankings.yks_combined?.class_total} kişi</span>
                   </div>
 
-                  <div className="rounded-2xl border p-4 bg-slate-50 dark:bg-zinc-800/20" style={{ borderColor: isDark ? ui.line : '#E2E8F0' }}>
+                  <div className="rounded-2xl border p-4 bg-slate-50 dark:bg-zinc-800/20" style={{ borderColor: isDark ? ui.line : '#F4F1DE' }}>
                     <span className="text-xs font-black text-slate-700 dark:text-zinc-300 uppercase tracking-wider block">Okul Sıralaması</span>
                     <span className="text-3xl font-black font-mono mt-1 block text-indigo-700 dark:text-indigo-400">
                       #{mockRankings.yks_combined?.school_rank}
@@ -1215,7 +1198,7 @@ export default function OltviaStudentSiralamamView({ ui }: SiralamamProps) {
                     <span className="text-xs font-bold text-slate-500 dark:text-zinc-400">Toplam {mockRankings.yks_combined?.school_total} kişi</span>
                   </div>
 
-                  <div className="rounded-2xl border p-4 bg-slate-50 dark:bg-zinc-800/20" style={{ borderColor: isDark ? ui.line : '#E2E8F0' }}>
+                  <div className="rounded-2xl border p-4 bg-slate-50 dark:bg-zinc-800/20" style={{ borderColor: isDark ? ui.line : '#F4F1DE' }}>
                     <span className="text-xs font-black text-slate-700 dark:text-zinc-300 uppercase tracking-wider block">İstanbul İl Sırası</span>
                     <span className="text-3xl font-black font-mono mt-1 block text-amber-800 dark:text-amber-400">
                       #{mockRankings.yks_combined?.city_rank}
@@ -1223,7 +1206,7 @@ export default function OltviaStudentSiralamamView({ ui }: SiralamamProps) {
                     <span className="text-xs font-bold text-slate-500 dark:text-zinc-400">Toplam {mockRankings.yks_combined?.city_total?.toLocaleString('tr-TR')} aday</span>
                   </div>
 
-                  <div className="rounded-2xl border p-4 bg-slate-50 dark:bg-zinc-800/20" style={{ borderColor: isDark ? ui.line : '#E2E8F0' }}>
+                  <div className="rounded-2xl border p-4 bg-slate-50 dark:bg-zinc-800/20" style={{ borderColor: isDark ? ui.line : '#F4F1DE' }}>
                     <span className="text-xs font-black text-slate-700 dark:text-zinc-300 uppercase tracking-wider block">Türkiye Sıralaması</span>
                     <span className="text-3xl font-black font-mono mt-1 block text-rose-700 dark:text-rose-400">
                       #{mockRankings.yks_combined?.tr_rank?.toLocaleString('tr-TR')}
@@ -1238,7 +1221,7 @@ export default function OltviaStudentSiralamamView({ ui }: SiralamamProps) {
               <div>
                 <div
                   className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 pb-5 border-b"
-                  style={{ borderColor: isDark ? ui.line : '#E2E8F0' }}
+                  style={{ borderColor: isDark ? ui.line : '#F4F1DE' }}
                 >
                   <div>
                     <span className="text-xs font-black text-purple-700 dark:text-purple-400">{mockRankings.tyt.exam_date}</span>
@@ -1265,7 +1248,7 @@ export default function OltviaStudentSiralamamView({ ui }: SiralamamProps) {
                   </h4>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                     {Object.entries(mockRankings.tyt.breakdown).map(([subject, data]: any) => (
-                      <div key={subject} className="rounded-xl border p-3.5 bg-slate-50 dark:bg-zinc-800/20" style={{ borderColor: isDark ? ui.line : '#E2E8F0' }}>
+                      <div key={subject} className="rounded-xl border p-3.5 bg-slate-50 dark:bg-zinc-800/20" style={{ borderColor: isDark ? ui.line : '#F4F1DE' }}>
                         <span className="text-xs font-black capitalize text-slate-800 dark:text-zinc-200 block">{subject}</span>
                         <div className="mt-1 flex items-baseline justify-between">
                           <span className="text-lg font-black font-mono text-purple-700 dark:text-purple-400">{data.net}</span>
@@ -1281,19 +1264,19 @@ export default function OltviaStudentSiralamamView({ ui }: SiralamamProps) {
 
                 {/* Sıralamalar */}
                 <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3">
-                  <div className="p-3.5 rounded-xl border bg-slate-50 dark:bg-zinc-800/20 text-center" style={{ borderColor: isDark ? ui.line : '#E2E8F0' }}>
+                  <div className="p-3.5 rounded-xl border bg-slate-50 dark:bg-zinc-800/20 text-center" style={{ borderColor: isDark ? ui.line : '#F4F1DE' }}>
                     <span className="text-xs text-slate-600 dark:text-zinc-400 font-bold block">Sınıf Sırası</span>
                     <span className="text-xl font-black font-mono text-slate-900 dark:text-white">#{mockRankings.tyt.class_rank} / {mockRankings.tyt.class_total}</span>
                   </div>
-                  <div className="p-3.5 rounded-xl border bg-slate-50 dark:bg-zinc-800/20 text-center" style={{ borderColor: isDark ? ui.line : '#E2E8F0' }}>
+                  <div className="p-3.5 rounded-xl border bg-slate-50 dark:bg-zinc-800/20 text-center" style={{ borderColor: isDark ? ui.line : '#F4F1DE' }}>
                     <span className="text-xs text-slate-600 dark:text-zinc-400 font-bold block">Okul Sırası</span>
                     <span className="text-xl font-black font-mono text-indigo-700 dark:text-indigo-400">#{mockRankings.tyt.school_rank} / {mockRankings.tyt.school_total}</span>
                   </div>
-                  <div className="p-3.5 rounded-xl border bg-slate-50 dark:bg-zinc-800/20 text-center" style={{ borderColor: isDark ? ui.line : '#E2E8F0' }}>
+                  <div className="p-3.5 rounded-xl border bg-slate-50 dark:bg-zinc-800/20 text-center" style={{ borderColor: isDark ? ui.line : '#F4F1DE' }}>
                     <span className="text-xs text-slate-600 dark:text-zinc-400 font-bold block">İstanbul İl Sırası</span>
                     <span className="text-xl font-black font-mono text-amber-800 dark:text-amber-400">#{mockRankings.tyt.city_rank}</span>
                   </div>
-                  <div className="p-3.5 rounded-xl border bg-slate-50 dark:bg-zinc-800/20 text-center" style={{ borderColor: isDark ? ui.line : '#E2E8F0' }}>
+                  <div className="p-3.5 rounded-xl border bg-slate-50 dark:bg-zinc-800/20 text-center" style={{ borderColor: isDark ? ui.line : '#F4F1DE' }}>
                     <span className="text-xs text-slate-600 dark:text-zinc-400 font-bold block">TR Geneli Sırası</span>
                     <span className="text-xl font-black font-mono text-rose-700 dark:text-rose-400">#{mockRankings.tyt.tr_rank?.toLocaleString('tr-TR')}</span>
                   </div>
@@ -1305,7 +1288,7 @@ export default function OltviaStudentSiralamamView({ ui }: SiralamamProps) {
               <div>
                 <div
                   className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 pb-5 border-b"
-                  style={{ borderColor: isDark ? ui.line : '#E2E8F0' }}
+                  style={{ borderColor: isDark ? ui.line : '#F4F1DE' }}
                 >
                   <div>
                     <span className="text-xs font-black text-purple-700 dark:text-purple-400">{mockRankings.ayt.exam_date}</span>
@@ -1332,7 +1315,7 @@ export default function OltviaStudentSiralamamView({ ui }: SiralamamProps) {
                   </h4>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                     {Object.entries(mockRankings.ayt.breakdown).map(([subject, data]: any) => (
-                      <div key={subject} className="rounded-xl border p-3.5 bg-slate-50 dark:bg-zinc-800/20" style={{ borderColor: isDark ? ui.line : '#E2E8F0' }}>
+                      <div key={subject} className="rounded-xl border p-3.5 bg-slate-50 dark:bg-zinc-800/20" style={{ borderColor: isDark ? ui.line : '#F4F1DE' }}>
                         <span className="text-xs font-black capitalize text-slate-800 dark:text-zinc-200 block">{subject}</span>
                         <div className="mt-1 flex items-baseline justify-between">
                           <span className="text-lg font-black font-mono text-indigo-700 dark:text-indigo-400">{data.net}</span>
@@ -1348,19 +1331,19 @@ export default function OltviaStudentSiralamamView({ ui }: SiralamamProps) {
 
                 {/* Sıralamalar */}
                 <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3">
-                  <div className="p-3.5 rounded-xl border bg-slate-50 dark:bg-zinc-800/20 text-center" style={{ borderColor: isDark ? ui.line : '#E2E8F0' }}>
+                  <div className="p-3.5 rounded-xl border bg-slate-50 dark:bg-zinc-800/20 text-center" style={{ borderColor: isDark ? ui.line : '#F4F1DE' }}>
                     <span className="text-xs text-slate-600 dark:text-zinc-400 font-bold block">Sınıf Sırası</span>
                     <span className="text-xl font-black font-mono text-slate-900 dark:text-white">#{mockRankings.ayt.class_rank} / {mockRankings.ayt.class_total}</span>
                   </div>
-                  <div className="p-3.5 rounded-xl border bg-slate-50 dark:bg-zinc-800/20 text-center" style={{ borderColor: isDark ? ui.line : '#E2E8F0' }}>
+                  <div className="p-3.5 rounded-xl border bg-slate-50 dark:bg-zinc-800/20 text-center" style={{ borderColor: isDark ? ui.line : '#F4F1DE' }}>
                     <span className="text-xs text-slate-600 dark:text-zinc-400 font-bold block">Okul Sırası</span>
                     <span className="text-xl font-black font-mono text-indigo-700 dark:text-indigo-400">#{mockRankings.ayt.school_rank} / {mockRankings.ayt.school_total}</span>
                   </div>
-                  <div className="p-3.5 rounded-xl border bg-slate-50 dark:bg-zinc-800/20 text-center" style={{ borderColor: isDark ? ui.line : '#E2E8F0' }}>
+                  <div className="p-3.5 rounded-xl border bg-slate-50 dark:bg-zinc-800/20 text-center" style={{ borderColor: isDark ? ui.line : '#F4F1DE' }}>
                     <span className="text-xs text-slate-600 dark:text-zinc-400 font-bold block">İstanbul İl Sırası</span>
                     <span className="text-xl font-black font-mono text-amber-800 dark:text-amber-400">#{mockRankings.ayt.city_rank}</span>
                   </div>
-                  <div className="p-3.5 rounded-xl border bg-slate-50 dark:bg-zinc-800/20 text-center" style={{ borderColor: isDark ? ui.line : '#E2E8F0' }}>
+                  <div className="p-3.5 rounded-xl border bg-slate-50 dark:bg-zinc-800/20 text-center" style={{ borderColor: isDark ? ui.line : '#F4F1DE' }}>
                     <span className="text-xs text-slate-600 dark:text-zinc-400 font-bold block">TR Geneli Sırası</span>
                     <span className="text-xl font-black font-mono text-rose-700 dark:text-rose-400">#{mockRankings.ayt.tr_rank?.toLocaleString('tr-TR')}</span>
                   </div>
@@ -1385,8 +1368,7 @@ export default function OltviaStudentSiralamamView({ ui }: SiralamamProps) {
           {/* Soru Çözüm Metrikleri */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div
-              style={{ backgroundColor: isDark ? ui.card : '#FFFFFF', borderColor: isDark ? ui.cardBorder : '#E2E8F0' }}
-              className="rounded-2xl border p-5 shadow-sm"
+              className="rounded-2xl p-5 liquid-glass"
             >
               <div className="flex items-center gap-2 text-purple-700 dark:text-purple-400 text-xs font-black uppercase tracking-wider">
                 <Flame className="h-4 w-4" /> Bu Hafta Çözdüğün
@@ -1400,8 +1382,7 @@ export default function OltviaStudentSiralamamView({ ui }: SiralamamProps) {
             </div>
 
             <div
-              style={{ backgroundColor: isDark ? ui.card : '#FFFFFF', borderColor: isDark ? ui.cardBorder : '#E2E8F0' }}
-              className="rounded-2xl border p-5 shadow-sm"
+              className="rounded-2xl p-5 liquid-glass"
             >
               <div className="flex items-center gap-2 text-slate-700 dark:text-zinc-300 text-xs font-black uppercase tracking-wider">
                 <Users className="h-4 w-4" /> 12-A Sınıf Ortalaması
@@ -1415,8 +1396,7 @@ export default function OltviaStudentSiralamamView({ ui }: SiralamamProps) {
             </div>
 
             <div
-              style={{ backgroundColor: isDark ? ui.card : '#FFFFFF', borderColor: isDark ? ui.cardBorder : '#E2E8F0' }}
-              className="rounded-2xl border p-5 shadow-sm"
+              className="rounded-2xl p-5 liquid-glass"
             >
               <div className="flex items-center gap-2 text-slate-700 dark:text-zinc-300 text-xs font-black uppercase tracking-wider">
                 <School className="h-4 w-4" /> 12. Sınıflar Okul Ortalaması
@@ -1432,10 +1412,9 @@ export default function OltviaStudentSiralamamView({ ui }: SiralamamProps) {
 
           {/* Haftalık Soru Çözüm Liderleri */}
           <div
-            style={{ backgroundColor: isDark ? ui.card : '#FFFFFF', borderColor: isDark ? ui.cardBorder : '#E2E8F0' }}
-            className="rounded-3xl border overflow-hidden shadow-sm"
+            className="rounded-3xl overflow-hidden liquid-glass"
           >
-            <div className="p-5 border-b flex items-center justify-between" style={{ borderColor: isDark ? ui.line : '#E2E8F0' }}>
+            <div className="p-5 border-b flex items-center justify-between" style={{ borderColor: isDark ? ui.line : '#F4F1DE' }}>
               <div>
                 <h4 className="font-black text-base text-slate-900 dark:text-white">
                   Haftalık Soru Çözüm Liderlik Tablosu ⚡
@@ -1449,7 +1428,7 @@ export default function OltviaStudentSiralamamView({ ui }: SiralamamProps) {
               </span>
             </div>
 
-            <div className="divide-y" style={{ borderColor: isDark ? ui.line : '#E2E8F0' }}>
+            <div className="divide-y" style={{ borderColor: isDark ? ui.line : '#F4F1DE' }}>
               {questionLeague.leaderboard.map((item: any) => {
                 const isSelf = item.is_current;
                 return (
@@ -1513,17 +1492,11 @@ export default function OltviaStudentSiralamamView({ ui }: SiralamamProps) {
         >
           {/* YKS Hedef ve Projeksiyon Kartı */}
           <div
-            style={{
-              background: isDark
-                ? 'linear-gradient(135deg, rgba(20, 24, 38, 0.9) 0%, rgba(13, 16, 26, 0.95) 100%)'
-                : 'linear-gradient(135deg, #FAF8FF 0%, #FFFFFF 100%)',
-              borderColor: isDark ? ui.cardBorder : '#E2E8F0',
-            }}
-            className="rounded-3xl border p-6 md:p-8 shadow-sm"
+            className="rounded-3xl p-6 md:p-8 liquid-glass"
           >
             <div
               className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 pb-6 border-b"
-              style={{ borderColor: isDark ? ui.line : '#E2E8F0' }}
+              style={{ borderColor: isDark ? ui.line : '#F4F1DE' }}
             >
               <div>
                 <span className="rounded-full bg-purple-100 dark:bg-purple-500/15 px-3 py-0.5 text-xs font-black text-purple-800 dark:text-purple-300 border border-purple-300 dark:border-purple-500/25">
@@ -1601,12 +1574,11 @@ export default function OltviaStudentSiralamamView({ ui }: SiralamamProps) {
 
           {/* İNTERAKTİF ÖSYM CANLI SİMÜLATÖRÜ */}
           <div
-            style={{ backgroundColor: isDark ? ui.card : '#FFFFFF', borderColor: isDark ? ui.cardBorder : '#E2E8F0' }}
-            className="rounded-3xl border p-6 md:p-8 shadow-sm space-y-6"
+            className="rounded-3xl p-6 md:p-8 space-y-6 liquid-glass"
           >
             <div
               className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-4 border-b"
-              style={{ borderColor: isDark ? ui.line : '#E2E8F0' }}
+              style={{ borderColor: isDark ? ui.line : '#F4F1DE' }}
             >
               <div>
                 <h4 className="text-lg font-black tracking-tight text-slate-900 dark:text-white">
@@ -1635,7 +1607,7 @@ export default function OltviaStudentSiralamamView({ ui }: SiralamamProps) {
                 {/* TYT Net Slider */}
                 <div
                   className="p-4 rounded-2xl border bg-slate-50 dark:bg-zinc-800/10 space-y-2"
-                  style={{ borderColor: isDark ? ui.line : '#E2E8F0' }}
+                  style={{ borderColor: isDark ? ui.line : '#F4F1DE' }}
                 >
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-black text-slate-800 dark:text-zinc-200">
@@ -1669,7 +1641,7 @@ export default function OltviaStudentSiralamamView({ ui }: SiralamamProps) {
                 {/* AYT Net Slider */}
                 <div
                   className="p-4 rounded-2xl border bg-slate-50 dark:bg-zinc-800/10 space-y-2"
-                  style={{ borderColor: isDark ? ui.line : '#E2E8F0' }}
+                  style={{ borderColor: isDark ? ui.line : '#F4F1DE' }}
                 >
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-black text-slate-800 dark:text-zinc-200">
@@ -1703,7 +1675,7 @@ export default function OltviaStudentSiralamamView({ ui }: SiralamamProps) {
                 {/* OBP Slider */}
                 <div
                   className="p-4 rounded-2xl border bg-slate-50 dark:bg-zinc-800/10 space-y-2"
-                  style={{ borderColor: isDark ? ui.line : '#E2E8F0' }}
+                  style={{ borderColor: isDark ? ui.line : '#F4F1DE' }}
                 >
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-black text-slate-800 dark:text-zinc-200">
@@ -1739,9 +1711,9 @@ export default function OltviaStudentSiralamamView({ ui }: SiralamamProps) {
               <div
                 style={{
                   background: isDark
-                    ? 'linear-gradient(135deg, rgba(30, 24, 54, 0.95) 0%, rgba(15, 17, 26, 0.95) 100%)'
-                    : 'linear-gradient(135deg, #F3E8FF 0%, #FFFFFF 100%)',
-                  borderColor: isDark ? 'rgba(147, 51, 234, 0.3)' : '#D8B4FE',
+                    ? 'linear-gradient(135deg, rgba(16, 31, 47, 0.95) 0%, rgba(13, 27, 42, 0.95) 100%)'
+                    : 'linear-gradient(135deg, #EAEEF1 0%, #FFFFFF 100%)',
+                  borderColor: isDark ? 'rgba(91, 118, 147, 0.3)' : '#BBC8D4',
                 }}
                 className="rounded-2xl border p-6 flex flex-col justify-between shadow-lg"
               >

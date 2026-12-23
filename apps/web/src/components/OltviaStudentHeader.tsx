@@ -79,7 +79,7 @@ function ProfileWatermarkStream({ emojis, isDark, compact }: { emojis: string[];
           className="absolute inset-0 pointer-events-none"
           style={{
             background: isDark
-              ? 'linear-gradient(to right, rgba(20, 23, 31, 0.45) 0%, rgba(20, 23, 31, 0.15) 50%, rgba(20, 23, 31, 0.45) 100%)'
+              ? 'linear-gradient(to right, rgba(13, 27, 42, 0.45) 0%, rgba(13, 27, 42, 0.15) 50%, rgba(13, 27, 42, 0.45) 100%)'
               : 'linear-gradient(to right, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.25) 50%, rgba(255, 255, 255, 0.55) 100%)',
           }}
         />
@@ -130,7 +130,7 @@ function ProfileWatermarkStream({ emojis, isDark, compact }: { emojis: string[];
         className="absolute inset-0 pointer-events-none"
         style={{
           background: isDark
-            ? 'linear-gradient(to right, rgba(22, 17, 40, 0.40) 0%, rgba(22, 17, 40, 0.15) 50%, rgba(22, 17, 40, 0.40) 100%)'
+            ? 'linear-gradient(to right, rgba(13, 27, 42, 0.40) 0%, rgba(13, 27, 42, 0.15) 50%, rgba(13, 27, 42, 0.40) 100%)'
             : 'linear-gradient(to right, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0.20) 50%, rgba(255, 255, 255, 0.45) 100%)',
         }}
       />
@@ -198,29 +198,29 @@ export default function OltviaStudentHeader({
   const getAvatarFrameStyle = (frameId: string) => {
     switch (frameId) {
       case 'spark_bronze':
-        return 'ring-2 ring-amber-600 shadow-[0_0_8px_rgba(205,127,50,0.7)]';
+        return 'ring-2 ring-amber-600 shadow-[0_0_8px_rgba(184,139,70,0.7)]';
       case 'flame_amber':
-        return 'ring-2 ring-amber-500 shadow-[0_0_10px_rgba(245,158,11,0.8)]';
+        return 'ring-2 ring-amber-500 shadow-[0_0_10px_rgba(209,174,116,0.8)]';
       case 'fire_starter':
-        return 'ring-2 ring-orange-500 shadow-[0_0_10px_rgba(234,88,12,0.8)]';
+        return 'ring-2 ring-orange-500 shadow-[0_0_10px_rgba(198,117,95,0.8)]';
       case 'momentum_spark':
-        return 'ring-2 ring-yellow-400 shadow-[0_0_10px_rgba(234,179,8,0.8)]';
+        return 'ring-2 ring-yellow-400 shadow-[0_0_10px_rgba(215,183,130,0.8)]';
       case 'rhythm_purple':
-        return 'ring-2 ring-purple-500 shadow-[0_0_10px_rgba(168,85,247,0.8)]';
+        return 'ring-2 ring-purple-500 shadow-[0_0_10px_rgba(114,139,164,0.8)]';
       case 'aura_indigo':
-        return 'ring-2 ring-indigo-500 shadow-[0_0_10px_rgba(99,102,241,0.8)]';
+        return 'ring-2 ring-indigo-500 shadow-[0_0_10px_rgba(100,127,154,0.8)]';
       case 'fire_ring':
-        return 'ring-2 ring-orange-500 shadow-[0_0_12px_rgba(249,115,22,0.9)] animate-pulse';
+        return 'ring-2 ring-orange-500 shadow-[0_0_12px_rgba(211,139,119,0.9)] animate-pulse';
       case 'shield_emerald':
-        return 'ring-2 ring-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.8)]';
+        return 'ring-2 ring-emerald-500 shadow-[0_0_10px_rgba(143,164,145,0.8)]';
       case 'steel_will':
         return 'ring-2 ring-slate-300 dark:ring-white shadow-[0_0_10px_rgba(255,255,255,0.8)]';
       case 'legend_crown':
-        return 'ring-2 ring-yellow-400 shadow-[0_0_12px_rgba(234,179,8,1)]';
+        return 'ring-2 ring-yellow-400 shadow-[0_0_12px_rgba(215,183,130,1)]';
       case 'century_gold':
-        return 'ring-2 ring-amber-300 shadow-[0_0_14px_rgba(251,191,36,1)] animate-pulse';
+        return 'ring-2 ring-amber-300 shadow-[0_0_14px_rgba(224,198,152,1)] animate-pulse';
       case 'titan_lightning':
-        return 'ring-2 ring-rose-500 shadow-[0_0_14px_rgba(244,63,94,1)]';
+        return 'ring-2 ring-rose-500 shadow-[0_0_14px_rgba(198,117,94,1)]';
       default:
         return 'ring-2 ring-amber-500/50';
     }
@@ -504,12 +504,12 @@ export default function OltviaStudentHeader({
           fontSize: size >= 44 ? 15 : 12,
           background: isDark
             ? 'linear-gradient(145deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.04) 100%)'
-            : 'linear-gradient(145deg, rgba(255,255,255,0.96) 0%, rgba(235,238,245,0.85) 100%)',
-          border: isDark ? '1px solid rgba(255,255,255,0.20)' : '1px solid rgba(26,29,36,0.12)',
+            : 'linear-gradient(145deg, rgba(255,255,255,0.96) 0%, rgba(242,239,219,0.85) 100%)',
+          border: isDark ? '1px solid rgba(255,255,255,0.20)' : '1px solid rgba(13,27,42,0.12)',
           boxShadow: isDark
             ? 'inset 0 1px 0 rgba(255,255,255,0.22), 0 4px 12px -4px rgba(0,0,0,0.55)'
-            : 'inset 0 1px 0 #FFFFFF, 0 4px 12px -4px rgba(26,29,36,0.12)',
-          color: isDark ? '#F3F5F8' : '#1A1D24',
+            : 'inset 0 1px 0 #FFFFFF, 0 4px 12px -4px rgba(13,27,42,0.12)',
+          color: isDark ? '#F4F1DE' : '#0D1B2A',
         }}
       >
         {userInitials}
@@ -518,9 +518,9 @@ export default function OltviaStudentHeader({
           style={{
             width: size >= 44 ? 11 : 9,
             height: size >= 44 ? 11 : 9,
-            backgroundColor: '#10B981',
-            border: `2px solid ${isDark ? '#121520' : '#FFFFFF'}`,
-            boxShadow: '0 0 6px rgba(16,185,129,0.55)',
+            backgroundColor: 'var(--c-sage)',
+            border: `2px solid ${isDark ? '#0D1B2A' : '#FFFFFF'}`,
+            boxShadow: '0 0 6px rgba(143,164,145,0.55)',
           }}
         />
       </div>
@@ -660,42 +660,42 @@ export default function OltviaStudentHeader({
       case 'exam':
         return {
           icon: BookOpen,
-          bg: isDark ? 'rgba(245, 158, 11, 0.18)' : 'rgba(245, 158, 11, 0.12)',
-          border: 'rgba(245, 158, 11, 0.35)',
-          color: isDark ? '#FCD34D' : '#B45309',
+          bg: isDark ? 'rgba(209, 174, 116, 0.18)' : 'rgba(209, 174, 116, 0.12)',
+          border: 'rgba(209, 174, 116, 0.35)',
+          color: isDark ? '#E8D5AF' : '#936B2F',
           label: 'Sınav / Deneme',
         };
       case 'lesson':
         return {
           icon: Clock,
-          bg: isDark ? 'rgba(168, 85, 247, 0.18)' : 'rgba(168, 85, 247, 0.12)',
-          border: 'rgba(168, 85, 247, 0.35)',
-          color: isDark ? '#D8B4FE' : '#7E22CE',
+          bg: isDark ? 'rgba(114, 139, 164, 0.18)' : 'rgba(114, 139, 164, 0.12)',
+          border: 'rgba(114, 139, 164, 0.35)',
+          color: isDark ? '#BBC8D4' : '#4A6481',
           label: 'Ders Hatırlatma',
         };
       case 'assignment':
         return {
           icon: FileText,
-          bg: isDark ? 'rgba(99, 102, 241, 0.18)' : 'rgba(99, 102, 241, 0.12)',
-          border: 'rgba(99, 102, 241, 0.35)',
-          color: isDark ? '#A5B4FC' : '#3730A3',
+          bg: isDark ? 'rgba(100, 127, 154, 0.18)' : 'rgba(100, 127, 154, 0.12)',
+          border: 'rgba(100, 127, 154, 0.35)',
+          color: isDark ? '#ACBBCA' : '#334962',
           label: 'Ödev & Görev',
         };
       case 'announcement':
         return {
           icon: Building2,
-          bg: isDark ? 'rgba(16, 185, 129, 0.18)' : 'rgba(16, 185, 129, 0.12)',
-          border: 'rgba(16, 185, 129, 0.35)',
-          color: isDark ? '#6EE7B7' : '#047857',
+          bg: isDark ? 'rgba(143, 164, 145, 0.18)' : 'rgba(143, 164, 145, 0.12)',
+          border: 'rgba(143, 164, 145, 0.35)',
+          color: isDark ? '#C4D0C4' : '#576C5B',
           label: 'Okul İdaresi',
         };
       case 'system':
       default:
         return {
           icon: Sparkles,
-          bg: isDark ? 'rgba(6, 182, 212, 0.18)' : 'rgba(6, 182, 212, 0.12)',
-          border: 'rgba(6, 182, 212, 0.35)',
-          color: isDark ? '#67E8F9' : '#0E7490',
+          bg: isDark ? 'rgba(145, 166, 185, 0.18)' : 'rgba(145, 166, 185, 0.12)',
+          border: 'rgba(145, 166, 185, 0.35)',
+          color: isDark ? '#CAD4DD' : '#516B88',
           label: 'OLTVIA Asistan',
         };
     }
@@ -717,17 +717,11 @@ export default function OltviaStudentHeader({
           aria-keyshortcuts="Meta+K Control+K"
           className="relative w-full h-11 rounded-full flex items-center px-4 gap-3 cursor-pointer active:scale-[0.99] transition-transform duration-200"
           style={{
-            background: isDark
-              ? 'linear-gradient(135deg, rgba(255,255,255,0.09) 0%, rgba(255,255,255,0.04) 100%)'
-              : 'linear-gradient(135deg, rgba(255,255,255,0.74) 0%, rgba(255,255,255,0.40) 100%)',
-            border: isDark
-              ? '1px solid rgba(255,255,255,0.14)'
-              : '1px solid rgba(255,255,255,0.85)',
-            boxShadow: isDark
-              ? '0 8px 30px -8px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.22), inset 0 0 16px rgba(255,255,255,0.03)'
-              : '0 8px 30px -8px rgba(26,29,36,0.08), inset 0 1px 0 rgba(255,255,255,1), inset 0 0 16px rgba(255,255,255,0.4)',
-            backdropFilter: 'blur(14px) saturate(145%)',
-            WebkitBackdropFilter: 'blur(14px) saturate(145%)',
+            background: 'var(--glass-bg)',
+            border: 'var(--glass-border)',
+            boxShadow: 'var(--glass-shadow)',
+            backdropFilter: 'var(--glass-filter)',
+            WebkitBackdropFilter: 'var(--glass-filter)',
           }}
         >
           <Search
@@ -735,22 +729,22 @@ export default function OltviaStudentHeader({
             strokeWidth={2.2}
             className="shrink-0 transition-colors duration-150"
             style={{
-              color: isDark ? 'rgba(255,255,255,0.68)' : 'rgba(26,29,36,0.68)',
+              color: isDark ? 'rgba(255,255,255,0.68)' : 'rgba(13,27,42,0.68)',
             }}
           />
 
-          <span className="flex-1 text-left truncate text-sm font-medium tracking-tight" style={{ color: isDark ? 'rgba(243,245,248,0.72)' : 'rgba(26,29,36,0.72)' }}>
+          <span className="flex-1 text-left truncate text-sm font-medium tracking-tight" style={{ color: isDark ? 'rgba(244,241,222,0.72)' : 'rgba(13,27,42,0.72)' }}>
             {roleConfig.searchPlaceholder}
           </span>
 
           <div
             className="shrink-0 flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold tracking-wider select-none"
             style={{
-              background: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(26,29,36,0.06)',
-              color: isDark ? 'rgba(255,255,255,0.68)' : 'rgba(26,29,36,0.68)',
+              background: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(13,27,42,0.06)',
+              color: isDark ? 'rgba(255,255,255,0.68)' : 'rgba(13,27,42,0.68)',
               border: isDark
                 ? '1px solid rgba(255,255,255,0.12)'
-                : '1px solid rgba(26,29,36,0.08)',
+                : '1px solid rgba(13,27,42,0.08)',
             }}
           >
             <span className="text-[10px]">⌘</span>
@@ -770,12 +764,15 @@ export default function OltviaStudentHeader({
           className={
             'relative w-11 h-11 rounded-full border transition-all duration-300 hover:scale-105 flex items-center justify-center overflow-hidden ' +
             (isDark
-              ? 'bg-[#140B25]/85 border-white/15 hover:border-[#FF5A4D]/50 text-[#E2E8F0] shadow-[0_0_15px_rgba(255,90,77,0.15)]'
-              : 'bg-white/80 border-white hover:border-[#F59E0B]/60 text-[#1A1D24] shadow-sm hover:shadow-md')
+              ? 'text-[#F4F1DE]'
+              : 'text-[#0D1B2A]')
           }
           style={{
-            backdropFilter: 'blur(16px) saturate(150%)',
-            WebkitBackdropFilter: 'blur(16px) saturate(150%)',
+            background: 'var(--glass-bg)',
+            border: 'var(--glass-border)',
+            boxShadow: 'var(--glass-shadow)',
+            backdropFilter: 'var(--glass-filter)',
+            WebkitBackdropFilter: 'var(--glass-filter)',
           }}
         >
           <div className="relative w-6 h-6 flex items-center justify-center pointer-events-none">
@@ -800,8 +797,8 @@ export default function OltviaStudentHeader({
               className={
                 'w-4 h-4 rounded-full transition-all duration-500 relative z-10 ' +
                 (isDark
-                  ? 'bg-gradient-to-tr from-[#FF5A4D] to-[#8B6CFF] shadow-[0_0_12px_rgba(255,90,77,0.8)]'
-                  : 'bg-gradient-to-tr from-amber-400 to-orange-500 shadow-[0_0_12px_rgba(245,158,11,0.9)]')
+                  ? 'bg-gradient-to-tr from-[#B79A66] to-[#758EA7] shadow-[0_0_12px_rgba(183,154,102,0.8)]'
+                  : 'bg-gradient-to-tr from-amber-400 to-orange-500 shadow-[0_0_12px_rgba(209,174,116,0.9)]')
               }
             >
               {isDark && (
@@ -814,8 +811,8 @@ export default function OltviaStudentHeader({
               className={
                 'absolute w-4 h-4 rounded-full z-20 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ' +
                 (isDark
-                  ? 'translate-x-0 bg-[#080411] border border-[#FF5A4D]/50 shadow-[inset_-2px_-2px_4px_rgba(255,255,255,0.2)]'
-                  : 'translate-x-6 opacity-0 bg-[#1A1D24]')
+                  ? 'translate-x-0 bg-[#0D1B2A] border border-[#B79A66]/50 shadow-[inset_-2px_-2px_4px_rgba(255,255,255,0.2)]'
+                  : 'translate-x-6 opacity-0 bg-[#0D1B2A]')
               }
             />
           </div>
@@ -835,25 +832,19 @@ export default function OltviaStudentHeader({
             title="Bildirimler"
             className="relative w-11 h-11 rounded-full flex items-center justify-center transition-all duration-200 hover:scale-105 active:scale-95 focus:outline-none cursor-pointer"
             style={{
-              background: isDark
-                ? 'linear-gradient(135deg, rgba(255,255,255,0.11) 0%, rgba(255,255,255,0.05) 100%)'
-                : 'linear-gradient(135deg, rgba(255,255,255,0.78) 0%, rgba(255,255,255,0.42) 100%)',
-              border: isDark
-                ? '1px solid rgba(255,255,255,0.16)'
-                : '1px solid rgba(255,255,255,0.85)',
-              boxShadow: isDark
-                ? '0 6px 20px -6px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.25)'
-                : '0 6px 20px -6px rgba(26,29,36,0.1), inset 0 1px 0 rgba(255,255,255,1)',
-              backdropFilter: 'blur(12px) saturate(140%)',
-              WebkitBackdropFilter: 'blur(12px) saturate(140%)',
-              color: isDark ? '#F3F5F8' : '#1A1D24',
+              background: 'var(--glass-bg)',
+              border: 'var(--glass-border)',
+              boxShadow: 'var(--glass-shadow)',
+              backdropFilter: 'var(--glass-filter)',
+              WebkitBackdropFilter: 'var(--glass-filter)',
+              color: isDark ? '#F4F1DE' : '#0D1B2A',
             }}
           >
             <Bell size={19} strokeWidth={2.1} />
 
             {/* Okunmamış Bildirim Sayacı Rozeti */}
             {unreadCount > 0 && (
-              <span className="absolute -top-1 -right-1 flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-gradient-to-r from-purple-600 via-indigo-600 to-rose-500 text-[10.5px] font-black text-white shadow-[0_0_12px_rgba(168,85,247,0.7)] animate-in zoom-in-75 duration-200">
+              <span className="absolute -top-1 -right-1 flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-gradient-to-r from-purple-600 via-indigo-600 to-rose-500 text-[10.5px] font-black text-white shadow-[0_0_12px_rgba(114,139,164,0.7)] animate-in zoom-in-75 duration-200">
                 {unreadCount > 9 ? "9+" : unreadCount}
               </span>
             )}
@@ -869,17 +860,11 @@ export default function OltviaStudentHeader({
                 transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
                 className="absolute top-14 right-0 w-[360px] sm:w-[430px] rounded-3xl p-4 sm:p-5 shadow-2xl z-50 select-text overflow-hidden"
                 style={{
-                  background: isDark
-                    ? 'linear-gradient(145deg, rgba(22,25,35,0.96) 0%, rgba(13,15,22,0.98) 100%)'
-                    : 'linear-gradient(145deg, rgba(255,255,255,0.96) 0%, rgba(246,243,240,0.97) 100%)',
-                  border: isDark
-                    ? '1px solid rgba(255,255,255,0.16)'
-                    : '1px solid rgba(255,255,255,0.95)',
-                  boxShadow: isDark
-                    ? '0 24px 60px -12px rgba(0,0,0,0.75), inset 0 1px 0 rgba(255,255,255,0.22)'
-                    : '0 24px 50px -12px rgba(26,29,36,0.16), inset 0 1px 0 rgba(255,255,255,1)',
-                  backdropFilter: 'blur(18px) saturate(155%)',
-                  WebkitBackdropFilter: 'blur(18px) saturate(155%)',
+                  background: 'var(--glass-bg-solid)',
+                  border: 'var(--glass-border)',
+                  boxShadow: 'var(--glass-shadow)',
+                  backdropFilter: 'var(--glass-filter)',
+                  WebkitBackdropFilter: 'var(--glass-filter)',
                 }}
               >
                 {/* Popover Üst Başlık */}
@@ -891,29 +876,29 @@ export default function OltviaStudentHeader({
                         background: isDark
                           ? 'linear-gradient(145deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.03) 100%)'
                           : 'linear-gradient(145deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.62) 100%)',
-                        border: isDark ? '1px solid rgba(255,255,255,0.16)' : '1px solid rgba(26,29,36,0.08)',
+                        border: isDark ? '1px solid rgba(255,255,255,0.16)' : '1px solid rgba(13,27,42,0.08)',
                         boxShadow: isDark
                           ? 'inset 0 1px 0 rgba(255,255,255,0.24), 0 6px 16px -6px rgba(0,0,0,0.55)'
-                          : 'inset 0 1px 0 #FFFFFF, 0 6px 14px -6px rgba(26,29,36,0.12)',
-                        color: isDark ? '#F3F5F8' : '#1A1D24',
+                          : 'inset 0 1px 0 #FFFFFF, 0 6px 14px -6px rgba(13,27,42,0.12)',
+                        color: isDark ? '#F4F1DE' : '#0D1B2A',
                       }}
                     >
                       <Bell size={16} strokeWidth={2.2} />
                       {unreadCount > 0 && (
                         <span
                           className="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full"
-                          style={{ backgroundColor: '#FF5A4D', boxShadow: '0 0 6px #FF5A4D' }}
+                          style={{ backgroundColor: 'var(--c-sand)', boxShadow: '0 0 6px #B79A66' }}
                         />
                       )}
                     </div>
                     <div>
                       <h3
                         className="text-sm font-extrabold tracking-tight"
-                        style={{ color: isDark ? '#F3F5F8' : '#1A1D24' }}
+                        style={{ color: isDark ? '#F4F1DE' : '#0D1B2A' }}
                       >
                         Bildirimler
                       </h3>
-                      <p className="text-[10.5px] font-medium" style={{ color: isDark ? 'rgba(243,245,248,0.68)' : 'rgba(26,29,36,0.68)' }}>
+                      <p className="text-[10.5px] font-medium" style={{ color: isDark ? 'rgba(244,241,222,0.68)' : 'rgba(13,27,42,0.68)' }}>
                         İdare, öğretmen ve sınav duyuruları
                       </p>
                     </div>
@@ -928,8 +913,8 @@ export default function OltviaStudentHeader({
                           background: isDark
                             ? 'linear-gradient(135deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0.04) 100%)'
                             : 'linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.6) 100%)',
-                          border: isDark ? '1px solid rgba(255,255,255,0.14)' : '1px solid rgba(26,29,36,0.08)',
-                          color: isDark ? '#F3F5F8' : '#1A1D24',
+                          border: isDark ? '1px solid rgba(255,255,255,0.14)' : '1px solid rgba(13,27,42,0.08)',
+                          color: isDark ? '#F4F1DE' : '#0D1B2A',
                         }}
                         title="Tümünü okundu yap"
                       >
@@ -940,7 +925,7 @@ export default function OltviaStudentHeader({
                     <button
                       onClick={() => setIsOpenNotifications(false)}
                       className="p-1.5 rounded-full transition-colors cursor-pointer hover:bg-white/10"
-                      style={{ color: isDark ? 'rgba(255,255,255,0.68)' : 'rgba(26,29,36,0.68)' }}
+                      style={{ color: isDark ? 'rgba(255,255,255,0.68)' : 'rgba(13,27,42,0.68)' }}
                     >
                       <X size={15} />
                     </button>
@@ -954,8 +939,8 @@ export default function OltviaStudentHeader({
                     style={{
                       background: isDark
                         ? 'linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%)'
-                        : 'rgba(26,29,36,0.05)',
-                      border: isDark ? '1px solid rgba(255,255,255,0.09)' : '1px solid rgba(26,29,36,0.07)',
+                        : 'rgba(13,27,42,0.05)',
+                      border: isDark ? '1px solid rgba(255,255,255,0.09)' : '1px solid rgba(13,27,42,0.07)',
                       boxShadow: isDark ? 'inset 0 1px 2px rgba(0,0,0,0.35)' : 'inset 0 1px 2px rgba(0,0,0,0.04)',
                     }}
                   >
@@ -967,10 +952,10 @@ export default function OltviaStudentHeader({
                           notifFilter === 'all'
                             ? isDark
                               ? '#FFFFFF'
-                              : '#1A1D24'
+                              : '#0D1B2A'
                             : isDark
-                            ? 'rgba(243,245,248,0.55)'
-                            : 'rgba(26,29,36,0.55)',
+                            ? 'rgba(244,241,222,0.55)'
+                            : 'rgba(13,27,42,0.55)',
                       }}
                     >
                       {notifFilter === 'all' && (
@@ -985,7 +970,7 @@ export default function OltviaStudentHeader({
                             border: isDark ? '1px solid rgba(255,255,255,0.22)' : '1px solid rgba(255,255,255,1)',
                             boxShadow: isDark
                               ? 'inset 0 1px 0 rgba(255,255,255,0.28), 0 4px 12px -4px rgba(0,0,0,0.55)'
-                              : 'inset 0 1px 0 #FFFFFF, 0 3px 10px -3px rgba(26,29,36,0.14)',
+                              : 'inset 0 1px 0 #FFFFFF, 0 3px 10px -3px rgba(13,27,42,0.14)',
                           }}
                         />
                       )}
@@ -1000,10 +985,10 @@ export default function OltviaStudentHeader({
                           notifFilter === 'unread'
                             ? isDark
                               ? '#FFFFFF'
-                              : '#1A1D24'
+                              : '#0D1B2A'
                             : isDark
-                            ? 'rgba(243,245,248,0.55)'
-                            : 'rgba(26,29,36,0.55)',
+                            ? 'rgba(244,241,222,0.55)'
+                            : 'rgba(13,27,42,0.55)',
                       }}
                     >
                       {notifFilter === 'unread' && (
@@ -1018,7 +1003,7 @@ export default function OltviaStudentHeader({
                             border: isDark ? '1px solid rgba(255,255,255,0.22)' : '1px solid rgba(255,255,255,1)',
                             boxShadow: isDark
                               ? 'inset 0 1px 0 rgba(255,255,255,0.28), 0 4px 12px -4px rgba(0,0,0,0.55)'
-                              : 'inset 0 1px 0 #FFFFFF, 0 3px 10px -3px rgba(26,29,36,0.14)',
+                              : 'inset 0 1px 0 #FFFFFF, 0 3px 10px -3px rgba(13,27,42,0.14)',
                           }}
                         />
                       )}
@@ -1026,7 +1011,7 @@ export default function OltviaStudentHeader({
                       {unreadCount > 0 && (
                         <span
                           className="relative z-10 min-w-[16px] h-4 px-1 rounded-full text-white text-[9.5px] font-bold flex items-center justify-center"
-                          style={{ backgroundColor: '#FF5A4D', boxShadow: '0 0 8px rgba(255,90,77,0.55)' }}
+                          style={{ backgroundColor: 'var(--c-sand)', boxShadow: '0 0 8px rgba(183,154,102,0.55)' }}
                         >
                           {unreadCount}
                         </span>
@@ -1053,10 +1038,10 @@ export default function OltviaStudentHeader({
                       >
                         <Sparkles size={24} />
                       </div>
-                      <p className="text-xs font-bold" style={{ color: isDark ? '#F3F5F8' : '#1A1D24' }}>
+                      <p className="text-xs font-bold" style={{ color: isDark ? '#F4F1DE' : '#0D1B2A' }}>
                         {notifFilter === 'unread' ? 'Okunmamış bildiriminiz yok.' : 'Henüz bildirim bulunmuyor.'}
                       </p>
-                      <p className="text-[11px] mt-0.5" style={{ color: isDark ? 'rgba(243,245,248,0.68)' : 'rgba(26,29,36,0.68)' }}>
+                      <p className="text-[11px] mt-0.5" style={{ color: isDark ? 'rgba(244,241,222,0.68)' : 'rgba(13,27,42,0.68)' }}>
                         Sınav sonuçları ve ders uyarıları burada görünür.
                       </p>
                     </div>
@@ -1108,26 +1093,26 @@ export default function OltviaStudentHeader({
                                 <div className="flex items-center gap-1.5 shrink-0">
                                   <span
                                     className="text-[10px] font-mono font-medium"
-                                    style={{ color: isDark ? 'rgba(243,245,248,0.68)' : 'rgba(26,29,36,0.68)' }}
+                                    style={{ color: isDark ? 'rgba(244,241,222,0.68)' : 'rgba(13,27,42,0.68)' }}
                                   >
                                     {n.time_ago}
                                   </span>
                                   {!n.is_read && (
-                                    <span className="w-2 h-2 rounded-full bg-rose-500 shadow-[0_0_6px_rgba(244,63,94,0.8)]" />
+                                    <span className="w-2 h-2 rounded-full bg-rose-500 shadow-[0_0_6px_rgba(198,117,94,0.8)]" />
                                   )}
                                 </div>
                               </div>
 
                               <h4
                                 className="text-xs font-bold tracking-tight line-clamp-1"
-                                style={{ color: isDark ? '#F3F5F8' : '#1A1D24' }}
+                                style={{ color: isDark ? '#F4F1DE' : '#0D1B2A' }}
                               >
                                 {n.title}
                               </h4>
 
                               <p
                                 className="text-[11px] leading-relaxed mt-1 line-clamp-2"
-                                style={{ color: isDark ? 'rgba(243,245,248,0.7)' : 'rgba(26,29,36,0.7)' }}
+                                style={{ color: isDark ? 'rgba(244,241,222,0.7)' : 'rgba(13,27,42,0.7)' }}
                               >
                                 {n.message}
                               </p>
@@ -1170,7 +1155,7 @@ export default function OltviaStudentHeader({
                   className="mt-3 pt-2.5 border-t text-[10px] text-center font-medium flex items-center justify-center gap-1"
                   style={{
                     borderColor: isDark ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.06)',
-                    color: isDark ? 'rgba(243,245,248,0.68)' : 'rgba(26,29,36,0.68)',
+                    color: isDark ? 'rgba(244,241,222,0.68)' : 'rgba(13,27,42,0.68)',
                   }}
                 >
                   <Sparkles size={11} className="text-purple-400" />
@@ -1188,17 +1173,11 @@ export default function OltviaStudentHeader({
             className="relative overflow-hidden flex items-center gap-2.5 h-11 pl-1.5 pr-3.5 rounded-full cursor-pointer transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] select-none"
             title="Öğrenci Profil Menüsü"
             style={{
-              background: isDark
-                ? 'linear-gradient(135deg, rgba(255,255,255,0.11) 0%, rgba(255,255,255,0.05) 100%)'
-                : 'linear-gradient(135deg, rgba(255,255,255,0.78) 0%, rgba(255,255,255,0.42) 100%)',
-              border: isDark
-                ? '1px solid rgba(255,255,255,0.16)'
-                : '1px solid rgba(255,255,255,0.85)',
-              boxShadow: isDark
-                ? '0 6px 20px -6px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.25)'
-                : '0 6px 20px -6px rgba(26,29,36,0.1), inset 0 1px 0 rgba(255,255,255,1)',
-              backdropFilter: 'blur(12px) saturate(140%)',
-              WebkitBackdropFilter: 'blur(12px) saturate(140%)',
+              background: 'var(--glass-bg)',
+              border: 'var(--glass-border)',
+              boxShadow: 'var(--glass-shadow)',
+              backdropFilter: 'var(--glass-filter)',
+              WebkitBackdropFilter: 'var(--glass-filter)',
             }}
           >
             {/* Avatar + Çevrimiçi Göstergesi (Öğrencide çerçeveli, diğer rollerde saf cam) */}
@@ -1208,13 +1187,13 @@ export default function OltviaStudentHeader({
             <div className="hidden sm:flex flex-col text-left leading-tight relative z-10">
               <span
                 className="text-[13px] font-bold tracking-tight"
-                style={{ color: isDark ? '#F3F5F8' : '#1A1D24' }}
+                style={{ color: isDark ? '#F4F1DE' : '#0D1B2A' }}
               >
                 {userName}
               </span>
               <span
                 className="text-[10.5px] font-medium"
-                style={{ color: isDark ? 'rgba(243,245,248,0.68)' : 'rgba(26,29,36,0.68)' }}
+                style={{ color: isDark ? 'rgba(244,241,222,0.68)' : 'rgba(13,27,42,0.68)' }}
               >
                 {userSubtitle}
               </span>
@@ -1225,7 +1204,7 @@ export default function OltviaStudentHeader({
               strokeWidth={2.4}
               className={`transition-transform duration-200 relative z-10 ${isOpenProfile ? 'rotate-180 text-purple-500' : ''}`}
               style={{
-                color: isDark ? 'rgba(243,245,248,0.68)' : 'rgba(26,29,36,0.68)',
+                color: isDark ? 'rgba(244,241,222,0.68)' : 'rgba(13,27,42,0.68)',
               }}
             />
           </div>
@@ -1240,15 +1219,11 @@ export default function OltviaStudentHeader({
                 transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
                 className="absolute right-0 top-14 w-[312px] sm:w-[328px] rounded-[26px] p-3 z-50 select-none overflow-hidden"
                 style={{
-                  background: isDark
-                    ? 'linear-gradient(145deg, rgba(24,27,38,0.86) 0%, rgba(13,15,22,0.92) 100%)'
-                    : 'linear-gradient(145deg, rgba(255,255,255,0.94) 0%, rgba(245,246,250,0.90) 100%)',
-                  border: isDark ? '1px solid rgba(255,255,255,0.14)' : '1px solid rgba(255,255,255,0.95)',
-                  boxShadow: isDark
-                    ? '0 28px 64px -14px rgba(0,0,0,0.82), inset 0 1px 0 rgba(255,255,255,0.22)'
-                    : '0 24px 56px -14px rgba(26,29,36,0.18), inset 0 1px 0 #FFFFFF',
-                  backdropFilter: 'blur(18px) saturate(155%)',
-                  WebkitBackdropFilter: 'blur(18px) saturate(155%)',
+                  background: 'var(--glass-bg-solid)',
+                  border: 'var(--glass-border)',
+                  boxShadow: 'var(--glass-shadow)',
+                  backdropFilter: 'var(--glass-filter)',
+                  WebkitBackdropFilter: 'var(--glass-filter)',
                 }}
               >
                 {/* 1. Üst Kimlik Kartı (Saf Liquid Glass) */}
@@ -1258,7 +1233,7 @@ export default function OltviaStudentHeader({
                     background: isDark
                       ? 'linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.025) 100%)'
                       : 'linear-gradient(135deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.62) 100%)',
-                    border: isDark ? '1px solid rgba(255,255,255,0.10)' : '1px solid rgba(26,29,36,0.07)',
+                    border: isDark ? '1px solid rgba(255,255,255,0.10)' : '1px solid rgba(13,27,42,0.07)',
                     boxShadow: isDark ? 'inset 0 1px 0 rgba(255,255,255,0.16)' : 'inset 0 1px 0 #FFFFFF',
                   }}
                 >
@@ -1267,13 +1242,13 @@ export default function OltviaStudentHeader({
                   <div className="flex-1 min-w-0">
                     <h4
                       className="text-[14.5px] font-bold tracking-tight truncate"
-                      style={{ color: isDark ? '#F3F5F8' : '#1A1D24' }}
+                      style={{ color: isDark ? '#F4F1DE' : '#0D1B2A' }}
                     >
                       {userName}
                     </h4>
                     <p
                       className="text-[11.5px] font-medium truncate mt-0.5"
-                      style={{ color: isDark ? 'rgba(243,245,248,0.68)' : 'rgba(26,29,36,0.68)' }}
+                      style={{ color: isDark ? 'rgba(244,241,222,0.68)' : 'rgba(13,27,42,0.68)' }}
                     >
                       {userSubtitle}
                     </p>
@@ -1289,56 +1264,56 @@ export default function OltviaStudentHeader({
                         bg: isDark
                           ? 'linear-gradient(145deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0.03) 100%)'
                           : 'linear-gradient(145deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.65) 100%)',
-                        border: isDark ? '1px solid rgba(255,255,255,0.12)' : '1px solid rgba(26,29,36,0.08)',
-                        color: isDark ? '#E2E8F0' : '#1A1D24',
-                        dot: '#94A3B8',
-                        badgeText: isDark ? '#E2E8F0' : '#1A1D24',
-                        badgeBg: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(26,29,36,0.06)',
-                        badgeBorder: isDark ? 'rgba(255,255,255,0.14)' : 'rgba(26,29,36,0.10)',
+                        border: isDark ? '1px solid rgba(255,255,255,0.12)' : '1px solid rgba(13,27,42,0.08)',
+                        color: isDark ? '#F4F1DE' : '#0D1B2A',
+                        dot: '#90A4B8',
+                        badgeText: isDark ? '#F4F1DE' : '#0D1B2A',
+                        badgeBg: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(13,27,42,0.06)',
+                        badgeBorder: isDark ? 'rgba(255,255,255,0.14)' : 'rgba(13,27,42,0.10)',
                       },
                       coral: {
                         bg: isDark
-                          ? 'linear-gradient(145deg, rgba(255,90,77,0.16) 0%, rgba(255,255,255,0.03) 100%)'
-                          : 'linear-gradient(145deg, rgba(255,90,77,0.12) 0%, rgba(255,255,255,0.75) 100%)',
-                        border: '1px solid rgba(255,90,77,0.28)',
-                        color: '#FF5A4D',
-                        dot: '#FF5A4D',
-                        badgeText: isDark ? '#FFD2CD' : '#B91C1C',
-                        badgeBg: isDark ? 'rgba(255,90,77,0.12)' : 'rgba(255,90,77,0.08)',
-                        badgeBorder: 'rgba(255,90,77,0.28)',
+                          ? 'linear-gradient(145deg, rgba(183,154,102,0.16) 0%, rgba(255,255,255,0.03) 100%)'
+                          : 'linear-gradient(145deg, rgba(183,154,102,0.12) 0%, rgba(255,255,255,0.75) 100%)',
+                        border: '1px solid rgba(183,154,102,0.28)',
+                        color: 'var(--sand-ink)',
+                        dot: 'var(--c-sand)',
+                        badgeText: isDark ? '#E6D9BF' : '#9A4A36',
+                        badgeBg: isDark ? 'rgba(183,154,102,0.12)' : 'rgba(183,154,102,0.08)',
+                        badgeBorder: 'rgba(183,154,102,0.28)',
                       },
                       emerald: {
                         bg: isDark
-                          ? 'linear-gradient(145deg, rgba(52,211,153,0.16) 0%, rgba(255,255,255,0.03) 100%)'
-                          : 'linear-gradient(145deg, rgba(16,185,129,0.12) 0%, rgba(255,255,255,0.75) 100%)',
-                        border: '1px solid rgba(52,211,153,0.28)',
-                        color: isDark ? '#34D399' : '#059669',
-                        dot: '#34D399',
-                        badgeText: isDark ? '#D1FAE5' : '#065F46',
-                        badgeBg: isDark ? 'rgba(16,185,129,0.12)' : 'rgba(16,185,129,0.08)',
-                        badgeBorder: 'rgba(52,211,153,0.28)',
+                          ? 'linear-gradient(145deg, rgba(169,187,170,0.16) 0%, rgba(255,255,255,0.03) 100%)'
+                          : 'linear-gradient(145deg, rgba(143,164,145,0.12) 0%, rgba(255,255,255,0.75) 100%)',
+                        border: '1px solid rgba(169,187,170,0.28)',
+                        color: isDark ? 'var(--c-sage)' : '#708673',
+                        dot: 'var(--c-sage)',
+                        badgeText: isDark ? '#ECF0EA' : '#435647',
+                        badgeBg: isDark ? 'rgba(143,164,145,0.12)' : 'rgba(143,164,145,0.08)',
+                        badgeBorder: 'rgba(169,187,170,0.28)',
                       },
                       violet: {
                         bg: isDark
-                          ? 'linear-gradient(145deg, rgba(139,92,246,0.18) 0%, rgba(255,255,255,0.03) 100%)'
-                          : 'linear-gradient(145deg, rgba(91,63,217,0.10) 0%, rgba(255,255,255,0.75) 100%)',
-                        border: isDark ? '1px solid rgba(167,139,250,0.30)' : '1px solid rgba(91,63,217,0.22)',
-                        color: isDark ? '#C4B5FD' : '#5B3FD9',
-                        dot: '#A78BFA',
-                        badgeText: isDark ? '#EDE9FE' : '#4C1D95',
-                        badgeBg: isDark ? 'rgba(139,92,246,0.14)' : 'rgba(91,63,217,0.08)',
-                        badgeBorder: isDark ? 'rgba(167,139,250,0.30)' : 'rgba(91,63,217,0.22)',
+                          ? 'linear-gradient(145deg, rgba(107,133,159,0.18) 0%, rgba(255,255,255,0.03) 100%)'
+                          : 'linear-gradient(145deg, rgba(65,90,119,0.10) 0%, rgba(255,255,255,0.75) 100%)',
+                        border: isDark ? '1px solid rgba(143,164,184,0.30)' : '1px solid rgba(65,90,119,0.22)',
+                        color: isDark ? '#B5C3D0' : 'var(--c-steel)',
+                        dot: 'var(--c-steel-soft)',
+                        badgeText: isDark ? '#F1EDD9' : '#2F445C',
+                        badgeBg: isDark ? 'rgba(107,133,159,0.14)' : 'rgba(65,90,119,0.08)',
+                        badgeBorder: isDark ? 'rgba(143,164,184,0.30)' : 'rgba(65,90,119,0.22)',
                       },
                       amber: {
                         bg: isDark
-                          ? 'linear-gradient(145deg, rgba(245,158,11,0.18) 0%, rgba(255,255,255,0.03) 100%)'
-                          : 'linear-gradient(145deg, rgba(245,158,11,0.12) 0%, rgba(255,255,255,0.75) 100%)',
-                        border: '1px solid rgba(251,191,36,0.30)',
-                        color: isDark ? '#FBBF24' : '#B45309',
-                        dot: '#FBBF24',
-                        badgeText: isDark ? '#FEF3C7' : '#92400E',
-                        badgeBg: isDark ? 'rgba(245,158,11,0.14)' : 'rgba(245,158,11,0.08)',
-                        badgeBorder: 'rgba(251,191,36,0.30)',
+                          ? 'linear-gradient(145deg, rgba(209,174,116,0.18) 0%, rgba(255,255,255,0.03) 100%)'
+                          : 'linear-gradient(145deg, rgba(209,174,116,0.12) 0%, rgba(255,255,255,0.75) 100%)',
+                        border: '1px solid rgba(224,198,152,0.30)',
+                        color: isDark ? 'var(--c-ochre)' : '#936B2F',
+                        dot: 'var(--c-ochre)',
+                        badgeText: isDark ? '#F5EBD6' : '#8D4331',
+                        badgeBg: isDark ? 'rgba(209,174,116,0.14)' : 'rgba(209,174,116,0.08)',
+                        badgeBorder: 'rgba(224,198,152,0.30)',
                       },
                     }[item.accent || 'neutral'];
 
@@ -1368,13 +1343,13 @@ export default function OltviaStudentHeader({
                           <div className="min-w-0">
                             <div
                               className="text-[13px] font-semibold tracking-tight truncate"
-                              style={{ color: isDark ? '#F3F5F8' : '#1A1D24' }}
+                              style={{ color: isDark ? '#F4F1DE' : '#0D1B2A' }}
                             >
                               {item.title}
                             </div>
                             <div
                               className="text-[11px] font-medium truncate"
-                              style={{ color: isDark ? 'rgba(243,245,248,0.68)' : 'rgba(26,29,36,0.68)' }}
+                              style={{ color: isDark ? 'rgba(244,241,222,0.68)' : 'rgba(13,27,42,0.68)' }}
                             >
                               {item.subtitle}
                             </div>
@@ -1400,7 +1375,7 @@ export default function OltviaStudentHeader({
                           <ChevronRight
                             size={15}
                             className="shrink-0 transition-transform duration-200 group-hover:translate-x-0.5"
-                            style={{ color: isDark ? 'rgba(243,245,248,0.68)' : 'rgba(26,29,36,0.68)' }}
+                            style={{ color: isDark ? 'rgba(244,241,222,0.68)' : 'rgba(13,27,42,0.68)' }}
                           />
                         )}
                       </button>
@@ -1411,7 +1386,7 @@ export default function OltviaStudentHeader({
                 {/* 3. Alt Kısım: Ayarlar & Çıkış Yap */}
                 <div
                   className="mt-2.5 pt-2.5 border-t flex items-center justify-between gap-2 px-1"
-                  style={{ borderColor: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(26,29,36,0.07)' }}
+                  style={{ borderColor: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(13,27,42,0.07)' }}
                 >
                   <button
                     type="button"
@@ -1421,7 +1396,7 @@ export default function OltviaStudentHeader({
                       window.dispatchEvent(new CustomEvent('oltvia_switch_tab', { detail: { tab: 'ayarlar' } }));
                     }}
                     className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11.5px] font-semibold transition-colors cursor-pointer hover:bg-white/[0.07]"
-                    style={{ color: isDark ? 'rgba(243,245,248,0.72)' : 'rgba(26,29,36,0.72)' }}
+                    style={{ color: isDark ? 'rgba(244,241,222,0.72)' : 'rgba(13,27,42,0.72)' }}
                   >
                     <Settings size={13} />
                     <span>Ayarlar</span>
@@ -1433,8 +1408,8 @@ export default function OltviaStudentHeader({
                       setIsOpenProfile(false);
                       logout();
                     }}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11.5px] font-semibold transition-colors cursor-pointer hover:bg-[#FF5A4D]/15"
-                    style={{ color: '#FF5A4D' }}
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11.5px] font-semibold transition-colors cursor-pointer hover:bg-[#B79A66]/15"
+                    style={{ color: 'var(--sand-ink)' }}
                   >
                     <LogOut size={13} />
                     <span>Çıkış Yap</span>

@@ -23,21 +23,17 @@ export default function OltviaTeacherPortalView({
   const ui: MessagingUi = {
     isDark,
     glass: {
-      background: isDark
-        ? 'linear-gradient(135deg, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0.025) 100%)'
-        : 'linear-gradient(135deg, rgba(255,255,255,0.86) 0%, rgba(255,255,255,0.58) 100%)',
-      border: isDark ? '1px solid rgba(255,255,255,0.10)' : '1px solid rgba(255,255,255,0.95)',
-      boxShadow: isDark
-        ? '0 12px 36px -8px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.14)'
-        : '0 10px 30px -8px rgba(26,29,36,0.09), inset 0 1px 0 rgba(255,255,255,1)',
-      backdropFilter: 'blur(14px) saturate(145%)',
-      WebkitBackdropFilter: 'blur(14px) saturate(145%)',
+      background: 'var(--glass-bg)',
+      border: 'var(--glass-border)',
+      boxShadow: 'var(--glass-shadow)',
+      backdropFilter: 'var(--glass-filter)',
+      WebkitBackdropFilter: 'var(--glass-filter)',
     },
-    tp: isDark ? '#F3F5F8' : '#1A1D24',
-    ts: isDark ? 'rgba(243,245,248,0.74)' : 'rgba(26,29,36,0.76)',
-    tm: isDark ? 'rgba(243,245,248,0.62)' : 'rgba(26,29,36,0.68)',
-    line: isDark ? 'rgba(255,255,255,0.07)' : 'rgba(26,29,36,0.08)',
-    soft: isDark ? 'rgba(255,255,255,0.07)' : 'rgba(26,29,36,0.06)',
+    tp: isDark ? '#F4F1DE' : '#0D1B2A',
+    ts: isDark ? 'rgba(244,241,222,0.74)' : 'rgba(13,27,42,0.76)',
+    tm: isDark ? 'rgba(244,241,222,0.62)' : 'rgba(13,27,42,0.68)',
+    line: isDark ? 'rgba(255,255,255,0.07)' : 'rgba(13,27,42,0.08)',
+    soft: isDark ? 'rgba(255,255,255,0.07)' : 'rgba(13,27,42,0.06)',
   };
 
   const isMessages = activeTab === 'mesajlar';
@@ -75,7 +71,7 @@ export default function OltviaTeacherPortalView({
               <div className="rounded-[22px] p-10 text-center" style={ui.glass}>
                 <div
                   className="w-14 h-14 mx-auto rounded-full flex items-center justify-center mb-4"
-                  style={{ background: 'rgba(255,90,77,0.12)', color: '#FF5A4D' }}
+                  style={{ background: 'rgba(183,154,102,0.12)', color: 'var(--sand-ink)' }}
                 >
                   <MessageSquareText size={22} />
                 </div>

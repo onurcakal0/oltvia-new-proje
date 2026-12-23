@@ -18,11 +18,11 @@ export default function OltviaBorderBeam({
   const gradient =
     color === 'coral'
       ? isDark
-        ? 'conic-gradient(from 0deg, transparent 0deg, transparent 260deg, rgba(255,90,77,0.05) 280deg, rgba(255,90,77,0.35) 315deg, rgba(255,90,77,0.85) 340deg, #ffffff 352deg, rgba(255,255,255,0.7) 357deg, transparent 360deg)'
-        : 'conic-gradient(from 0deg, transparent 0deg, transparent 260deg, rgba(255,90,77,0.05) 280deg, rgba(255,90,77,0.3) 315deg, rgba(255,90,77,0.7) 340deg, #FF5A4D 352deg, rgba(255,90,77,0.6) 357deg, transparent 360deg)'
+        ? 'conic-gradient(from 0deg, transparent 0deg, transparent 260deg, rgba(183,154,102,0.05) 280deg, rgba(183,154,102,0.35) 315deg, rgba(183,154,102,0.85) 340deg, #FFFFFF 352deg, rgba(255,255,255,0.7) 357deg, transparent 360deg)'
+        : 'conic-gradient(from 0deg, transparent 0deg, transparent 260deg, rgba(183,154,102,0.05) 280deg, rgba(183,154,102,0.3) 315deg, rgba(183,154,102,0.7) 340deg, #B79A66 352deg, rgba(183,154,102,0.6) 357deg, transparent 360deg)'
       : isDark
-      ? 'conic-gradient(from 0deg, transparent 0deg, transparent 260deg, rgba(91,63,217,0.05) 280deg, rgba(91,63,217,0.35) 315deg, rgba(139,92,246,0.85) 340deg, #ffffff 352deg, rgba(255,255,255,0.7) 357deg, transparent 360deg)'
-      : 'conic-gradient(from 0deg, transparent 0deg, transparent 260deg, rgba(91,63,217,0.05) 280deg, rgba(91,63,217,0.3) 315deg, rgba(139,92,246,0.7) 340deg, #5B3FD9 352deg, rgba(91,63,217,0.6) 357deg, transparent 360deg)';
+      ? 'conic-gradient(from 0deg, transparent 0deg, transparent 260deg, rgba(65,90,119,0.05) 280deg, rgba(65,90,119,0.35) 315deg, rgba(107,133,159,0.85) 340deg, #FFFFFF 352deg, rgba(255,255,255,0.7) 357deg, transparent 360deg)'
+      : 'conic-gradient(from 0deg, transparent 0deg, transparent 260deg, rgba(65,90,119,0.05) 280deg, rgba(65,90,119,0.3) 315deg, rgba(107,133,159,0.7) 340deg, #415A77 352deg, rgba(65,90,119,0.6) 357deg, transparent 360deg)';
 
   return (
     <div
@@ -43,8 +43,8 @@ export default function OltviaBorderBeam({
           animationDelay: delay,
           background: gradient,
           filter: isDark
-            ? `drop-shadow(0 0 6px ${color === 'coral' ? 'rgba(255,90,77,0.55)' : 'rgba(139,92,246,0.5)'})`
-            : `drop-shadow(0 0 4px ${color === 'coral' ? 'rgba(255,90,77,0.35)' : 'rgba(91,63,217,0.3)'})`,
+            ? `drop-shadow(0 0 6px ${color === 'coral' ? 'rgba(183,154,102,0.55)' : 'rgba(107,133,159,0.5)'})`
+            : `drop-shadow(0 0 4px ${color === 'coral' ? 'rgba(183,154,102,0.35)' : 'rgba(65,90,119,0.3)'})`,
         }}
       />
     </div>

@@ -39,10 +39,10 @@ interface RoadmapStep {
   completed: boolean;
 }
 
-const CORAL = '#FF5A4D';
-const CORAL_SOFT = '#FF8A7E';
-const VIOLET = '#8B5CF6';
-const EMERALD = '#34D399';
+const CORAL = 'var(--c-sand)';
+const CORAL_SOFT = 'var(--c-sand-soft)';
+const VIOLET = 'var(--c-steel)';
+const EMERALD = 'var(--c-sage)';
 
 const DEFAULT_STEPS: RoadmapStep[] = [
   { id: 1, title: 'Paragraf — 25 Soru', note: 'Sabah ısınma rutini', durationMin: 20, completed: true },
@@ -111,18 +111,18 @@ function findScrollParent(el: HTMLElement | null): HTMLElement | Window {
 
 /** Saf OLTVIA amblemi — sade Liquid Glass üzerinde rafine logo */
 function OltviaTravelerEmblem({ isDark }: { isDark: boolean }) {
-  const stroke = isDark ? '#FFFFFF' : '#1A1D24';
+  const stroke = isDark ? '#FFFFFF' : '#0D1B2A';
   return (
     <div
       className="w-11 h-11 rounded-full flex items-center justify-center relative"
       style={{
         background: isDark
-          ? 'linear-gradient(145deg, rgba(22,25,36,0.96) 0%, rgba(12,14,22,0.98) 100%)'
-          : 'linear-gradient(145deg, #FFFFFF 0%, #F1F3F8 100%)',
-        border: isDark ? '1px solid rgba(255,255,255,0.22)' : '1px solid rgba(26,29,36,0.14)',
+          ? 'linear-gradient(145deg, rgba(13,27,42,0.96) 0%, rgba(13,27,42,0.98) 100%)'
+          : 'linear-gradient(145deg, #FFFFFF 0%, #F6F4E4 100%)',
+        border: isDark ? '1px solid rgba(255,255,255,0.22)' : '1px solid rgba(13,27,42,0.14)',
         boxShadow: isDark
-          ? `0 0 24px rgba(255,90,77,0.38), 0 8px 20px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.28)`
-          : `0 0 18px rgba(255,90,77,0.24), 0 8px 18px rgba(26,29,36,0.14), inset 0 1px 0 #FFFFFF`,
+          ? `0 0 24px rgba(183,154,102,0.38), 0 8px 20px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.28)`
+          : `0 0 18px rgba(183,154,102,0.24), 0 8px 18px rgba(13,27,42,0.14), inset 0 1px 0 #FFFFFF`,
       }}
     >
       <svg width="21" height="21" viewBox="0 0 100 100" fill="none" aria-hidden="true">
@@ -343,7 +343,7 @@ export default function OltviaDailyRoadmap({
                 onClick={() => openStep(activeGoalIdx)}
                 title={`Odak modu: ${steps[activeGoalIdx].title || `${activeGoalIdx + 1}. Günlük Görev`}`}
                 className="h-10 px-5 rounded-full inline-flex items-center gap-2 text-[14px] font-semibold text-white cursor-pointer active:scale-[0.98] transition-transform"
-                style={{ background: '#5B3FD9', boxShadow: '0 10px 26px -12px rgba(91,63,217,0.9), inset 0 1px 0 rgba(255,255,255,0.22)' }}
+                style={{ background: 'var(--c-action)', boxShadow: '0 10px 26px -12px rgba(65,90,119,0.9), inset 0 1px 0 rgba(255,255,255,0.22)' }}
               >
                 <Play size={14} fill="currentColor" /> Şimdi Başla
               </button>
@@ -390,7 +390,7 @@ export default function OltviaDailyRoadmap({
               <path
                 d={fullPathD}
                 fill="none"
-                stroke={isDark ? 'rgba(255,255,255,0.12)' : 'rgba(26,29,36,0.13)'}
+                stroke={isDark ? 'rgba(255,255,255,0.12)' : 'rgba(13,27,42,0.13)'}
                 strokeWidth="1.4"
                 strokeLinecap="round"
               />
@@ -471,7 +471,7 @@ export default function OltviaDailyRoadmap({
                     style={{
                       border: isDark
                         ? '1px dashed rgba(255,255,255,0.20)'
-                        : '1px dashed rgba(26,29,36,0.18)',
+                        : '1px dashed rgba(13,27,42,0.18)',
                     }}
                   />
                 )}
@@ -485,26 +485,26 @@ export default function OltviaDailyRoadmap({
                         ? 'linear-gradient(145deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.04) 100%)'
                         : 'linear-gradient(145deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.02) 100%)'
                       : isHovered
-                      ? 'linear-gradient(145deg, #FFFFFF 0%, rgba(244,246,250,0.92) 100%)'
-                      : 'linear-gradient(145deg, rgba(255,255,255,0.90) 0%, rgba(244,246,250,0.72) 100%)',
+                      ? 'linear-gradient(145deg, #FFFFFF 0%, rgba(249,246,234,0.92) 100%)'
+                      : 'linear-gradient(145deg, rgba(255,255,255,0.90) 0%, rgba(249,246,234,0.72) 100%)',
                     border: isHovered
                       ? isDark
                         ? '1px solid rgba(255,255,255,0.34)'
-                        : '1px solid rgba(26,29,36,0.28)'
+                        : '1px solid rgba(13,27,42,0.28)'
                       : isDark
                       ? '1px solid rgba(255,255,255,0.12)'
-                      : '1px solid rgba(26,29,36,0.10)',
+                      : '1px solid rgba(13,27,42,0.10)',
                     boxShadow: isHovered
                       ? isDark
                         ? '0 12px 28px -8px rgba(0,0,0,0.72), inset 0 1px 0 rgba(255,255,255,0.30)'
-                        : '0 10px 24px -8px rgba(26,29,36,0.18), inset 0 1px 0 #FFFFFF'
+                        : '0 10px 24px -8px rgba(13,27,42,0.18), inset 0 1px 0 #FFFFFF'
                       : isDark
                       ? '0 8px 20px -8px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.14)'
-                      : '0 6px 16px -6px rgba(26,29,36,0.10), inset 0 1px 0 #FFFFFF',
+                      : '0 6px 16px -6px rgba(13,27,42,0.10), inset 0 1px 0 #FFFFFF',
                   }}
                 >
                   {isDone ? (
-                    <Check size={17} strokeWidth={2.4} style={{ color: isDark ? '#F3F5F8' : '#1A1D24' }} />
+                    <Check size={17} strokeWidth={2.4} style={{ color: isDark ? '#F4F1DE' : '#0D1B2A' }} />
                   ) : (
                     <span
                       className="text-[12.5px] font-semibold tabular-nums tracking-tight"
@@ -521,7 +521,7 @@ export default function OltviaDailyRoadmap({
                       style={{
                         backgroundColor: isDone ? EMERALD : CORAL,
                         boxShadow: `0 0 8px ${isDone ? EMERALD : CORAL}`,
-                        border: `1.5px solid ${isDark ? '#10121B' : '#FFFFFF'}`,
+                        border: `1.5px solid ${isDark ? '#0D1B2A' : '#FFFFFF'}`,
                       }}
                     />
                   )}

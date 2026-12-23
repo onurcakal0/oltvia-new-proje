@@ -83,11 +83,11 @@ function BorderBeam({
   const gradient =
     color === 'coral'
       ? isDark
-        ? 'conic-gradient(from 0deg, transparent 0deg, transparent 260deg, rgba(255,90,77,0.05) 280deg, rgba(255,90,77,0.35) 315deg, rgba(255,90,77,0.85) 340deg, #ffffff 352deg, rgba(255,255,255,0.7) 357deg, transparent 360deg)'
-        : 'conic-gradient(from 0deg, transparent 0deg, transparent 260deg, rgba(255,90,77,0.05) 280deg, rgba(255,90,77,0.3) 315deg, rgba(255,90,77,0.7) 340deg, #FF5A4D 352deg, rgba(255,90,77,0.6) 357deg, transparent 360deg)'
+        ? 'conic-gradient(from 0deg, transparent 0deg, transparent 260deg, rgba(183,154,102,0.05) 280deg, rgba(183,154,102,0.35) 315deg, rgba(183,154,102,0.85) 340deg, #FFFFFF 352deg, rgba(255,255,255,0.7) 357deg, transparent 360deg)'
+        : 'conic-gradient(from 0deg, transparent 0deg, transparent 260deg, rgba(183,154,102,0.05) 280deg, rgba(183,154,102,0.3) 315deg, rgba(183,154,102,0.7) 340deg, #B79A66 352deg, rgba(183,154,102,0.6) 357deg, transparent 360deg)'
       : isDark
-      ? 'conic-gradient(from 0deg, transparent 0deg, transparent 260deg, rgba(91,63,217,0.05) 280deg, rgba(91,63,217,0.35) 315deg, rgba(139,92,246,0.85) 340deg, #ffffff 352deg, rgba(255,255,255,0.7) 357deg, transparent 360deg)'
-      : 'conic-gradient(from 0deg, transparent 0deg, transparent 260deg, rgba(91,63,217,0.05) 280deg, rgba(91,63,217,0.3) 315deg, rgba(139,92,246,0.7) 340deg, #5B3FD9 352deg, rgba(91,63,217,0.6) 357deg, transparent 360deg)';
+      ? 'conic-gradient(from 0deg, transparent 0deg, transparent 260deg, rgba(65,90,119,0.05) 280deg, rgba(65,90,119,0.35) 315deg, rgba(107,133,159,0.85) 340deg, #FFFFFF 352deg, rgba(255,255,255,0.7) 357deg, transparent 360deg)'
+      : 'conic-gradient(from 0deg, transparent 0deg, transparent 260deg, rgba(65,90,119,0.05) 280deg, rgba(65,90,119,0.3) 315deg, rgba(107,133,159,0.7) 340deg, #415A77 352deg, rgba(65,90,119,0.6) 357deg, transparent 360deg)';
 
   return (
     <div
@@ -182,32 +182,32 @@ function Pill({
 }) {
   const map = {
     purple: {
-      dot: '#A78BFA',
-      border: ui.isDark ? 'rgba(167,139,250,0.28)' : 'rgba(91,63,217,0.20)',
-      tint: ui.isDark ? 'rgba(139,92,246,0.10)' : 'rgba(91,63,217,0.06)',
-      fg: ui.isDark ? '#E9E5FF' : '#4C1D95',
+      dot: 'var(--c-steel-soft)',
+      border: ui.isDark ? 'rgba(143,164,184,0.28)' : 'rgba(65,90,119,0.20)',
+      tint: ui.isDark ? 'rgba(107,133,159,0.10)' : 'rgba(65,90,119,0.06)',
+      fg: ui.isDark ? '#E4EAEE' : '#2F445C',
     },
     coral: {
-      dot: '#FF5A4D',
-      border: ui.isDark ? 'rgba(255,90,77,0.32)' : 'rgba(255,90,77,0.24)',
-      tint: ui.isDark ? 'rgba(255,90,77,0.10)' : 'rgba(255,90,77,0.06)',
-      fg: ui.isDark ? '#FFD2CD' : '#B91C1C',
+      dot: 'var(--c-sand)',
+      border: ui.isDark ? 'rgba(183,154,102,0.32)' : 'rgba(183,154,102,0.24)',
+      tint: ui.isDark ? 'rgba(183,154,102,0.10)' : 'rgba(183,154,102,0.06)',
+      fg: ui.isDark ? '#E6D9BF' : '#9A4A36',
     },
     green: {
-      dot: '#34D399',
-      border: ui.isDark ? 'rgba(52,211,153,0.28)' : 'rgba(16,185,129,0.22)',
-      tint: ui.isDark ? 'rgba(16,185,129,0.10)' : 'rgba(16,185,129,0.06)',
-      fg: ui.isDark ? '#D1FAE5' : '#065F46',
+      dot: 'var(--c-sage)',
+      border: ui.isDark ? 'rgba(169,187,170,0.28)' : 'rgba(143,164,145,0.22)',
+      tint: ui.isDark ? 'rgba(143,164,145,0.10)' : 'rgba(143,164,145,0.06)',
+      fg: ui.isDark ? '#ECF0EA' : '#435647',
     },
     amber: {
-      dot: '#FBBF24',
-      border: ui.isDark ? 'rgba(251,191,36,0.28)' : 'rgba(217,119,6,0.22)',
-      tint: ui.isDark ? 'rgba(245,158,11,0.10)' : 'rgba(245,158,11,0.06)',
-      fg: ui.isDark ? '#FEF3C7' : '#92400E',
+      dot: 'var(--c-ochre)',
+      border: ui.isDark ? 'rgba(224,198,152,0.28)' : 'rgba(184,139,70,0.22)',
+      tint: ui.isDark ? 'rgba(209,174,116,0.10)' : 'rgba(209,174,116,0.06)',
+      fg: ui.isDark ? '#F5EBD6' : '#8D4331',
     },
     neutral: {
-      dot: ui.isDark ? '#CBD5E1' : '#64748B',
-      border: ui.isDark ? 'rgba(255,255,255,0.14)' : 'rgba(26,29,36,0.10)',
+      dot: ui.isDark ? '#DBD4BF' : '#5B7693',
+      border: ui.isDark ? 'rgba(255,255,255,0.14)' : 'rgba(13,27,42,0.10)',
       tint: 'transparent',
       fg: ui.tp,
     },
@@ -221,15 +221,11 @@ function Pill({
       className="inline-flex items-center justify-center gap-2 h-8 px-3.5 rounded-full text-[11.5px] font-semibold tracking-tight whitespace-nowrap select-none"
       style={{
         color: map.fg,
-        background: ui.isDark
-          ? `linear-gradient(135deg, ${map.tint} 0%, rgba(255,255,255,0.03) 100%), linear-gradient(135deg, rgba(255,255,255,0.09) 0%, rgba(255,255,255,0.025) 100%)`
-          : `linear-gradient(135deg, ${map.tint} 0%, rgba(255,255,255,0.4) 100%), linear-gradient(135deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.65) 100%)`,
+        background: 'var(--glass-bg)',
         border: `1px solid ${map.border}`,
-        boxShadow: ui.isDark
-          ? 'inset 0 1px 0 rgba(255,255,255,0.20), 0 6px 18px -6px rgba(0,0,0,0.45)'
-          : 'inset 0 1px 0 #FFFFFF, 0 4px 14px -4px rgba(26,29,36,0.08)',
-        backdropFilter: 'blur(10px) saturate(135%)',
-        WebkitBackdropFilter: 'blur(10px) saturate(135%)',
+        boxShadow: 'none',
+        backdropFilter: 'var(--glass-filter)',
+        WebkitBackdropFilter: 'var(--glass-filter)',
       }}
     >
       {!hasLeadingDot && (
@@ -272,7 +268,7 @@ function PageHeader({
   );
 }
 
-function ProgressBar({ ui, value, from = '#5B3FD9', to = '#8B5CF6' }: { ui: Ui; value: number; from?: string; to?: string }) {
+function ProgressBar({ ui, value, from = 'var(--c-steel)', to = 'var(--c-steel)' }: { ui: Ui; value: number; from?: string; to?: string }) {
   return (
     <div className="w-full h-2 rounded-full overflow-hidden" style={{ backgroundColor: ui.soft }}>
       <div
@@ -329,13 +325,13 @@ function AreaChart({
       <svg viewBox={`0 0 ${W} ${H + 10}`} className="w-full h-full overflow-visible" preserveAspectRatio="none">
         <defs>
           <linearGradient id={id + '-fill'} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#8B5CF6" stopOpacity="0.45" />
-            <stop offset="100%" stopColor="#5B3FD9" stopOpacity="0" />
+            <stop offset="0%" stopColor="var(--c-steel)" stopOpacity="0.45" />
+            <stop offset="100%" stopColor="var(--c-steel)" stopOpacity="0" />
           </linearGradient>
           <linearGradient id={id + '-stroke'} x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#A78BFA" />
-            <stop offset="55%" stopColor="#8B5CF6" />
-            <stop offset="100%" stopColor="#C4B5FD" />
+            <stop offset="0%" stopColor="var(--c-steel-soft)" />
+            <stop offset="55%" stopColor="var(--c-steel)" />
+            <stop offset="100%" stopColor="#B5C3D0" />
           </linearGradient>
         </defs>
         {[30, 70, 110].map((y) => (
@@ -343,7 +339,7 @@ function AreaChart({
         ))}
         <path d={`${line} L ${pts[pts.length - 1][0]} ${H} L ${pts[0][0]} ${H} Z`} fill={`url(#${id}-fill)`} />
         <path d={line} fill="none" stroke={`url(#${id}-stroke)`} strokeWidth="3" strokeLinecap="round" />
-        <circle cx={peak[0]} cy={peak[1]} r="5" fill="#fff" stroke="#8B5CF6" strokeWidth="3" />
+        <circle cx={peak[0]} cy={peak[1]} r="5" fill="#fff" stroke="var(--c-steel)" strokeWidth="3" />
       </svg>
       <div className="absolute inset-x-0 bottom-0 flex justify-between px-1 text-[11px] font-semibold" style={{ color: ui.tm }}>
         {labels.map((l) => (
@@ -444,21 +440,17 @@ export default function OltviaStudentDashboardView({ activeTab, theme, isExpande
   const ui: Ui = {
     isDark,
     glass: {
-      background: isDark
-        ? 'linear-gradient(135deg, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0.025) 100%)'
-        : 'linear-gradient(135deg, rgba(255,255,255,0.86) 0%, rgba(255,255,255,0.58) 100%)',
-      border: isDark ? '1px solid rgba(255,255,255,0.10)' : '1px solid rgba(255,255,255,0.95)',
-      boxShadow: isDark
-        ? '0 12px 36px -8px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.14)'
-        : '0 10px 30px -8px rgba(26,29,36,0.09), inset 0 1px 0 rgba(255,255,255,1)',
-      backdropFilter: 'blur(14px) saturate(145%)',
-      WebkitBackdropFilter: 'blur(14px) saturate(145%)',
+      background: 'var(--glass-bg)',
+      border: 'var(--glass-border)',
+      boxShadow: 'var(--glass-shadow)',
+      backdropFilter: 'var(--glass-filter)',
+      WebkitBackdropFilter: 'var(--glass-filter)',
     },
-    tp: isDark ? '#F3F5F8' : '#1A1D24',
-    ts: isDark ? 'rgba(243,245,248,0.74)' : 'rgba(26,29,36,0.76)',
-    tm: isDark ? 'rgba(243,245,248,0.62)' : 'rgba(26,29,36,0.68)',
-    line: isDark ? 'rgba(255,255,255,0.07)' : 'rgba(26,29,36,0.08)',
-    soft: isDark ? 'rgba(255,255,255,0.07)' : 'rgba(26,29,36,0.06)',
+    tp: isDark ? '#F4F1DE' : '#0D1B2A',
+    ts: isDark ? 'rgba(244,241,222,0.74)' : 'rgba(13,27,42,0.76)',
+    tm: isDark ? 'rgba(244,241,222,0.62)' : 'rgba(13,27,42,0.68)',
+    line: isDark ? 'rgba(255,255,255,0.07)' : 'rgba(13,27,42,0.08)',
+    soft: isDark ? 'rgba(255,255,255,0.07)' : 'rgba(13,27,42,0.06)',
   };
 
   const views: Record<string, React.ReactNode> = {
@@ -672,53 +664,53 @@ function DersProgrami({ ui }: { ui: Ui }) {
       border: string;
     }> = {
       indigo: {
-        cardBg: isDark ? "rgba(99, 102, 241, 0.10)" : "#F5F7FF",
-        accent: "#6366F1",
-        text: isDark ? "#C7D2FE" : "#312E81",
-        pillBg: isDark ? "rgba(99, 102, 241, 0.22)" : "#E0E7FF",
-        border: isDark ? "rgba(99, 102, 241, 0.28)" : "#C7D2FE",
+        cardBg: isDark ? "rgba(100, 127, 154, 0.10)" : "#FAF8ED",
+        accent: "#647F9A",
+        text: isDark ? "#CCD6DE" : "#2B3E55",
+        pillBg: isDark ? "rgba(100, 127, 154, 0.22)" : "#E3E9ED",
+        border: isDark ? "rgba(100, 127, 154, 0.28)" : "#CCD6DE",
       },
       cyan: {
-        cardBg: isDark ? "rgba(6, 182, 212, 0.10)" : "#F0FDFA",
-        accent: "#06B6D4",
-        text: isDark ? "#A5F3FC" : "#164E63",
-        pillBg: isDark ? "rgba(6, 182, 212, 0.22)" : "#CCFBF1",
-        border: isDark ? "rgba(6, 182, 212, 0.28)" : "#99F6E4",
+        cardBg: isDark ? "rgba(145, 166, 185, 0.10)" : "#FBF9F0",
+        accent: "#91A6B9",
+        text: isDark ? "#DEE4EA" : "#334962",
+        pillBg: isDark ? "rgba(145, 166, 185, 0.22)" : "#EDF1EB",
+        border: isDark ? "rgba(145, 166, 185, 0.28)" : "#DCE4DB",
       },
       emerald: {
-        cardBg: isDark ? "rgba(16, 185, 129, 0.10)" : "#F0FDF4",
-        accent: "#10B981",
-        text: isDark ? "#A7F3D0" : "#064E3B",
-        pillBg: isDark ? "rgba(16, 185, 129, 0.22)" : "#D1FAE5",
-        border: isDark ? "rgba(16, 185, 129, 0.28)" : "#A7F3D0",
+        cardBg: isDark ? "rgba(143, 164, 145, 0.10)" : "#FBF9F0",
+        accent: "var(--c-sage)",
+        text: isDark ? "#DAE2D9" : "#37463B",
+        pillBg: isDark ? "rgba(143, 164, 145, 0.22)" : "#ECF0EA",
+        border: isDark ? "rgba(143, 164, 145, 0.28)" : "#DAE2D9",
       },
       purple: {
-        cardBg: isDark ? "rgba(168, 85, 247, 0.10)" : "#FAF5FF",
-        accent: "#A855F7",
-        text: isDark ? "#E9D5FF" : "#581C87",
-        pillBg: isDark ? "rgba(168, 85, 247, 0.22)" : "#F3E8FF",
-        border: isDark ? "rgba(168, 85, 247, 0.28)" : "#E9D5FF",
+        cardBg: isDark ? "rgba(114, 139, 164, 0.10)" : "#FAF8ED",
+        accent: "#728BA4",
+        text: isDark ? "#D8E0E6" : "#30445C",
+        pillBg: isDark ? "rgba(114, 139, 164, 0.22)" : "#EAEEF1",
+        border: isDark ? "rgba(114, 139, 164, 0.28)" : "#D8E0E6",
       },
       rose: {
-        cardBg: isDark ? "rgba(244, 63, 94, 0.10)" : "#FFF1F2",
-        accent: "#F43F5E",
-        text: isDark ? "#FECDD3" : "#881337",
-        pillBg: isDark ? "rgba(244, 63, 94, 0.22)" : "#FFE4E6",
-        border: isDark ? "rgba(244, 63, 94, 0.28)" : "#FECDD3",
+        cardBg: isDark ? "rgba(198, 117, 94, 0.10)" : "#F8F5E8",
+        accent: "#C6755E",
+        text: isDark ? "#F0D5CB" : "#733628",
+        pillBg: isDark ? "rgba(198, 117, 94, 0.22)" : "#F0ECD9",
+        border: isDark ? "rgba(198, 117, 94, 0.28)" : "#F0D5CB",
       },
       amber: {
-        cardBg: isDark ? "rgba(245, 158, 11, 0.10)" : "#FFFBEB",
-        accent: "#F59E0B",
-        text: isDark ? "#FDE68A" : "#78350F",
-        pillBg: isDark ? "rgba(245, 158, 11, 0.22)" : "#FEF3C7",
-        border: isDark ? "rgba(245, 158, 11, 0.28)" : "#FDE68A",
+        cardBg: isDark ? "rgba(209, 174, 116, 0.10)" : "#FBF9F0",
+        accent: "var(--c-ochre)",
+        text: isDark ? "#F1E5CB" : "#743728",
+        pillBg: isDark ? "rgba(209, 174, 116, 0.22)" : "#F5EBD6",
+        border: isDark ? "rgba(209, 174, 116, 0.28)" : "#F1E5CB",
       },
       blue: {
-        cardBg: isDark ? "rgba(59, 130, 246, 0.10)" : "#EFF6FF",
-        accent: "#3B82F6",
-        text: isDark ? "#BFDBFE" : "#1E3A8A",
-        pillBg: isDark ? "rgba(59, 130, 246, 0.22)" : "#DBEAFE",
-        border: isDark ? "rgba(59, 130, 246, 0.28)" : "#BFDBFE",
+        cardBg: isDark ? "rgba(113, 138, 163, 0.10)" : "#F8F6E9",
+        accent: "#718AA3",
+        text: isDark ? "#D1D9E1" : "#2F445B",
+        pillBg: isDark ? "rgba(113, 138, 163, 0.22)" : "#E4E9ED",
+        border: isDark ? "rgba(113, 138, 163, 0.28)" : "#D1D9E1",
       },
     };
     return palette[colorName] || palette.indigo;
@@ -777,15 +769,11 @@ function DersProgrami({ ui }: { ui: Ui }) {
       <div
         className="flex flex-col md:flex-row md:items-center justify-between gap-3 px-3.5 py-2.5 rounded-[24px] transition-all"
         style={{
-          background: isDark
-            ? 'linear-gradient(135deg, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0.022) 100%)'
-            : 'linear-gradient(135deg, rgba(255,255,255,0.88) 0%, rgba(255,255,255,0.58) 100%)',
-          border: isDark ? '1px solid rgba(255,255,255,0.10)' : '1px solid rgba(255,255,255,0.95)',
-          boxShadow: isDark
-            ? '0 12px 32px -10px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.14)'
-            : '0 10px 28px -10px rgba(26,29,36,0.09), inset 0 1px 0 #FFFFFF',
-          backdropFilter: 'blur(14px) saturate(145%)',
-          WebkitBackdropFilter: 'blur(14px) saturate(145%)',
+          background: 'var(--glass-bg)',
+          border: 'var(--glass-border)',
+          boxShadow: 'var(--glass-shadow)',
+          backdropFilter: 'var(--glass-filter)',
+          WebkitBackdropFilter: 'var(--glass-filter)',
         }}
       >
         {/* Sol: Görünüm Modu Seçici (Kayan Liquid Glass Kapsül) + Yenile */}
@@ -793,8 +781,8 @@ function DersProgrami({ ui }: { ui: Ui }) {
           <div
             className="inline-flex items-center p-1 rounded-full gap-1"
             style={{
-              background: isDark ? 'rgba(0,0,0,0.28)' : 'rgba(26,29,36,0.05)',
-              border: isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid rgba(26,29,36,0.07)',
+              background: isDark ? 'rgba(0,0,0,0.28)' : 'rgba(13,27,42,0.05)',
+              border: isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid rgba(13,27,42,0.07)',
               boxShadow: isDark ? 'inset 0 1px 2px rgba(0,0,0,0.4)' : 'inset 0 1px 2px rgba(0,0,0,0.04)',
             }}
           >
@@ -813,7 +801,7 @@ function DersProgrami({ ui }: { ui: Ui }) {
                   onClick={() => setViewMode(tab.id)}
                   className="relative px-4 py-2 rounded-full text-xs font-semibold transition-colors duration-200 flex items-center gap-2 cursor-pointer"
                   style={{
-                    color: isActive ? (isDark ? '#FFFFFF' : '#1A1D24') : ui.ts,
+                    color: isActive ? (isDark ? '#FFFFFF' : '#0D1B2A') : ui.ts,
                   }}
                 >
                   {isActive && (
@@ -828,7 +816,7 @@ function DersProgrami({ ui }: { ui: Ui }) {
                         border: isDark ? '1px solid rgba(255,255,255,0.22)' : '1px solid rgba(255,255,255,1)',
                         boxShadow: isDark
                           ? 'inset 0 1px 0 rgba(255,255,255,0.28), 0 4px 14px -4px rgba(0,0,0,0.55)'
-                          : 'inset 0 1px 0 #FFFFFF, 0 3px 10px -3px rgba(26,29,36,0.14)',
+                          : 'inset 0 1px 0 #FFFFFF, 0 3px 10px -3px rgba(13,27,42,0.14)',
                       }}
                     />
                   )}
@@ -847,7 +835,7 @@ function DersProgrami({ ui }: { ui: Ui }) {
               background: isDark
                 ? 'linear-gradient(135deg, rgba(255,255,255,0.09) 0%, rgba(255,255,255,0.03) 100%)'
                 : 'linear-gradient(135deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.65) 100%)',
-              border: isDark ? '1px solid rgba(255,255,255,0.12)' : '1px solid rgba(26,29,36,0.08)',
+              border: isDark ? '1px solid rgba(255,255,255,0.12)' : '1px solid rgba(13,27,42,0.08)',
               boxShadow: isDark ? 'inset 0 1px 0 rgba(255,255,255,0.16)' : 'inset 0 1px 0 #FFFFFF',
               color: ui.tp,
             }}
@@ -862,17 +850,17 @@ function DersProgrami({ ui }: { ui: Ui }) {
           <div
             className="inline-flex items-center p-1 rounded-full gap-0.5"
             style={{
-              background: isDark ? 'rgba(0,0,0,0.28)' : 'rgba(26,29,36,0.05)',
-              border: isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid rgba(26,29,36,0.07)',
+              background: isDark ? 'rgba(0,0,0,0.28)' : 'rgba(13,27,42,0.05)',
+              border: isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid rgba(13,27,42,0.07)',
               boxShadow: isDark ? 'inset 0 1px 2px rgba(0,0,0,0.4)' : 'inset 0 1px 2px rgba(0,0,0,0.04)',
             }}
           >
             {(
               [
                 { id: 'all', label: 'Tümü', dot: null },
-                { id: 'lecture', label: 'Dersler', dot: '#818CF8' },
-                { id: 'study', label: 'Etüt & Soru', dot: '#F59E0B' },
-                { id: 'exam', label: 'Denemeler', dot: '#FF5A4D' },
+                { id: 'lecture', label: 'Dersler', dot: '#849BB1' },
+                { id: 'study', label: 'Etüt & Soru', dot: 'var(--c-ochre)' },
+                { id: 'exam', label: 'Denemeler', dot: 'var(--c-sand)' },
               ] as const
             ).map((f) => {
               const isActive = filterType === f.id;
@@ -883,7 +871,7 @@ function DersProgrami({ ui }: { ui: Ui }) {
                   onClick={() => setFilterType(f.id)}
                   className="relative px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors duration-200 flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
                   style={{
-                    color: isActive ? (isDark ? '#FFFFFF' : '#1A1D24') : ui.ts,
+                    color: isActive ? (isDark ? '#FFFFFF' : '#0D1B2A') : ui.ts,
                   }}
                 >
                   {isActive && (
@@ -898,7 +886,7 @@ function DersProgrami({ ui }: { ui: Ui }) {
                         border: isDark ? '1px solid rgba(255,255,255,0.22)' : '1px solid rgba(255,255,255,1)',
                         boxShadow: isDark
                           ? 'inset 0 1px 0 rgba(255,255,255,0.28), 0 4px 12px -4px rgba(0,0,0,0.55)'
-                          : 'inset 0 1px 0 #FFFFFF, 0 3px 10px -3px rgba(26,29,36,0.14)',
+                          : 'inset 0 1px 0 #FFFFFF, 0 3px 10px -3px rgba(13,27,42,0.14)',
                       }}
                     />
                   )}
@@ -963,8 +951,8 @@ function DersProgrami({ ui }: { ui: Ui }) {
                         style={{
                           background: isToday
                             ? isDark
-                              ? "linear-gradient(180deg, rgba(255,90,77,0.14) 0%, rgba(255,255,255,0.03) 100%)"
-                              : "linear-gradient(180deg, rgba(255,255,255,0.92) 0%, rgba(255,90,77,0.06) 100%)"
+                              ? "linear-gradient(180deg, rgba(183,154,102,0.14) 0%, rgba(255,255,255,0.03) 100%)"
+                              : "linear-gradient(180deg, rgba(255,255,255,0.92) 0%, rgba(183,154,102,0.06) 100%)"
                             : undefined,
                           boxShadow: isToday
                             ? isDark
@@ -973,11 +961,11 @@ function DersProgrami({ ui }: { ui: Ui }) {
                             : undefined,
                           color: isToday
                             ? isDark
-                              ? "#F3F5F8"
-                              : "#1A1D24"
+                              ? "#F4F1DE"
+                              : "#0D1B2A"
                             : ui.tp,
                           borderBottom: isToday
-                            ? "2px solid rgba(255,90,77,0.75)"
+                            ? "2px solid rgba(183,154,102,0.75)"
                             : `2px solid ${ui.line}`,
                         }}
                       >
@@ -988,19 +976,19 @@ function DersProgrami({ ui }: { ui: Ui }) {
                               className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-semibold tracking-wide"
                               style={{
                                 background: isDark
-                                  ? "rgba(255,90,77,0.14)"
-                                  : "rgba(255,90,77,0.08)",
+                                  ? "rgba(183,154,102,0.14)"
+                                  : "rgba(183,154,102,0.08)",
                                 border: isDark
-                                  ? "1px solid rgba(255,90,77,0.28)"
-                                  : "1px solid rgba(255,90,77,0.22)",
-                                color: isDark ? "#FFD2CD" : "#C83226",
+                                  ? "1px solid rgba(183,154,102,0.28)"
+                                  : "1px solid rgba(183,154,102,0.22)",
+                                color: isDark ? "#E6D9BF" : "#6A5228",
                               }}
                             >
                               <span
                                 className="w-1.5 h-1.5 rounded-full"
                                 style={{
-                                  backgroundColor: "#FF5A4D",
-                                  boxShadow: "0 0 6px #FF5A4D",
+                                  backgroundColor: "var(--c-sand)",
+                                  boxShadow: "0 0 6px #B79A66",
                                 }}
                               />
                               Bugün
@@ -1038,8 +1026,8 @@ function DersProgrami({ ui }: { ui: Ui }) {
                               borderRight: `1px solid ${ui.line}`,
                               backgroundColor: isToday
                                 ? isDark
-                                  ? "rgba(255,90,77,0.035)"
-                                  : "rgba(255,90,77,0.025)"
+                                  ? "rgba(183,154,102,0.035)"
+                                  : "rgba(183,154,102,0.025)"
                                 : undefined,
                             }}
                           >
@@ -1058,8 +1046,8 @@ function DersProgrami({ ui }: { ui: Ui }) {
                             borderRight: `1px solid ${ui.line}`,
                             backgroundColor: isToday
                               ? isDark
-                                ? "rgba(255,90,77,0.045)"
-                                : "rgba(255,90,77,0.03)"
+                                ? "rgba(183,154,102,0.045)"
+                                : "rgba(183,154,102,0.03)"
                               : undefined,
                           }}
                         >
@@ -1103,11 +1091,11 @@ function DersProgrami({ ui }: { ui: Ui }) {
               className="w-full max-w-md rounded-3xl p-6 sm:p-7 border shadow-2xl relative overflow-hidden"
               style={{
                 background: isDark
-                  ? "linear-gradient(135deg, rgba(30, 20, 55, 0.98) 0%, rgba(15, 12, 28, 0.98) 100%)"
+                  ? "linear-gradient(135deg, rgba(15, 29, 45, 0.98) 0%, rgba(13, 27, 42, 0.98) 100%)"
                   : "#FFFFFF",
-                borderColor: isDark ? "rgba(168, 85, 247, 0.35)" : "rgba(203, 213, 225, 0.85)",
+                borderColor: isDark ? "rgba(114, 139, 164, 0.35)" : "rgba(219, 212, 191, 0.85)",
                 boxShadow: isDark
-                  ? "0 25px 50px -12px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(168, 85, 247, 0.2)"
+                  ? "0 25px 50px -12px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(114, 139, 164, 0.2)"
                   : "0 25px 50px -12px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(0, 0, 0, 0.08)",
               }}
             >
@@ -1125,9 +1113,9 @@ function DersProgrami({ ui }: { ui: Ui }) {
                 <div
                   className="w-13 h-13 rounded-2xl flex items-center justify-center shadow-md border shrink-0"
                   style={{
-                    backgroundColor: isDark ? "rgba(168, 85, 247, 0.2)" : "#F3E8FF",
-                    borderColor: isDark ? "rgba(168, 85, 247, 0.35)" : "#DDD6FE",
-                    color: isDark ? "#D8B4FE" : "#7E22CE",
+                    backgroundColor: isDark ? "rgba(114, 139, 164, 0.2)" : "#EAEEF1",
+                    borderColor: isDark ? "rgba(114, 139, 164, 0.35)" : "#D5DDE4",
+                    color: isDark ? "#BBC8D4" : "#4A6481",
                   }}
                 >
                   <BookOpen size={24} strokeWidth={2.4} />
@@ -1155,8 +1143,8 @@ function DersProgrami({ ui }: { ui: Ui }) {
                   <span
                     className="font-black font-mono text-xs px-3 py-1 rounded-lg"
                     style={{
-                      backgroundColor: isDark ? "rgba(168, 85, 247, 0.2)" : "#EDE9FE",
-                      color: isDark ? "#D8B4FE" : "#581C87",
+                      backgroundColor: isDark ? "rgba(114, 139, 164, 0.2)" : "#F1EDD9",
+                      color: isDark ? "#BBC8D4" : "#30445C",
                     }}
                   >
                     {selectedLesson.slot_number}. Ders (
@@ -1209,9 +1197,9 @@ function DersProgrami({ ui }: { ui: Ui }) {
                 <div
                   className="p-3.5 rounded-2xl border text-[11.5px] leading-relaxed font-semibold mt-2"
                   style={{
-                    backgroundColor: isDark ? "rgba(147, 51, 234, 0.12)" : "#FAF5FF",
-                    borderColor: isDark ? "rgba(147, 51, 234, 0.25)" : "#E9D5FF",
-                    color: isDark ? "#E9D5FF" : "#3B0764",
+                    backgroundColor: isDark ? "rgba(91, 118, 147, 0.12)" : "#FAF8ED",
+                    borderColor: isDark ? "rgba(91, 118, 147, 0.25)" : "#D8E0E6",
+                    color: isDark ? "#D8E0E6" : "#1F2C41",
                   }}
                 >
                   💡 Bu ders okul saat şablonuna ({startHour} - {endHour}) bağlı olarak merkezi olarak planlanmıştır. Sınav ve etüt durumunda bildirim gönderilir.
@@ -1731,18 +1719,18 @@ function Okulum({ ui }: { ui: Ui }) {
         className="relative rounded-3xl p-6 sm:p-8 border shadow-xl overflow-hidden transition-all duration-300"
         style={{
           background: isDark
-            ? 'linear-gradient(135deg, rgba(30, 20, 55, 0.85) 0%, rgba(15, 12, 28, 0.95) 100%)'
-            : 'linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(243, 238, 252, 0.90) 100%)',
-          borderColor: isDark ? 'rgba(168, 85, 247, 0.28)' : 'rgba(168, 85, 247, 0.20)',
+            ? 'linear-gradient(135deg, rgba(15, 29, 45, 0.85) 0%, rgba(13, 27, 42, 0.95) 100%)'
+            : 'linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(244, 242, 223, 0.90) 100%)',
+          borderColor: isDark ? 'rgba(114, 139, 164, 0.28)' : 'rgba(114, 139, 164, 0.20)',
           boxShadow: isDark
             ? '0 20px 40px -15px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.15)'
-            : '0 20px 40px -15px rgba(139, 92, 246, 0.12), inset 0 1px 0 rgba(255, 255, 255, 1)',
+            : '0 20px 40px -15px rgba(107, 133, 159, 0.12), inset 0 1px 0 rgba(255, 255, 255, 1)',
         }}
       >
         {/* Dekoratif Işık Efekti */}
         <div
           className="pointer-events-none absolute -right-20 -top-20 w-80 h-80 rounded-full blur-3xl opacity-30"
-          style={{ backgroundColor: isDark ? '#8B5CF6' : '#C4B5FD' }}
+          style={{ backgroundColor: isDark ? 'var(--c-steel)' : '#B5C3D0' }}
         />
 
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
@@ -1751,8 +1739,8 @@ function Okulum({ ui }: { ui: Ui }) {
               className="w-20 h-20 rounded-3xl shrink-0 flex items-center justify-center shadow-2xl border transition-transform hover:scale-105"
               style={{
                 background: isDark
-                  ? 'linear-gradient(135deg, #7C3AED 0%, #4C1D95 100%)'
-                  : 'linear-gradient(135deg, #8B5CF6 0%, #6D28D9 100%)',
+                  ? 'linear-gradient(135deg, #57728F 0%, #2F445C 100%)'
+                  : 'linear-gradient(135deg, #52708F 0%, #3A5170 100%)',
                 borderColor: 'rgba(255, 255, 255, 0.25)',
                 color: '#FFFFFF',
               }}
@@ -1788,8 +1776,8 @@ function Okulum({ ui }: { ui: Ui }) {
               style={{
                 backgroundColor: isDark ? 'rgba(0,0,0,0.4)' : 'rgba(255,255,255,0.85)',
                 borderColor: school?.is_open_now
-                  ? 'rgba(16, 185, 129, 0.4)'
-                  : 'rgba(244, 63, 94, 0.4)',
+                  ? 'rgba(143, 164, 145, 0.4)'
+                  : 'rgba(198, 117, 94, 0.4)',
               }}
             >
               <div className="relative flex items-center justify-center">
@@ -1818,7 +1806,7 @@ function Okulum({ ui }: { ui: Ui }) {
             <a
               href={`tel:${school?.phone}`}
               className="px-4 py-3.5 rounded-2xl font-bold text-xs flex items-center gap-2 transition-all hover:scale-105 cursor-pointer shadow-md text-white"
-              style={{ background: 'linear-gradient(135deg, #10B981 0%, #059669 100%)' }}
+              style={{ background: 'linear-gradient(135deg, #5F7763 0%, #4C6150 100%)' }}
               title="Okul Santralini Ara"
             >
               <Phone size={15} />
@@ -1831,12 +1819,12 @@ function Okulum({ ui }: { ui: Ui }) {
       {/* ── 2. LİSELİ DOSTU RENKLİ SEKME GEÇİŞLERİ ── */}
       <div className="flex items-center gap-2 overflow-x-auto pb-1">
         {[
-          { id: 'all', label: 'Tüm Kampüs', icon: Layers, color: '#8B5CF6' },
-          { id: 'cafeteria', label: 'Yemekhane & Kalori', icon: Utensils, color: '#F59E0B' },
-          { id: 'announcements', label: 'Duyurular & Geziler', icon: Bell, color: '#EC4899' },
-          { id: 'service', label: 'Okul Servisim', icon: Bus, color: '#0EA5E9' },
-          { id: 'library', label: 'Soru Bankası & PDF', icon: BookOpen, color: '#6366F1' },
-          { id: 'academic', label: 'Öğrenci Kimliğim', icon: GraduationCap, color: '#10B981' },
+          { id: 'all', label: 'Tüm Kampüs', icon: Layers, color: 'var(--steel-ink)' },
+          { id: 'cafeteria', label: 'Yemekhane & Kalori', icon: Utensils, color: 'var(--ochre-ink)' },
+          { id: 'announcements', label: 'Duyurular & Geziler', icon: Bell, color: '#C97962' },
+          { id: 'service', label: 'Okul Servisim', icon: Bus, color: '#869DB2' },
+          { id: 'library', label: 'Soru Bankası & PDF', icon: BookOpen, color: '#647F9A' },
+          { id: 'academic', label: 'Öğrenci Kimliğim', icon: GraduationCap, color: 'var(--sage-ink)' },
         ].map((tab) => {
           const Icon = tab.icon;
           const isActive = activeSection === tab.id;
@@ -1848,9 +1836,9 @@ function Okulum({ ui }: { ui: Ui }) {
               style={
                 isActive
                   ? {
-                      backgroundColor: tab.color,
+                      backgroundColor: 'var(--c-action)',
                       color: "#FFFFFF",
-                      boxShadow: `0 8px 20px -4px ${tab.color}66`,
+                      boxShadow: '0 8px 20px -8px rgba(13,27,42,0.5)',
                     }
                   : {
                       color: ui.ts,
@@ -1927,9 +1915,9 @@ function Okulum({ ui }: { ui: Ui }) {
                   className="p-4 rounded-3xl border flex items-center gap-3.5"
                   style={{
                     background: isDark
-                      ? 'linear-gradient(135deg, rgba(245, 158, 11, 0.20) 0%, rgba(245, 158, 11, 0.05) 100%)'
-                      : 'linear-gradient(135deg, rgba(245, 158, 11, 0.15) 0%, rgba(245, 158, 11, 0.05) 100%)',
-                    borderColor: 'rgba(245, 158, 11, 0.35)',
+                      ? 'linear-gradient(135deg, rgba(209, 174, 116, 0.20) 0%, rgba(209, 174, 116, 0.05) 100%)'
+                      : 'linear-gradient(135deg, rgba(209, 174, 116, 0.15) 0%, rgba(209, 174, 116, 0.05) 100%)',
+                    borderColor: 'rgba(209, 174, 116, 0.35)',
                   }}
                 >
                   <div className="w-12 h-12 rounded-2xl bg-amber-500 text-white flex items-center justify-center shrink-0 shadow-lg shadow-amber-500/30">
@@ -1943,7 +1931,7 @@ function Okulum({ ui }: { ui: Ui }) {
                       <span className="text-2xl font-black text-amber-500">
                         {cafeteria.today_menu.total_calories}
                       </span>
-                      <span className="text-xs font-bold text-amber-600/90">kcal</span>
+                      <span className="text-xs font-bold text-amber-700 dark:text-amber-300">kcal</span>
                     </div>
                   </div>
                 </div>
@@ -1977,11 +1965,11 @@ function Okulum({ ui }: { ui: Ui }) {
                 </div>
 
                 <div className="p-4 rounded-3xl border flex items-center gap-3.5" style={{ backgroundColor: ui.soft, borderColor: ui.line }}>
-                  <div className="w-12 h-12 rounded-2xl bg-rose-500/20 text-rose-500 border border-rose-500/30 flex items-center justify-center shrink-0 font-black text-sm">
+                  <div className="w-12 h-12 rounded-2xl bg-rose-500/20 text-rose-700 dark:text-rose-300 border border-rose-500/30 flex items-center justify-center shrink-0 font-black text-sm">
                     YAĞ
                   </div>
                   <div>
-                    <span className="text-[10.5px] font-black uppercase tracking-wider text-rose-500 block">
+                    <span className="text-[10.5px] font-black uppercase tracking-wider text-rose-700 dark:text-rose-300 block">
                       Yağ Dengesi
                     </span>
                     <span className="text-xl font-black" style={{ color: ui.tp }}>
@@ -2019,8 +2007,8 @@ function Okulum({ ui }: { ui: Ui }) {
                           <span
                             className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-md inline-block mb-1"
                             style={{
-                              backgroundColor: isDark ? 'rgba(168, 85, 247, 0.2)' : 'rgba(168, 85, 247, 0.12)',
-                              color: isDark ? '#D8B4FE' : '#7E22CE',
+                              backgroundColor: isDark ? 'rgba(114, 139, 164, 0.2)' : 'rgba(114, 139, 164, 0.12)',
+                              color: isDark ? '#BBC8D4' : '#4A6481',
                             }}
                           >
                             {item.category}
@@ -2052,9 +2040,9 @@ function Okulum({ ui }: { ui: Ui }) {
                 className="p-5 rounded-3xl border flex flex-col md:flex-row md:items-center justify-between gap-4"
                 style={{
                   background: isDark
-                    ? 'linear-gradient(135deg, rgba(245, 158, 11, 0.12) 0%, rgba(139, 92, 246, 0.08) 100%)'
-                    : 'linear-gradient(135deg, rgba(245, 158, 11, 0.10) 0%, rgba(139, 92, 246, 0.05) 100%)',
-                  borderColor: isDark ? 'rgba(245, 158, 11, 0.3)' : 'rgba(245, 158, 11, 0.25)',
+                    ? 'linear-gradient(135deg, rgba(209, 174, 116, 0.12) 0%, rgba(107, 133, 159, 0.08) 100%)'
+                    : 'linear-gradient(135deg, rgba(209, 174, 116, 0.10) 0%, rgba(107, 133, 159, 0.05) 100%)',
+                  borderColor: isDark ? 'rgba(209, 174, 116, 0.3)' : 'rgba(209, 174, 116, 0.25)',
                 }}
               >
                 <div>
@@ -2079,8 +2067,8 @@ function Okulum({ ui }: { ui: Ui }) {
                         >
                           <Star
                             size={26}
-                            fill={isFilled ? "#F59E0B" : "none"}
-                            stroke="#F59E0B"
+                            fill={isFilled ? "var(--c-ochre)" : "none"}
+                            stroke="var(--c-ochre)"
                             strokeWidth={2.2}
                           />
                         </button>
@@ -2092,7 +2080,7 @@ function Okulum({ ui }: { ui: Ui }) {
                 <div className="flex items-center gap-3 md:text-right">
                   <div>
                     <div className="flex items-center md:justify-end gap-1.5 text-xl font-black" style={{ color: ui.tp }}>
-                      <Star size={20} fill="#F59E0B" stroke="#F59E0B" />
+                      <Star size={20} fill="var(--c-ochre)" stroke="var(--c-ochre)" />
                       <span>{cafeteria.today_menu.rating_avg}</span>
                       <span className="text-xs font-normal text-slate-400">/ 5.0</span>
                     </div>
@@ -2265,9 +2253,9 @@ function Okulum({ ui }: { ui: Ui }) {
                   onClick={() => setShowAllAnnouncementsModal(true)}
                   className="px-3.5 py-1.5 rounded-xl text-xs font-black transition-all flex items-center gap-1.5 cursor-pointer hover:scale-105 shadow-sm"
                   style={{
-                    backgroundColor: isDark ? "rgba(168, 85, 247, 0.18)" : "rgba(147, 51, 234, 0.10)",
-                    color: isDark ? "#D8B4FE" : "#6B21A8",
-                    border: `1px solid ${isDark ? "rgba(168, 85, 247, 0.35)" : "rgba(147, 51, 234, 0.25)"}`,
+                    backgroundColor: isDark ? "rgba(114, 139, 164, 0.18)" : "rgba(91, 118, 147, 0.10)",
+                    color: isDark ? "#BBC8D4" : "#3C546F",
+                    border: `1px solid ${isDark ? "rgba(114, 139, 164, 0.35)" : "rgba(91, 118, 147, 0.25)"}`,
                   }}
                   title="Tüm Duyuruları Gör"
                 >
@@ -2337,9 +2325,9 @@ function Okulum({ ui }: { ui: Ui }) {
                   onClick={() => setShowAllEventsModal(true)}
                   className="px-3.5 py-1.5 rounded-xl text-xs font-black transition-all flex items-center gap-1.5 cursor-pointer hover:scale-105 shadow-sm"
                   style={{
-                    backgroundColor: isDark ? "rgba(16, 185, 129, 0.18)" : "rgba(16, 185, 129, 0.10)",
-                    color: isDark ? "#6EE7B7" : "#047857",
-                    border: `1px solid ${isDark ? "rgba(16, 185, 129, 0.35)" : "rgba(16, 185, 129, 0.25)"}`,
+                    backgroundColor: isDark ? "rgba(143, 164, 145, 0.18)" : "rgba(143, 164, 145, 0.10)",
+                    color: isDark ? "#C4D0C4" : "#576C5B",
+                    border: `1px solid ${isDark ? "rgba(143, 164, 145, 0.35)" : "rgba(143, 164, 145, 0.25)"}`,
                   }}
                   title="Tüm Etkinlikleri Gör"
                 >
@@ -2412,19 +2400,19 @@ function Okulum({ ui }: { ui: Ui }) {
           className="group relative rounded-3xl p-7 sm:p-9 border shadow-2xl cursor-pointer overflow-hidden transition-all duration-300 hover:scale-[1.01] select-none"
           style={{
             background: isDark
-              ? 'radial-gradient(ellipse at 20% 0%, rgba(124, 58, 237, 0.28) 0%, rgba(15, 23, 42, 0.95) 70%, rgba(8, 10, 18, 0.98) 100%)'
-              : 'radial-gradient(ellipse at 20% 0%, rgba(224, 231, 255, 0.95) 0%, rgba(248, 250, 252, 0.98) 70%, rgba(255, 255, 255, 1) 100%)',
-            borderColor: isDark ? 'rgba(139, 92, 246, 0.4)' : 'rgba(139, 92, 246, 0.25)',
+              ? 'radial-gradient(ellipse at 20% 0%, rgba(87, 114, 143, 0.28) 0%, rgba(13, 27, 42, 0.95) 70%, rgba(13, 27, 42, 0.98) 100%)'
+              : 'radial-gradient(ellipse at 20% 0%, rgba(227, 233, 237, 0.95) 0%, rgba(251, 249, 240, 0.98) 70%, rgba(255, 255, 255, 1) 100%)',
+            borderColor: isDark ? 'rgba(107, 133, 159, 0.4)' : 'rgba(107, 133, 159, 0.25)',
           }}
         >
           {/* Ambient Arka Plan Parıltısı (GPU-dostu saf radial-gradient) */}
           <div
             className="absolute -top-24 -right-24 w-96 h-96 rounded-full pointer-events-none group-hover:scale-110 transition-transform duration-700"
-            style={{ background: 'radial-gradient(circle, rgba(147,51,234,0.22) 0%, rgba(147,51,234,0.06) 45%, transparent 72%)' }}
+            style={{ background: 'radial-gradient(circle, rgba(91,118,147,0.22) 0%, rgba(91,118,147,0.06) 45%, transparent 72%)' }}
           />
           <div
             className="absolute -bottom-24 -left-24 w-96 h-96 rounded-full pointer-events-none"
-            style={{ background: 'radial-gradient(circle, rgba(79,70,229,0.18) 0%, rgba(79,70,229,0.04) 45%, transparent 72%)' }}
+            style={{ background: 'radial-gradient(circle, rgba(79,105,134,0.18) 0%, rgba(79,105,134,0.04) 45%, transparent 72%)' }}
           />
 
           <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
@@ -2433,9 +2421,9 @@ function Okulum({ ui }: { ui: Ui }) {
               <div
                 className="w-16 h-16 sm:w-20 sm:h-20 rounded-3xl flex items-center justify-center text-3xl sm:text-4xl shadow-xl shrink-0 border transition-transform duration-500 group-hover:scale-105 group-hover:rotate-3"
                 style={{
-                  background: 'linear-gradient(135deg, #7C3AED 0%, #4F46E5 100%)',
+                  background: 'linear-gradient(135deg, #57728F 0%, #4F6986 100%)',
                   borderColor: 'rgba(255,255,255,0.25)',
-                  boxShadow: '0 12px 30px rgba(124, 58, 237, 0.4)',
+                  boxShadow: '0 12px 30px rgba(87, 114, 143, 0.4)',
                 }}
               >
                 📚
@@ -2487,8 +2475,8 @@ function Okulum({ ui }: { ui: Ui }) {
                 type="button"
                 className="w-full sm:w-auto px-7 py-4 rounded-2xl font-black text-sm text-white flex items-center justify-center gap-3 shadow-2xl transition-all duration-300 group-hover:scale-105 cursor-pointer"
                 style={{
-                  background: 'linear-gradient(135deg, #7C3AED 0%, #6366F1 50%, #4F46E5 100%)',
-                  boxShadow: '0 10px 30px rgba(124, 58, 237, 0.45)',
+                  background: 'linear-gradient(135deg, #57728F 0%, #647F9A 50%, #4F6986 100%)',
+                  boxShadow: '0 10px 30px rgba(87, 114, 143, 0.45)',
                 }}
               >
                 <Sparkles size={18} className="animate-spin-slow" />
@@ -2510,9 +2498,9 @@ function Okulum({ ui }: { ui: Ui }) {
           className="rounded-3xl p-6 sm:p-8 border shadow-xl relative overflow-hidden"
           style={{
             background: isDark
-              ? 'linear-gradient(135deg, rgba(20, 24, 38, 0.95) 0%, rgba(13, 16, 26, 0.98) 100%)'
-              : 'linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(246, 248, 252, 0.95) 100%)',
-            borderColor: isDark ? 'rgba(16, 185, 129, 0.35)' : 'rgba(16, 185, 129, 0.25)',
+              ? 'linear-gradient(135deg, rgba(13, 27, 42, 0.95) 0%, rgba(13, 27, 42, 0.98) 100%)'
+              : 'linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(250, 248, 238, 0.95) 100%)',
+            borderColor: isDark ? 'rgba(143, 164, 145, 0.35)' : 'rgba(143, 164, 145, 0.25)',
           }}
         >
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b" style={{ borderColor: ui.line }}>
@@ -2541,8 +2529,8 @@ function Okulum({ ui }: { ui: Ui }) {
                 <span className="text-xl font-black text-emerald-500">{academic.gpa}</span>
               </div>
               <div className="p-3.5 rounded-2xl bg-purple-500/15 border border-purple-500/30 text-right">
-                <span className="text-[10.5px] font-black uppercase text-purple-400 block">Şube Sırası</span>
-                <span className="text-xl font-black text-purple-400">{academic.class_rank}</span>
+                <span className="text-[10.5px] font-black uppercase text-purple-700 dark:text-purple-300 block">Şube Sırası</span>
+                <span className="text-xl font-black text-purple-700 dark:text-purple-300">{academic.class_rank}</span>
               </div>
             </div>
           </div>
@@ -2586,11 +2574,11 @@ function Okulum({ ui }: { ui: Ui }) {
               className="w-full max-w-lg rounded-3xl p-6 sm:p-7 border shadow-2xl relative"
               style={{
                 background: isDark
-                  ? "linear-gradient(135deg, rgba(30, 20, 55, 0.98) 0%, rgba(15, 12, 28, 0.98) 100%)"
+                  ? "linear-gradient(135deg, rgba(15, 29, 45, 0.98) 0%, rgba(13, 27, 42, 0.98) 100%)"
                   : "#FFFFFF",
-                borderColor: isDark ? "rgba(168, 85, 247, 0.35)" : "rgba(203, 213, 225, 0.85)",
+                borderColor: isDark ? "rgba(114, 139, 164, 0.35)" : "rgba(219, 212, 191, 0.85)",
                 boxShadow: isDark
-                  ? "0 25px 50px -12px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(168, 85, 247, 0.2)"
+                  ? "0 25px 50px -12px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(114, 139, 164, 0.2)"
                   : "0 25px 50px -12px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(0, 0, 0, 0.08)",
               }}
             >
@@ -2603,11 +2591,11 @@ function Okulum({ ui }: { ui: Ui }) {
               </button>
 
               <div className="flex items-center gap-3.5 mb-5">
-                <div className="w-12 h-12 rounded-2xl bg-purple-600/20 text-purple-400 border border-purple-500/30 flex items-center justify-center shrink-0">
+                <div className="w-12 h-12 rounded-2xl bg-purple-600/20 text-purple-700 dark:text-purple-300 border border-purple-500/30 flex items-center justify-center shrink-0">
                   <Bell size={24} />
                 </div>
                 <div>
-                  <span className="text-[11px] font-mono text-purple-400 uppercase font-black">
+                  <span className="text-[11px] font-mono text-purple-700 dark:text-purple-300 uppercase font-black">
                     Resmi Okul Duyurusu • {selectedAnnouncement.published_at}
                   </span>
                   <h3 className="text-base sm:text-lg font-black tracking-tight" style={{ color: ui.tp }}>
@@ -2647,17 +2635,17 @@ function Okulum({ ui }: { ui: Ui }) {
               className="w-full max-w-2xl rounded-3xl p-6 sm:p-7 border shadow-2xl relative max-h-[85vh] flex flex-col"
               style={{
                 background: isDark
-                  ? "linear-gradient(135deg, rgba(30, 20, 55, 0.98) 0%, rgba(15, 12, 28, 0.98) 100%)"
+                  ? "linear-gradient(135deg, rgba(15, 29, 45, 0.98) 0%, rgba(13, 27, 42, 0.98) 100%)"
                   : "#FFFFFF",
-                borderColor: isDark ? "rgba(168, 85, 247, 0.35)" : "rgba(203, 213, 225, 0.85)",
+                borderColor: isDark ? "rgba(114, 139, 164, 0.35)" : "rgba(219, 212, 191, 0.85)",
                 boxShadow: isDark
-                  ? "0 25px 50px -12px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(168, 85, 247, 0.2)"
+                  ? "0 25px 50px -12px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(114, 139, 164, 0.2)"
                   : "0 25px 50px -12px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(0, 0, 0, 0.08)",
               }}
             >
               <div className="flex items-center justify-between pb-4 border-b shrink-0" style={{ borderColor: ui.line }}>
                 <div className="flex items-center gap-3">
-                  <div className="w-11 h-11 rounded-2xl bg-purple-600/20 text-purple-400 border border-purple-500/30 flex items-center justify-center shrink-0">
+                  <div className="w-11 h-11 rounded-2xl bg-purple-600/20 text-purple-700 dark:text-purple-300 border border-purple-500/30 flex items-center justify-center shrink-0">
                     <Bell size={22} />
                   </div>
                   <div>
@@ -2753,11 +2741,11 @@ function Okulum({ ui }: { ui: Ui }) {
               className="w-full max-w-2xl rounded-3xl p-6 sm:p-7 border shadow-2xl relative max-h-[85vh] flex flex-col"
               style={{
                 background: isDark
-                  ? "linear-gradient(135deg, rgba(30, 20, 55, 0.98) 0%, rgba(15, 12, 28, 0.98) 100%)"
+                  ? "linear-gradient(135deg, rgba(15, 29, 45, 0.98) 0%, rgba(13, 27, 42, 0.98) 100%)"
                   : "#FFFFFF",
-                borderColor: isDark ? "rgba(16, 185, 129, 0.35)" : "rgba(203, 213, 225, 0.85)",
+                borderColor: isDark ? "rgba(143, 164, 145, 0.35)" : "rgba(219, 212, 191, 0.85)",
                 boxShadow: isDark
-                  ? "0 25px 50px -12px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(16, 185, 129, 0.2)"
+                  ? "0 25px 50px -12px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(143, 164, 145, 0.2)"
                   : "0 25px 50px -12px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(0, 0, 0, 0.08)",
               }}
             >
@@ -2872,11 +2860,11 @@ function Okulum({ ui }: { ui: Ui }) {
               className="w-full max-w-lg rounded-3xl p-6 sm:p-7 border shadow-2xl relative"
               style={{
                 background: isDark
-                  ? "linear-gradient(135deg, rgba(30, 20, 55, 0.98) 0%, rgba(15, 12, 28, 0.98) 100%)"
+                  ? "linear-gradient(135deg, rgba(15, 29, 45, 0.98) 0%, rgba(13, 27, 42, 0.98) 100%)"
                   : "#FFFFFF",
-                borderColor: isDark ? "rgba(16, 185, 129, 0.35)" : "rgba(203, 213, 225, 0.85)",
+                borderColor: isDark ? "rgba(143, 164, 145, 0.35)" : "rgba(219, 212, 191, 0.85)",
                 boxShadow: isDark
-                  ? "0 25px 50px -12px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(16, 185, 129, 0.2)"
+                  ? "0 25px 50px -12px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(143, 164, 145, 0.2)"
                   : "0 25px 50px -12px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(0, 0, 0, 0.08)",
               }}
             >
@@ -2992,8 +2980,8 @@ function ZincirVeHedef({ ui }: { ui: Ui }) {
     <OltviaStudentZincirVeHedefView
       ui={{
         ...ui,
-        bg: ui.isDark ? '#0D0F14' : '#E9E3DE',
-        card: ui.isDark ? 'rgba(20, 24, 33, 0.75)' : '#FFFFFF',
+        bg: ui.isDark ? '#0D1B2A' : '#F4F1DE',
+        card: ui.isDark ? 'rgba(13, 27, 42, 0.75)' : '#FFFFFF',
         cardBorder: ui.line,
         hover: ui.isDark ? 'rgba(255, 255, 255, 0.05)' : 'rgba(0, 0, 0, 0.03)',
       }}
@@ -3009,8 +2997,8 @@ function Siralamam({ ui }: { ui: Ui }) {
     <OltviaStudentSiralamamView
       ui={{
         ...ui,
-        bg: ui.isDark ? '#0D0F14' : '#E9E3DE',
-        card: ui.isDark ? 'rgba(20, 24, 33, 0.75)' : '#FFFFFF',
+        bg: ui.isDark ? '#0D1B2A' : '#F4F1DE',
+        card: ui.isDark ? 'rgba(13, 27, 42, 0.75)' : '#FFFFFF',
         cardBorder: ui.line,
         hover: ui.isDark ? 'rgba(255, 255, 255, 0.05)' : 'rgba(0, 0, 0, 0.03)',
       }}

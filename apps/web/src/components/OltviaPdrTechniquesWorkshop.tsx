@@ -80,7 +80,7 @@ export const TECHNIQUES: TechniqueItem[] = [
     title: 'Kutu Nefesi (4-4-4-4 Tekniği)',
     subtitle: 'Otonom sinir sistemini dengeleyen ritmik solunum döngüsü',
     badge: 'Navy SEAL Protokolü',
-    badgeColor: '#10B981',
+    badgeColor: 'var(--c-sage)',
     icon: Wind,
     purpose: 'Sınav öncesi aşırı uyarılmayı, taşikardiyi (hızlı kalp atışı) ve panik tepkisini 2 dakika içinde durdurmak.',
     howItWorks: [
@@ -99,7 +99,7 @@ export const TECHNIQUES: TechniqueItem[] = [
     title: '4-7-8 Nefes Tekniği',
     subtitle: 'Derin gevşeme, yoğun kaygı ve uykuya geçiş kürü',
     badge: 'Dr. Andrew Weil Tekniği',
-    badgeColor: '#6366F1',
+    badgeColor: '#647F9A',
     icon: Wind,
     purpose: 'Yoğun sınav kaygısı, gece düşüncelerden uyuyamama ve panik anında bedeni doğal bir sakinleştiriciye sokmak.',
     howItWorks: [
@@ -117,7 +117,7 @@ export const TECHNIQUES: TechniqueItem[] = [
     title: 'Diyafram Nefesi',
     subtitle: 'Göğüs yerine karın solunumu ile oksijen kapasitesini artırma',
     badge: 'Doğal Fizyoloji',
-    badgeColor: '#0EA5E9',
+    badgeColor: '#869DB2',
     icon: Feather,
     purpose: 'Sığ göğüs nefesinin tetiklediği panik hissini ortadan kaldırmak ve tüm vücuda tam oksijenlenme sağlamak.',
     howItWorks: [
@@ -135,7 +135,7 @@ export const TECHNIQUES: TechniqueItem[] = [
     title: 'Progresif (Aşamalı) Kas Gevşetme (PMR)',
     subtitle: 'Ayak parmaklarından yüz kaslarına kadar gerginliği boşaltma',
     badge: 'Jacobson Protokolü',
-    badgeColor: '#8B5CF6',
+    badgeColor: 'var(--c-steel)',
     icon: Shield,
     purpose: 'Stresin vücutta kilitlediği kas gerginliğini, boyun, çene ve omuz ağrılarını fark edip serbest bırakmak.',
     howItWorks: [
@@ -155,7 +155,7 @@ export const TECHNIQUES: TechniqueItem[] = [
     title: '5-4-3-2-1 Duyusal Farkındalık Tekniği',
     subtitle: 'Zihindeki felaket senaryolarından "şimdi ve burada"ya dönüş',
     badge: 'Panik Önleme Çapası',
-    badgeColor: '#EC4899',
+    badgeColor: '#C97962',
     icon: Compass,
     purpose: 'Deneme sınavında veya panik anında kopan gerçeklik algısını duyular yoluyla anında mevcut ana sabitlemek.',
     howItWorks: [
@@ -175,7 +175,7 @@ export const TECHNIQUES: TechniqueItem[] = [
     title: 'Güvenli Yer (Safe Place) İmgelemesi',
     subtitle: 'Zihinde sığınılacak dingin ve dokunulmaz bir liman inşa etme',
     badge: 'EMDR & İmgeleme',
-    badgeColor: '#F59E0B',
+    badgeColor: 'var(--c-ochre)',
     icon: Sparkles,
     purpose: 'Duygusal bunalma veya sınav stresinde zihnin güvende hissettiği içsel bir sığınakla sinir sistemini regüle etmek.',
     howItWorks: [
@@ -195,7 +195,7 @@ export const TECHNIQUES: TechniqueItem[] = [
     title: 'ABC Modeli ve Düşünce Kaydı',
     subtitle: 'Otomatik felaket düşüncelerini rasyonel kanıtlarla yeniden çerçeveleme',
     badge: 'Bilişsel Davranışçı Terapi (CBT)',
-    badgeColor: '#3B82F6',
+    badgeColor: '#718AA3',
     icon: Brain,
     purpose: '"Sınavım berbat geçecek, hiçbir şey bilmiyorum" gibi çarpık inançları çürütüp rasyonel alternatif geliştirmek.',
     howItWorks: [
@@ -215,7 +215,7 @@ export const TECHNIQUES: TechniqueItem[] = [
     title: 'Düşünce Durdurma (STOP Tekniği)',
     subtitle: 'Zihindeki felaket döngüsüne anında "Fren Basma"',
     badge: 'Kriz Müdahalesi',
-    badgeColor: '#EF4444',
+    badgeColor: '#C4725B',
     icon: AlertTriangle,
     purpose: 'Kafanın içinde dönüp duran "ya kazanamazsam", "ya rezil olursam" girdabını tek bir refleksle kırmak.',
     howItWorks: [
@@ -234,7 +234,7 @@ export const TECHNIQUES: TechniqueItem[] = [
     title: 'Bilişsel Ayrışma (Cognitive Defusion)',
     subtitle: '"Düşünce sensin demek değildir; sadece zihninden geçen bir hava durumudur"',
     badge: 'Kabul ve Kararlılık (ACT)',
-    badgeColor: '#14B8A6',
+    badgeColor: '#91A693',
     icon: Feather,
     purpose: 'Olumsuz inançlarla kavga etmek yerine onlarla arana sağlıklı bir mesafe koymak.',
     howItWorks: [
@@ -252,7 +252,7 @@ export const TECHNIQUES: TechniqueItem[] = [
     title: 'Endişe Saati (Worry Time)',
     subtitle: 'Kaygıları gün boyu taşımak yerine 15 dakikalık "randevu kasası"na kilitleme',
     badge: 'Zaman Kısıtlama Protokolü',
-    badgeColor: '#F97316',
+    badgeColor: '#D38B77',
     icon: Lock,
     purpose: 'Ders çalışırken akla gelen "gelecek kaygıları"nı erteleyip ders odaklanmasını korumak.',
     howItWorks: [
@@ -272,7 +272,7 @@ export const TECHNIQUES: TechniqueItem[] = [
     title: 'Boş Sandalye Tekniği (Empty Chair)',
     subtitle: 'İçindeki mükemmeliyetçi veya kaygılı parçayla yüzleşme ve diyalog',
     badge: 'Gestalt Terapisi',
-    badgeColor: '#8B5CF6',
+    badgeColor: 'var(--c-steel)',
     icon: MessageSquare,
     purpose: 'Kendine acımasızca yüklenen "iç ses" ile şefkatli "yetişkin benlik" arasında barış ve uzlaşma sağlamak.',
     howItWorks: [
@@ -290,7 +290,7 @@ export const TECHNIQUES: TechniqueItem[] = [
     title: 'Mucize Soru (The Miracle Question)',
     subtitle: 'Sorun odaklı kilitlenmeden çözüm ve vizyon odaklı zihne sıçrama',
     badge: 'Çözüm Odaklı Terapi (SFBT)',
-    badgeColor: '#10B981',
+    badgeColor: 'var(--c-sage)',
     icon: Sparkles,
     purpose: '"Tıkandım, ne yapacağımı bilmiyorum" hissini kırıp başarıya giden ilk somut adımı keşfetmek.',
     howItWorks: [
@@ -537,12 +537,7 @@ export default function OltviaPdrTechniquesWorkshop({ ui }: { ui: RehberlikUi })
           return (
             <div
               key={tech.id}
-              className="p-5 sm:p-6 rounded-3xl border flex flex-col justify-between transition-all duration-300 hover:scale-[1.01] shadow-sm group relative overflow-hidden"
-              style={{
-                backgroundColor: isDark ? 'rgba(20, 24, 38, 0.7)' : '#FFFFFF',
-                borderColor: isDark ? ui.line : 'rgba(0, 0, 0, 0.08)',
-                boxShadow: isDark ? 'none' : '0 4px 20px -2px rgba(0, 0, 0, 0.05)',
-              }}
+              className="p-5 sm:p-6 rounded-3xl flex flex-col justify-between transition-all duration-300 hover:scale-[1.01] group relative overflow-hidden liquid-glass"
             >
               <div>
                 {/* KARTIN ÜSTÜNDEKİ SAYAÇ & DURUM BİLGİSİ (KULLANICININ İSTEDİĞİ KUTUCUĞUN ÜSTÜNE KAYDETME) */}
@@ -550,7 +545,7 @@ export default function OltviaPdrTechniquesWorkshop({ ui }: { ui: RehberlikUi })
                   <div className="flex items-center gap-1.5">
                     <span
                       className="px-2 py-0.5 rounded-md text-[10px] font-black uppercase text-white shadow-sm"
-                      style={{ backgroundColor: tech.badgeColor }}
+                      style={{ backgroundColor: `color-mix(in srgb, ${tech.badgeColor} 58%, #0D1B2A)` }}
                     >
                       {tech.badge}
                     </span>
@@ -603,7 +598,7 @@ export default function OltviaPdrTechniquesWorkshop({ ui }: { ui: RehberlikUi })
                 <div className="flex items-start gap-3">
                   <div
                     className="w-10 h-10 rounded-2xl flex items-center justify-center text-white shadow-md shrink-0 mt-0.5"
-                    style={{ backgroundColor: tech.badgeColor }}
+                    style={{ backgroundColor: `color-mix(in srgb, ${tech.badgeColor} 58%, #0D1B2A)` }}
                   >
                     <Icon size={20} />
                   </div>
@@ -624,8 +619,8 @@ export default function OltviaPdrTechniquesWorkshop({ ui }: { ui: RehberlikUi })
                 <div
                   className="my-3.5 p-3 rounded-2xl border text-xs leading-relaxed"
                   style={{
-                    backgroundColor: isDark ? 'rgba(255,255,255,0.03)' : '#F8FAFC',
-                    borderColor: isDark ? 'rgba(255,255,255,0.08)' : '#E2E8F0',
+                    backgroundColor: isDark ? 'rgba(255,255,255,0.03)' : '#FBF9F0',
+                    borderColor: isDark ? 'rgba(255,255,255,0.08)' : '#F4F1DE',
                   }}
                 >
                   <span className="font-bold text-purple-700 dark:text-purple-400 block mb-0.5">
@@ -658,7 +653,7 @@ export default function OltviaPdrTechniquesWorkshop({ ui }: { ui: RehberlikUi })
                 <button
                   onClick={() => setActivePracticeTechnique(tech)}
                   className="px-4 py-2 rounded-xl text-white font-black text-xs shadow-md transition-all hover:scale-105 cursor-pointer flex items-center gap-1.5"
-                  style={{ backgroundColor: tech.badgeColor }}
+                  style={{ backgroundColor: `color-mix(in srgb, ${tech.badgeColor} 58%, #0D1B2A)` }}
                 >
                   <Play size={12} fill="currentColor" />
                   <span>Aç & Uygula</span>
@@ -679,22 +674,18 @@ export default function OltviaPdrTechniquesWorkshop({ ui }: { ui: RehberlikUi })
               initial={{ opacity: 0, scale: 0.94, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.94, y: 20 }}
-              className="w-full max-w-2xl rounded-3xl p-6 sm:p-8 border shadow-2xl space-y-6 relative max-h-[92vh] overflow-y-auto"
-              style={{
-                backgroundColor: isDark ? '#141824' : '#FFFFFF',
-                borderColor: isDark ? 'rgba(255,255,255,0.15)' : '#E2E8F0',
-                color: isDark ? '#F8FAFC' : '#0F172A',
-              }}
+              className="w-full max-w-2xl rounded-3xl p-6 sm:p-8 space-y-6 relative max-h-[92vh] overflow-y-auto liquid-glass-solid"
+              style={{ color: isDark ? '#FBF9F0' : '#0D1B2A' }}
             >
               {/* Modal Başlığı */}
               <div
                 className="flex items-center justify-between pb-4 border-b"
-                style={{ borderColor: isDark ? 'rgba(255,255,255,0.08)' : '#E2E8F0' }}
+                style={{ borderColor: isDark ? 'rgba(255,255,255,0.08)' : '#F4F1DE' }}
               >
                 <div className="flex items-center gap-3">
                   <div
                     className="w-10 h-10 rounded-xl flex items-center justify-center text-white shadow-md shrink-0"
-                    style={{ backgroundColor: activePracticeTechnique.badgeColor }}
+                    style={{ backgroundColor: `color-mix(in srgb, ${activePracticeTechnique.badgeColor} 58%, #0D1B2A)` }}
                   >
                     {React.createElement(activePracticeTechnique.icon, { size: 20 })}
                   </div>
@@ -702,7 +693,7 @@ export default function OltviaPdrTechniquesWorkshop({ ui }: { ui: RehberlikUi })
                     <div className="flex items-center gap-2">
                       <span
                         className="px-2 py-0.5 rounded text-[10px] font-black uppercase text-white shadow-sm"
-                        style={{ backgroundColor: activePracticeTechnique.badgeColor }}
+                        style={{ backgroundColor: `color-mix(in srgb, ${activePracticeTechnique.badgeColor} 58%, #0D1B2A)` }}
                       >
                         {activePracticeTechnique.badge}
                       </span>
@@ -749,10 +740,10 @@ export default function OltviaPdrTechniquesWorkshop({ ui }: { ui: RehberlikUi })
                       style={{
                         background:
                           phase478 === 'inhale'
-                            ? 'linear-gradient(135deg, #6366F1 0%, #4F46E5 100%)'
+                            ? 'linear-gradient(135deg, #647F9A 0%, #4F6986 100%)'
                             : phase478 === 'hold'
-                            ? 'linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%)'
-                            : 'linear-gradient(135deg, #10B981 0%, #059669 100%)',
+                            ? 'linear-gradient(135deg, #52708F 0%, #3A5170 100%)'
+                            : 'linear-gradient(135deg, #5F7763 0%, #4C6150 100%)',
                         borderColor: 'rgba(255,255,255,0.4)',
                       }}
                     >
@@ -802,15 +793,15 @@ export default function OltviaPdrTechniquesWorkshop({ ui }: { ui: RehberlikUi })
                   <div
                     className="p-6 rounded-3xl border text-center space-y-3"
                     style={{
-                      backgroundColor: isDark ? 'rgba(255,255,255,0.03)' : '#F8FAFC',
-                      borderColor: pmrMode === 'tense' ? '#EF4444' : '#10B981',
+                      backgroundColor: isDark ? 'rgba(255,255,255,0.03)' : '#FBF9F0',
+                      borderColor: pmrMode === 'tense' ? '#C4725B' : 'var(--c-sage)',
                     }}
                   >
                     <div className="flex items-center justify-between text-xs font-bold text-slate-700 dark:text-slate-300">
                       <span>Adım {pmrStep + 1} / {PMR_STEPS.length}</span>
                       <span
                         className="font-mono text-xl font-black"
-                        style={{ color: pmrMode === 'tense' ? '#DC2626' : '#059669' }}
+                        style={{ color: pmrMode === 'tense' ? '#B35E47' : '#708673' }}
                       >
                         {pmrTimer}s Kalan
                       </span>
@@ -822,7 +813,7 @@ export default function OltviaPdrTechniquesWorkshop({ ui }: { ui: RehberlikUi })
 
                     <p
                       className="text-sm font-bold"
-                      style={{ color: pmrMode === 'tense' ? '#DC2626' : '#059669' }}
+                      style={{ color: pmrMode === 'tense' ? '#B35E47' : '#708673' }}
                     >
                       {pmrMode === 'tense'
                         ? `🔥 TÜM GÜCÜNLE KAS: ${PMR_STEPS[pmrStep].desc}`
@@ -873,11 +864,11 @@ export default function OltviaPdrTechniquesWorkshop({ ui }: { ui: RehberlikUi })
 
                   <div className="space-y-3">
                     {[
-                      { step: 5, label: 'GÖREBİLDİĞİN 5 ŞEY', icon: Eye, color: '#2563EB', darkColor: '#60A5FA', placeholder: '1. Kalemim, 2. Duvar saati, 3. Kitap...' },
-                      { step: 4, label: 'DOKUNABİLDİĞİN 4 ŞEY', icon: Hand, color: '#059669', darkColor: '#34D399', placeholder: '1. Masanın soğuk ahşabı, 2. Kazak kumaşı...' },
-                      { step: 3, label: 'DUYABİLDİĞİN 3 SES', icon: Volume2, color: '#7C3AED', darkColor: '#A78BFA', placeholder: '1. Saatin tıkırtısı, 2. Dışarıdaki rüzgar...' },
-                      { step: 2, label: 'KOKLAYABİLDİĞİN 2 KOKU', icon: Feather, color: '#D97706', darkColor: '#FBBF24', placeholder: '1. Çay/kahve kokusu, 2. Kağıt kokusu...' },
-                      { step: 1, label: 'TADINI ALDIĞIN 1 ŞEY', icon: Smile, color: '#DB2777', darkColor: '#F472B6', placeholder: '1. Ağzımdaki nane tadı veya su...' },
+                      { step: 5, label: 'GÖREBİLDİĞİN 5 ŞEY', icon: Eye, color: '#587390', darkColor: '#91A5B9', placeholder: '1. Kalemim, 2. Duvar saati, 3. Kitap...' },
+                      { step: 4, label: 'DOKUNABİLDİĞİN 4 ŞEY', icon: Hand, color: '#708673', darkColor: 'var(--c-sage)', placeholder: '1. Masanın soğuk ahşabı, 2. Kazak kumaşı...' },
+                      { step: 3, label: 'DUYABİLDİĞİN 3 SES', icon: Volume2, color: '#57728F', darkColor: 'var(--c-steel-soft)', placeholder: '1. Saatin tıkırtısı, 2. Dışarıdaki rüzgar...' },
+                      { step: 2, label: 'KOKLAYABİLDİĞİN 2 KOKU', icon: Feather, color: '#B88B46', darkColor: 'var(--c-ochre)', placeholder: '1. Çay/kahve kokusu, 2. Kağıt kokusu...' },
+                      { step: 1, label: 'TADINI ALDIĞIN 1 ŞEY', icon: Smile, color: '#B9624B', darkColor: '#D69380', placeholder: '1. Ağzımdaki nane tadı veya su...' },
                     ].map((item) => (
                       <div
                         key={item.step}
@@ -893,7 +884,7 @@ export default function OltviaPdrTechniquesWorkshop({ ui }: { ui: RehberlikUi })
                         <input
                           type="text"
                           placeholder={item.placeholder}
-                          className="w-full p-2.5 rounded-xl border border-slate-300 dark:border-white/10 bg-white dark:bg-[#0D0F17] text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 text-xs outline-none font-semibold focus:border-purple-500 focus:ring-1 focus:ring-purple-500"
+                          className="w-full p-2.5 rounded-xl border border-slate-300 dark:border-white/10 bg-white dark:bg-[#0D1B2A] text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 text-xs outline-none font-semibold focus:border-purple-500 focus:ring-1 focus:ring-purple-500"
                         />
                       </div>
                     ))}
@@ -927,7 +918,7 @@ export default function OltviaPdrTechniquesWorkshop({ ui }: { ui: RehberlikUi })
                         value={abcA}
                         onChange={(e) => setAbcA(e.target.value)}
                         placeholder="Örn: Denemede 3 soruyu art arda boş bıraktım"
-                        className="w-full p-2.5 rounded-xl border border-slate-300 dark:border-white/10 bg-slate-50 dark:bg-[#0D0F17] text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 font-semibold outline-none focus:border-blue-500"
+                        className="w-full p-2.5 rounded-xl border border-slate-300 dark:border-white/10 bg-slate-50 dark:bg-[#0D1B2A] text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 font-semibold outline-none focus:border-blue-500"
                       />
                     </div>
                     <div>
@@ -939,7 +930,7 @@ export default function OltviaPdrTechniquesWorkshop({ ui }: { ui: RehberlikUi })
                         value={abcB}
                         onChange={(e) => setAbcB(e.target.value)}
                         placeholder="Örn: Sınavı asla kazanamayacağım"
-                        className="w-full p-2.5 rounded-xl border border-slate-300 dark:border-white/10 bg-slate-50 dark:bg-[#0D0F17] text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 font-semibold outline-none focus:border-blue-500"
+                        className="w-full p-2.5 rounded-xl border border-slate-300 dark:border-white/10 bg-slate-50 dark:bg-[#0D1B2A] text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 font-semibold outline-none focus:border-blue-500"
                       />
                     </div>
                   </div>
@@ -953,7 +944,7 @@ export default function OltviaPdrTechniquesWorkshop({ ui }: { ui: RehberlikUi })
                       value={abcC}
                       onChange={(e) => setAbcC(e.target.value)}
                       placeholder="Örn: Çaresizlik, kaygı (%85)"
-                      className="w-full p-2.5 rounded-xl border border-slate-300 dark:border-white/10 bg-slate-50 dark:bg-[#0D0F17] text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 font-semibold outline-none focus:border-blue-500"
+                      className="w-full p-2.5 rounded-xl border border-slate-300 dark:border-white/10 bg-slate-50 dark:bg-[#0D1B2A] text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 font-semibold outline-none focus:border-blue-500"
                     />
                   </div>
 
@@ -966,7 +957,7 @@ export default function OltviaPdrTechniquesWorkshop({ ui }: { ui: RehberlikUi })
                       value={abcD}
                       onChange={(e) => setAbcD(e.target.value)}
                       placeholder="Örn: 3 soru boş bırakmak sınavın bittiği anlamına gelmez. 37 soru daha var ve sınav anında zor sorular herkese zor gelir."
-                      className="w-full p-2.5 rounded-xl border border-slate-300 dark:border-white/10 bg-slate-50 dark:bg-[#0D0F17] text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 font-semibold outline-none resize-none focus:border-purple-500"
+                      className="w-full p-2.5 rounded-xl border border-slate-300 dark:border-white/10 bg-slate-50 dark:bg-[#0D1B2A] text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 font-semibold outline-none resize-none focus:border-purple-500"
                     />
                   </div>
 
@@ -1063,7 +1054,7 @@ export default function OltviaPdrTechniquesWorkshop({ ui }: { ui: RehberlikUi })
                       value={defusionInput}
                       onChange={(e) => setDefusionInput(e.target.value)}
                       placeholder="Örn: Ben hiçbir zaman başaramayacağım..."
-                      className="flex-1 p-3 rounded-xl border border-slate-300 dark:border-white/10 bg-slate-50 dark:bg-[#0D0F17] text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 text-xs font-semibold outline-none focus:border-teal-500"
+                      className="flex-1 p-3 rounded-xl border border-slate-300 dark:border-white/10 bg-slate-50 dark:bg-[#0D1B2A] text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 text-xs font-semibold outline-none focus:border-teal-500"
                     />
                     <button
                       onClick={() => setDefusionTransformed(true)}
@@ -1120,7 +1111,7 @@ export default function OltviaPdrTechniquesWorkshop({ ui }: { ui: RehberlikUi })
                       value={worryInput}
                       onChange={(e) => setWorryInput(e.target.value)}
                       placeholder="Seni kaygılandıran düşünceyi buraya yaz..."
-                      className="flex-1 p-3 rounded-xl border border-slate-300 dark:border-white/10 bg-slate-50 dark:bg-[#0D0F17] text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 text-xs font-semibold outline-none focus:border-orange-500"
+                      className="flex-1 p-3 rounded-xl border border-slate-300 dark:border-white/10 bg-slate-50 dark:bg-[#0D1B2A] text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 text-xs font-semibold outline-none focus:border-orange-500"
                     />
                     <button
                       onClick={() => {
@@ -1182,7 +1173,7 @@ export default function OltviaPdrTechniquesWorkshop({ ui }: { ui: RehberlikUi })
                       value={miracleInput}
                       onChange={(e) => setMiracleInput(e.target.value)}
                       placeholder="Örn: Sabah yataktan telaşsız kalkardım, masama sakinlikle oturup denememi güvenle çözerdim..."
-                      className="w-full p-3 rounded-xl border border-slate-300 dark:border-white/10 bg-slate-50 dark:bg-[#0D0F17] text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 font-semibold outline-none resize-none focus:border-emerald-500"
+                      className="w-full p-3 rounded-xl border border-slate-300 dark:border-white/10 bg-slate-50 dark:bg-[#0D1B2A] text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 font-semibold outline-none resize-none focus:border-emerald-500"
                     />
                   </div>
 
@@ -1195,7 +1186,7 @@ export default function OltviaPdrTechniquesWorkshop({ ui }: { ui: RehberlikUi })
                       value={miracleAction}
                       onChange={(e) => setMiracleAction(e.target.value)}
                       placeholder="Örn: Bugün sadece 1 test paragrafı sakinlikle çözmek..."
-                      className="w-full p-3 rounded-xl border border-slate-300 dark:border-white/10 bg-slate-50 dark:bg-[#0D0F17] text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 font-semibold outline-none focus:border-purple-500"
+                      className="w-full p-3 rounded-xl border border-slate-300 dark:border-white/10 bg-slate-50 dark:bg-[#0D1B2A] text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 font-semibold outline-none focus:border-purple-500"
                     />
                   </div>
 
@@ -1240,7 +1231,7 @@ export default function OltviaPdrTechniquesWorkshop({ ui }: { ui: RehberlikUi })
                       >
                         <span
                           className="w-6 h-6 rounded-full flex items-center justify-center font-black text-xs text-white shrink-0 mt-0.5"
-                          style={{ backgroundColor: activePracticeTechnique.badgeColor }}
+                          style={{ backgroundColor: `color-mix(in srgb, ${activePracticeTechnique.badgeColor} 58%, #0D1B2A)` }}
                         >
                           {idx + 1}
                         </span>
@@ -1259,7 +1250,7 @@ export default function OltviaPdrTechniquesWorkshop({ ui }: { ui: RehberlikUi })
                         setActivePracticeTechnique(null);
                       }}
                       className="w-full py-3.5 rounded-2xl text-white font-black text-xs shadow-md transition-all hover:scale-[1.01] cursor-pointer flex items-center justify-center gap-2"
-                      style={{ backgroundColor: activePracticeTechnique.badgeColor }}
+                      style={{ backgroundColor: `color-mix(in srgb, ${activePracticeTechnique.badgeColor} 58%, #0D1B2A)` }}
                     >
                       <CheckCircle2 size={16} />
                       <span>✓ Okudum ve Uyguladım (Yapıldı Olarak İşaretle • +1 Kez)</span>

@@ -74,25 +74,25 @@ interface SentQuestion {
 }
 
 const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:8001';
-const CORAL = '#FF5A4D';
-const PURPLE = '#8B5CF6';
+const CORAL = 'var(--c-sand)';
+const PURPLE = 'var(--c-steel)';
 
 const DAY_NAMES = ['', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'];
 const TOPICS = ['Ders konusu', 'Ödev', 'Sınav', 'Genel'];
 
 const STATUS_META: Record<TeacherStatus, { color: string; label: string }> = {
-  in_class: { color: CORAL, label: 'Derste' },
-  available: { color: '#34D399', label: 'Müsait' },
-  offline: { color: '#94A3B8', label: 'Mesai dışı' },
+  in_class: { color: 'var(--sand-ink)', label: 'Derste' },
+  available: { color: 'var(--sage-ink)', label: 'Müsait' },
+  offline: { color: '#90A4B8', label: 'Mesai dışı' },
 };
 
 const AVATAR_GRADIENTS = [
-  ['#5B3FD9', '#8B5CF6'],
-  ['#FF5A4D', '#FB923C'],
-  ['#059669', '#34D399'],
-  ['#0284C7', '#38BDF8'],
-  ['#D97706', '#FBBF24'],
-  ['#DB2777', '#F472B6'],
+  ['#3A5170', '#52708F'],
+  ['#6A5228', '#8F7547'],
+  ['#4C6150', '#5F7763'],
+  ['#1B263B', '#415A77'],
+  ['#6E4D1C', '#93682A'],
+  ['#7D3B2B', '#A9523B'],
 ];
 
 function initialsOf(name: string) {
@@ -116,8 +116,8 @@ function gradientFor(name: string) {
 
 function BorderBeam({ isDark }: { isDark: boolean }) {
   const gradient = isDark
-    ? 'conic-gradient(from 0deg, transparent 0deg, transparent 260deg, rgba(91,63,217,0.05) 280deg, rgba(91,63,217,0.35) 315deg, rgba(139,92,246,0.85) 340deg, #ffffff 352deg, rgba(255,255,255,0.7) 357deg, transparent 360deg)'
-    : 'conic-gradient(from 0deg, transparent 0deg, transparent 260deg, rgba(91,63,217,0.05) 280deg, rgba(91,63,217,0.3) 315deg, rgba(139,92,246,0.7) 340deg, #5B3FD9 352deg, rgba(91,63,217,0.6) 357deg, transparent 360deg)';
+    ? 'conic-gradient(from 0deg, transparent 0deg, transparent 260deg, rgba(65,90,119,0.05) 280deg, rgba(65,90,119,0.35) 315deg, rgba(107,133,159,0.85) 340deg, #FFFFFF 352deg, rgba(255,255,255,0.7) 357deg, transparent 360deg)'
+    : 'conic-gradient(from 0deg, transparent 0deg, transparent 260deg, rgba(65,90,119,0.05) 280deg, rgba(65,90,119,0.3) 315deg, rgba(107,133,159,0.7) 340deg, #415A77 352deg, rgba(65,90,119,0.6) 357deg, transparent 360deg)';
   return (
     <div
       className="pointer-events-none absolute inset-0 rounded-[inherit] p-[1.5px] overflow-hidden z-0"
@@ -149,7 +149,7 @@ function Avatar({ t, size = 56, ring = true, ui }: { t: Teacher; size?: number; 
           background: `linear-gradient(135deg, ${g1} 0%, ${g2} 100%)`,
           fontSize: size * 0.34,
           letterSpacing: '0.02em',
-          boxShadow: `0 8px 22px -8px ${g1}99, inset 0 1px 0 rgba(255,255,255,0.35)`,
+          boxShadow: `0 8px 22px -8px color-mix(in srgb, ${g1} 60%, transparent), inset 0 1px 0 rgba(255,255,255,0.35)`,
         }}
       >
         {t.avatar_url ? (
@@ -166,7 +166,7 @@ function Avatar({ t, size = 56, ring = true, ui }: { t: Teacher; size?: number; 
             width: Math.max(12, size * 0.25),
             height: Math.max(12, size * 0.25),
             background: meta.color,
-            border: `2.5px solid ${ui.isDark ? '#14111f' : '#FFFFFF'}`,
+            border: `2.5px solid ${ui.isDark ? '#0D1B2A' : '#FFFFFF'}`,
             boxShadow: `0 0 10px ${meta.color}`,
           }}
         />
@@ -181,9 +181,9 @@ function StatusPill({ t, ui }: { t: Teacher; ui: OgretmenlerUi }) {
     <span
       className="inline-flex items-center gap-1.5 h-6 px-2.5 rounded-full text-[10.5px] font-bold whitespace-nowrap"
       style={{
-        color: ui.isDark ? '#F3F5F8' : '#1A1D24',
-        background: `${meta.color}1F`,
-        border: `1px solid ${meta.color}55`,
+        color: ui.isDark ? '#F4F1DE' : '#0D1B2A',
+        background: `color-mix(in srgb, ${meta.color} 12%, transparent)`,
+        border: `1px solid color-mix(in srgb, ${meta.color} 33%, transparent)`,
       }}
     >
       <span className="w-1.5 h-1.5 rounded-full" style={{ background: meta.color, boxShadow: `0 0 6px ${meta.color}` }} />
@@ -197,9 +197,9 @@ function SubjectChip({ text, ui }: { text: string; ui: OgretmenlerUi }) {
     <span
       className="inline-flex items-center h-6 px-2.5 rounded-full text-[10.5px] font-bold uppercase tracking-[0.1em] whitespace-nowrap"
       style={{
-        color: ui.isDark ? '#E9E5FF' : '#4C1D95',
-        background: ui.isDark ? 'rgba(139,92,246,0.14)' : 'rgba(91,63,217,0.08)',
-        border: `1px solid ${ui.isDark ? 'rgba(167,139,250,0.28)' : 'rgba(91,63,217,0.20)'}`,
+        color: ui.isDark ? '#E4EAEE' : '#2F445C',
+        background: ui.isDark ? 'rgba(107,133,159,0.14)' : 'rgba(65,90,119,0.08)',
+        border: `1px solid ${ui.isDark ? 'rgba(143,164,184,0.28)' : 'rgba(65,90,119,0.20)'}`,
       }}
     >
       {text}
@@ -224,7 +224,7 @@ function SectionHeader({
     <div className="flex items-center gap-3 mb-4">
       <div
         className="w-9 h-9 rounded-full flex items-center justify-center shrink-0"
-        style={{ background: 'rgba(255,90,77,0.14)', border: '1px solid rgba(255,90,77,0.34)', color: CORAL }}
+        style={{ background: 'rgba(183,154,102,0.14)', border: '1px solid rgba(183,154,102,0.34)', color: 'var(--sand-ink)' }}
       >
         {icon}
       </div>
@@ -275,7 +275,7 @@ function ClassTeacherCard({
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 rounded-[inherit]"
-        style={{ background: 'radial-gradient(70% 90% at 0% 0%, rgba(139,92,246,0.14) 0%, transparent 70%)' }}
+        style={{ background: 'radial-gradient(70% 90% at 0% 0%, rgba(107,133,159,0.14) 0%, transparent 70%)' }}
       />
       <div className="relative z-10 p-5 flex flex-col h-full">
         <div className="flex items-start gap-4">
@@ -322,8 +322,8 @@ function ClassTeacherCard({
             disabled={!t.can_ask}
             className="flex-1 h-9 rounded-full text-[12px] font-bold text-white inline-flex items-center justify-center gap-1.5 transition-transform hover:scale-[1.03] active:scale-95 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
             style={{
-              background: 'linear-gradient(135deg, #5B3FD9 0%, #8B5CF6 100%)',
-              boxShadow: '0 8px 20px -8px rgba(91,63,217,0.7), inset 0 1px 0 rgba(255,255,255,0.3)',
+              background: 'linear-gradient(135deg, #3A5170 0%, #52708F 100%)',
+              boxShadow: '0 8px 20px -8px rgba(65,90,119,0.7), inset 0 1px 0 rgba(255,255,255,0.3)',
             }}
           >
             <MessageSquareText size={14} /> Mesaj Gönder
@@ -367,7 +367,7 @@ function OtherTeacherRow({
       className="group flex items-center gap-3 text-left rounded-2xl px-3.5 py-3 transition-all hover:-translate-y-0.5 cursor-pointer"
       style={{
         background: ui.isDark ? 'rgba(255,255,255,0.035)' : 'rgba(255,255,255,0.6)',
-        border: `1px dashed ${ui.isDark ? 'rgba(255,255,255,0.14)' : 'rgba(26,29,36,0.14)'}`,
+        border: `1px dashed ${ui.isDark ? 'rgba(255,255,255,0.14)' : 'rgba(13,27,42,0.14)'}`,
       }}
     >
       <Avatar t={t} size={42} ui={ui} />
@@ -458,7 +458,7 @@ function TeacherDetail({
     >
       <div
         className="absolute inset-0"
-        style={{ background: ui.isDark ? 'rgba(6,5,12,0.72)' : 'rgba(26,29,36,0.35)', backdropFilter: 'blur(6px)' }}
+        style={{ background: ui.isDark ? 'rgba(8,17,27,0.72)' : 'rgba(13,27,42,0.35)', backdropFilter: 'blur(6px)' }}
         onClick={onClose}
       />
       <motion.div
@@ -470,8 +470,8 @@ function TeacherDetail({
         style={{
           ...ui.glass,
           background: ui.isDark
-            ? 'linear-gradient(135deg, rgba(30,24,52,0.96) 0%, rgba(16,14,28,0.96) 100%)'
-            : 'linear-gradient(135deg, rgba(255,255,255,0.98) 0%, rgba(246,243,250,0.96) 100%)',
+            ? 'linear-gradient(135deg, rgba(16,30,47,0.96) 0%, rgba(13,27,42,0.96) 100%)'
+            : 'linear-gradient(135deg, rgba(255,255,255,0.98) 0%, rgba(248,245,231,0.96) 100%)',
         }}
       >
         <BorderBeam isDark={ui.isDark} />
@@ -514,8 +514,8 @@ function TeacherDetail({
                     className="h-8 px-3.5 rounded-full text-[12px] font-bold inline-flex items-center gap-1.5 transition-all cursor-pointer"
                     style={{
                       color: active ? '#fff' : ui.ts,
-                      background: active ? 'linear-gradient(135deg, #5B3FD9 0%, #8B5CF6 100%)' : 'transparent',
-                      boxShadow: active ? '0 6px 16px -6px rgba(91,63,217,0.7)' : 'none',
+                      background: active ? 'linear-gradient(135deg, #3A5170 0%, #52708F 100%)' : 'transparent',
+                      boxShadow: active ? '0 6px 16px -6px rgba(65,90,119,0.7)' : 'none',
                     }}
                   >
                     {x.icon}
@@ -529,8 +529,8 @@ function TeacherDetail({
                 onClick={onMessage}
                 className="h-9 px-4 rounded-full text-[12px] font-bold text-white inline-flex items-center gap-1.5 cursor-pointer transition-transform hover:scale-[1.03] active:scale-95"
                 style={{
-                  background: 'linear-gradient(135deg, #FF5A4D 0%, #FB7C6E 100%)',
-                  boxShadow: '0 8px 20px -8px rgba(255,90,77,0.7)',
+                  background: 'linear-gradient(135deg, #6A5228 0%, #8B7346 100%)',
+                  boxShadow: '0 8px 20px -8px rgba(183,154,102,0.7)',
                 }}
               >
                 <MessageSquareText size={14} /> Mesaj Gönder
@@ -564,8 +564,8 @@ function TeacherDetail({
                       key={d}
                       className="flex items-start gap-3 rounded-2xl px-3.5 py-3"
                       style={{
-                        background: d === todayDow ? 'rgba(255,90,77,0.08)' : ui.soft,
-                        border: `1px solid ${d === todayDow ? 'rgba(255,90,77,0.3)' : 'transparent'}`,
+                        background: d === todayDow ? 'rgba(183,154,102,0.08)' : ui.soft,
+                        border: `1px solid ${d === todayDow ? 'rgba(183,154,102,0.3)' : 'transparent'}`,
                       }}
                     >
                       <div className="w-20 shrink-0 text-[12px] font-extrabold" style={{ color: d === todayDow ? CORAL : ui.tp }}>
@@ -599,7 +599,7 @@ function TeacherDetail({
             {tab === 'iletisim' && (
               <div className="space-y-3">
                 <div className="flex items-center gap-3 rounded-2xl px-4 py-3.5" style={{ background: ui.soft }}>
-                  <Mail size={16} style={{ color: PURPLE }} />
+                  <Mail size={16} style={{ color: 'var(--steel-ink)' }} />
                   <div className="min-w-0 flex-1">
                     <div className="text-[9.5px] font-bold uppercase tracking-[0.14em]" style={{ color: ui.tm }}>
                       E-posta
@@ -619,7 +619,7 @@ function TeacherDetail({
                   )}
                 </div>
                 <div className="flex items-center gap-3 rounded-2xl px-4 py-3.5" style={{ background: ui.soft }}>
-                  <Sparkles size={16} style={{ color: CORAL }} />
+                  <Sparkles size={16} style={{ color: 'var(--sand-ink)' }} />
                   <p className="text-[12.5px] font-medium" style={{ color: ui.ts }}>
                     En hızlı yanıt için <b style={{ color: ui.tp }}>Mesaj Gönder</b>'i kullan; metin, fotoğraf, video veya ses kaydı paylaşabilirsin.
                   </p>
@@ -735,16 +735,16 @@ export default function OltviaStudentOgretmenlerView({ ui }: { ui: OgretmenlerUi
                   className="relative h-9 px-4 rounded-full text-[12px] font-bold inline-flex items-center gap-1.5 transition-all cursor-pointer"
                   style={{
                     color: active ? '#fff' : ui.ts,
-                    background: active ? 'linear-gradient(135deg, #5B3FD9 0%, #8B5CF6 100%)' : 'transparent',
-                    boxShadow: active ? '0 6px 16px -6px rgba(91,63,217,0.7)' : 'none',
+                    background: active ? 'linear-gradient(135deg, #3A5170 0%, #52708F 100%)' : 'transparent',
+                    boxShadow: active ? '0 6px 16px -6px rgba(65,90,119,0.7)' : 'none',
                   }}
                 >
                   {x.icon}
                   {x.label}
                   {x.id === 'inbox' && unread > 0 && (
                     <span
-                      className="min-w-[18px] h-[18px] px-1 rounded-full text-[10px] font-black text-white inline-flex items-center justify-center"
-                      style={{ background: CORAL, boxShadow: '0 3px 8px -2px rgba(255,90,77,0.8)' }}
+                      className="min-w-[18px] h-[18px] px-1 rounded-full text-[10px] font-black text-[#0D1B2A] inline-flex items-center justify-center"
+                      style={{ background: CORAL, boxShadow: '0 3px 8px -2px rgba(183,154,102,0.8)' }}
                     >
                       {unread}
                     </span>
@@ -760,13 +760,13 @@ export default function OltviaStudentOgretmenlerView({ ui }: { ui: OgretmenlerUi
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0"
-              style={{ background: 'radial-gradient(60% 120% at 14% 50%, rgba(255,90,77,0.16) 0%, transparent 70%)' }}
+              style={{ background: 'radial-gradient(60% 120% at 14% 50%, rgba(183,154,102,0.16) 0%, transparent 70%)' }}
             />
             <div
               className="relative z-10 w-8 h-8 rounded-full flex items-center justify-center shrink-0"
-              style={{ background: 'rgba(255,90,77,0.14)', border: '1px solid rgba(255,90,77,0.34)', boxShadow: '0 0 14px -2px rgba(255,90,77,0.45)' }}
+              style={{ background: 'rgba(183,154,102,0.14)', border: '1px solid rgba(183,154,102,0.34)', boxShadow: '0 0 14px -2px rgba(183,154,102,0.45)' }}
             >
-              <GraduationCap size={15} strokeWidth={2.2} style={{ color: CORAL }} />
+              <GraduationCap size={15} strokeWidth={2.2} style={{ color: 'var(--sand-ink)' }} />
             </div>
             <div className="relative z-10 text-left leading-tight">
               <span className="text-[9.5px] font-bold uppercase tracking-[0.14em] block" style={{ color: ui.ts }}>
@@ -781,7 +781,7 @@ export default function OltviaStudentOgretmenlerView({ ui }: { ui: OgretmenlerUi
       </div>
 
       {chatError && (
-        <p className="text-[12px] font-bold" style={{ color: CORAL }}>
+        <p className="text-[12px] font-bold" style={{ color: 'var(--sand-ink)' }}>
           {chatError}
         </p>
       )}
@@ -826,7 +826,7 @@ export default function OltviaStudentOgretmenlerView({ ui }: { ui: OgretmenlerUi
           <button
             onClick={load}
             className="mt-4 h-9 px-5 rounded-full text-[12px] font-bold text-white inline-flex items-center gap-1.5 cursor-pointer"
-            style={{ background: 'linear-gradient(135deg, #5B3FD9 0%, #8B5CF6 100%)' }}
+            style={{ background: 'linear-gradient(135deg, #3A5170 0%, #52708F 100%)' }}
           >
             <RefreshCw size={13} /> Tekrar Dene
           </button>

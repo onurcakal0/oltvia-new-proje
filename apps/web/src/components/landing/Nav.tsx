@@ -82,7 +82,7 @@ export default function Nav({ dark, onToggleTheme }: { dark: boolean; onToggleTh
       <div className="lp-bar relative max-w-7xl mx-auto h-16 rounded-full pl-5 pr-2.5 flex lg:grid lg:grid-cols-[1fr_auto_1fr] items-center justify-between gap-3" data-solid={solid}>
         {/* Sayfada ne kadar ilerlendiğini gösteren ince çizgi */}
         <span className="absolute inset-x-9 bottom-0 h-[2px] rounded-full overflow-hidden" aria-hidden="true">
-          <motion.span className="block h-full origin-left bg-gradient-to-r from-[#FF5A4D] to-[#8B6CFF]" style={{ scaleX: scrollYProgress }} />
+          <motion.span className="block h-full origin-left bg-gradient-to-r from-[#B79A66] to-[#758EA7]" style={{ scaleX: scrollYProgress }} />
         </span>
         <Link href="/" onClick={pick('home')} aria-label="OLTVIA, Ana Sayfa" className="flex items-center gap-3 lg:justify-self-start">
           <Logo size={32} />
@@ -121,8 +121,8 @@ export default function Nav({ dark, onToggleTheme }: { dark: boolean; onToggleTh
                 <span key={d} className="absolute top-1/2 left-1/2 w-[3px] h-2 -ml-[1.5px] -mt-1 rounded-full bg-amber-500" style={{ transform: `rotate(${d}deg) translateY(-15px)` }} />
               ))}
             </span>
-            <span className={'w-5 h-5 rounded-full bg-gradient-to-tr ' + (dark ? 'from-[#FF5A4D] to-[#8B6CFF] shadow-[0_0_16px_rgba(255,90,77,0.9)]' : 'from-amber-400 to-orange-500')} />
-            <span className={'absolute w-5 h-5 rounded-full bg-[#080411] transition-all duration-500 ' + (dark ? 'translate-x-[3px] -translate-y-[2px]' : 'translate-x-9 opacity-0')} />
+            <span className={'w-5 h-5 rounded-full bg-gradient-to-tr ' + (dark ? 'from-[#B79A66] to-[#758EA7] shadow-[0_0_16px_rgba(183,154,102,0.9)]' : 'from-amber-400 to-orange-500')} />
+            <span className={'absolute w-5 h-5 rounded-full bg-[#0D1B2A] transition-all duration-500 ' + (dark ? 'translate-x-[3px] -translate-y-[2px]' : 'translate-x-9 opacity-0')} />
           </button>
           <Link href="/giris?rol=ogrenci" className="lp-btn max-sm:!hidden h-11 px-6 text-base">Giriş Yap</Link>
           <button

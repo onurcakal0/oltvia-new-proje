@@ -60,39 +60,39 @@ function RealisticAnimatedFlame({ size = 88 }: { size?: number }) {
 
       <svg
         viewBox="0 0 100 120"
-        className="w-full h-full relative z-10 drop-shadow-[0_4px_16px_rgba(249,115,22,0.9)]"
+        className="w-full h-full relative z-10 drop-shadow-[0_4px_16px_rgba(211,139,119,0.9)]"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
       >
         <defs>
           {/* Dış Derin Ateş Gradyanı */}
           <linearGradient id="realFlameOuter" x1="50" y1="120" x2="50" y2="0" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#991B1B" />
-            <stop offset="25%" stopColor="#DC2626" />
-            <stop offset="55%" stopColor="#EA580C" />
-            <stop offset="85%" stopColor="#F59E0B" />
-            <stop offset="100%" stopColor="#FDE047" />
+            <stop offset="0%" stopColor="#803D2C" />
+            <stop offset="25%" stopColor="#B35E47" />
+            <stop offset="55%" stopColor="#C6755F" />
+            <stop offset="85%" stopColor="var(--c-ochre)" />
+            <stop offset="100%" stopColor="#EEDEBF" />
           </linearGradient>
 
           {/* Sol ve Sağ Alev Dilleri Gradyanı */}
           <linearGradient id="realFlameMid" x1="50" y1="115" x2="50" y2="15" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#EA580C" />
-            <stop offset="40%" stopColor="#F97316" />
-            <stop offset="75%" stopColor="#FBBF24" />
-            <stop offset="100%" stopColor="#FEF08A" />
+            <stop offset="0%" stopColor="#C6755F" />
+            <stop offset="40%" stopColor="#D38B77" />
+            <stop offset="75%" stopColor="var(--c-ochre)" />
+            <stop offset="100%" stopColor="#F5EBD6" />
           </linearGradient>
 
           {/* Akkor İç Çekirdek */}
           <linearGradient id="realFlameCore" x1="50" y1="110" x2="50" y2="35" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#F59E0B" />
-            <stop offset="40%" stopColor="#FDE047" />
-            <stop offset="80%" stopColor="#FEF9C3" />
+            <stop offset="0%" stopColor="var(--c-ochre)" />
+            <stop offset="40%" stopColor="#EEDEBF" />
+            <stop offset="80%" stopColor="#F5EBD6" />
             <stop offset="100%" stopColor="#FFFFFF" />
           </linearGradient>
 
           {/* Akkor Beyaz Merkez */}
           <linearGradient id="realFlameWhiteHeart" x1="50" y1="105" x2="50" y2="60" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#FEF08A" />
+            <stop offset="0%" stopColor="#F5EBD6" />
             <stop offset="100%" stopColor="#FFFFFF" />
           </linearGradient>
         </defs>
@@ -179,7 +179,7 @@ function RealisticAnimatedFlame({ size = 88 }: { size?: number }) {
           cx="50"
           cy="26"
           r="2.4"
-          fill="#FEF08A"
+          fill="#F5EBD6"
           animate={{
             cy: [30, -12],
             cx: [50, 56, 44],
@@ -192,7 +192,7 @@ function RealisticAnimatedFlame({ size = 88 }: { size?: number }) {
           cx="44"
           cy="36"
           r="1.8"
-          fill="#FDE047"
+          fill="#EEDEBF"
           animate={{
             cy: [38, -6],
             cx: [44, 38, 46],
@@ -205,7 +205,7 @@ function RealisticAnimatedFlame({ size = 88 }: { size?: number }) {
           cx="56"
           cy="42"
           r="1.9"
-          fill="#F59E0B"
+          fill="var(--c-ochre)"
           animate={{
             cy: [44, 2],
             cx: [56, 62, 54],
@@ -351,15 +351,11 @@ export default function OltviaStudentZincirVeHedefView({ ui }: ZincirVeHedefProp
           <div
             className="relative flex items-center gap-3 pl-2.5 pr-4 py-2 rounded-full select-none overflow-hidden"
             style={{
-              background: isDark
-                ? 'linear-gradient(135deg, rgba(255,255,255,0.09) 0%, rgba(255,255,255,0.025) 100%)'
-                : 'linear-gradient(135deg, rgba(255,255,255,0.94) 0%, rgba(255,255,255,0.64) 100%)',
-              border: isDark ? '1px solid rgba(255,255,255,0.14)' : '1px solid rgba(255,255,255,0.95)',
-              boxShadow: isDark
-                ? 'inset 0 1px 0 rgba(255,255,255,0.22), 0 10px 26px -8px rgba(0,0,0,0.55)'
-                : 'inset 0 1px 0 #FFFFFF, 0 8px 20px -6px rgba(26,29,36,0.10)',
-              backdropFilter: 'blur(14px) saturate(145%)',
-              WebkitBackdropFilter: 'blur(14px) saturate(145%)',
+              background: 'var(--glass-bg)',
+              border: 'var(--glass-border)',
+              boxShadow: 'var(--glass-shadow)',
+              backdropFilter: 'var(--glass-filter)',
+              WebkitBackdropFilter: 'var(--glass-filter)',
             }}
           >
             {/* İnce cam içi mercan parıltısı */}
@@ -367,7 +363,7 @@ export default function OltviaStudentZincirVeHedefView({ ui }: ZincirVeHedefProp
               aria-hidden="true"
               className="pointer-events-none absolute inset-0"
               style={{
-                background: 'radial-gradient(60% 120% at 14% 50%, rgba(255,90,77,0.16) 0%, transparent 70%)',
+                background: 'radial-gradient(60% 120% at 14% 50%, rgba(183,154,102,0.16) 0%, transparent 70%)',
               }}
             />
 
@@ -375,12 +371,12 @@ export default function OltviaStudentZincirVeHedefView({ ui }: ZincirVeHedefProp
             <div
               className="relative z-10 w-8 h-8 rounded-full flex items-center justify-center shrink-0"
               style={{
-                background: 'rgba(255,90,77,0.14)',
-                border: '1px solid rgba(255,90,77,0.34)',
-                boxShadow: '0 0 14px -2px rgba(255,90,77,0.45)',
+                background: 'rgba(183,154,102,0.14)',
+                border: '1px solid rgba(183,154,102,0.34)',
+                boxShadow: '0 0 14px -2px rgba(183,154,102,0.45)',
               }}
             >
-              <Flame size={15} strokeWidth={2.2} style={{ color: '#FF5A4D' }} fill="#FF5A4D" fillOpacity={0.25} />
+              <Flame size={15} strokeWidth={2.2} style={{ color: 'var(--sand-ink)' }} fill="var(--c-sand)" fillOpacity={0.25} />
             </div>
 
             <div className="relative z-10 text-left leading-tight">

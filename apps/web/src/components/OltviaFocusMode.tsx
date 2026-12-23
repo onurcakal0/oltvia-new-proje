@@ -105,11 +105,7 @@ export default function OltviaFocusMode({
       aria-label={`Odak modu: ${task.title}`}
       initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }}
       className="fixed inset-0 z-[60] overflow-y-auto lg:overflow-hidden grid lg:grid-cols-[1fr_minmax(24rem,30rem)]"
-      style={{
-        background: ui.isDark
-          ? 'radial-gradient(60% 70% at 30% 40%, rgba(91,63,217,0.20), transparent 72%), #0D0F14'
-          : 'radial-gradient(60% 70% at 30% 40%, rgba(91,63,217,0.10), transparent 72%), #F1EDEA',
-      }}
+      style={{ background: 'var(--wave) center / cover no-repeat' }}
     >
       <section className="flex flex-col px-6 py-6 sm:px-12 sm:py-9 min-h-[34rem]">
         <div className="flex items-center justify-between">
@@ -127,7 +123,7 @@ export default function OltviaFocusMode({
 
           <p role="timer" className="font-numeral mt-8 text-[clamp(5.5rem,14vw,11rem)] leading-none font-bold tabular-nums" style={{ color: ui.tp }}>{mmss(left)}</p>
           <div className="mt-8 mx-auto w-full max-w-md h-1.5 rounded-full overflow-hidden" style={{ background: ui.soft }}>
-            <div className="h-full w-full origin-left rounded-full transition-transform duration-500 ease-linear" style={{ background: '#FF5A4D', transform: `scaleX(${1 - left / length})` }} />
+            <div className="h-full w-full origin-left rounded-full transition-transform duration-500 ease-linear" style={{ background: 'var(--c-sand)', transform: `scaleX(${1 - left / length})` }} />
           </div>
           <p className="mt-4 text-[15px] min-h-6" style={{ color: ui.ts }} aria-live="polite">
             {finished ? (phase === 'work' ? '25 dakika tamam. Mola ver ya da durağı bitir.' : 'Mola bitti.') : running ? '' : 'Duraklatıldı'}
@@ -146,7 +142,7 @@ export default function OltviaFocusMode({
                 <button type="button" onClick={() => start(phase, length)} className={button} style={secondary}><RotateCcw size={16} /> Baştan başlat</button>
               </>
             )}
-            <button type="button" onClick={complete} className={button + ' text-white'} style={{ background: '#5B3FD9' }}><Check size={18} /> {task.stepIndex === undefined ? 'Bitirdim' : 'Durağı tamamla'}</button>
+            <button type="button" onClick={complete} className={button + ' text-white'} style={{ background: 'var(--c-action)' }}><Check size={18} /> {task.stepIndex === undefined ? 'Bitirdim' : 'Durağı tamamla'}</button>
           </div>
         </div>
       </section>

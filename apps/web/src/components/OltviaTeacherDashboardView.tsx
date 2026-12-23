@@ -40,12 +40,12 @@ interface Ui {
   soft: string;
 }
 
-const ACCENT = '#5B3FD9';
+const ACCENT = 'var(--c-steel)';
 /** Mor yazı ve simge: koyu zeminde okunması için açık tonu kullanılır. */
-const accentInk = (ui: { isDark: boolean }) => (ui.isDark ? '#A78BFA' : ACCENT);
-const CORAL = '#FF5A4D';
-const MINT = '#13B981';
-const AMBER = '#F59E0B';
+const accentInk = (ui: { isDark: boolean }) => (ui.isDark ? 'var(--c-steel-soft)' : ACCENT);
+const CORAL = 'var(--c-sand)';
+const MINT = 'var(--c-sage)';
+const AMBER = 'var(--c-ochre)';
 
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
@@ -132,7 +132,7 @@ function CardHead({
       <div className="flex items-center gap-3 min-w-0">
         <div
           className="w-10 h-10 rounded-2xl flex items-center justify-center shrink-0"
-          style={{ background: `${tint}1A`, border: `1px solid ${tint}2E` }}
+          style={{ background: `color-mix(in srgb, ${tint} 10%, transparent)`, border: `1px solid color-mix(in srgb, ${tint} 18%, transparent)` }}
         >
           <Icon size={18} style={{ color: tint }} />
         </div>
@@ -162,7 +162,7 @@ function Chip({
   children: React.ReactNode;
 }) {
   const map: Record<string, string> = {
-    neutral: ui.isDark ? 'rgba(255,255,255,0.72)' : 'rgba(26,29,36,0.70)',
+    neutral: ui.isDark ? 'rgba(255,255,255,0.72)' : 'rgba(13,27,42,0.70)',
     green: MINT,
     red: CORAL,
     amber: AMBER,
@@ -172,7 +172,7 @@ function Chip({
   return (
     <span
       className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold whitespace-nowrap"
-      style={{ color: c, background: `${c}1A`, border: `1px solid ${c}2E` }}
+      style={{ color: c, background: `color-mix(in srgb, ${c} 10%, transparent)`, border: `1px solid color-mix(in srgb, ${c} 18%, transparent)` }}
     >
       {children}
     </span>
@@ -181,7 +181,7 @@ function Chip({
 
 /** OLTVIA yuvarlak amblemi (yan menüdeki amblemin aynısı). */
 function OltviaEmblem({ size = 22, isDark = true }: { size?: number; isDark?: boolean }) {
-  const ink = isDark ? '#FFFFFF' : '#1A1D24';
+  const ink = isDark ? '#FFFFFF' : '#0D1B2A';
   return (
     <svg width={size} height={size} viewBox="0 0 100 100" fill="none" aria-hidden="true">
       <path d="M 78 28 A 36 36 0 1 0 78 72" stroke={ink} strokeWidth="15" />
@@ -214,10 +214,10 @@ function OltviaWordmark({ isDark, className = '' }: { isDark: boolean; className
 
   const neutralGradient = isDark
     ? 'linear-gradient(90deg, #FFFFFF 0%, #FFFFFF 35%, rgba(255,255,255,0.6) 50%, #FFFFFF 65%, #FFFFFF 100%)'
-    : 'linear-gradient(90deg, #1A1D24 0%, #1A1D24 35%, #4B5563 50%, #1A1D24 65%, #1A1D24 100%)';
+    : 'linear-gradient(90deg, #0D1B2A 0%, #0D1B2A 35%, #465668 50%, #0D1B2A 65%, #0D1B2A 100%)';
   const accentGradient = isDark
-    ? 'linear-gradient(90deg, #C4B5FD 0%, #A78BFA 50%, #8B5CF6 100%)'
-    : 'linear-gradient(90deg, #5B3FD9 0%, #7C5DFA 50%, #5B3FD9 100%)';
+    ? 'linear-gradient(90deg, #B5C3D0 0%, #8FA4B8 50%, #6B859F 100%)'
+    : 'linear-gradient(90deg, #415A77 0%, #68829D 50%, #415A77 100%)';
 
   const letterStyle = (accent: boolean): React.CSSProperties => ({
     backgroundImage: accent ? accentGradient : neutralGradient,
@@ -350,19 +350,19 @@ const RISK = [
 
 /** Düşüş oranına göre risk seviyesi ve rengi. */
 function riskLevel(delta: number): { label: string; color: string; dots: number } {
-  if (delta <= -12) return { label: 'Kritik', color: '#FF4D4D', dots: 3 };
-  if (delta <= -9) return { label: 'Yüksek', color: CORAL, dots: 2 };
-  return { label: 'Orta', color: AMBER, dots: 1 };
+  if (delta <= -12) return { label: 'Kritik', color: 'var(--clay-ink)', dots: 3 };
+  if (delta <= -9) return { label: 'Yüksek', color: 'var(--sand-ink)', dots: 2 };
+  return { label: 'Orta', color: 'var(--ochre-ink)', dots: 1 };
 }
 
 /** Haftalık ajanda: her gün için sınav, etkinlik, görüşme ve görevler. */
 type AgendaKind = 'sinav' | 'gorusme' | 'etkinlik' | 'gorev';
 
 const AGENDA_STYLE: Record<AgendaKind, { label: string; color: string }> = {
-  sinav: { label: 'Sınav', color: CORAL },
-  gorusme: { label: 'Veli Görüşmesi', color: MINT },
-  etkinlik: { label: 'Etkinlik', color: ACCENT },
-  gorev: { label: 'Görev', color: AMBER },
+  sinav: { label: 'Sınav', color: 'var(--sand-ink)' },
+  gorusme: { label: 'Veli Görüşmesi', color: 'var(--sage-ink)' },
+  etkinlik: { label: 'Etkinlik', color: 'var(--steel-ink)' },
+  gorev: { label: 'Görev', color: 'var(--ochre-ink)' },
 };
 
 const WEEK = [
@@ -488,11 +488,11 @@ function NowCard({ ui }: { ui: Ui }) {
 
         {/* Ders kuyruğu: tek gövde — üstte işleyen ders, altında sıradaki ders.
             Windows amblemindeki gibi sağa doğru kaçan perspektifle durur. */}
-        <div className="mt-4 rounded-[20px] overflow-hidden" style={{ border: `1px solid ${ACCENT}33` }}>
+        <div className="mt-4 rounded-[20px] overflow-hidden" style={ui.glass}>
           {current ? (
             <div
               className="px-4 py-3.5"
-              style={{ background: ui.isDark ? 'rgba(91,63,217,0.16)' : 'rgba(91,63,217,0.07)' }}
+              style={{ background: ui.isDark ? 'rgba(255,255,255,0.05)' : 'rgba(65,90,119,0.05)' }}
             >
               <div className="flex items-center gap-2.5">
                 <span className="relative flex h-2.5 w-2.5 shrink-0">
@@ -504,7 +504,7 @@ function NowCard({ ui }: { ui: Ui }) {
                   />
                   <span className="relative inline-flex rounded-full h-2.5 w-2.5" style={{ background: MINT }} />
                 </span>
-                <span className="text-[11px] font-bold uppercase tracking-[0.16em]" style={{ color: MINT }}>
+                <span className="text-[11px] font-bold uppercase tracking-[0.16em]" style={{ color: 'var(--sage-ink)' }}>
                   Ders devam ediyor
                 </span>
                 <span className="ml-auto text-[11.5px] font-semibold tabular-nums" style={{ color: ui.ts }}>
@@ -537,10 +537,10 @@ function NowCard({ ui }: { ui: Ui }) {
           ) : null}
 
           {/* İki bölümü ayıran ders ilerleme çubuğu */}
-          <div className="h-[3px] w-full" style={{ background: `${ACCENT}26` }}>
+          <div className="h-[3px] w-full" style={{ background: `color-mix(in srgb, ${ACCENT} 15%, transparent)` }}>
             <motion.div
               className="h-full"
-              style={{ background: ACCENT }}
+              style={{ background: 'var(--c-action)' }}
               initial={{ width: 0 }}
               animate={{ width: `${progress * 100}%` }}
               transition={{ duration: 1.1, ease: EASE }}
@@ -550,7 +550,7 @@ function NowCard({ ui }: { ui: Ui }) {
           {next ? (
             <div
               className="px-4 py-3"
-              style={{ background: ui.isDark ? 'rgba(255,255,255,0.028)' : 'rgba(26,29,36,0.028)' }}
+              style={{ background: ui.isDark ? 'rgba(255,255,255,0.028)' : 'rgba(13,27,42,0.028)' }}
             >
               <div className="flex items-center justify-between gap-3">
                 <div className="min-w-0">
@@ -796,7 +796,7 @@ function TodayTimeline({ ui }: { ui: Ui }) {
             ref={pathRef}
             d={roadPath}
             fill="none"
-            stroke={ui.isDark ? 'rgba(255,255,255,0.07)' : 'rgba(26,29,36,0.05)'}
+            stroke={ui.isDark ? 'rgba(255,255,255,0.07)' : 'rgba(13,27,42,0.05)'}
             strokeWidth={13}
             strokeLinecap="round"
           />
@@ -805,7 +805,7 @@ function TodayTimeline({ ui }: { ui: Ui }) {
           <path
             d={roadPath}
             fill="none"
-            stroke={ui.isDark ? 'rgba(255,255,255,0.20)' : 'rgba(26,29,36,0.20)'}
+            stroke={ui.isDark ? 'rgba(255,255,255,0.20)' : 'rgba(13,27,42,0.20)'}
             strokeWidth={3}
             strokeLinecap="round"
             strokeDasharray="1 11"
@@ -835,7 +835,7 @@ function TodayTimeline({ ui }: { ui: Ui }) {
             const cy = roadY(cx);
             const isNow = l.state === 'now';
             const isDone = l.state === 'done';
-            const tint = isNow ? ACCENT : isDone ? MINT : ui.isDark ? 'rgba(255,255,255,0.30)' : 'rgba(26,29,36,0.26)';
+            const tint = isNow ? ACCENT : isDone ? MINT : ui.isDark ? 'rgba(255,255,255,0.30)' : 'rgba(13,27,42,0.26)';
 
             const above = i % 2 === 0;
             const boxH = 62;
@@ -879,13 +879,13 @@ function TodayTimeline({ ui }: { ui: Ui }) {
                     fill={
                       isNow
                         ? ui.isDark
-                          ? 'rgba(91,63,217,0.22)'
-                          : 'rgba(91,63,217,0.10)'
+                          ? 'rgba(65,90,119,0.22)'
+                          : 'rgba(65,90,119,0.10)'
                         : ui.isDark
                         ? 'rgba(255,255,255,0.045)'
                         : 'rgba(255,255,255,0.78)'
                     }
-                    stroke={isNow ? `${ACCENT}66` : ui.line}
+                    stroke={isNow ? `color-mix(in srgb, ${ACCENT} 40%, transparent)` : ui.line}
                     strokeWidth={1}
                   />
                   <text x={boxX + 16} y={boxY + 23} fontSize={15} fontWeight={700} fill={isNow ? accentInk(ui) : ui.tp}>
@@ -913,7 +913,7 @@ function TodayTimeline({ ui }: { ui: Ui }) {
                     <path
                       d={`M ${cx - 5} ${cy} l 3.5 3.5 L ${cx + 5.5} ${cy - 4.5}`}
                       fill="none"
-                      stroke={ui.isDark ? '#0D0F14' : '#FFFFFF'}
+                      stroke={ui.isDark ? '#0D1B2A' : '#FFFFFF'}
                       strokeWidth={2.2}
                       strokeLinecap="round"
                       strokeLinejoin="round"
@@ -921,7 +921,7 @@ function TodayTimeline({ ui }: { ui: Ui }) {
                   </>
                 ) : (
                   <>
-                    <circle cx={cx} cy={cy} r={11} fill={ui.isDark ? '#14161D' : '#FFFFFF'} stroke={tint} strokeWidth={2} />
+                    <circle cx={cx} cy={cy} r={11} fill={ui.isDark ? '#0D1B2A' : '#FFFFFF'} stroke={tint} strokeWidth={2} />
                     <circle cx={cx} cy={cy} r={3} fill={tint} />
                   </>
                 )}
@@ -934,16 +934,16 @@ function TodayTimeline({ ui }: { ui: Ui }) {
             <circle r="19" fill={ACCENT} opacity="0.18" />
             <circle
               r="15"
-              fill={ui.isDark ? '#14161D' : '#FFFFFF'}
+              fill={ui.isDark ? '#0D1B2A' : '#FFFFFF'}
               stroke={ACCENT}
               strokeWidth="2"
             />
             <g transform="translate(-10.5, -10.5) scale(0.21)">
-              <path d="M 78 28 A 36 36 0 1 0 78 72" stroke={ui.isDark ? '#FFFFFF' : '#1A1D24'} strokeWidth="15" fill="none" />
+              <path d="M 78 28 A 36 36 0 1 0 78 72" stroke={ui.isDark ? '#FFFFFF' : '#0D1B2A'} strokeWidth="15" fill="none" />
               <circle cx="78" cy="28" r="8.5" fill={ACCENT} />
               <circle cx="78" cy="72" r="8.5" fill={CORAL} />
-              <circle cx="45" cy="40" r="10" fill={ui.isDark ? '#FFFFFF' : '#1A1D24'} />
-              <path d="M 25 68 A 20 20 0 0 1 65 68 Z" fill={ui.isDark ? '#FFFFFF' : '#1A1D24'} />
+              <circle cx="45" cy="40" r="10" fill={ui.isDark ? '#FFFFFF' : '#0D1B2A'} />
+              <path d="M 25 68 A 20 20 0 0 1 65 68 Z" fill={ui.isDark ? '#FFFFFF' : '#0D1B2A'} />
             </g>
           </g>
         </svg>
@@ -991,7 +991,7 @@ function RankNumber({ rank, isFirst, ui }: { rank: number; isFirst: boolean; ui:
       style={{
         fontFamily: SERIF,
         fontSize: isFirst ? 23 : 20,
-        color: isFirst ? CORAL : ui.tm,
+        color: isFirst ? 'var(--sand-ink)' : ui.tm,
       }}
     >
       {rank}
@@ -1004,7 +1004,7 @@ function FirstPlaceSweep({ color }: { color: string }) {
   return (
     <motion.span
       className="absolute inset-0 rounded-xl pointer-events-none"
-      style={{ background: `linear-gradient(90deg, transparent, ${color}26, transparent)` }}
+      style={{ background: `linear-gradient(90deg, transparent, color-mix(in srgb, ${color} 15%, transparent), transparent)` }}
       initial={{ opacity: 0, x: '-60%' }}
       animate={{ opacity: [0, 1, 0], x: '60%' }}
       transition={{ duration: 1.1, ease: EASE, delay: ROW_RISE_DELAY + 0.35 }}
@@ -1079,7 +1079,7 @@ function TopicStrip({
 
               <div
                 className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0"
-                style={{ background: `${color}1C`, border: `1px solid ${color}30` }}
+                style={{ background: `color-mix(in srgb, ${color} 11%, transparent)`, border: `1px solid color-mix(in srgb, ${color} 19%, transparent)` }}
               >
                 <Icon size={13} style={{ color }} />
               </div>
@@ -1158,7 +1158,7 @@ function ClassRanking({ ui }: { ui: Ui }) {
               className="relative flex items-center gap-3 py-2.5 rounded-xl"
               style={{
                 borderTop: i === 0 ? 'none' : `1px solid ${ui.line}`,
-                background: isFirst ? `${CORAL}0D` : 'transparent',
+                background: isFirst ? `color-mix(in srgb, ${CORAL} 5%, transparent)` : 'transparent',
               }}
             >
               {isFirst && inView ? <FirstPlaceSweep color={CORAL} /> : null}
@@ -1181,7 +1181,7 @@ function ClassRanking({ ui }: { ui: Ui }) {
                 <div className="mt-1.5 h-[2px] rounded-full" style={{ background: ui.soft }}>
                   <motion.div
                     className="h-full rounded-full"
-                    style={{ background: isFirst ? CORAL : `${ACCENT}99` }}
+                    style={{ background: isFirst ? CORAL : `color-mix(in srgb, ${ACCENT} 60%, transparent)` }}
                     initial={{ width: 0 }}
                     animate={{ width: inView ? `${pct}%` : 0 }}
                     transition={{ duration: 0.85, ease: EASE, delay: barDelay }}
@@ -1199,7 +1199,7 @@ function ClassRanking({ ui }: { ui: Ui }) {
                 <span className="text-[10.5px] ml-1" style={{ color: ui.tm }}>
                   / {MATH_MAX}
                 </span>
-                <p className="text-[10px] font-semibold tabular-nums mt-0.5" style={{ color: MINT }}>
+                <p className="text-[10px] font-semibold tabular-nums mt-0.5" style={{ color: 'var(--sage-ink)' }}>
                   +{diff}
                 </p>
               </div>
@@ -1239,7 +1239,7 @@ function StudentRanking({ ui }: { ui: Ui }) {
           <button
             onClick={() => goTab('siniflarim')}
             className="inline-flex items-center gap-1 text-[12px] font-semibold hover:opacity-70 transition-opacity"
-            style={{ color: CORAL }}
+            style={{ color: 'var(--sand-ink)' }}
           >
             Tümü <ChevronRight size={14} />
           </button>
@@ -1258,7 +1258,7 @@ function StudentRanking({ ui }: { ui: Ui }) {
               className="relative flex items-center gap-3 py-2.5 rounded-xl"
               style={{
                 borderTop: i === 0 ? 'none' : `1px solid ${ui.line}`,
-                background: isFirst ? `${CORAL}0D` : 'transparent',
+                background: isFirst ? `color-mix(in srgb, ${CORAL} 5%, transparent)` : 'transparent',
               }}
             >
               {isFirst && inView ? <FirstPlaceSweep color={CORAL} /> : null}
@@ -1269,7 +1269,7 @@ function StudentRanking({ ui }: { ui: Ui }) {
                 className="w-8 h-8 rounded-full flex items-center justify-center shrink-0 text-[11px] font-bold"
                 style={{
                   background: isFirst ? CORAL : ui.soft,
-                  color: isFirst ? '#FFFFFF' : ui.ts,
+                  color: isFirst ? '#0D1B2A' : ui.ts,
                 }}
               >
                 {st.name.split(' ').map(n => n[0]).join('')}
@@ -1368,7 +1368,7 @@ function AiCard({ ui }: { ui: Ui }) {
   }, [reduce]);
 
   return (
-    <div className="relative rounded-[26px] overflow-hidden h-full flex flex-col" style={{ ...ui.glass, borderColor: `${ACCENT}3D` }}>
+    <div className="relative rounded-[26px] overflow-hidden h-full flex flex-col" style={ui.glass}>
       <div className="px-6 py-6 flex-1 flex flex-col justify-center">
         <div>
           <div className="flex items-center gap-3">
@@ -1403,7 +1403,7 @@ function AiCard({ ui }: { ui: Ui }) {
                   transition={{ duration: 0.3, ease: EASE }}
                   className="inline-flex items-center rounded-[18px] rounded-tl-md px-4 py-3.5"
                   style={{
-                    background: ui.isDark ? 'rgba(255,255,255,0.055)' : 'rgba(91,63,217,0.07)',
+                    background: ui.isDark ? 'rgba(255,255,255,0.055)' : 'rgba(65,90,119,0.07)',
                     border: `1px solid ${ui.line}`,
                   }}
                 >
@@ -1419,7 +1419,7 @@ function AiCard({ ui }: { ui: Ui }) {
                   <div
                     className="rounded-[18px] rounded-tl-md px-4 py-3.5"
                     style={{
-                      background: ui.isDark ? 'rgba(255,255,255,0.045)' : 'rgba(91,63,217,0.055)',
+                      background: ui.isDark ? 'rgba(255,255,255,0.045)' : 'rgba(65,90,119,0.055)',
                       border: `1px solid ${ui.line}`,
                     }}
                   >
@@ -1439,7 +1439,7 @@ function AiCard({ ui }: { ui: Ui }) {
                       whileTap={{ scale: 0.97 }}
                       onClick={() => openTool('intervention', { branch: '12-A', topic: 'Türev', kind: 'test' })}
                       className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-[12.5px] font-semibold text-white"
-                      style={{ background: ACCENT }}
+                      style={{ background: 'var(--c-action)' }}
                     >
                       Tekrar testini gönder <ArrowRight size={14} />
                     </motion.button>
@@ -1479,7 +1479,7 @@ function FallChart({ points, color, delay }: { points: number[]; color: string; 
   });
   const line = coords.map(([x, y], i) => `${i === 0 ? 'M' : 'L'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' ');
   const area = `${line} L ${W} ${H} L 0 ${H} Z`;
-  const gid = `fall-${color.replace('#', '')}-${points.join('')}`;
+  const gid = `fall-${color.replace(/[^a-z0-9]/gi, '')}-${points.join('')}`;
   const last = coords[coords.length - 1];
 
   return (
@@ -1540,7 +1540,7 @@ function RiskList({ ui }: { ui: Ui }) {
           <button
             onClick={() => goTab('rehberlik-pdr')}
             className="inline-flex items-center gap-1 text-[12px] font-semibold hover:opacity-70 transition-opacity"
-            style={{ color: CORAL }}
+            style={{ color: 'var(--sand-ink)' }}
           >
             PDR <ChevronRight size={14} />
           </button>
@@ -1575,7 +1575,7 @@ function RiskList({ ui }: { ui: Ui }) {
 
               <div className="flex items-center gap-3">
               <div
-                className="w-9 h-9 rounded-full flex items-center justify-center shrink-0 text-[12px] font-bold text-white"
+                className="w-9 h-9 rounded-full flex items-center justify-center shrink-0 text-[12px] font-bold text-white dark:text-[#0D1B2A]"
                 style={{ background: level.color }}
               >
                 {r.name.split(' ').map(n => n[0]).join('')}
@@ -1642,7 +1642,7 @@ function RiskList({ ui }: { ui: Ui }) {
                       onClick={() => openTool('assistant', riskContext(r))}
                       aria-label={`${r.name}: OLTVAI ile İncele`}
                       className="h-8 px-2.5 rounded-full text-[12px] font-semibold whitespace-nowrap active:scale-[0.98] transition-transform"
-                      style={{ color: ui.isDark ? '#C4B5FD' : '#4C32C4', background: ui.isDark ? 'rgba(139,92,246,0.14)' : 'rgba(91,63,217,0.07)', border: `1px solid ${ui.isDark ? 'rgba(139,92,246,0.32)' : 'rgba(91,63,217,0.22)'}` }}
+                      style={{ color: ui.isDark ? '#B5C3D0' : '#3F5773', background: ui.isDark ? 'rgba(107,133,159,0.14)' : 'rgba(65,90,119,0.07)', border: `1px solid ${ui.isDark ? 'rgba(107,133,159,0.32)' : 'rgba(65,90,119,0.22)'}` }}
                     >
                       OLTVAI ile İncele
                     </button>
@@ -1676,7 +1676,7 @@ function WeeklyAgenda({ ui }: { ui: Ui }) {
           <button
             onClick={() => goTab('ders-programi')}
             className="inline-flex items-center gap-1 text-[12px] font-semibold hover:opacity-70 transition-opacity"
-            style={{ color: MINT }}
+            style={{ color: 'var(--sage-ink)' }}
           >
             Takvim <ChevronRight size={14} />
           </button>
@@ -1704,7 +1704,7 @@ function WeeklyAgenda({ ui }: { ui: Ui }) {
                       ? 'rgba(255,255,255,0.07)'
                       : 'rgba(255,255,255,0.75)'
                     : 'transparent',
-                  border: `1px solid ${isActive ? `${MINT}3D` : 'transparent'}`,
+                  border: `1px solid ${isActive ? `color-mix(in srgb, ${MINT} 24%, transparent)` : 'transparent'}`,
                 }}
               >
                 <p
@@ -1742,7 +1742,7 @@ function WeeklyAgenda({ ui }: { ui: Ui }) {
                 {isToday ? (
                   <span
                     className="mt-1.5 inline-block text-[8.5px] font-bold uppercase tracking-[0.12em]"
-                    style={{ color: MINT }}
+                    style={{ color: 'var(--sage-ink)' }}
                   >
                     Bugün
                   </span>
@@ -1815,7 +1815,7 @@ function WeeklyAgenda({ ui }: { ui: Ui }) {
 
                         <span
                           className="text-[9.5px] font-bold uppercase tracking-[0.12em] px-2 py-1 rounded-md shrink-0"
-                          style={{ color: style.color, background: `${style.color}1A` }}
+                          style={{ color: style.color, background: `color-mix(in srgb, ${style.color} 10%, transparent)` }}
                         >
                           {style.label}
                         </span>
@@ -1867,7 +1867,7 @@ function Placeholder({ ui, label }: { ui: Ui; label: string }) {
     <GlassCard ui={ui} className="px-8 py-16 flex flex-col items-center text-center">
       <div
         className="w-14 h-14 rounded-3xl flex items-center justify-center mb-4"
-        style={{ background: `${ACCENT}1C`, border: `1px solid ${ACCENT}33` }}
+        style={{ background: `color-mix(in srgb, ${ACCENT} 11%, transparent)`, border: `1px solid color-mix(in srgb, ${ACCENT} 20%, transparent)` }}
       >
         <BookOpen size={22} style={{ color: accentInk(ui) }} />
       </div>
@@ -1927,21 +1927,17 @@ export default function OltviaTeacherDashboardView({ activeTab, theme, isExpande
     () => ({
       isDark,
       glass: {
-        background: isDark
-          ? 'linear-gradient(135deg, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0.025) 100%)'
-          : 'linear-gradient(135deg, rgba(255,255,255,0.86) 0%, rgba(255,255,255,0.58) 100%)',
-        border: isDark ? '1px solid rgba(255,255,255,0.10)' : '1px solid rgba(255,255,255,0.95)',
-        boxShadow: isDark
-          ? '0 12px 36px -8px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.14)'
-          : '0 10px 30px -8px rgba(26,29,36,0.09), inset 0 1px 0 rgba(255,255,255,1)',
-        backdropFilter: 'blur(26px) saturate(180%)',
-        WebkitBackdropFilter: 'blur(26px) saturate(180%)',
+        background: 'var(--glass-bg)',
+        border: 'var(--glass-border)',
+        boxShadow: 'var(--glass-shadow)',
+        backdropFilter: 'var(--glass-filter)',
+        WebkitBackdropFilter: 'var(--glass-filter)',
       },
-      tp: isDark ? '#F3F5F8' : '#1A1D24',
-      ts: isDark ? 'rgba(243,245,248,0.74)' : 'rgba(26,29,36,0.76)',
-      tm: isDark ? 'rgba(243,245,248,0.62)' : 'rgba(26,29,36,0.68)',
-      line: isDark ? 'rgba(255,255,255,0.07)' : 'rgba(26,29,36,0.08)',
-      soft: isDark ? 'rgba(255,255,255,0.07)' : 'rgba(26,29,36,0.06)',
+      tp: isDark ? '#F4F1DE' : '#0D1B2A',
+      ts: isDark ? 'rgba(244,241,222,0.74)' : 'rgba(13,27,42,0.76)',
+      tm: isDark ? 'rgba(244,241,222,0.62)' : 'rgba(13,27,42,0.68)',
+      line: isDark ? 'rgba(255,255,255,0.07)' : 'rgba(13,27,42,0.08)',
+      soft: isDark ? 'rgba(255,255,255,0.07)' : 'rgba(13,27,42,0.06)',
     }),
     [isDark],
   );

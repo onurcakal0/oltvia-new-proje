@@ -5,67 +5,98 @@
 @tailwind utilities;
 
 @layer base {
+  /* Holst paleti: #0D1B2A #1B263B #415A77 #778D7A #D4C4A8 #F4F1DE */
   :root {
-    --background: 27 18% 89%; /* #E9E3DE */
-    --foreground: 221 16% 12%; /* #1A1D24 */
-    --card: 0 0% 100%; /* #FFFFFF */
-    --card-foreground: 221 16% 12%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 221 16% 12%;
-    --primary: 6 100% 65%; /* #FF5A4D */
-    --primary-foreground: 0 0% 100%;
-    --secondary: 251 68% 55%; /* #5B3FD9 */
-    --secondary-foreground: 0 0% 100%;
-    --muted: 218 10% 45%; /* #68707D */
-    --muted-foreground: 218 10% 45%;
-    --accent: 251 68% 55%;
-    --accent-foreground: 0 0% 100%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 217 14% 91%; /* #E3E6EB */
-    --input: 217 14% 91%;
-    --ring: 251 68% 55%;
+    --background: 52 50% 91%; /* #F4F1DE */
+    --foreground: 211 53% 11%; /* #0D1B2A */
+    --card: 49 58% 96%; /* #FBF9F0 */
+    --card-foreground: 211 53% 11%; /* #0D1B2A */
+    --popover: 49 58% 96%; /* #FBF9F0 */
+    --popover-foreground: 211 53% 11%; /* #0D1B2A */
+    --primary: 212 29% 36%; /* #415A77 */
+    --primary-foreground: 0 0% 100%; /* #FFFFFF */
+    --secondary: 128 9% 51%; /* #778D7A */
+    --secondary-foreground: 0 0% 100%; /* #FFFFFF */
+    --muted: 46 37% 88%; /* #ECE7D6 */
+    --muted-foreground: 210 17% 35%; /* #4A5968 */
+    --accent: 38 34% 75%; /* #D4C4A8 */
+    --accent-foreground: 211 53% 11%; /* #0D1B2A */
+    --destructive: 12 48% 41%; /* #9C4B37 */
+    --destructive-foreground: 0 0% 100%; /* #FFFFFF */
+    --border: 44 28% 81%; /* #DDD6C2 */
+    --input: 44 28% 81%; /* #DDD6C2 */
+    --ring: 212 29% 36%; /* #415A77 */
     --radius: 0.625rem;
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+
+    /* Vurgu: çizgi, nokta, dolgu */
+    --c-sand: #A98A52; --c-sand-soft: #C4AE88; --c-steel: #415A77; --c-steel-soft: #6B859F;
+    --c-sage: #64806A; --c-ochre: #A8762F; --c-clay: #A9523B; --c-action: #415A77; --c-action-hover: #344A63;
+    /* Aynı vurguların yazı olarak okunan tonu */
+    --sand-ink: #735A2F; --steel-ink: #3A5170; --sage-ink: #47604D; --ochre-ink: #7D5519; --clay-ink: #92412D;
+
+    /* Cam: ince, parlak beyaz kenar; içi berrak, arkası hafif bulanık */
+    --glass-bg: linear-gradient(150deg, rgba(255,255,255,0.80) 0%, rgba(255,255,255,0.46) 48%, rgba(255,255,255,0.62) 100%);
+    --glass-bg-solid: linear-gradient(150deg, rgba(255,255,255,0.97), rgba(250,248,239,0.95));
+    --glass-border: 1.5px solid #FFFFFF;
+    --glass-border-sand: 1.5px solid #D4C4A8;
+    --glass-shadow: 0 0 0 1px rgba(13,27,42,0.07), 0 18px 40px -22px rgba(13,27,42,0.30), inset 0 1px 5px rgba(255,255,255,0.95);
+    --glass-filter: blur(16px) saturate(125%);
+
+    --wave: url('/images/dalga-acik-sakin.webp');
+    --wave-vivid: url('/images/dalga-acik.webp');
   }
 
   .dark {
-    --background: 260 50% 4%;
-    --foreground: 250 30% 96%;
-    --card: 265 45% 7%;
-    --card-foreground: 250 30% 96%;
-    --popover: 265 45% 7%;
-    --popover-foreground: 250 30% 96%;
-    --primary: 250 30% 96%;
-    --primary-foreground: 260 50% 6%;
-    --secondary: 265 30% 14%;
-    --secondary-foreground: 250 30% 96%;
-    --muted: 265 25% 14%;
-    --muted-foreground: 255 15% 65%;
-    --accent: 265 30% 16%;
-    --accent-foreground: 250 30% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 265 25% 18%;
-    --input: 265 25% 18%;
-    --ring: 265 80% 65%;
-    --sidebar-background: 260 50% 4%;
-    --sidebar-foreground: 250 20% 90%;
-    --sidebar-primary: 265 80% 65%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 265 30% 14%;
-    --sidebar-accent-foreground: 250 20% 90%;
-    --sidebar-border: 265 25% 18%;
-    --sidebar-ring: 265 80% 65%;
+    --background: 211 53% 11%; /* #0D1B2A */
+    --foreground: 52 50% 91%; /* #F4F1DE */
+    --card: 219 37% 17%; /* #1B263B */
+    --card-foreground: 52 50% 91%; /* #F4F1DE */
+    --popover: 219 37% 17%; /* #1B263B */
+    --popover-foreground: 52 50% 91%; /* #F4F1DE */
+    --primary: 52 50% 91%; /* #F4F1DE */
+    --primary-foreground: 211 53% 11%; /* #0D1B2A */
+    --secondary: 219 37% 17%; /* #1B263B */
+    --secondary-foreground: 52 50% 91%; /* #F4F1DE */
+    --muted: 219 37% 17%; /* #1B263B */
+    --muted-foreground: 170 4% 72%; /* #B4BAB9 */
+    --accent: 215 31% 24%; /* #2A3A50 */
+    --accent-foreground: 52 50% 91%; /* #F4F1DE */
+    --destructive: 13 44% 51%; /* #B9624B */
+    --destructive-foreground: 0 0% 100%; /* #FFFFFF */
+    --border: 215 29% 25%; /* #2E3E54 */
+    --input: 215 29% 25%; /* #2E3E54 */
+    --ring: 38 34% 75%; /* #D4C4A8 */
+
+    --c-sand: #D4C4A8; --c-sand-soft: #E6D9BF; --c-steel: #7F9BB8; --c-steel-soft: #A9BED2;
+    --c-sage: #93AB97; --c-ochre: #D3AC6C; --c-clay: #CF806A; --c-action: #4A6788; --c-action-hover: #587799;
+    --sand-ink: #DCCDB2; --steel-ink: #AFC3D6; --sage-ink: #AFC3B2; --ochre-ink: #DDBB84; --clay-ink: #E3A392;
+
+    --glass-bg: linear-gradient(150deg, rgba(255,255,255,0.13) 0%, rgba(255,255,255,0.045) 46%, rgba(255,255,255,0.08) 100%), rgba(13,27,42,0.36);
+    --glass-bg-solid: linear-gradient(150deg, rgba(255,255,255,0.09), rgba(255,255,255,0.03)), rgba(17,31,48,0.95);
+    --glass-border: 1.5px solid rgba(236,243,250,0.52);
+    --glass-border-sand: 1.5px solid rgba(230,217,191,0.82);
+    --glass-shadow: 0 22px 48px -20px rgba(4,9,16,0.70), inset 0 1px 6px rgba(255,255,255,0.16);
+
+    --wave: url('/images/dalga-koyu-sakin.webp');
+    --wave-vivid: url('/images/dalga-koyu.webp');
   }
 }
+
+html.dark { color-scheme: dark; }
+
+/* Sitenin arka planı: Holst paletine boyanmış dalga. "sakin" sürümde tepe ışığı kısıktır ki yazı her yerde okunsun. */
+.oltvia-wave { background: var(--wave) center / cover no-repeat; pointer-events: none; }
+
+.liquid-glass {
+  background: var(--glass-bg); border: var(--glass-border); box-shadow: var(--glass-shadow);
+  backdrop-filter: var(--glass-filter); -webkit-backdrop-filter: var(--glass-filter);
+}
+/* Pencere ve çekmece gibi arkası okunmaması gereken yüzeyler */
+.liquid-glass-solid {
+  background: var(--glass-bg-solid); border: var(--glass-border); box-shadow: var(--glass-shadow);
+  backdrop-filter: var(--glass-filter); -webkit-backdrop-filter: var(--glass-filter);
+}
+@media (prefers-reduced-transparency: reduce) { :root, .dark { --glass-bg: var(--glass-bg-solid); } }
 
 @layer base {
   * {
@@ -75,21 +106,19 @@
     scroll-behavior: smooth;
   }
   body {
-    @apply bg-[#E9E3DE] dark:bg-[#080411] text-foreground antialiased;
+    @apply bg-[#F4F1DE] dark:bg-[#0D1B2A] text-foreground antialiased;
     font-family: 'Cormorant Garamond', 'Cinzel', serif;
   }
   ::selection {
-    background: #FF5A4D;
-    color: #fff;
+    background: #415A77;
+    color: #F4F1DE;
   }
 }
 
 @layer utilities {
   .obsidian-glass {
-    background: rgba(19, 11, 36, 0.76);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: var(--glass-bg); border: var(--glass-border); box-shadow: var(--glass-shadow);
+    backdrop-filter: var(--glass-filter); -webkit-backdrop-filter: var(--glass-filter);
   }
   .specular-top {
     position: relative;
@@ -183,65 +212,11 @@
   transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.dark .liquid-glass-badge {
-  background: linear-gradient(145deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.05) 55%, rgba(255,255,255,0.09) 100%);
-  border: 1px solid rgba(255,255,255,0.18);
-  box-shadow: 0 20px 50px -12px rgba(0,0,0,0.65), 
-              0 2px 8px rgba(0,0,0,0.25), 
-              inset 0 1px 0 rgba(255,255,255,0.35), 
-              inset 0 -1px 0 rgba(255,255,255,0.08), 
-              inset 0 0 24px rgba(255,255,255,0.05);
-  backdrop-filter: blur(32px) saturate(190%) brightness(1.04);
-  -webkit-backdrop-filter: blur(32px) saturate(190%) brightness(1.04);
+.liquid-glass-badge {
+  background: var(--glass-bg); border: var(--glass-border); box-shadow: var(--glass-shadow);
+  backdrop-filter: var(--glass-filter); -webkit-backdrop-filter: var(--glass-filter);
 }
-
-.dark .liquid-glass-badge::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: radial-gradient(120% 60% at 0% 0%, rgba(255,255,255,0.18) 0%, transparent 55%), 
-              radial-gradient(90% 45% at 100% 100%, rgba(255,255,255,0.08) 0%, transparent 60%);
-  pointer-events: none;
-}
-
-.dark .liquid-glass-badge:hover {
-  transform: translateY(-2px);
-  border-color: rgba(255,255,255,0.28);
-  box-shadow: 0 24px 60px -10px rgba(0,0,0,0.75), 
-              inset 0 1px 0 rgba(255,255,255,0.5), 
-              inset 0 0 28px rgba(255,255,255,0.1);
-}
-
-:root:not(.dark) .liquid-glass-badge,
-.light .liquid-glass-badge {
-  background: linear-gradient(145deg, rgba(255,255,255,0.75) 0%, rgba(255,255,255,0.35) 55%, rgba(255,255,255,0.55) 100%);
-  border: 1px solid rgba(255,255,255,0.85);
-  box-shadow: 0 20px 50px -12px rgba(26,29,36,0.18), 
-              0 2px 8px rgba(26,29,36,0.06), 
-              inset 0 1px 0 rgba(255,255,255,1), 
-              inset 0 -1px 0 rgba(255,255,255,0.5), 
-              inset 0 0 24px rgba(255,255,255,0.35);
-  backdrop-filter: blur(32px) saturate(190%) brightness(1.02);
-  -webkit-backdrop-filter: blur(32px) saturate(190%) brightness(1.02);
-}
-
-:root:not(.dark) .liquid-glass-badge::before,
-.light .liquid-glass-badge::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: radial-gradient(120% 60% at 0% 0%, rgba(255,255,255,0.6) 0%, transparent 55%), 
-              radial-gradient(90% 45% at 100% 100%, rgba(255,255,255,0.35) 0%, transparent 60%);
-  pointer-events: none;
-}
-
-:root:not(.dark) .liquid-glass-badge:hover,
-.light .liquid-glass-badge:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 24px 60px -10px rgba(26,29,36,0.25);
-}
+.liquid-glass-badge:hover { transform: translateY(-2px); }
 
 .liquid-glass-title {
   font-family: 'Bodoni Moda', 'Cormorant Garamond', 'Cinzel', serif;
@@ -260,7 +235,7 @@
     135deg,
     #FFFFFF 0%,
     #FFFFFF 40%,
-    rgba(225, 235, 255, 0.95) 70%,
+    rgba(239, 235, 216, 0.95) 70%,
     #FFFFFF 100%
   );
   -webkit-background-clip: text;
@@ -272,9 +247,9 @@
 .light .liquid-glass-title {
   background: linear-gradient(
     135deg,
-    #14171F 0%,
-    #222631 50%,
-    #14171F 100%
+    #0D1B2A 0%,
+    #1B263B 50%,
+    #0D1B2A 100%
   );
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -283,36 +258,36 @@
 
 
 @keyframes swap-i-dark {
-  0%, 30% { transform: translateX(0); color: #E2E8F0; text-shadow: none; }
-  45%, 85% { transform: translateX(0.65em); color: #8B6CFF; text-shadow: 0 0 20px rgba(139,92,246,0.8); z-index: 10; }
-  100% { transform: translateX(0); color: #E2E8F0; text-shadow: none; }
+  0%, 30% { transform: translateX(0); color: #F4F1DE; text-shadow: none; }
+  45%, 85% { transform: translateX(0.65em); color: #758EA7; text-shadow: 0 0 20px rgba(107,133,159,0.8); z-index: 10; }
+  100% { transform: translateX(0); color: #F4F1DE; text-shadow: none; }
 }
 @keyframes swap-a-dark {
-  0%, 30% { transform: translateX(0); color: #E2E8F0; text-shadow: none; }
-  45%, 85% { transform: translateX(-0.32em); color: #8B6CFF; text-shadow: 0 0 20px rgba(139,92,246,0.8); }
-  100% { transform: translateX(0); color: #E2E8F0; text-shadow: none; }
+  0%, 30% { transform: translateX(0); color: #F4F1DE; text-shadow: none; }
+  45%, 85% { transform: translateX(-0.32em); color: #758EA7; text-shadow: 0 0 20px rgba(107,133,159,0.8); }
+  100% { transform: translateX(0); color: #F4F1DE; text-shadow: none; }
 }
 
 @keyframes swap-i-light {
-  0%, 30% { transform: translateX(0); color: #1A1D24; text-shadow: none; }
-  45%, 85% { transform: translateX(0.65em); color: #5B3FD9; text-shadow: 0 0 16px rgba(91, 63, 217, 0.35); z-index: 10; }
-  100% { transform: translateX(0); color: #1A1D24; text-shadow: none; }
+  0%, 30% { transform: translateX(0); color: #0D1B2A; text-shadow: none; }
+  45%, 85% { transform: translateX(0.65em); color: #415A77; text-shadow: 0 0 16px rgba(65, 90, 119, 0.35); z-index: 10; }
+  100% { transform: translateX(0); color: #0D1B2A; text-shadow: none; }
 }
 @keyframes swap-a-light {
-  0%, 30% { transform: translateX(0); color: #1A1D24; text-shadow: none; }
-  45%, 85% { transform: translateX(-0.32em); color: #5B3FD9; text-shadow: 0 0 16px rgba(91, 63, 217, 0.35); }
-  100% { transform: translateX(0); color: #1A1D24; text-shadow: none; }
+  0%, 30% { transform: translateX(0); color: #0D1B2A; text-shadow: none; }
+  45%, 85% { transform: translateX(-0.32em); color: #415A77; text-shadow: 0 0 16px rgba(65, 90, 119, 0.35); }
+  100% { transform: translateX(0); color: #0D1B2A; text-shadow: none; }
 }
 
 @keyframes swap-i {
-  0%, 30% { transform: translateX(0); color: #E2E8F0; text-shadow: none; }
-  45%, 85% { transform: translateX(0.65em); color: #8B6CFF; text-shadow: 0 0 20px rgba(139,92,246,0.8); z-index: 10; }
-  100% { transform: translateX(0); color: #E2E8F0; text-shadow: none; }
+  0%, 30% { transform: translateX(0); color: #F4F1DE; text-shadow: none; }
+  45%, 85% { transform: translateX(0.65em); color: #758EA7; text-shadow: 0 0 20px rgba(107,133,159,0.8); z-index: 10; }
+  100% { transform: translateX(0); color: #F4F1DE; text-shadow: none; }
 }
 @keyframes swap-a {
-  0%, 30% { transform: translateX(0); color: #E2E8F0; text-shadow: none; }
-  45%, 85% { transform: translateX(-0.32em); color: #8B6CFF; text-shadow: 0 0 20px rgba(139,92,246,0.8); }
-  100% { transform: translateX(0); color: #E2E8F0; text-shadow: none; }
+  0%, 30% { transform: translateX(0); color: #F4F1DE; text-shadow: none; }
+  45%, 85% { transform: translateX(-0.32em); color: #758EA7; text-shadow: 0 0 20px rgba(107,133,159,0.8); }
+  100% { transform: translateX(0); color: #F4F1DE; text-shadow: none; }
 }
 
 @keyframes chat-loop-1 {
@@ -396,8 +371,8 @@
 }
 
 @keyframes pulse-core-glow {
-  0%, 100% { transform: scale(1); opacity: 0.9; filter: drop-shadow(0 0 20px rgba(139, 108, 255, 0.6)); }
-  50% { transform: scale(1.06); opacity: 1; filter: drop-shadow(0 0 32px rgba(255, 90, 77, 0.9)); }
+  0%, 100% { transform: scale(1); opacity: 0.9; filter: drop-shadow(0 0 20px rgba(117, 142, 167, 0.6)); }
+  50% { transform: scale(1.06); opacity: 1; filter: drop-shadow(0 0 32px rgba(183, 154, 102, 0.9)); }
 }
 
 @keyframes orbit-particle-flow {
@@ -572,3 +547,43 @@
 }
 
 
+
+/* Koyu temada orta tonlu yazı sınıfları zeminde kaybolmasın: dark: karşılığı verilmemiş olanlar açık tona çekilir */
+@layer utilities {
+  :where(.dark) .text-purple-500, :where(.dark) .text-purple-600, :where(.dark) .text-violet-500, :where(.dark) .text-violet-600, :where(.dark) .text-indigo-500, :where(.dark) .text-indigo-600, :where(.dark) .text-blue-500, :where(.dark) .text-blue-600, :where(.dark) .text-sky-500, :where(.dark) .text-sky-600, :where(.dark) .text-cyan-500, :where(.dark) .text-cyan-600, :where(.dark) .text-fuchsia-500, :where(.dark) .text-fuchsia-600 { color: #A9BBCB; }
+  :where(.dark) .text-emerald-500, :where(.dark) .text-emerald-600, :where(.dark) .text-green-500, :where(.dark) .text-green-600, :where(.dark) .text-teal-500, :where(.dark) .text-teal-600 { color: #A9BBAA; }
+  :where(.dark) .text-amber-500, :where(.dark) .text-amber-600, :where(.dark) .text-yellow-500, :where(.dark) .text-yellow-600, :where(.dark) .text-orange-500, :where(.dark) .text-orange-600 { color: #DCC08F; }
+  :where(.dark) .text-red-500, :where(.dark) .text-red-600, :where(.dark) .text-rose-500, :where(.dark) .text-rose-600, :where(.dark) .text-pink-500, :where(.dark) .text-pink-600 { color: #E3A392; }
+  :where(.dark) .text-slate-500, :where(.dark) .text-slate-600, :where(.dark) .text-gray-500, :where(.dark) .text-zinc-500 { color: #A5ABAB; }
+}
+
+/* Açık temada soluk kalan orta tonlar */
+@layer utilities {
+  :where(.light) .text-purple-500, :where(.light) .text-indigo-500, :where(.light) .text-violet-500, :where(.light) .text-blue-500 { color: #3F5875; }
+  :where(.light) .text-emerald-500, :where(.light) .text-green-500, :where(.light) .text-teal-500 { color: #4C6150; }
+  :where(.light) .text-amber-500, :where(.light) .text-orange-500 { color: #7D5519; }
+  :where(.light) .text-slate-400, :where(.light) .text-gray-400 { color: #56636F; }
+  .dark .text-slate-400, .dark .text-gray-400 { color: #A5ABAB; }
+}
+
+/* Okul idaresi ekranı koyu sınıflarla yazılmıştır; açık temada aynı sınıflar açık karşılıklarına bağlanır */
+.light .oltvia-idare .text-white:not([class*="bg-purple-6"]):not([class*="bg-indigo-6"]):not([class*="bg-emerald-6"]), .light .oltvia-idare .text-slate-200 { color: #0D1B2A; }
+.light .oltvia-idare .text-slate-300 { color: #33435A; }
+.light .oltvia-idare :is(.text-slate-400, .text-slate-500, .text-slate-600) { color: #56636F; }
+.light .oltvia-idare .hover\:text-white:hover:not([class*="hover:bg-rose"]) { color: #0D1B2A; }
+.light .oltvia-idare [class*="text-purple-"]:not([class*="bg-purple-6"]) { color: #3A5170; }
+.light .oltvia-idare [class*="text-indigo-"]:not([class*="bg-indigo-6"]) { color: #3A5170; }
+.light .oltvia-idare [class*="text-emerald-"]:not([class*="bg-emerald-6"]) { color: #47604D; }
+.light .oltvia-idare [class*="text-rose-"]:not([class*="bg-rose-6"]) { color: #92412D; }
+.light .oltvia-idare [class*="text-amber-"]:not([class*="bg-amber-6"]) { color: #7D5519; }
+.light .oltvia-idare :is(input, select, textarea, [class*="bg-slate-950"]) { background-color: rgba(255, 255, 255, 0.72); }
+.light .oltvia-idare :is(input, textarea)::placeholder { color: #6B7780; }
+.light .oltvia-idare [class*="bg-slate-900"] { background-color: rgba(255, 255, 255, 0.6); }
+.light .oltvia-idare :is(.bg-slate-800, .bg-slate-800\/80) { background-color: rgba(13, 27, 42, 0.07); }
+.light .oltvia-idare :is([class*="hover:bg-slate-"]):hover { background-color: rgba(13, 27, 42, 0.1); }
+.light .oltvia-idare [class*="border-slate-"] { border-color: rgba(13, 27, 42, 0.12); }
+.light .oltvia-idare [class*="divide-slate-"] > * + * { border-color: rgba(13, 27, 42, 0.1); }
+.light .oltvia-idare [class*="bg-purple-950"], .light .oltvia-idare [class*="bg-indigo-950"] { background-color: #E0E6EB; }
+.light .oltvia-idare [class*="bg-emerald-950"] { background-color: #E0E7DF; }
+.light .oltvia-idare [class*="bg-rose-950"] { background-color: #F2DAD1; }
+.light .oltvia-idare [class*="bg-amber-950"] { background-color: #F1E4CB; }

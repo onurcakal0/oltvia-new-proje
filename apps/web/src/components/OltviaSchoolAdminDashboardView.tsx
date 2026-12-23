@@ -483,7 +483,7 @@ export default function OltviaSchoolAdminDashboardView() {
   }, [parents, searchQuery]);
 
   return (
-    <div className="w-full max-w-7xl mx-auto space-y-6 pb-16">
+    <div className="oltvia-idare w-full max-w-7xl mx-auto space-y-6 pb-16">
       {/* Toast Bildirimi */}
       {toast && (
         <div
@@ -499,7 +499,7 @@ export default function OltviaSchoolAdminDashboardView() {
       )}
 
       {/* Header Bar */}
-      <div className="p-6 rounded-2xl bg-slate-900/70 border border-slate-800/80 backdrop-blur-xl shadow-2xl relative overflow-hidden">
+      <div className="p-6 rounded-2xl liquid-glass relative overflow-hidden">
         <div className="absolute -right-20 -top-20 w-80 h-80 bg-purple-600/10 rounded-full blur-3xl pointer-events-none" />
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 relative z-10">
           <div>
@@ -704,7 +704,7 @@ export default function OltviaSchoolAdminDashboardView() {
 
       {/* TABLO GÖRÜNÜMÜ: ÖĞRENCİLER */}
       {activeTab === "students" && (
-        <div className="rounded-2xl bg-slate-900/60 border border-slate-800/80 backdrop-blur-xl overflow-hidden shadow-xl">
+        <div className="rounded-2xl liquid-glass overflow-hidden shadow-xl">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead className="bg-slate-950/80 border-b border-slate-800 text-slate-400 uppercase tracking-wider font-semibold">
@@ -763,7 +763,7 @@ export default function OltviaSchoolAdminDashboardView() {
 
       {/* TABLO GÖRÜNÜMÜ: ÖĞRETMENLER */}
       {activeTab === "teachers" && (
-        <div className="rounded-2xl bg-slate-900/60 border border-slate-800/80 backdrop-blur-xl overflow-hidden shadow-xl">
+        <div className="rounded-2xl liquid-glass overflow-hidden shadow-xl">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead className="bg-slate-950/80 border-b border-slate-800 text-slate-400 uppercase tracking-wider font-semibold">
@@ -822,7 +822,7 @@ export default function OltviaSchoolAdminDashboardView() {
 
       {/* TABLO GÖRÜNÜMÜ: VELİLER */}
       {activeTab === "parents" && (
-        <div className="rounded-2xl bg-slate-900/60 border border-slate-800/80 backdrop-blur-xl overflow-hidden shadow-xl">
+        <div className="rounded-2xl liquid-glass overflow-hidden shadow-xl">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead className="bg-slate-950/80 border-b border-slate-800 text-slate-400 uppercase tracking-wider font-semibold">
@@ -892,7 +892,7 @@ export default function OltviaSchoolAdminDashboardView() {
       {activeTab === "schedule" && (
         <div className="space-y-6">
           {/* Okul Ders Saatleri Yapılandırma Kartı */}
-          <div className="rounded-2xl bg-slate-900/90 border border-slate-800 p-6 shadow-xl">
+          <div className="rounded-2xl liquid-glass p-6 shadow-xl">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-800/80">
               <div>
                 <h3 className="text-base font-bold text-white flex items-center gap-2">
@@ -1005,7 +1005,7 @@ export default function OltviaSchoolAdminDashboardView() {
           </div>
 
           {/* 7 Günlük Haftalık Ders Programı Tablosu */}
-          <div className="rounded-2xl bg-slate-900/90 border border-slate-800 p-6 shadow-xl overflow-hidden">
+          <div className="rounded-2xl liquid-glass p-6 shadow-xl overflow-hidden">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
               <div>
                 <h3 className="text-base font-bold text-white flex items-center gap-2">
@@ -1091,28 +1091,28 @@ export default function OltviaSchoolAdminDashboardView() {
                                   style={{
                                     backgroundColor:
                                       item.color === "rose"
-                                        ? "rgba(225, 29, 72, 0.12)"
+                                        ? "rgba(182, 96, 73, 0.12)"
                                         : item.color === "emerald"
-                                        ? "rgba(16, 185, 129, 0.12)"
+                                        ? "rgba(143, 164, 145, 0.12)"
                                         : item.color === "amber"
-                                        ? "rgba(245, 158, 11, 0.12)"
+                                        ? "rgba(209, 174, 116, 0.12)"
                                         : item.color === "sky"
-                                        ? "rgba(14, 165, 233, 0.12)"
+                                        ? "rgba(134, 157, 178, 0.12)"
                                         : item.color === "purple"
-                                        ? "rgba(168, 85, 247, 0.12)"
-                                        : "rgba(99, 102, 241, 0.12)",
+                                        ? "rgba(114, 139, 164, 0.12)"
+                                        : "rgba(100, 127, 154, 0.12)",
                                     borderColor:
                                       item.color === "rose"
-                                        ? "rgba(225, 29, 72, 0.3)"
+                                        ? "rgba(182, 96, 73, 0.3)"
                                         : item.color === "emerald"
-                                        ? "rgba(16, 185, 129, 0.3)"
+                                        ? "rgba(143, 164, 145, 0.3)"
                                         : item.color === "amber"
-                                        ? "rgba(245, 158, 11, 0.3)"
+                                        ? "rgba(209, 174, 116, 0.3)"
                                         : item.color === "sky"
-                                        ? "rgba(14, 165, 233, 0.3)"
+                                        ? "rgba(134, 157, 178, 0.3)"
                                         : item.color === "purple"
-                                        ? "rgba(168, 85, 247, 0.3)"
-                                        : "rgba(99, 102, 241, 0.3)",
+                                        ? "rgba(114, 139, 164, 0.3)"
+                                        : "rgba(100, 127, 154, 0.3)",
                                   }}
                                 >
                                   <div className="flex items-center justify-between gap-1">
@@ -1173,8 +1173,8 @@ export default function OltviaSchoolAdminDashboardView() {
           MODAL 1: YENİ ÖĞRENCİ EKLEME MODALI
          ──────────────────────────────────────────────────────────── */}
       {modalType === "student" && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-150">
-          <div className="w-full max-w-md rounded-2xl bg-slate-900 border border-slate-800 p-6 shadow-2xl relative">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 !mt-0 bg-[#0D1B2A]/60 backdrop-blur-sm animate-in fade-in duration-150">
+          <div className="w-full max-w-md rounded-2xl liquid-glass-solid p-6 shadow-2xl relative">
             <div className="flex items-center justify-between pb-3 border-b border-slate-800 mb-4">
               <h3 className="text-base font-bold text-white flex items-center gap-2">
                 <GraduationCap size={18} className="text-purple-400" />
@@ -1291,8 +1291,8 @@ export default function OltviaSchoolAdminDashboardView() {
           MODAL 2: YENİ ÖĞRETMEN EKLEME MODALI
          ──────────────────────────────────────────────────────────── */}
       {modalType === "teacher" && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-150">
-          <div className="w-full max-w-md rounded-2xl bg-slate-900 border border-slate-800 p-6 shadow-2xl relative">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 !mt-0 bg-[#0D1B2A]/60 backdrop-blur-sm animate-in fade-in duration-150">
+          <div className="w-full max-w-md rounded-2xl liquid-glass-solid p-6 shadow-2xl relative">
             <div className="flex items-center justify-between pb-3 border-b border-slate-800 mb-4">
               <h3 className="text-base font-bold text-white flex items-center gap-2">
                 <Users size={18} className="text-indigo-400" />
@@ -1407,8 +1407,8 @@ export default function OltviaSchoolAdminDashboardView() {
           MODAL 3: YENİ VELİ EKLEME MODALI
          ──────────────────────────────────────────────────────────── */}
       {modalType === "parent" && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-150">
-          <div className="w-full max-w-md rounded-2xl bg-slate-900 border border-slate-800 p-6 shadow-2xl relative">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 !mt-0 bg-[#0D1B2A]/60 backdrop-blur-sm animate-in fade-in duration-150">
+          <div className="w-full max-w-md rounded-2xl liquid-glass-solid p-6 shadow-2xl relative">
             <div className="flex items-center justify-between pb-3 border-b border-slate-800 mb-4">
               <h3 className="text-base font-bold text-white flex items-center gap-2">
                 <UserCheck size={18} className="text-emerald-400" />
@@ -1540,8 +1540,8 @@ export default function OltviaSchoolAdminDashboardView() {
           MODAL 4: DERS PROGRAMI HÜCRE DÜZENLEME MODALI
          ──────────────────────────────────────────────────────────── */}
       {editingCell && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-150">
-          <div className="w-full max-w-md rounded-2xl bg-slate-900 border border-slate-800 p-6 shadow-2xl relative">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 !mt-0 bg-[#0D1B2A]/60 backdrop-blur-sm animate-in fade-in duration-150">
+          <div className="w-full max-w-md rounded-2xl liquid-glass-solid p-6 shadow-2xl relative">
             <div className="flex items-center justify-between pb-3 border-b border-slate-800 mb-4">
               <div>
                 <h3 className="text-base font-bold text-white flex items-center gap-2">
