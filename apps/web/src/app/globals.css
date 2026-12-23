@@ -121,14 +121,24 @@
     font-variant-numeric: lining-nums tabular-nums !important;
     font-feature-settings: "lnum" 1, "tnum" 1 !important;
   }
-  /* Dashboard genelindeki tüm sayısal göstergeler, tablolar ve grafik eksenleri */
-  .oltvia-dashboard-numerals .tabular-nums,
-  .oltvia-dashboard-numerals .tnum,
-  .oltvia-dashboard-numerals .font-mono,
+  /* Küçük rakamlar (saat, eksen, tablo) okunur düz yazı tipiyle; yalnızca 20px ve üstü göstergeler serif. */
+  .oltvia-dashboard-numerals :is(.tabular-nums, .tnum, .font-mono):not(.font-numeral),
   .oltvia-dashboard-numerals svg text[data-numeral="true"] {
-    font-family: 'Playfair Display', 'Bodoni Moda', 'Bodoni 72', 'Didot', Georgia, serif !important;
-    font-variant-numeric: lining-nums tabular-nums !important;
-    font-feature-settings: "lnum" 1, "tnum" 1 !important;
+    font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-variant-numeric: lining-nums tabular-nums;
+    font-feature-settings: "lnum" 1, "tnum" 1;
+  }
+  .oltvia-dashboard-numerals :is(.tabular-nums, .tnum, .font-mono):is(
+    .text-2xl, .text-3xl, .text-4xl, .text-5xl, .text-6xl,
+    [class*="text-[2"], [class*="text-[3"], [class*="text-[4"], [class*="text-[5"], [class*="text-[6"]
+  ) {
+    font-family: 'Playfair Display', 'Bodoni Moda', 'Bodoni 72', 'Didot', Georgia, serif;
+  }
+  /* Risk satırındaki hızlı eylemler. Dokunmatik ekranda hover olmadığı için hep açıktır. */
+  .oltvia-row-actions { display: grid; grid-template-rows: 1fr; }
+  @media (hover: hover) {
+    .oltvia-row-actions { grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 220ms cubic-bezier(0.16, 1, 0.3, 1), opacity 160ms ease; }
+    .group:is(:hover, :focus-within) > .oltvia-row-actions { grid-template-rows: 1fr; opacity: 1; }
   }
   input, textarea {
     font-variant-numeric: lining-nums tabular-nums;

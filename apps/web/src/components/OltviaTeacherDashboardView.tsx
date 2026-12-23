@@ -19,11 +19,13 @@ import {
 } from 'lucide-react';
 import { SidebarTheme } from './OltviaStudentSidebar';
 import OltviaMessagesInbox from './OltviaMessaging';
+import { CLASS_DERIVATIVE_CONTEXT, openTool, riskContext, type InterventionKind } from '@/lib/panelTools';
 
 /* ═══════════════════════════════════════════════════════════════════════════
    ÖĞRETMEN PANELİ — ANA SAYFA
    Tüm veriler gösterim amaçlı sabit (hardcoded) tanımlıdır; bu ekran sunum
-   (pitch deck) için tasarlanmıştır ve backend'e istek atmaz.
+   (pitch deck) için tasarlanmıştır. Tek istisna hızlı eylemlerdir: mesaj, etüt
+   ve tekrar testi OltviaInterventionForm üzerinden gerçekten gönderilir.
    Animasyonlar sayfa kaydırmasına bağlı değildir; her kart kendi içinde
    yüklendiği anda canlanır.
    ═══════════════════════════════════════════════════════════════════════════ */
@@ -39,6 +41,8 @@ interface Ui {
 }
 
 const ACCENT = '#5B3FD9';
+/** Mor yazı ve simge: koyu zeminde okunması için açık tonu kullanılır. */
+const accentInk = (ui: { isDark: boolean }) => (ui.isDark ? '#A78BFA' : ACCENT);
 const CORAL = '#FF5A4D';
 const MINT = '#13B981';
 const AMBER = '#F59E0B';
@@ -158,11 +162,11 @@ function Chip({
   children: React.ReactNode;
 }) {
   const map: Record<string, string> = {
-    neutral: ui.isDark ? 'rgba(255,255,255,0.55)' : 'rgba(26,29,36,0.55)',
+    neutral: ui.isDark ? 'rgba(255,255,255,0.72)' : 'rgba(26,29,36,0.70)',
     green: MINT,
     red: CORAL,
     amber: AMBER,
-    violet: ACCENT,
+    violet: accentInk(ui),
   };
   const c = map[tone];
   return (
@@ -338,10 +342,10 @@ const RANK_LIMIT = 3;
 const SERIF = 'Georgia, "Times New Roman", serif';
 
 const RISK = [
-  { name: 'Elif Demir', branch: '12-A', delta: -14, note: 'Türev kazanımı 3 denemedir düşüyor', trend: [86, 82, 76, 74, 72] },
-  { name: 'Kerem Yıldız', branch: '11-C', delta: -11, note: 'Son 2 ödev teslim edilmedi', trend: [78, 77, 72, 69, 67] },
-  { name: 'Zeynep Arslan', branch: '10-B', delta: -9, note: 'Devamsızlık 14 gün', trend: [71, 70, 68, 65, 64] },
-  { name: 'Mert Özkan', branch: '9-A', delta: -7, note: 'Deneme neti 6 puan geriledi', trend: [64, 63, 61, 60, 59] },
+  { name: 'Elif Demir', branch: '12-A', delta: -14, note: 'Türev kazanımı 3 denemedir düşüyor', topic: 'Türev', trend: [86, 82, 76, 74, 72] },
+  { name: 'Kerem Yıldız', branch: '11-C', delta: -11, note: 'Son 2 ödev teslim edilmedi', topic: 'Matematik', trend: [78, 77, 72, 69, 67] },
+  { name: 'Zeynep Arslan', branch: '10-B', delta: -9, note: 'Devamsızlık 14 gün', topic: 'Matematik', trend: [71, 70, 68, 65, 64] },
+  { name: 'Mert Özkan', branch: '9-A', delta: -7, note: 'Deneme neti 6 puan geriledi', topic: 'Matematik', trend: [64, 63, 61, 60, 59] },
 ];
 
 /** Düşüş oranına göre risk seviyesi ve rengi. */
@@ -523,10 +527,10 @@ function NowCard({ ui }: { ui: Ui }) {
 
               <div className="mt-3 flex items-center gap-4 text-[12.5px] font-medium" style={{ color: ui.ts }}>
                 <span className="inline-flex items-center gap-1.5">
-                  <MapPin size={13} style={{ color: ACCENT }} /> {current.room}
+                  <MapPin size={13} style={{ color: accentInk(ui) }} /> {current.room}
                 </span>
                 <span className="inline-flex items-center gap-1.5 tabular-nums">
-                  <Clock size={13} style={{ color: ACCENT }} /> {current.time} – {current.end}
+                  <Clock size={13} style={{ color: accentInk(ui) }} /> {current.time} – {current.end}
                 </span>
               </div>
             </div>
@@ -770,12 +774,12 @@ function TodayTimeline({ ui }: { ui: Ui }) {
         icon={CalendarDays}
         title="Günün Yolculuğu"
         sub={`${LESSONS.length} durak · ${doneCount} tamamlandı`}
-        tint={ACCENT}
+        tint={accentInk(ui)}
         action={
           <button
             onClick={() => goTab('ders-programi')}
             className="inline-flex items-center gap-1 text-[12px] font-semibold hover:opacity-70 transition-opacity"
-            style={{ color: ACCENT }}
+            style={{ color: accentInk(ui) }}
           >
             Tüm program <ChevronRight size={14} />
           </button>
@@ -884,7 +888,7 @@ function TodayTimeline({ ui }: { ui: Ui }) {
                     stroke={isNow ? `${ACCENT}66` : ui.line}
                     strokeWidth={1}
                   />
-                  <text x={boxX + 16} y={boxY + 23} fontSize={15} fontWeight={700} fill={isNow ? ACCENT : ui.tp}>
+                  <text x={boxX + 16} y={boxY + 23} fontSize={15} fontWeight={700} fill={isNow ? accentInk(ui) : ui.tp}>
                     {l.time}
                   </text>
                   <text x={boxX + 62} y={boxY + 23} fontSize={11} fill={ui.tm}>
@@ -986,7 +990,7 @@ function RankNumber({ rank, isFirst, ui }: { rank: number; isFirst: boolean; ui:
       className="w-7 shrink-0 text-center leading-none"
       style={{
         fontFamily: SERIF,
-        fontSize: isFirst ? 23 : 19,
+        fontSize: isFirst ? 23 : 20,
         color: isFirst ? CORAL : ui.tm,
       }}
     >
@@ -1128,12 +1132,12 @@ function ClassRanking({ ui }: { ui: Ui }) {
         icon={School}
         title="Şube Sıralaması"
         sub={`Matematik neti · ${LAST_EXAM.name}`}
-        tint={ACCENT}
+        tint={accentInk(ui)}
         action={
           <button
             onClick={() => goTab('sinif-raporu')}
             className="inline-flex items-center gap-1 text-[12px] font-semibold hover:opacity-70 transition-opacity"
-            style={{ color: ACCENT }}
+            style={{ color: accentInk(ui) }}
           >
             Rapor <ChevronRight size={14} />
           </button>
@@ -1188,7 +1192,7 @@ function ClassRanking({ ui }: { ui: Ui }) {
               <div className="shrink-0 text-right pr-1">
                 <span
                   className="leading-none tabular-nums"
-                  style={{ fontFamily: SERIF, fontSize: isFirst ? 22 : 19, color: ui.tp }}
+                  style={{ fontFamily: SERIF, fontSize: isFirst ? 22 : 20, color: ui.tp }}
                 >
                   <Counter to={c.net} decimals={2} duration={1100} start={inView} />
                 </span>
@@ -1294,7 +1298,7 @@ function StudentRanking({ ui }: { ui: Ui }) {
               <div className="shrink-0 text-right pr-1">
                 <span
                   className="leading-none tabular-nums"
-                  style={{ fontFamily: SERIF, fontSize: isFirst ? 22 : 19, color: ui.tp }}
+                  style={{ fontFamily: SERIF, fontSize: isFirst ? 22 : 20, color: ui.tp }}
                 >
                   <Counter to={st.net} decimals={2} duration={1100} start={inView} />
                 </span>
@@ -1382,7 +1386,7 @@ function AiCard({ ui }: { ui: Ui }) {
                   Asistan
                 </span>
               </div>
-              <p className="text-[11px] mt-0.5" style={{ color: phase === 'typing' ? ACCENT : ui.tm }}>
+              <p className="text-[11px] mt-0.5" style={{ color: phase === 'typing' ? accentInk(ui) : ui.tm }}>
                 {phase === 'typing' ? 'yazıyor…' : 'Sınıf verilerini az önce analiz etti'}
               </p>
             </div>
@@ -1403,7 +1407,7 @@ function AiCard({ ui }: { ui: Ui }) {
                     border: `1px solid ${ui.line}`,
                   }}
                 >
-                  <TypingDots color={ACCENT} />
+                  <TypingDots color={accentInk(ui)} />
                 </motion.div>
               ) : (
                 <motion.div
@@ -1433,7 +1437,7 @@ function AiCard({ ui }: { ui: Ui }) {
                     <motion.button
                       whileHover={{ scale: 1.03 }}
                       whileTap={{ scale: 0.97 }}
-                      onClick={() => goTab('odev-takip')}
+                      onClick={() => openTool('intervention', { branch: '12-A', topic: 'Türev', kind: 'test' })}
                       className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-[12.5px] font-semibold text-white"
                       style={{ background: ACCENT }}
                     >
@@ -1442,11 +1446,11 @@ function AiCard({ ui }: { ui: Ui }) {
                     <motion.button
                       whileHover={{ scale: 1.03 }}
                       whileTap={{ scale: 0.97 }}
-                      onClick={() => goTab('kazanim-analizi')}
+                      onClick={() => openTool('assistant', CLASS_DERIVATIVE_CONTEXT)}
                       className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-[12.5px] font-semibold"
                       style={{ color: ui.tp, background: ui.soft, border: `1px solid ${ui.line}` }}
                     >
-                      Kazanımı incele
+                      OLTVAI ile İncele
                     </motion.button>
                   </motion.div>
                 </motion.div>
@@ -1517,6 +1521,12 @@ function FallChart({ points, color, delay }: { points: number[]; color: string; 
   );
 }
 
+const RISK_ACTIONS: Array<{ kind: InterventionKind; label: string }> = [
+  { kind: 'message', label: 'Mesaj At' },
+  { kind: 'etut', label: 'Etüt Ata' },
+  { kind: 'test', label: 'Test Ata' },
+];
+
 function RiskList({ ui }: { ui: Ui }) {
   return (
     <GlassCard ui={ui} className="h-full flex flex-col">
@@ -1537,7 +1547,7 @@ function RiskList({ ui }: { ui: Ui }) {
         }
       />
 
-      <div className="px-4 pb-5 space-y-2 flex-1 flex flex-col justify-center">
+      <div className="px-4 pb-5 space-y-2 flex-1">
         {RISK.map((r, i) => {
           const level = riskLevel(r.delta);
           const delay = 0.15 + i * 0.1;
@@ -1548,8 +1558,7 @@ function RiskList({ ui }: { ui: Ui }) {
               initial={{ opacity: 0, x: -12 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.5, ease: EASE, delay: 0.08 + i * 0.08 }}
-              whileHover={{ x: 4 }}
-              className="relative flex items-center gap-3 pl-5 pr-3 py-3 rounded-[18px] cursor-pointer overflow-hidden"
+              className="group relative pl-5 pr-3 py-3 rounded-[18px] overflow-hidden"
               style={{
                 background: ui.isDark ? 'rgba(255,255,255,0.035)' : 'rgba(255,255,255,0.55)',
                 border: `1px solid ${ui.line}`,
@@ -1564,6 +1573,7 @@ function RiskList({ ui }: { ui: Ui }) {
                 transition={{ duration: 0.5, ease: EASE, delay: 0.08 + i * 0.08 }}
               />
 
+              <div className="flex items-center gap-3">
               <div
                 className="w-9 h-9 rounded-full flex items-center justify-center shrink-0 text-[12px] font-bold text-white"
                 style={{ background: level.color }}
@@ -1608,6 +1618,36 @@ function RiskList({ ui }: { ui: Ui }) {
                 <p className="inline-flex items-center gap-0.5 text-[15px] font-bold tabular-nums leading-none" style={{ color: level.color }}>
                   <TrendingDown size={13} />−<Counter to={Math.abs(r.delta)} duration={1000} suffix="%" />
                 </p>
+              </div>
+              </div>
+
+              {/* Tek tık müdahale: fareyle üzerine gelince ya da klavyeyle odaklanınca açılır */}
+              <div className="oltvia-row-actions">
+                <div className="overflow-hidden">
+                  <div className="flex flex-wrap gap-1.5 pt-3">
+                    {RISK_ACTIONS.map((a) => (
+                      <button
+                        key={a.kind}
+                        type="button"
+                        onClick={() => openTool('intervention', { studentName: r.name, branch: r.branch, topic: r.topic, kind: a.kind })}
+                        aria-label={`${r.name}: ${a.label}`}
+                        className="h-8 px-2.5 rounded-full text-[12px] font-semibold whitespace-nowrap active:scale-[0.98] transition-transform"
+                        style={{ color: ui.tp, background: ui.soft, border: `1px solid ${ui.line}` }}
+                      >
+                        {a.label}
+                      </button>
+                    ))}
+                    <button
+                      type="button"
+                      onClick={() => openTool('assistant', riskContext(r))}
+                      aria-label={`${r.name}: OLTVAI ile İncele`}
+                      className="h-8 px-2.5 rounded-full text-[12px] font-semibold whitespace-nowrap active:scale-[0.98] transition-transform"
+                      style={{ color: ui.isDark ? '#C4B5FD' : '#4C32C4', background: ui.isDark ? 'rgba(139,92,246,0.14)' : 'rgba(91,63,217,0.07)', border: `1px solid ${ui.isDark ? 'rgba(139,92,246,0.32)' : 'rgba(91,63,217,0.22)'}` }}
+                    >
+                      OLTVAI ile İncele
+                    </button>
+                  </div>
+                </div>
               </div>
             </motion.div>
           );
@@ -1677,7 +1717,7 @@ function WeeklyAgenda({ ui }: { ui: Ui }) {
                   className="mt-1 leading-none tabular-nums"
                   style={{
                     fontFamily: SERIF,
-                    fontSize: isActive ? 22 : 19,
+                    fontSize: isActive ? 22 : 20,
                     color: isActive ? ui.tp : ui.ts,
                   }}
                 >
@@ -1829,7 +1869,7 @@ function Placeholder({ ui, label }: { ui: Ui; label: string }) {
         className="w-14 h-14 rounded-3xl flex items-center justify-center mb-4"
         style={{ background: `${ACCENT}1C`, border: `1px solid ${ACCENT}33` }}
       >
-        <BookOpen size={22} style={{ color: ACCENT }} />
+        <BookOpen size={22} style={{ color: accentInk(ui) }} />
       </div>
       <h3 className="text-[17px] font-bold tracking-tight" style={{ color: ui.tp }}>
         {label}
@@ -1898,8 +1938,8 @@ export default function OltviaTeacherDashboardView({ activeTab, theme, isExpande
         WebkitBackdropFilter: 'blur(26px) saturate(180%)',
       },
       tp: isDark ? '#F3F5F8' : '#1A1D24',
-      ts: isDark ? 'rgba(243,245,248,0.58)' : 'rgba(26,29,36,0.58)',
-      tm: isDark ? 'rgba(243,245,248,0.38)' : 'rgba(26,29,36,0.40)',
+      ts: isDark ? 'rgba(243,245,248,0.74)' : 'rgba(26,29,36,0.76)',
+      tm: isDark ? 'rgba(243,245,248,0.62)' : 'rgba(26,29,36,0.68)',
       line: isDark ? 'rgba(255,255,255,0.07)' : 'rgba(26,29,36,0.08)',
       soft: isDark ? 'rgba(255,255,255,0.07)' : 'rgba(26,29,36,0.06)',
     }),
@@ -1908,6 +1948,7 @@ export default function OltviaTeacherDashboardView({ activeTab, theme, isExpande
 
   return (
     <div
+      data-oltvia-scroller="true"
       className="absolute top-[84px] bottom-0 left-0 right-0 overflow-y-auto overflow-x-hidden pt-4 pb-10 transition-all duration-300 [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-thumb]:rounded-full"
       style={{
         paddingLeft: isExpanded ? '332px' : '116px',
@@ -1915,7 +1956,11 @@ export default function OltviaTeacherDashboardView({ activeTab, theme, isExpande
         scrollbarColor: isDark ? 'rgba(255,255,255,0.15) transparent' : 'rgba(0,0,0,0.12) transparent',
       }}
     >
-      <div className="max-w-[1360px] mx-auto w-full px-2 sm:px-4">
+      <div
+        data-oltvia-content-anchor="true"
+        data-oltvia-title-inset={activeTab === 'ana-sayfa' || (activeTab !== 'mesajlar' && !TAB_LABELS[activeTab]) ? 24 : 0}
+        className="max-w-[1360px] mx-auto w-full px-2 sm:px-4"
+      >
         <AnimatePresence mode="wait">
           <motion.div
             key={activeTab}

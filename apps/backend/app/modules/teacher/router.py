@@ -4,6 +4,7 @@ OLTVIA — Öğretmen Portalı Router'ı (Teacher Router).
 * Şubeler & Dersler: Atanmış sınıflar ve dersler.
 * Müfredat Takibi: Kazanım tamamlama ve işleme kaydı.
 * Ödev Yönetimi: Ödev verme, teslimleri listeleme ve notlandırma.
+* Hızlı Müdahale: Öğrenciye mesaj, etüt daveti ve tekrar testi (bkz. interventions.py).
 * Hassas PDR Kayıtları: AES-256-GCM / AAD ile şifrelenmiş görüşme notları.
 """
 
@@ -30,6 +31,7 @@ from app.models.teacher_records import (
     HomeworkSubmission,
     TeacherCurriculumTracking,
 )
+from app.modules.teacher.interventions import InterventionRequest, intervene, list_my_students
 
 router = APIRouter(
     prefix="/teacher",
@@ -96,6 +98,17 @@ async def get_my_branches(
             "is_class_advisor": assign.is_class_advisor,
         })
     return items
+
+
+# ---------------------------------------------------------------------- Öğrenciler ve Hızlı Müdahale
+@router.get("/students", summary="Öğretmenin Şubelerindeki Öğrenciler")
+async def get_my_students(db: AsyncSession = Depends(get_db)) -> list[dict[str, Any]]:
+    return await list_my_students(db)
+
+
+@router.post("/interventions", summary="Öğrenciye Mesaj, Etüt Daveti veya Tekrar Testi Gönder")
+async def create_intervention(req: InterventionRequest, db: AsyncSession = Depends(get_db)) -> dict[str, Any]:
+    return await intervene(db, req)
 
 
 # ---------------------------------------------------------------------- Müfredat Takibi

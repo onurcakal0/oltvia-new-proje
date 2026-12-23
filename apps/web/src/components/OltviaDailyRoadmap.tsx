@@ -1,7 +1,10 @@
 "use client";
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Check } from 'lucide-react';
+import { ArrowUpRight, Check, Play } from 'lucide-react';
+import { getTodayStr } from '@/lib/streakManager';
+import { onTool, openTool } from '@/lib/panelTools';
+import { useUserState } from '@/lib/useUserState';
 
 /**
  * Günlük İlerleme Yol Haritası (OltviaDailyRoadmap)
@@ -36,7 +39,6 @@ interface RoadmapStep {
   completed: boolean;
 }
 
-const STORAGE_KEY = 'oltvia_daily_roadmap_v2';
 const CORAL = '#FF5A4D';
 const CORAL_SOFT = '#FF8A7E';
 const VIOLET = '#8B5CF6';
@@ -50,6 +52,20 @@ const DEFAULT_STEPS: RoadmapStep[] = [
   { id: 5, title: '', note: '', durationMin: 30, completed: false },
   { id: 6, title: '', note: '', durationMin: 25, completed: false },
 ];
+
+interface DailyRoadmapState {
+  date: string;
+  steps: RoadmapStep[];
+}
+
+function parseRoadmap(raw: unknown): DailyRoadmapState | null {
+  const r = raw as DailyRoadmapState | null;
+  return r && typeof r.date === 'string' && Array.isArray(r.steps) && r.steps.length === 6 ? r : null;
+}
+
+function stepsForToday(state: DailyRoadmapState | null): RoadmapStep[] {
+  return state?.date === getTodayStr() ? state.steps : DEFAULT_STEPS;
+}
 
 // 6 organik durak koordinatı (viewBox 680 x 260)
 const VB_W = 680;
@@ -128,7 +144,9 @@ export default function OltviaDailyRoadmap({
   rightSlot?: React.ReactNode;
 }) {
   const { isDark } = ui;
-  const [steps, setSteps] = useState<RoadmapStep[]>(DEFAULT_STEPS);
+  const [roadmap, updateRoadmap] = useUserState<DailyRoadmapState | null>('daily_roadmap', null, parseRoadmap);
+  // Rota günlüktür: kayıt bugüne ait değilse yeni gün varsayılan duraklarla başlar
+  const steps = stepsForToday(roadmap);
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
 
   const sectionRef = useRef<HTMLElement>(null);
@@ -137,32 +155,6 @@ export default function OltviaDailyRoadmap({
   const litBasePathRef = useRef<SVGPathElement>(null);
   const litGlowPathRef = useRef<SVGPathElement>(null);
   const travelerRef = useRef<HTMLDivElement>(null);
-
-  // localStorage'dan bugünün görevlerini yükle
-  useEffect(() => {
-    try {
-      const todayKey = `${STORAGE_KEY}_${new Date().toISOString().slice(0, 10)}`;
-      const raw = localStorage.getItem(todayKey);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed) && parsed.length === 6) {
-          setSteps(parsed);
-        }
-      }
-    } catch {
-      // ignore
-    }
-  }, []);
-
-  const persistSteps = (next: RoadmapStep[]) => {
-    setSteps(next);
-    try {
-      const todayKey = `${STORAGE_KEY}_${new Date().toISOString().slice(0, 10)}`;
-      localStorage.setItem(todayKey, JSON.stringify(next));
-    } catch {
-      // ignore
-    }
-  };
 
   // Aktif hedef durak: ilk tamamlanmamış adım
   const activeGoalIdx = useMemo(() => {
@@ -176,14 +168,27 @@ export default function OltviaDailyRoadmap({
     []
   );
 
-  const handleToggleNode = (idx: number) => {
-    const next = steps.map((s, i) =>
-      i === idx
-        ? { ...s, title: s.title.trim() || `${idx + 1}. Günlük Görev`, completed: !s.completed }
-        : s
-    );
-    persistSteps(next);
+  const setCompleted = (idx: number, completed: boolean) => {
+    updateRoadmap((prev) => ({
+      date: getTodayStr(),
+      steps: stepsForToday(prev).map((s, i) =>
+        i === idx ? { ...s, title: s.title.trim() || `${idx + 1}. Günlük Görev`, completed } : s
+      ),
+    }));
   };
+
+  // Bekleyen durak odak modunu açar; bitmiş durağa tıklamak işareti geri alır.
+  const openStep = (idx: number) => {
+    const step = steps[idx];
+    if (step.completed) setCompleted(idx, false);
+    else openTool('focus', { title: step.title.trim() || `${idx + 1}. Günlük Görev`, note: step.note || `${step.durationMin} dakika`, stepIndex: idx });
+  };
+  const allDone = steps.every((s) => s.completed);
+
+  // Odak modunda "Durağı tamamla" denince durak burada işaretlenir.
+  const setCompletedRef = useRef(setCompleted);
+  setCompletedRef.current = setCompleted;
+  useEffect(() => onTool('focus-done', (idx) => setCompletedRef.current(idx, true)), []);
 
   // ── 120fps SVG Yol Üzerinde OLTVIA Logo & Mercan İp Motoru ───────────────────
   // İlk açılışta (scrollTop = 0) logo tam 1. durakta oturur; aşağı kaydırıldıkça
@@ -331,6 +336,18 @@ export default function OltviaDailyRoadmap({
                 Günlük İlerleme Durumu
               </h2>
             </div>
+            <div className="flex items-center gap-3 shrink-0">
+            {!allDone && (
+              <button
+                type="button"
+                onClick={() => openStep(activeGoalIdx)}
+                title={`Odak modu: ${steps[activeGoalIdx].title || `${activeGoalIdx + 1}. Günlük Görev`}`}
+                className="h-10 px-5 rounded-full inline-flex items-center gap-2 text-[14px] font-semibold text-white cursor-pointer active:scale-[0.98] transition-transform"
+                style={{ background: '#5B3FD9', boxShadow: '0 10px 26px -12px rgba(91,63,217,0.9), inset 0 1px 0 rgba(255,255,255,0.22)' }}
+              >
+                <Play size={14} fill="currentColor" /> Şimdi Başla
+              </button>
+            )}
             <button
               type="button"
               onClick={() =>
@@ -343,6 +360,7 @@ export default function OltviaDailyRoadmap({
             >
               <ArrowUpRight size={18} strokeWidth={2.1} />
             </button>
+            </div>
           </div>
 
           <div
@@ -440,8 +458,8 @@ export default function OltviaDailyRoadmap({
                 onMouseLeave={() => setHoveredIdx(null)}
                 onFocus={() => setHoveredIdx(idx)}
                 onBlur={() => setHoveredIdx(null)}
-                onClick={() => handleToggleNode(idx)}
-                aria-label={`${step.id}. Görev — ${step.title || 'Planla'}`}
+                onClick={() => openStep(idx)}
+                aria-label={`${step.title || `${step.id}. Günlük Görev`}: ${isDone ? 'tamamlandı, işareti geri al' : 'odak modunda başla'}`}
                 className="absolute -translate-x-1/2 -translate-y-1/2 group cursor-pointer focus:outline-none z-10"
                 style={{ left: leftPct, top: topPct }}
               >

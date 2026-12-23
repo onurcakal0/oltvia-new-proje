@@ -1,0 +1,180 @@
+/* Ana sayfa ve giriş ekranı: panellerle aynı Liquid Glass dili. Yalnızca .lp içinde geçerlidir. */
+.lp {
+  --bg: #ffffff;
+  --tint: #f6f4fb;
+  --card: #ffffff;
+  --ink: #1a1d24;
+  --muted: #4a4f5c;
+  --line: rgba(26, 29, 36, 0.12);
+  --coral: #ff5a4d;
+  --coral-t: #d8301f;
+  --violet: #5b3fd9;
+  --violet-t: #5b3fd9;
+  --amber: #f59e0b;
+  --amber-t: #a85b00;
+  --emerald: #10b981;
+  --emerald-t: #047857;
+  --btn: #1a1d24;
+  --btn-ink: #ffffff;
+  --shadow: 0 1px 2px rgba(20, 10, 50, 0.05), 0 18px 50px -18px rgba(40, 20, 100, 0.2);
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  overflow-x: clip;
+}
+html.theme-pending .lp { visibility: hidden; }
+html.dark .lp {
+  --bg: #080411;
+  --tint: #1a1130;
+  --card: #130b24;
+  --ink: #f3f5f8;
+  --muted: #b9b3c9;
+  --line: rgba(255, 255, 255, 0.14);
+  --coral-t: #ff7a6f;
+  --violet: #8b6cff;
+  --violet-t: #a78bfa;
+  --amber-t: #fbb53c;
+  --emerald-t: #34d399;
+  --btn: #ffffff;
+  --btn-ink: #080411;
+  --shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.7);
+}
+.lp :is(a, button, input, textarea):focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; }
+
+.lp :is(h2, h3, h4, blockquote) { font-family: 'Cormorant Garamond', 'Cinzel', serif; font-variant-numeric: lining-nums; }
+.lp-h2 {
+  font-size: clamp(2.4rem, 4vw, 3.4rem);
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.lp-lead { font-size: clamp(1.125rem, 1.45vw, 1.375rem); line-height: 1.6; color: var(--muted); font-weight: 450; }
+.lp-card {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.7)); border: 1px solid var(--line);
+  box-shadow: var(--shadow), inset 0 1px 0 #fff; backdrop-filter: blur(14px) saturate(145%); -webkit-backdrop-filter: blur(14px) saturate(145%);
+}
+html.dark .lp .lp-card {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.085), rgba(255, 255, 255, 0.028)); box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+/* Üst çubuk: tek parça cam kapsül */
+.lp-bar { border: 1px solid transparent; transition: background-color 300ms ease, border-color 300ms ease, box-shadow 300ms ease; }
+.lp-bar[data-solid='true'] {
+  background: color-mix(in srgb, var(--card) 80%, transparent); border-color: var(--line);
+  box-shadow: 0 12px 36px -14px rgba(20, 10, 50, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.16); backdrop-filter: blur(22px) saturate(170%); -webkit-backdrop-filter: blur(22px) saturate(170%);
+}
+.lp-pill { background: color-mix(in srgb, var(--violet) 12%, transparent); border: 1px solid color-mix(in srgb, var(--violet) 22%, transparent); }
+.lp-answer { background: color-mix(in srgb, var(--violet) 9%, transparent); border-color: color-mix(in srgb, var(--violet) 24%, transparent); }
+
+.lp-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+  border-radius: 999px; font-weight: 700; white-space: nowrap;
+  background: var(--btn); color: var(--btn-ink);
+  transition: transform 160ms var(--ease), background-color 200ms ease, color 200ms ease;
+}
+.lp-btn:active { transform: scale(0.97); }
+@media (hover: hover) {
+  .lp-btn:hover { background: var(--coral); color: #1a0705; }
+  .lp-btn-calm:hover { background: color-mix(in srgb, var(--btn) 86%, var(--violet)); color: var(--btn-ink); }
+}
+
+/* Kart kenarında akan ışık (eski BorderBeam'in yeni hâli) */
+@property --lp-a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.lp-beam { position: relative; isolation: isolate; }
+.lp-beam::after {
+  content: ''; position: absolute; inset: -1px; border-radius: inherit; padding: 2px; pointer-events: none; z-index: 5;
+  background: conic-gradient(from var(--lp-a), transparent 0 62%, var(--violet) 76%, var(--beam, var(--coral)) 90%, transparent 100%);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: lp-turn 9s linear infinite;
+}
+@keyframes lp-turn { to { --lp-a: 360deg; } }
+
+/* Portal kartları: hover'da zemin boyanmaz; ince renkli kenarlık ve alttan hafif ışıma gelir */
+.lp-portal { background: var(--line); }
+.lp-portal::before {
+  content: ''; position: absolute; inset: 1px; z-index: 11; border-radius: inherit; opacity: 0; transition: opacity 400ms ease; pointer-events: none;
+  background: radial-gradient(90% 65% at 50% 112%, color-mix(in srgb, var(--c) 30%, transparent), transparent 72%);
+}
+.lp-portal:focus-within { background: color-mix(in srgb, var(--c) 60%, transparent); }
+.lp-portal:focus-within::before { opacity: 1; }
+@media (hover: hover) {
+  .lp-portal:hover { background: color-mix(in srgb, var(--c) 60%, transparent); }
+  .lp-portal:hover::before { opacity: 1; }
+}
+
+/* İnce çizgi ikon: çizgi kalınlığı ikon boyutundan bağımsız, her zaman 1.75px */
+.lp-ico, .lp-line { stroke-width: 1.75px; }
+.lp-ico { color: var(--tone, var(--ink)); }
+:is(.lp-ico, .lp-line) > * { vector-effect: non-scaling-stroke; }
+.lp-tone { --tone: color-mix(in srgb, var(--c) 55%, var(--ink)); }
+html.dark .lp .lp-tone { --tone: color-mix(in srgb, var(--c) 80%, var(--ink)); }
+
+/* Nötr cam ikon kutusu: yüzey hepsinde aynı, yalnızca ikon tonu değişir */
+.lp-tile {
+  display: grid; place-items: center; flex-shrink: 0; border: 1px solid var(--line);
+  background: linear-gradient(160deg, color-mix(in srgb, var(--ink) 3%, var(--card)), color-mix(in srgb, var(--ink) 7%, var(--card)));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* Açılış başlığı: üzerine gelince tanıtım cümlesi arkadan çıkar. Dokunmatik ekranda ikisi alt alta durur. */
+.lp-reveal { display: grid; place-items: center; gap: 2rem; }
+@media (hover: hover) {
+  .lp-reveal { gap: 0; }
+  .lp-reveal > * { grid-area: 1 / 1; transition: opacity 1000ms var(--ease), filter 1000ms var(--ease), transform 1000ms var(--ease); }
+  .lp-reveal > p { opacity: 0; filter: blur(20px); transform: scale(1.1); }
+  .lp-reveal:hover > h1 { opacity: 0; filter: blur(24px); transform: scale(0.9); }
+  .lp-reveal:hover > p { opacity: 1; filter: none; transform: none; }
+}
+
+.lp-comet { animation: lp-spin 9s linear infinite; }
+@keyframes lp-spin { to { transform: rotate(360deg); } }
+.lp-dot { animation: typing-dot 1s infinite; }
+
+.lp-field {
+  width: 100%; padding: 1rem 1.15rem; border-radius: 1rem; border: 1.5px solid var(--line); background: var(--tint);
+  color: var(--ink); font-size: 1.0625rem; font-weight: 550; transition: border-color 160ms ease;
+}
+.lp-field::placeholder { color: var(--muted); opacity: 0.75; font-weight: 450; }
+.lp-field:focus { outline: none; border-color: var(--violet); }
+
+/* Giriş alanları: simge ve üste kayan etiket */
+.ls-field { position: relative; display: block; }
+.ls-field > svg { position: absolute; left: 1.15rem; top: 50%; translate: 0 -50%; color: var(--muted); transition: color 160ms ease; }
+.ls-field > input { height: 3.9rem; padding: 1.45rem 1rem 0.35rem 3.3rem; }
+.ls-field > input::placeholder { transition: opacity 160ms ease; }
+.ls-field > input:not(:focus)::placeholder { opacity: 0; }
+.ls-field > span {
+  position: absolute; left: 3.3rem; top: 50%; transform: translateY(-50%); transform-origin: 0 50%; pointer-events: none;
+  color: var(--muted); font-size: 1.0625rem; font-weight: 550; white-space: nowrap; transition: transform 200ms var(--ease);
+  max-width: calc(100% - 4.3rem); overflow: hidden; text-overflow: ellipsis;
+}
+.ls-field > input:is(:focus, :not(:placeholder-shown)) + span { transform: translateY(-1.55rem) scale(0.8); }
+.ls-field > input:-webkit-autofill + span { transform: translateY(-1.55rem) scale(0.8); }
+.ls-field:focus-within > svg { color: var(--violet-t); }
+
+/* Giriş düğmesi */
+.lp-submit {
+  width: 100%; height: 3.6rem; border-radius: 1rem; color: #fff; font-size: 1.0625rem; font-weight: 700; background: #5b3fd9;
+  box-shadow: 0 14px 34px -16px rgba(91, 63, 217, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.22); transition: transform 160ms var(--ease), background-color 200ms ease;
+}
+.lp-submit:active { transform: scale(0.985); }
+.lp-submit:disabled { cursor: progress; opacity: 0.85; }
+@media (hover: hover) { .lp-submit:hover { background: #4c33bd; } }
+
+/* Giriş ekranının sol yarısı: ana sayfayla aynı yumuşak zemin ışığı */
+.ls-stage {
+  background: radial-gradient(60% 60% at 95% 0%, rgba(91, 63, 217, 0.13), transparent 70%), radial-gradient(60% 55% at 0% 100%, rgba(255, 90, 77, 0.11), transparent 70%), var(--bg);
+}
+html.dark .lp .ls-stage {
+  background: radial-gradient(65% 60% at 95% 0%, rgba(124, 58, 237, 0.26), transparent 72%), radial-gradient(65% 60% at 0% 100%, rgba(139, 92, 246, 0.24), transparent 72%), var(--bg);
+}
+.lp-shake { animation: lp-shake 380ms ease; }
+@keyframes lp-shake { 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .lp *, .lp *::before, .lp *::after { animation: none !important; transition-duration: 1ms !important; }
+}

@@ -33,9 +33,10 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.config import settings
 from app.core.database import tenant_session
 from app.core.security import hash_password, verify_password
-from app.models.branch import Branch
+from app.models.branch import Branch, BranchTeacherAssignment
 from app.models.tenant import Tenant
 from app.models.time import LessonTimeSlot, SchoolTimeConfig
+from app.models.student_records import StudentGoal
 from app.models.teacher_records import BranchSchedule
 from app.models.user import (
     ParentProfile,
@@ -101,6 +102,7 @@ IST_USERS = [
         "student": {
             "student_number": "1094", "grade_level": 12, "target_major": "YKS Sayısal",
             "current_level": "B2", "streak_count": 5, "xp_total": 1500,
+            "net_goals": {"tyt_net": 105.0, "ayt_net": 70.0},
         },
     },
     {
@@ -116,6 +118,15 @@ ANK_USERS = [
         "role": "school_admin", "username": "mudur", "password": ADMIN_PASSWORD,
         "full_name": "Mehmet Kaya", "email": "mudur@ankarafen.k12.tr",
     },
+]
+
+#: Öğretmen panelindeki "Risk Altındaki Öğrenciler" listesinin gerçek hesapları:
+#: (ad, kullanıcı adı / numara, şube, sınıf). Öğretmenin mesajı ve etüt daveti bunlara ulaşır.
+RISK_STUDENTS = [
+    ("Elif Demir", "20260101", "12-A", 12),
+    ("Kerem Yıldız", "20260102", "11-C", 11),
+    ("Zeynep Arslan", "20260103", "10-B", 10),
+    ("Mert Özkan", "20260104", "9-A", 9),
 ]
 
 #: 12-A şubesinin haftalık ders programı. gün (1=Pzt .. 7=Paz) -> slot -> ders.
@@ -221,6 +232,44 @@ async def _get_or_create_user(
     return u
 
 
+async def seed_risk_students(db: AsyncSession, tenant_id, teacher_id) -> int:
+    """Risk listesindeki öğrencileri, şubelerini ve öğretmenin bu şubelere atamasını tamamlar."""
+    added = 0
+    for full_name, number, branch_name, grade in RISK_STUDENTS:
+        branch = await db.scalar(select(Branch).where(Branch.tenant_id == tenant_id, Branch.name == branch_name))
+        if branch is None:
+            branch = Branch(
+                tenant_id=tenant_id, name=branch_name, grade_level=grade,
+                academic_year=BRANCH_YEAR, classroom_capacity=30,
+            )
+            db.add(branch)
+            await db.flush()
+        assigned = await db.scalar(
+            select(BranchTeacherAssignment.id).where(
+                BranchTeacherAssignment.branch_id == branch.id,
+                BranchTeacherAssignment.teacher_user_id == teacher_id,
+            )
+        )
+        if not assigned:
+            db.add(BranchTeacherAssignment(tenant_id=tenant_id, branch_id=branch.id, teacher_user_id=teacher_id))
+        exists = await db.scalar(select(User.id).where(User.tenant_id == tenant_id, User.username == number))
+        if exists:
+            continue
+        user = User(
+            tenant_id=tenant_id, role="student", username=number, full_name=full_name,
+            email=f"{number}@istanbul.oltvia.com", hashed_password=hash_password(DEMO_PASSWORD),
+            is_active=True, is_verified=True,
+        )
+        db.add(user)
+        await db.flush()
+        db.add(StudentProfile(
+            tenant_id=tenant_id, user_id=user.id, student_number=number, grade_level=grade, branch_id=branch.id,
+        ))
+        added += 1
+    await db.flush()
+    return added
+
+
 async def seed_demo_data(db: AsyncSession, *, verbose: bool = True) -> dict:
     """Demo tenant'ları, kullanıcıları, şubeyi, ders saatlerini ve programı kurar."""
     if settings.is_production:
@@ -277,6 +326,18 @@ async def seed_demo_data(db: AsyncSession, *, verbose: bool = True) -> dict:
                     target_major=s["target_major"], current_level=s["current_level"],
                     streak_count=s["streak_count"], xp_total=s["xp_total"],
                 ))
+            # Net hedefleri: öğrenci kendi hedefini belirlediyse dokunulmaz.
+            for goal_type, target in spec["student"].get("net_goals", {}).items():
+                exists = await db.scalar(
+                    select(StudentGoal.id).where(
+                        StudentGoal.student_user_id == u.id, StudentGoal.goal_type == goal_type
+                    )
+                )
+                if not exists:
+                    db.add(StudentGoal(
+                        tenant_id=ist.id, student_user_id=u.id, goal_type=goal_type,
+                        target_value=target, start_date=date(2026, 9, 14), end_date=date(2027, 6, 19),
+                    ))
         if "teacher" in spec:
             tp = (await db.execute(select(TeacherProfile).where(TeacherProfile.user_id == u.id))).scalars().first()
             if not tp:
@@ -358,6 +419,9 @@ async def seed_demo_data(db: AsyncSession, *, verbose: bool = True) -> dict:
             ))
             added += 1
     log(f"  [6/6] Ders programı hazır ({added} yeni satır).")
+
+    if teacher:
+        await seed_risk_students(db, ist.id, teacher.id)
 
     if account_changes:
         print("[OLTVIA] Demo hesapları bu depodaki ortak değerlere sabitlendi:")

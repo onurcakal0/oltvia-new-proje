@@ -32,6 +32,7 @@ import {
   Check,
 } from 'lucide-react';
 import { RehberlikUi } from './OltviaStudentRehberlikView';
+import { useUserState } from '@/lib/useUserState';
 
 // ============================================================================
 // TYPES
@@ -312,19 +313,10 @@ export default function OltviaPdrTechniquesWorkshop({ ui }: { ui: RehberlikUi })
   const [activePracticeTechnique, setActivePracticeTechnique] = useState<TechniqueItem | null>(null);
 
   // ── KALICI SAYAÇ & YAPILDI / YAPILMADI SİSTEMİ ──
-  const [techniqueCounts, setTechniqueCounts] = useState<Record<string, number>>({});
+  const [techniqueCounts, updateCounts] = useUserState<Record<string, number>>('pdr_technique_counts', {}, (raw) =>
+    raw && typeof raw === 'object' && !Array.isArray(raw) ? (raw as Record<string, number>) : null
+  );
   const [toastMessage, setToastMessage] = useState<string | null>(null);
-
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem('oltvia_pdr_technique_counts');
-      if (saved) {
-        setTechniqueCounts(JSON.parse(saved));
-      }
-    } catch (e) {
-      console.error('PDR counts could not be read from localStorage:', e);
-    }
-  }, []);
 
   const triggerToast = (msg: string) => {
     setToastMessage(msg);
@@ -332,17 +324,7 @@ export default function OltviaPdrTechniquesWorkshop({ ui }: { ui: RehberlikUi })
   };
 
   const markTechniqueCompleted = (techId: string, delta = 1, showSuccessToast = true) => {
-    setTechniqueCounts((prev) => {
-      const current = prev[techId] || 0;
-      const nextCount = Math.max(0, current + delta);
-      const next = { ...prev, [techId]: nextCount };
-      try {
-        localStorage.setItem('oltvia_pdr_technique_counts', JSON.stringify(next));
-      } catch (e) {
-        console.error('PDR counts could not be saved:', e);
-      }
-      return next;
-    });
+    updateCounts((prev) => ({ ...prev, [techId]: Math.max(0, (prev[techId] || 0) + delta) }));
 
     if (showSuccessToast) {
       const tech = TECHNIQUES.find((t) => t.id === techId);

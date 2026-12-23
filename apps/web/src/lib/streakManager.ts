@@ -8,6 +8,7 @@
  */
 
 import { authFetch } from './authFetch';
+import { userKey } from './session';
 
 export interface HistoryDayRecord {
   date: string;       // YYYY-MM-DD
@@ -127,8 +128,8 @@ export async function syncStreakFromBackend(): Promise<StudentStreakData | null>
         lastUpdated: remote.lastUpdated ?? new Date().toISOString(),
       };
 
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
-      localStorage.setItem(FRAME_STORAGE_KEY, updated.equippedAvatarFrame);
+      localStorage.setItem(userKey(STORAGE_KEY), JSON.stringify(updated));
+      localStorage.setItem(userKey(FRAME_STORAGE_KEY), updated.equippedAvatarFrame);
 
       dispatchStreakUpdate(updated);
       window.dispatchEvent(
@@ -167,79 +168,18 @@ export function formatDateToIso(date: Date): string {
   return `${year}-${month}-${day}`;
 }
 
-/**
- * İlk kez çalışan sistem için geçmiş 30 günün aktiflik verilerini ve
- * 5 günlük aktif başlangıç geçmişini oluşturur.
- */
+/** Backend verisi gelene kadar gösterilen boş başlangıç; uydurma ilerleme içermez. */
 function createDefaultStreakData(): StudentStreakData {
-  const today = new Date();
-  const loginDates: string[] = [];
-  const dailyQuestions: Record<string, number> = {};
-  const dailyActiveMinutes: Record<string, number> = {};
-  const dailyHistory: HistoryDayRecord[] = [];
-
-  // Son 30 gün için zengin GitHub benzeri aktiflik dakikaları (0 dk, 20 dk, 45 dk, 85 dk, 130 dk)
-  const pattern = [
-    0, 25, 60, 45, 90, 110, 0,
-    30, 75, 40, 0, 120, 85, 95,
-    0, 40, 65, 80, 140, 0, 35,
-    50, 70, 90, 120, 150, 160, 140, 110, 95
-  ];
-
-  for (let i = 29; i >= 0; i--) {
-    const d = new Date(today);
-    d.setDate(today.getDate() - i);
-    const dateStr = formatDateToIso(d);
-    const mins = pattern[29 - i] ?? 45;
-    dailyActiveMinutes[dateStr] = mins;
-
-    // Eğer son 5 gün içindeyse loginDates'e ekle
-    if (i <= 4) {
-      loginDates.push(dateStr);
-    } else if (mins > 0 && (i === 7 || i === 8 || i === 11 || i === 12 || i === 13 || i === 18 || i === 19)) {
-      loginDates.push(dateStr);
-    }
-  }
-
-  // Son 5 günün geçmiş listesi (Öğrencinin 1. günden 5. güne kadar ilerleme günlüğü)
-  const sampleData = [
-    { dayIndex: 1, offset: 4, target: 100, solved: 135, mins: 120 },
-    { dayIndex: 2, offset: 3, target: 100, solved: 160, mins: 140 },
-    { dayIndex: 3, offset: 2, target: 100, solved: 110, mins: 90 },
-    { dayIndex: 4, offset: 1, target: 100, solved: 155, mins: 130 },
-    { dayIndex: 5, offset: 0, target: 100, solved: 95, mins: 85 },
-  ];
-
-  sampleData.forEach((s) => {
-    const d = new Date(today);
-    d.setDate(today.getDate() - s.offset);
-    const dateStr = formatDateToIso(d);
-    dailyQuestions[dateStr] = s.solved;
-    dailyActiveMinutes[dateStr] = s.mins;
-
-    dailyHistory.push({
-      date: dateStr,
-      dayIndex: s.dayIndex,
-      target: s.target,
-      solved: s.solved,
-      activeMinutes: s.mins,
-      streakCount: s.dayIndex,
-      isCompleted: s.solved >= s.target,
-    });
-  });
-
-  const todayStr = getTodayStr();
-
   return {
-    currentStreak: 5,
-    longestStreak: 14,
-    lastLoginDate: todayStr,
-    loginDates,
+    currentStreak: 0,
+    longestStreak: 0,
+    lastLoginDate: getTodayStr(),
+    loginDates: [],
     targetQuestions: 100,
-    solvedToday: dailyQuestions[todayStr] || 95,
-    dailyQuestions,
-    dailyActiveMinutes,
-    dailyHistory,
+    solvedToday: 0,
+    dailyQuestions: {},
+    dailyActiveMinutes: {},
+    dailyHistory: [],
     equippedAvatarFrame: 'spark_bronze',
     lastUpdated: new Date().toISOString(),
   };
@@ -254,10 +194,10 @@ export function getStreakData(): StudentStreakData {
   }
 
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = localStorage.getItem(userKey(STORAGE_KEY));
     if (!raw) {
       const initial = createDefaultStreakData();
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(initial));
+      localStorage.setItem(userKey(STORAGE_KEY), JSON.stringify(initial));
       return initial;
     }
     const parsed: StudentStreakData = JSON.parse(raw);
@@ -300,7 +240,7 @@ export function recordStudentLogin(): StudentStreakData {
   if (data.lastLoginDate === todayStr) {
     // Bugün zaten giriş yapılmış
     ensureTodayInHistory(data, todayStr);
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    localStorage.setItem(userKey(STORAGE_KEY), JSON.stringify(data));
     dispatchStreakUpdate(data);
     return data;
   }
@@ -328,7 +268,7 @@ export function recordStudentLogin(): StudentStreakData {
 
   ensureTodayInHistory(data, todayStr);
 
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  localStorage.setItem(userKey(STORAGE_KEY), JSON.stringify(data));
   dispatchStreakUpdate(data);
   return data;
 }
@@ -369,7 +309,7 @@ export function setDailyTarget(target: number): StudentStreakData {
   const todayStr = getTodayStr();
   ensureTodayInHistory(data, todayStr);
 
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  localStorage.setItem(userKey(STORAGE_KEY), JSON.stringify(data));
   dispatchStreakUpdate(data);
 
   // Backend veritabanına asenkron kalıcı kaydet
@@ -406,8 +346,8 @@ export function equipAvatarFrame(frameId: string): StudentStreakData {
   data.lastUpdated = new Date().toISOString();
 
   if (typeof window !== 'undefined') {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-    localStorage.setItem(FRAME_STORAGE_KEY, frameId);
+    localStorage.setItem(userKey(STORAGE_KEY), JSON.stringify(data));
+    localStorage.setItem(userKey(FRAME_STORAGE_KEY), frameId);
     window.dispatchEvent(new CustomEvent('oltvia_frame_updated', { detail: { frameId } }));
 
     const activeSchoolCode = localStorage.getItem('oltvia_active_school_code') || 'IST-101';
@@ -450,7 +390,7 @@ export function recordSolvedQuestions(count: number = 1): StudentStreakData {
 
   ensureTodayInHistory(data, todayStr);
 
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  localStorage.setItem(userKey(STORAGE_KEY), JSON.stringify(data));
   dispatchStreakUpdate(data);
 
   if (typeof window !== 'undefined') {
@@ -492,7 +432,7 @@ export function recordActivityPing(minutes: number = 5): StudentStreakData {
 
   ensureTodayInHistory(data, todayStr);
 
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  localStorage.setItem(userKey(STORAGE_KEY), JSON.stringify(data));
   dispatchStreakUpdate(data);
 
   if (typeof window !== 'undefined') {
@@ -521,7 +461,7 @@ export function recordActivityPing(minutes: number = 5): StudentStreakData {
 
 export function getEquippedAvatarFrame(): string {
   if (typeof window === 'undefined') return 'spark_bronze';
-  return localStorage.getItem(FRAME_STORAGE_KEY) || getStreakData().equippedAvatarFrame || 'spark_bronze';
+  return localStorage.getItem(userKey(FRAME_STORAGE_KEY)) || getStreakData().equippedAvatarFrame || 'spark_bronze';
 }
 
 function dispatchStreakUpdate(data: StudentStreakData) {

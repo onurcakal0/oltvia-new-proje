@@ -6,8 +6,9 @@ import {
   CheckSquare,
 } from 'lucide-react';
 import OltviaDailyRoadmap from './OltviaDailyRoadmap';
+import { openTool } from '@/lib/panelTools';
 import OltviaAiChatCard from './OltviaAiChatCard';
-import { authFetch } from '@/lib/authFetch';
+import { authFetch, authFetchJson } from '@/lib/authFetch';
 
 /**
  * YKS Kokpit — Öğrenci Ana Sayfası
@@ -36,18 +37,41 @@ const EMERALD = '#34D399';
 const AMBER = '#FBBF24';
 
 const YKS_DATE = new Date(2027, 5, 19); // 19 Haziran 2027
-const TARGET_PROGRAM = 'Bilgisayar Mühendisliği';
-const TYT_FINAL_TARGET = 105;
-const AYT_FINAL_TARGET = 70;
+/** Grafikte gösterilen en fazla deneme sayısı. */
+const MAX_TRIALS = 6;
 
-const TRIAL_SERIES = [
-  { label: 'D1', full: 'Deneme 1', date: '12 Eki', tyt: 64.5, ayt: 38.0, tytTarget: 78, aytTarget: 48 },
-  { label: 'D2', full: 'Deneme 2', date: '26 Eki', tyt: 71.0, ayt: 42.5, tytTarget: 84, aytTarget: 52 },
-  { label: 'D3', full: 'Deneme 3', date: '9 Kas', tyt: 68.5, ayt: 44.0, tytTarget: 89, aytTarget: 56 },
-  { label: 'D4', full: 'Deneme 4', date: '23 Kas', tyt: 79.5, ayt: 49.5, tytTarget: 95, aytTarget: 61 },
-  { label: 'D5', full: 'Deneme 5', date: '7 Ara', tyt: 80.0, ayt: 52.0, tytTarget: 100, aytTarget: 65 },
-  { label: 'D6', full: 'Deneme 6', date: '18 Ara', tyt: 84.25, ayt: 56.5, tytTarget: 105, aytTarget: 70 },
-];
+interface ExamOverview {
+  target_major: string | null;
+  tyt_target: number | null;
+  ayt_target: number | null;
+  tyt: Array<{ name: string; exam_date: string; net: number }>;
+  ayt: Array<{ name: string; exam_date: string; net: number }>;
+}
+
+interface TrialPoint {
+  full: string;
+  date: string;
+  tyt: number | null;
+  ayt: number | null;
+}
+
+/** Aynı sıradaki TYT ve AYT denemelerini tek noktada eşler (1. TYT ile 1. AYT gibi). */
+function pairTrials(o: ExamOverview): TrialPoint[] {
+  const fmt = (iso: string) =>
+    new Date(`${iso}T00:00:00`).toLocaleDateString('tr-TR', { day: 'numeric', month: 'short' });
+  return Array.from({ length: Math.max(o.tyt.length, o.ayt.length) }, (_, i) => {
+    const t = o.tyt[i];
+    const a = o.ayt[i];
+    return {
+      full: `Deneme ${i + 1}`,
+      date: Array.from(new Set([t, a].filter(Boolean).map((e) => fmt(e.exam_date)))).join(' · '),
+      tyt: t ? t.net : null,
+      ayt: a ? a.net : null,
+    };
+  }).slice(-MAX_TRIALS);
+}
+
+const formatNet = (v: number | null | undefined) => (v == null ? '—' : v.toFixed(2));
 
 interface CockpitLessonRow {
   id: string;
@@ -207,6 +231,8 @@ export default function OltviaStudentHomeCockpit({ ui }: { ui: CockpitUi }) {
   const [daysLeft, setDaysLeft] = useState<number | null>(null);
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
   const [todayMeta, setTodayMeta] = useState({ short: 'CMT', full: 'Cumartesi', isWeekend: true });
+  const [overview, setOverview] = useState<ExamOverview | null>(null);
+  const [overviewFailed, setOverviewFailed] = useState(false);
   const [todayLessons, setTodayLessons] = useState<CockpitLessonRow[]>(FALLBACK_TODAY_LESSONS);
 
   useEffect(() => {
@@ -222,6 +248,11 @@ export default function OltviaStudentHomeCockpit({ ui }: { ui: CockpitUi }) {
     });
 
     let cancelled = false;
+    authFetchJson<ExamOverview>('/api/v1/student/exams/overview').then((data) => {
+      if (cancelled) return;
+      if (data) setOverview(data);
+      else setOverviewFailed(true);
+    });
     (async () => {
       try {
         const schoolCode =
@@ -302,26 +333,38 @@ export default function OltviaStudentHomeCockpit({ ui }: { ui: CockpitUi }) {
   const padR = 16;
   const padT = 14;
   const padB = 24;
-  const minV = 25;
-  const maxV = 115;
+  const tytTarget = overview?.tyt_target ?? null;
+  const aytTarget = overview?.ayt_target ?? null;
+  const trials = overview ? pairTrials(overview) : [];
+  const allValues = [...trials.flatMap((d) => [d.tyt, d.ayt]), tytTarget, aytTarget].filter(
+    (v): v is number => v !== null
+  );
+  // Ölçek öğrencinin kendi netlerine göre açılır; düşük netler grafiğin dışında kalmaz
+  const minV = allValues.length ? Math.max(0, Math.floor((Math.min(...allValues) - 8) / 10) * 10) : 0;
+  const maxV = allValues.length ? Math.min(120, Math.ceil((Math.max(...allValues) + 5) / 10) * 10) : 120;
+  const ticks = [0.94, 0.66, 0.38, 0.1].map((r) => Math.round((minV + (maxV - minV) * r) / 5) * 5);
   const baselineY = H - padB;
-  const mapX = (i: number) => padL + (i / (TRIAL_SERIES.length - 1)) * (W - padL - padR);
+  const mapX = (i: number) => padL + (trials.length > 1 ? i / (trials.length - 1) : 0.5) * (W - padL - padR);
   const mapY = (v: number) => padT + ((maxV - v) / (maxV - minV)) * (baselineY - padT);
 
-  const tytPts = TRIAL_SERIES.map((d, i) => ({ x: mapX(i), y: mapY(d.tyt) }));
-  const aytPts = TRIAL_SERIES.map((d, i) => ({ x: mapX(i), y: mapY(d.ayt) }));
-  const tytTargetPts = TRIAL_SERIES.map((d, i) => ({ x: mapX(i), y: mapY(d.tytTarget) }));
-  const aytTargetPts = TRIAL_SERIES.map((d, i) => ({ x: mapX(i), y: mapY(d.aytTarget) }));
-
+  const toPts = (pick: (d: TrialPoint) => number | null) =>
+    trials.flatMap((d, i) => {
+      const v = pick(d);
+      return v === null ? [] : [{ x: mapX(i), y: mapY(v) }];
+    });
+  const tytPts = toPts((d) => d.tyt);
   const tytPath = buildSmoothPath(tytPts);
-  const aytPath = buildSmoothPath(aytPts);
-  const tytTargetPath = buildSmoothPath(tytTargetPts);
-  const aytTargetPath = buildSmoothPath(aytTargetPts);
-  const tytAreaPath = `${tytPath} L ${tytPts[tytPts.length - 1].x.toFixed(1)} ${baselineY} L ${tytPts[0].x.toFixed(1)} ${baselineY} Z`;
+  const aytPath = buildSmoothPath(toPts((d) => d.ayt));
+  const tytAreaPath = tytPath
+    ? `${tytPath} L ${tytPts[tytPts.length - 1].x.toFixed(1)} ${baselineY} L ${tytPts[0].x.toFixed(1)} ${baselineY} Z`
+    : '';
+  const targetPath = (v: number | null) =>
+    v === null || trials.length === 0 ? '' : `M ${padL} ${mapY(v).toFixed(1)} L ${W - padR} ${mapY(v).toFixed(1)}`;
 
-  const latest = TRIAL_SERIES[TRIAL_SERIES.length - 1];
-  const activeIdx = hoveredIdx ?? TRIAL_SERIES.length - 1;
-  const activeTrial = TRIAL_SERIES[activeIdx];
+  const lastTyt = overview?.tyt[overview.tyt.length - 1]?.net;
+  const lastAyt = overview?.ayt[overview.ayt.length - 1]?.net;
+  const activeIdx = hoveredIdx ?? trials.length - 1;
+  const activeTrial = trials[activeIdx];
   const tytLineColor = ui.isDark ? '#F3F5F8' : '#1A1D24';
   const aytLineColor = ui.isDark ? VIOLET_LIGHT : '#5B3FD9';
 
@@ -341,7 +384,7 @@ export default function OltviaStudentHomeCockpit({ ui }: { ui: CockpitUi }) {
           >
             {/* Üst satır — sağdaki TYT · AYT DENEMELERİ ile aynı h-7 hizasında */}
             <div className="h-7 flex items-center text-[11px] font-bold uppercase tracking-[0.2em]" style={{ color: ui.tm }}>
-              YKS <span className="font-numeral mx-1">2027</span> · <span className="font-numeral mx-1">19</span> HAZİRAN
+              YKS <span className="mx-1 tabular-nums">2027</span> · <span className="mx-1 tabular-nums">19</span> HAZİRAN
             </div>
 
             {/* Orta: Büyük 182 gün kaldı + Hedef bölüm */}
@@ -358,7 +401,7 @@ export default function OltviaStudentHomeCockpit({ ui }: { ui: CockpitUi }) {
                 </span>
               </div>
               <p className="text-[12.5px] font-medium mt-3 leading-relaxed" style={{ color: ui.ts }}>
-                Hedef: <span className="font-semibold" style={{ color: ui.tp }}>{TARGET_PROGRAM}</span>
+                Hedef: <span className="font-semibold" style={{ color: ui.tp }}>{overview?.target_major || (overview ? 'Henüz belirlenmedi' : '—')}</span>
               </p>
             </div>
 
@@ -370,10 +413,10 @@ export default function OltviaStudentHomeCockpit({ ui }: { ui: CockpitUi }) {
                 </div>
                 <div className="flex items-baseline gap-1 mt-0.5">
                   <span className="text-[18px] font-bold tabular-nums" style={{ color: ui.tp }}>
-                    {latest.tyt.toFixed(2)}
+                    {formatNet(lastTyt)}
                   </span>
                   <span className="text-[11px] font-medium tabular-nums" style={{ color: ui.tm }}>
-                    / {TYT_FINAL_TARGET}
+                    {tytTarget !== null && `/ ${tytTarget}`}
                   </span>
                 </div>
               </div>
@@ -384,10 +427,10 @@ export default function OltviaStudentHomeCockpit({ ui }: { ui: CockpitUi }) {
                 </div>
                 <div className="flex items-baseline gap-1 mt-0.5">
                   <span className="text-[18px] font-bold tabular-nums" style={{ color: aytLineColor }}>
-                    {latest.ayt.toFixed(2)}
+                    {formatNet(lastAyt)}
                   </span>
                   <span className="text-[11px] font-medium tabular-nums" style={{ color: ui.tm }}>
-                    / {AYT_FINAL_TARGET}
+                    {aytTarget !== null && `/ ${aytTarget}`}
                   </span>
                 </div>
               </div>
@@ -448,7 +491,7 @@ export default function OltviaStudentHomeCockpit({ ui }: { ui: CockpitUi }) {
                 </defs>
 
                 {/* Y ekseni değerleri + ince yatay çizgiler */}
-                {[110, 85, 60, 35].map((val) => {
+                {ticks.map((val) => {
                   const y = mapY(val);
                   return (
                     <g key={val}>
@@ -477,11 +520,11 @@ export default function OltviaStudentHomeCockpit({ ui }: { ui: CockpitUi }) {
                 })}
 
                 {/* Dikey hover kılavuz çizgisi */}
-                {hoveredIdx !== null && (
+                {hoveredIdx !== null && trials[hoveredIdx] && (
                   <line
-                    x1={tytPts[hoveredIdx].x}
+                    x1={mapX(hoveredIdx)}
                     y1={padT}
-                    x2={tytPts[hoveredIdx].x}
+                    x2={mapX(hoveredIdx)}
                     y2={baselineY}
                     stroke={ui.isDark ? 'rgba(255,255,255,0.20)' : 'rgba(26,29,36,0.18)'}
                     strokeWidth="1"
@@ -493,7 +536,7 @@ export default function OltviaStudentHomeCockpit({ ui }: { ui: CockpitUi }) {
                 <g clipPath="url(#heroChartSweep)">
                   {/* 1. Hedef çizgileri — kısa kırmızı/mercan kesikli çizgiler */}
                   <path
-                    d={tytTargetPath}
+                    d={targetPath(tytTarget)}
                     fill="none"
                     stroke={CORAL}
                     strokeWidth="1.5"
@@ -501,7 +544,7 @@ export default function OltviaStudentHomeCockpit({ ui }: { ui: CockpitUi }) {
                     opacity={ui.isDark ? 0.62 : 0.7}
                   />
                   <path
-                    d={aytTargetPath}
+                    d={targetPath(aytTarget)}
                     fill="none"
                     stroke={CORAL}
                     strokeWidth="1.3"
@@ -530,16 +573,13 @@ export default function OltviaStudentHomeCockpit({ ui }: { ui: CockpitUi }) {
                 </g>
 
                 {/* Etkileşimli veri noktaları — çizgi ilerledikçe soldan sağa sırayla belirir */}
-                {TRIAL_SERIES.map((d, i) => {
-                  const tPt = tytPts[i];
-                  const aPt = aytPts[i];
-                  const ttPt = tytTargetPts[i];
-                  const atPt = aytTargetPts[i];
+                {trials.map((d, i) => {
+                  const x = mapX(i);
                   const isFocused = activeIdx === i;
                   const dotDelay = 0.22 + i * 0.14;
                   return (
                     <motion.g
-                      key={d.label}
+                      key={d.full}
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
                       transition={{ duration: 0.35, delay: dotDelay, ease: [0.16, 1, 0.3, 1] }}
@@ -548,21 +588,21 @@ export default function OltviaStudentHomeCockpit({ ui }: { ui: CockpitUi }) {
                       onMouseLeave={() => setHoveredIdx(null)}
                       onClick={() => goTo('sinav-sonuclari')}
                     >
-                      <rect x={tPt.x - 42} y={0} width={84} height={H} fill="transparent" />
+                      <rect x={x - 42} y={0} width={84} height={H} fill="transparent" />
 
                       {/* Hover'da kısa hedef çizgilerinin üzerindeki hedef noktaları */}
                       {hoveredIdx === i && (
                         <>
-                          <circle cx={ttPt.x} cy={ttPt.y} r="3" fill={ui.isDark ? '#0D0F14' : '#FFF'} stroke={CORAL} strokeWidth="1.5" />
-                          <circle cx={atPt.x} cy={atPt.y} r="2.6" fill={ui.isDark ? '#0D0F14' : '#FFF'} stroke={CORAL} strokeWidth="1.4" />
+                          {tytTarget !== null && <circle cx={x} cy={mapY(tytTarget)} r="3" fill={ui.isDark ? '#0D0F14' : '#FFF'} stroke={CORAL} strokeWidth="1.5" />}
+                          {aytTarget !== null && <circle cx={x} cy={mapY(aytTarget)} r="2.6" fill={ui.isDark ? '#0D0F14' : '#FFF'} stroke={CORAL} strokeWidth="1.4" />}
                         </>
                       )}
 
                       {/* TYT noktası */}
-                      {isFocused && (
+                      {d.tyt !== null && isFocused && (
                         <circle
-                          cx={tPt.x}
-                          cy={tPt.y}
+                          cx={x}
+                          cy={mapY(d.tyt ?? 0)}
                           r="7"
                           fill={ui.isDark ? 'rgba(255,255,255,0.12)' : 'rgba(26,29,36,0.10)'}
                           stroke={ui.isDark ? 'rgba(255,255,255,0.22)' : 'rgba(26,29,36,0.18)'}
@@ -570,27 +610,27 @@ export default function OltviaStudentHomeCockpit({ ui }: { ui: CockpitUi }) {
                         />
                       )}
                       <circle
-                        cx={tPt.x}
-                        cy={tPt.y}
-                        r={isFocused ? 3.8 : 2.6}
+                        cx={x}
+                        cy={mapY(d.tyt ?? 0)}
+                        r={d.tyt === null ? 0 : isFocused ? 3.8 : 2.6}
                         fill={tytLineColor}
                         stroke={ui.isDark ? '#0D0F14' : '#FFFFFF'}
                         strokeWidth="1.5"
                       />
 
                       {/* AYT noktası */}
-                      {isFocused && (
+                      {d.ayt !== null && isFocused && (
                         <circle
-                          cx={aPt.x}
-                          cy={aPt.y}
+                          cx={x}
+                          cy={mapY(d.ayt ?? 0)}
                           r="6.5"
                           fill={ui.isDark ? 'rgba(167,139,250,0.18)' : 'rgba(91,63,217,0.14)'}
                         />
                       )}
                       <circle
-                        cx={aPt.x}
-                        cy={aPt.y}
-                        r={isFocused ? 3.5 : 2.5}
+                        cx={x}
+                        cy={mapY(d.ayt ?? 0)}
+                        r={d.ayt === null ? 0 : isFocused ? 3.5 : 2.5}
                         fill={aytLineColor}
                         stroke={ui.isDark ? '#0D0F14' : '#FFFFFF'}
                         strokeWidth="1.5"
@@ -598,7 +638,7 @@ export default function OltviaStudentHomeCockpit({ ui }: { ui: CockpitUi }) {
 
                       {/* X ekseni etiketi */}
                       <text
-                        x={tPt.x}
+                        x={x}
                         y={H - 5}
                         textAnchor="middle"
                         fontSize="10"
@@ -612,9 +652,15 @@ export default function OltviaStudentHomeCockpit({ ui }: { ui: CockpitUi }) {
                 })}
               </svg>
 
+              {trials.length === 0 && (overview || overviewFailed) && (
+                <p className="absolute inset-0 flex items-center justify-center text-[12.5px] font-medium" style={{ color: ui.ts }}>
+                  {overviewFailed ? 'Deneme sonuçları şu an yüklenemedi.' : 'Henüz deneme sonucun yok.'}
+                </p>
+              )}
+
               {/* Hover'da açılan animasyonlu Liquid Glass bilgi kutusu */}
               <AnimatePresence>
-                {hoveredIdx !== null && (
+                {hoveredIdx !== null && activeTrial && (
                   <motion.div
                     key={hoveredIdx}
                     initial={{ opacity: 0, y: 6, scale: 0.96 }}
@@ -623,8 +669,8 @@ export default function OltviaStudentHomeCockpit({ ui }: { ui: CockpitUi }) {
                     transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
                     className="pointer-events-none absolute top-2 z-20 rounded-2xl px-3.5 py-2.5 min-w-[205px]"
                     style={{
-                      left: hoveredIdx >= 4 ? undefined : `${Math.min(62, (hoveredIdx / (TRIAL_SERIES.length - 1)) * 74 + 6)}%`,
-                      right: hoveredIdx >= 4 ? '6%' : undefined,
+                      left: mapX(hoveredIdx) > W * 0.6 ? undefined : `${Math.min(62, (mapX(hoveredIdx) / W) * 74 + 6)}%`,
+                      right: mapX(hoveredIdx) > W * 0.6 ? '6%' : undefined,
                       background: ui.isDark
                         ? 'linear-gradient(145deg, rgba(20,23,34,0.92) 0%, rgba(12,14,22,0.96) 100%)'
                         : 'linear-gradient(145deg, rgba(255,255,255,0.96) 0%, rgba(246,247,251,0.94) 100%)',
@@ -649,9 +695,9 @@ export default function OltviaStudentHomeCockpit({ ui }: { ui: CockpitUi }) {
                           TYT Neti
                         </span>
                         <span className="font-bold" style={{ color: ui.tp }}>
-                          {activeTrial.tyt.toFixed(2)}{' '}
+                          {formatNet(activeTrial.tyt)}{' '}
                           <span className="font-medium text-[10px]" style={{ color: CORAL }}>
-                            / {activeTrial.tytTarget}
+                            {tytTarget !== null && `/ ${tytTarget}`}
                           </span>
                         </span>
                       </div>
@@ -661,9 +707,9 @@ export default function OltviaStudentHomeCockpit({ ui }: { ui: CockpitUi }) {
                           AYT Neti
                         </span>
                         <span className="font-bold" style={{ color: ui.tp }}>
-                          {activeTrial.ayt.toFixed(2)}{' '}
+                          {formatNet(activeTrial.ayt)}{' '}
                           <span className="font-medium text-[10px]" style={{ color: CORAL }}>
-                            / {activeTrial.aytTarget}
+                            {aytTarget !== null && `/ ${aytTarget}`}
                           </span>
                         </span>
                       </div>
@@ -725,7 +771,7 @@ export default function OltviaStudentHomeCockpit({ ui }: { ui: CockpitUi }) {
                   {todayMeta.full}
                 </h3>
                 <p className="text-[12.5px] font-medium mt-2 tracking-wide" style={{ color: ui.ts }}>
-                  <span className="font-numeral">{todayLessons.length}</span> {todayMeta.isWeekend ? 'Etkinlik' : 'Ders'} · Ders Programı
+                  <span className="tabular-nums">{todayLessons.length}</span> {todayMeta.isWeekend ? 'Etkinlik' : 'Ders'} · Ders Programı
                 </p>
               </div>
 
@@ -809,7 +855,18 @@ export default function OltviaStudentHomeCockpit({ ui }: { ui: CockpitUi }) {
                     {t.title}
                   </div>
                 </div>
-                <StatusBadge ui={ui} tone={t.tone}>{t.due}</StatusBadge>
+                <div className="flex items-center gap-2 shrink-0">
+                  <StatusBadge ui={ui} tone={t.tone}>{t.due}</StatusBadge>
+                  <button
+                    type="button"
+                    onClick={() => openTool('focus', { title: t.title, note: `${t.course} · teslim ${t.due.toLocaleLowerCase('tr')}` })}
+                    aria-label={`${t.title} için odak modunu başlat`}
+                    className="h-9 px-3.5 rounded-full text-[13px] font-semibold cursor-pointer active:scale-[0.98] transition-transform"
+                    style={{ color: ui.tp, background: ui.soft, border: `1px solid ${ui.line}` }}
+                  >
+                    Başla
+                  </button>
+                </div>
               </div>
             ))}
           </div>
