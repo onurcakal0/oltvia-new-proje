@@ -22,8 +22,8 @@ interface ChatMessage {
 }
 
 const STORAGE_KEY = 'oltvia_oltvai_chat_v1';
-const VIOLET = '#8B5CF6';
-const CORAL = '#FF5A4D';
+const VIOLET = 'var(--c-steel)';
+const CORAL = 'var(--c-sand)';
 
 const QUICK_PROMPTS_COMPACT = [
   'Dalga Mekaniği formül özeti',
@@ -57,7 +57,7 @@ function buildSocraticReply(question: string): string {
 
 /** Saf OLTVIA amblemi — başlık yüksekliğine göre ölçekli */
 export function OltviaLogoMark({ isDark, size }: { isDark: boolean; size: number }) {
-  const stroke = isDark ? '#F1F4F9' : '#1A1D24';
+  const stroke = isDark ? '#F7F4E6' : '#0D1B2A';
   return (
     <svg width={size} height={size} viewBox="0 0 100 100" fill="none" aria-hidden="true" className="shrink-0">
       <path d="M 78 28 A 36 36 0 1 0 78 72" stroke={stroke} strokeWidth="14" strokeLinecap="round" />
@@ -76,11 +76,11 @@ export function AnimatedOltvaiWordmark({ isDark, size = 'md' }: { isDark: boolea
       ? 'text-[28px] sm:text-[34px] tracking-[0.03em]'
       : 'text-[21px] sm:text-[24px] tracking-[0.03em]';
 
-  const baseColor = isDark ? '#E2E8F0' : '#1A1D24';
-  const aiColor = isDark ? '#8B6CFF' : '#5B3FD9';
+  const baseColor = isDark ? '#F4F1DE' : '#0D1B2A';
+  const aiColor = isDark ? '#758EA7' : 'var(--c-steel)';
   const aiGlow = isDark
-    ? '0 0 18px rgba(139,92,246,0.72)'
-    : '0 0 14px rgba(91,63,217,0.30)';
+    ? '0 0 18px rgba(107,133,159,0.72)'
+    : '0 0 14px rgba(65,90,119,0.30)';
 
   return (
     <span
@@ -210,9 +210,6 @@ export default function OltviaAiChatCard({
       style={{
         ...ui.glass,
         borderRadius: 28,
-        background: ui.isDark
-          ? 'radial-gradient(95% 55% at 50% 0%, rgba(139,92,246,0.12) 0%, transparent 65%), linear-gradient(155deg, rgba(255,255,255,0.075) 0%, rgba(255,255,255,0.022) 100%)'
-          : 'radial-gradient(95% 55% at 50% 0%, rgba(139,92,246,0.08) 0%, transparent 65%), linear-gradient(155deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.72) 100%)',
         contain: 'layout paint',
         ...(isPanel ? { background: 'transparent', border: 'none', boxShadow: 'none', backdropFilter: 'none', WebkitBackdropFilter: 'none', borderRadius: 0 } : null),
       }}
@@ -302,9 +299,9 @@ export default function OltviaAiChatCard({
             <p
               className="mt-4 rounded-2xl rounded-tl-sm px-4 py-3 text-[14px] leading-relaxed whitespace-pre-line"
               style={{
-                color: ui.isDark ? '#EAE4FF' : '#1A1D24',
-                background: ui.isDark ? 'rgba(139,92,246,0.12)' : 'rgba(91,63,217,0.08)',
-                border: ui.isDark ? '1px solid rgba(139,92,246,0.26)' : '1px solid rgba(91,63,217,0.18)',
+                color: ui.isDark ? '#E4E9ED' : '#0D1B2A',
+                background: ui.isDark ? 'rgba(107,133,159,0.12)' : 'rgba(65,90,119,0.08)',
+                border: ui.isDark ? '1px solid rgba(107,133,159,0.26)' : '1px solid rgba(65,90,119,0.18)',
               }}
             >
               {context.opening}
@@ -343,7 +340,7 @@ export default function OltviaAiChatCard({
                   className="px-3 py-1.5 rounded-full text-[11.5px] font-medium cursor-pointer transition-colors duration-200 hover:opacity-100 opacity-85"
                   style={{
                     color: ui.tp,
-                    background: ui.isDark ? 'rgba(255,255,255,0.045)' : 'rgba(26,29,36,0.04)',
+                    background: ui.isDark ? 'rgba(255,255,255,0.045)' : 'rgba(13,27,42,0.04)',
                     border: `1px solid ${ui.line}`,
                   }}
                 >
@@ -370,15 +367,15 @@ export default function OltviaAiChatCard({
                     m.role === 'user'
                       ? {
                           color: ui.tp,
-                          background: ui.isDark ? 'rgba(255,255,255,0.07)' : 'rgba(26,29,36,0.06)',
+                          background: ui.isDark ? 'rgba(255,255,255,0.07)' : 'rgba(13,27,42,0.06)',
                           border: `1px solid ${ui.line}`,
                         }
                       : {
-                          color: ui.isDark ? '#EAE4FF' : '#1A1D24',
-                          background: ui.isDark ? 'rgba(139,92,246,0.12)' : 'rgba(91,63,217,0.08)',
+                          color: ui.isDark ? '#E4E9ED' : '#0D1B2A',
+                          background: ui.isDark ? 'rgba(107,133,159,0.12)' : 'rgba(65,90,119,0.08)',
                           border: ui.isDark
-                            ? '1px solid rgba(139,92,246,0.26)'
-                            : '1px solid rgba(91,63,217,0.18)',
+                            ? '1px solid rgba(107,133,159,0.26)'
+                            : '1px solid rgba(65,90,119,0.18)',
                         }
                   }
                 >
@@ -392,16 +389,16 @@ export default function OltviaAiChatCard({
                 <div
                   className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-2xl rounded-tl-sm"
                   style={{
-                    background: ui.isDark ? 'rgba(139,92,246,0.10)' : 'rgba(91,63,217,0.08)',
+                    background: ui.isDark ? 'rgba(107,133,159,0.10)' : 'rgba(65,90,119,0.08)',
                     border: ui.isDark
-                      ? '1px solid rgba(139,92,246,0.22)'
-                      : '1px solid rgba(91,63,217,0.16)',
+                      ? '1px solid rgba(107,133,159,0.22)'
+                      : '1px solid rgba(65,90,119,0.16)',
                   }}
                 >
-                  <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ backgroundColor: VIOLET }} />
+                  <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ backgroundColor: 'var(--c-action)' }} />
                   <span
                     className="w-1.5 h-1.5 rounded-full animate-pulse"
-                    style={{ backgroundColor: VIOLET, animationDelay: '150ms' }}
+                    style={{ backgroundColor: 'var(--c-action)', animationDelay: '150ms' }}
                   />
                   <span
                     className="w-1.5 h-1.5 rounded-full animate-pulse"
@@ -424,8 +421,8 @@ export default function OltviaAiChatCard({
         style={{
           background: ui.isDark
             ? 'linear-gradient(145deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.025) 100%)'
-            : 'linear-gradient(145deg, rgba(255,255,255,0.92) 0%, rgba(246,247,251,0.85) 100%)',
-          border: ui.isDark ? '1px solid rgba(255,255,255,0.13)' : '1px solid rgba(26,29,36,0.10)',
+            : 'linear-gradient(145deg, rgba(255,255,255,0.92) 0%, rgba(250,248,237,0.85) 100%)',
+          border: ui.isDark ? '1px solid rgba(255,255,255,0.13)' : '1px solid rgba(13,27,42,0.10)',
           boxShadow: ui.isDark ? 'inset 0 1px 0 rgba(255,255,255,0.12)' : 'inset 0 1px 0 #FFFFFF',
         }}
       >
@@ -444,7 +441,7 @@ export default function OltviaAiChatCard({
           className="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 cursor-pointer transition-all duration-200 hover:scale-105 active:scale-95 disabled:opacity-35 disabled:hover:scale-100"
           style={{
             background: draft.trim()
-              ? `linear-gradient(135deg, ${VIOLET} 0%, ${CORAL} 100%)`
+              ? 'var(--c-action)'
               : ui.soft,
             color: draft.trim() ? '#FFFFFF' : ui.ts,
             border: draft.trim() ? '1px solid rgba(255,255,255,0.22)' : `1px solid ${ui.line}`,

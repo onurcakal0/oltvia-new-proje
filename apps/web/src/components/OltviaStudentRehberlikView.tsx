@@ -169,7 +169,7 @@ const TOPIC_OPTIONS = [
 
 export default function OltviaStudentRehberlikView({ ui }: { ui: RehberlikUi }) {
   const isDark = ui.isDark;
-  const cardBg = ui.card || (isDark ? 'rgba(20, 24, 38, 0.85)' : 'rgba(255, 255, 255, 0.85)');
+  const cardBg = ui.card || (isDark ? 'rgba(13, 27, 42, 0.85)' : 'rgba(255, 255, 255, 0.85)');
 
   // Sub Tab Navigation
   const [activeTab, setActiveTab] = useState<'overview' | 'atolye' | 'randevu' | 'inbox' | 'breathing' | 'pomodoro'>('overview');
@@ -372,7 +372,7 @@ export default function OltviaStudentRehberlikView({ ui }: { ui: RehberlikUi }) 
                 {tab.badge && (
                   <span
                     className={`px-1.5 py-0.2 rounded-full text-[10px] font-mono ${
-                      isSelected ? 'bg-white/25 text-white' : 'bg-purple-500/20 text-purple-700 dark:text-purple-300'
+                      isSelected ? 'bg-black/20 text-white' : 'bg-purple-500/20 text-purple-700 dark:text-purple-300'
                     }`}
                   >
                     {tab.badge}
@@ -388,13 +388,7 @@ export default function OltviaStudentRehberlikView({ ui }: { ui: RehberlikUi }) 
           1. GÜNÜN MOTİVASYON SÖZÜ & ZİHİN DURUMU KARTI
           ==================================================================== */}
       <div
-        className="rounded-3xl p-6 sm:p-8 border shadow-xl relative overflow-hidden"
-        style={{
-          background: isDark
-            ? 'linear-gradient(135deg, rgba(30, 27, 75, 0.75) 0%, rgba(15, 23, 42, 0.95) 100%)'
-            : 'linear-gradient(135deg, rgba(238, 242, 255, 0.9) 0%, rgba(248, 250, 252, 0.98) 100%)',
-          borderColor: isDark ? 'rgba(124, 58, 237, 0.35)' : 'rgba(124, 58, 237, 0.2)',
-        }}
+        className="rounded-3xl p-6 sm:p-8 relative overflow-hidden liquid-glass"
       >
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative z-10">
           <div className="space-y-3 max-w-2xl">
@@ -458,13 +452,7 @@ export default function OltviaStudentRehberlikView({ ui }: { ui: RehberlikUi }) 
       {activeTab === 'overview' && (
         <div
           onClick={() => setActiveTab('atolye')}
-          className="p-6 sm:p-7 rounded-3xl border shadow-lg relative overflow-hidden cursor-pointer group transition-all duration-300 hover:scale-[1.01]"
-          style={{
-            background: isDark
-              ? 'linear-gradient(135deg, rgba(88, 28, 135, 0.45) 0%, rgba(15, 23, 42, 0.95) 100%)'
-              : 'linear-gradient(135deg, rgba(243, 232, 255, 0.95) 0%, rgba(255, 255, 255, 0.98) 100%)',
-            borderColor: isDark ? 'rgba(168, 85, 247, 0.35)' : 'rgba(168, 85, 247, 0.25)',
-          }}
+          className="p-6 sm:p-7 rounded-3xl relative overflow-hidden cursor-pointer group transition-all duration-300 hover:scale-[1.01] liquid-glass"
         >
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5 relative z-10">
             <div className="flex items-center gap-4">
@@ -512,14 +500,13 @@ export default function OltviaStudentRehberlikView({ ui }: { ui: RehberlikUi }) 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Danışman Profil Kartı */}
           <div
-            className="lg:col-span-1 rounded-3xl p-6 sm:p-7 border shadow-sm flex flex-col justify-between"
-            style={{ backgroundColor: cardBg, borderColor: ui.line }}
+            className="lg:col-span-1 rounded-3xl p-6 sm:p-7 flex flex-col justify-between liquid-glass"
           >
             <div>
               <div className="flex items-center gap-4 mb-4 pb-4 border-b" style={{ borderColor: ui.line }}>
                 <div
                   className="w-16 h-16 rounded-2xl flex items-center justify-center font-black text-xl text-white shadow-lg shrink-0"
-                  style={{ background: 'linear-gradient(135deg, #A855F7 0%, #6366F1 100%)' }}
+                  style={{ background: 'linear-gradient(135deg, #728BA4 0%, #647F9A 100%)' }}
                 >
                   ZK
                 </div>
@@ -584,8 +571,7 @@ export default function OltviaStudentRehberlikView({ ui }: { ui: RehberlikUi }) 
 
           {/* Aktif Randevular & Takvim Alanı */}
           <div
-            className="lg:col-span-2 rounded-3xl p-6 sm:p-7 border shadow-sm flex flex-col justify-between"
-            style={{ backgroundColor: cardBg, borderColor: ui.line }}
+            className="lg:col-span-2 rounded-3xl p-6 sm:p-7 flex flex-col justify-between liquid-glass"
           >
             <div>
               <div className="flex items-center justify-between pb-4 border-b mb-5" style={{ borderColor: ui.line }}>
@@ -622,7 +608,7 @@ export default function OltviaStudentRehberlikView({ ui }: { ui: RehberlikUi }) 
                   >
                     <span className="text-[11px] font-black block">{day.label.split(' ')[0]} {day.label.split(' ')[1]}</span>
                     <span className="text-[10px] font-semibold opacity-80 block mt-0.5">{day.label.split(' ')[2]}</span>
-                    <span className="text-[9.5px] font-bold text-emerald-600 dark:text-emerald-400 block mt-1">{day.slotsCount} Boş Slot</span>
+                    <span className={`text-[9.5px] font-bold block mt-1 ${selectedDate === day.date ? 'text-white/90' : 'text-emerald-600 dark:text-emerald-400'}`}>{day.slotsCount} Boş Slot</span>
                   </button>
                 ))}
               </div>
@@ -650,7 +636,7 @@ export default function OltviaStudentRehberlikView({ ui }: { ui: RehberlikUi }) 
                       }}
                     >
                       <span>{slot.time}</span>
-                      <span className="block text-[9.5px] font-sans font-medium text-slate-600 dark:text-slate-400 mt-0.5">
+                      <span className={`block text-[9.5px] font-sans font-medium mt-0.5 ${selectedSlot === slot.time ? 'text-white/90' : 'text-slate-600 dark:text-slate-400'}`}>
                         {slot.isAvailable ? '✓ Müsait' : '✗ Dolu'}
                       </span>
                     </button>
@@ -726,8 +712,7 @@ export default function OltviaStudentRehberlikView({ ui }: { ui: RehberlikUi }) 
           ==================================================================== */}
       {(activeTab === 'overview' || activeTab === 'inbox') && (
         <div
-          className="rounded-3xl p-6 sm:p-7 border shadow-sm space-y-5"
-          style={{ backgroundColor: cardBg, borderColor: ui.line }}
+          className="rounded-3xl p-6 sm:p-7 space-y-5 liquid-glass"
         >
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b" style={{ borderColor: ui.line }}>
             <div className="flex items-center gap-3">
@@ -809,13 +794,7 @@ export default function OltviaStudentRehberlikView({ ui }: { ui: RehberlikUi }) 
           ==================================================================== */}
       {(activeTab === 'overview' || activeTab === 'breathing') && (
         <div
-          className="rounded-3xl p-6 sm:p-8 border shadow-sm relative overflow-hidden"
-          style={{
-            background: isDark
-              ? 'radial-gradient(ellipse at 50% 50%, rgba(30, 27, 75, 0.9) 0%, rgba(13, 15, 23, 0.98) 100%)'
-              : 'radial-gradient(ellipse at 50% 50%, rgba(243, 232, 255, 0.8) 0%, rgba(255, 255, 255, 1) 100%)',
-            borderColor: ui.line,
-          }}
+          className="rounded-3xl p-6 sm:p-8 relative overflow-hidden liquid-glass"
         >
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b" style={{ borderColor: ui.line }}>
             <div>
@@ -900,14 +879,14 @@ export default function OltviaStudentRehberlikView({ ui }: { ui: RehberlikUi }) 
                 style={{
                   background:
                     breathingPhase === 'inhale'
-                      ? 'linear-gradient(135deg, #10B981 0%, #059669 100%)'
+                      ? 'linear-gradient(135deg, #5F7763 0%, #4C6150 100%)'
                       : breathingPhase === 'hold'
-                      ? 'linear-gradient(135deg, #6366F1 0%, #4F46E5 100%)'
+                      ? 'linear-gradient(135deg, #647F9A 0%, #4F6986 100%)'
                       : breathingPhase === 'exhale'
-                      ? 'linear-gradient(135deg, #A855F7 0%, #7C3AED 100%)'
-                      : 'linear-gradient(135deg, #3B82F6 0%, #1D4ED8 100%)',
+                      ? 'linear-gradient(135deg, #728BA4 0%, #57728F 100%)'
+                      : 'linear-gradient(135deg, #718AA3 0%, #49627F 100%)',
                   borderColor: 'rgba(255,255,255,0.4)',
-                  boxShadow: '0 20px 50px rgba(16, 185, 129, 0.3)',
+                  boxShadow: '0 20px 50px rgba(143, 164, 145, 0.3)',
                 }}
               >
                 <span className="text-3xl font-black text-white font-mono">
@@ -946,8 +925,7 @@ export default function OltviaStudentRehberlikView({ ui }: { ui: RehberlikUi }) 
           ==================================================================== */}
       {(activeTab === 'overview' || activeTab === 'pomodoro') && (
         <div
-          className="rounded-3xl p-6 sm:p-7 border shadow-sm"
-          style={{ backgroundColor: cardBg, borderColor: ui.line }}
+          className="rounded-3xl p-6 sm:p-7 liquid-glass"
         >
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b mb-6" style={{ borderColor: ui.line }}>
             <div className="flex items-center gap-3">
@@ -1024,11 +1002,7 @@ export default function OltviaStudentRehberlikView({ ui }: { ui: RehberlikUi }) 
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="w-full max-w-lg rounded-3xl p-6 sm:p-7 border shadow-2xl space-y-5"
-              style={{
-                backgroundColor: isDark ? '#141824' : '#FFFFFF',
-                borderColor: isDark ? 'rgba(255,255,255,0.15)' : 'rgba(0,0,0,0.1)',
-              }}
+              className="w-full max-w-lg rounded-3xl p-6 sm:p-7 space-y-5 liquid-glass-solid"
             >
               <div className="flex items-center justify-between pb-3 border-b" style={{ borderColor: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)' }}>
                 <div className="flex items-center gap-2.5">
@@ -1046,7 +1020,7 @@ export default function OltviaStudentRehberlikView({ ui }: { ui: RehberlikUi }) 
               </div>
 
               <div>
-                <h3 className="text-base sm:text-lg font-black" style={{ color: isDark ? '#FFF' : '#0F172A' }}>
+                <h3 className="text-base sm:text-lg font-black" style={{ color: isDark ? '#FFF' : '#0D1B2A' }}>
                   {selectedDoc.title}
                 </h3>
                 <p className="text-xs text-slate-700 dark:text-slate-400 mt-1.5 font-semibold">
@@ -1059,7 +1033,7 @@ export default function OltviaStudentRehberlikView({ ui }: { ui: RehberlikUi }) 
                 style={{
                   backgroundColor: isDark ? 'rgba(255,255,255,0.02)' : 'rgba(0,0,0,0.02)',
                   borderColor: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)',
-                  color: isDark ? '#E2E8F0' : '#1E293B',
+                  color: isDark ? '#F4F1DE' : '#1D293E',
                 }}
               >
                 <p className="text-slate-800 dark:text-slate-200 leading-relaxed">

@@ -21,7 +21,6 @@ interface RoleConfig {
   heading: string;
   subheading: string;
   buttonText: string;
-  accentColor: string;
   defaultCode: string;
   defaultIdentity: string;
   identityPlaceholder: string;
@@ -37,7 +36,6 @@ const ROLES: Record<RoleType, RoleConfig> = {
     heading: 'Öğrenci Girişi',
     subheading: 'Derslerinize ve hedeflerinize erişmek için bilgilerinizi girin.',
     buttonText: 'Giriş Yap',
-    accentColor: '#5B3FD9',
     defaultCode: 'IST-101',
     defaultIdentity: '1094',
     identityLabel: 'Öğrenci Numarası, Kullanıcı Adı veya E-Posta',
@@ -51,7 +49,6 @@ const ROLES: Record<RoleType, RoleConfig> = {
     heading: 'Öğretmen Girişi',
     subheading: 'Sınıflarınızı ve ders içeriklerinizi yönetmek için oturum açın.',
     buttonText: 'Giriş Yap',
-    accentColor: '#5B3FD9',
     defaultCode: 'IST-101',
     defaultIdentity: 'burak.aksoy@istanbul.oltvia.com',
     identityLabel: 'Kurumsal E-Posta Adresi veya Kullanıcı Adı',
@@ -65,7 +62,6 @@ const ROLES: Record<RoleType, RoleConfig> = {
     heading: 'Veli Girişi',
     subheading: 'Öğrencinizin gelişim durumunu ve ders takibini anlık izleyin.',
     buttonText: 'Giriş Yap',
-    accentColor: '#5B3FD9',
     defaultCode: 'IST-101',
     defaultIdentity: '05551234567',
     identityLabel: 'Kayıtlı Telefon Numarası veya E-Posta',
@@ -79,7 +75,6 @@ const ROLES: Record<RoleType, RoleConfig> = {
     heading: 'Okul İdaresi Girişi',
     subheading: 'Okul lisansları ve kurum ayarlarını yönetmek için giriş yapın.',
     buttonText: 'Giriş Yap',
-    accentColor: '#5B3FD9',
     defaultCode: 'IST-101',
     defaultIdentity: 'okuladmin',
     identityLabel: 'Yönetici E-Postası veya Kullanıcı Adı',
@@ -615,14 +610,14 @@ function GirisContent() {
   };
 
 
-  const accent = config.accentColor;
+  const accent = 'var(--c-action)';
 
   return (
     <MotionConfig reducedMotion="user">
       <main className="lp min-h-screen w-full flex flex-col lg:flex-row">
         <LoginStage role={ROLE_KEYS.indexOf(activeRole)} />
 
-        <section aria-label={config.heading} className="flex-1 min-w-0 flex flex-col justify-between bg-[var(--card)] lg:border-l border-[var(--line)] px-6 py-6 sm:px-10 sm:py-8">
+        <section aria-label={config.heading} className="flex-1 min-w-0 flex flex-col justify-between ls-form px-6 py-6 sm:px-10 sm:py-8">
                 <span className="self-end hidden lg:flex items-center gap-2 text-[15px] font-semibold text-[var(--emerald-t)]">
                   <ShieldCheck size={18} /> Güvenli Giriş
                 </span>
@@ -674,7 +669,7 @@ function GirisContent() {
 
                         <div className="flex items-center justify-between gap-3 text-base font-semibold">
                           <label className="flex items-center gap-2.5 cursor-pointer select-none">
-                            <input type="checkbox" checked={rememberMe} onChange={(e) => setRememberMe(e.target.checked)} className="w-5 h-5 accent-[#5B3FD9] cursor-pointer" />
+                            <input type="checkbox" checked={rememberMe} onChange={(e) => setRememberMe(e.target.checked)} className="w-5 h-5 accent-[#415A77] cursor-pointer" />
                             Beni hatırla
                           </label>
                           <button
@@ -797,7 +792,7 @@ function GirisContent() {
 
                           {forgotStep === 4 && (
                             <div className="space-y-6 text-center">
-                              <motion.div initial={{ scale: 0.4, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: 'spring', stiffness: 260, damping: 15 }} className="w-20 h-20 mx-auto rounded-full bg-[var(--emerald)] text-[#07060b] grid place-items-center">
+                              <motion.div initial={{ scale: 0.4, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: 'spring', stiffness: 260, damping: 15 }} className="w-20 h-20 mx-auto rounded-full bg-[var(--emerald)] text-[#0D1B2A] grid place-items-center">
                                 <CheckCircle2 size={44} />
                               </motion.div>
                               <Title lead="Yeni şifreniz başarıyla kaydedildi. Artık güncel şifrenizle sisteminize giriş yapabilirsiniz.">Şifreniz Değiştirildi!</Title>
@@ -829,7 +824,7 @@ export default function GirisPage() {
     <Suspense fallback={
       <div className="min-h-screen flex items-center justify-center font-sans">
         <div className="flex items-center gap-3">
-          <Loader2 className="animate-spin text-[#FF5A4D]" size={24} />
+          <Loader2 className="animate-spin text-[#B79A66]" size={24} />
           <span className="text-sm font-medium tracking-wide">Yükleniyor...</span>
         </div>
       </div>

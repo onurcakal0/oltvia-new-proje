@@ -14,7 +14,7 @@ import { formatDateToIso } from '../lib/streakManager';
  * başarı oranı ve aktif süre bilgisini animasyonla gösterir.
  */
 
-const CORAL = '#FF5A4D';
+const CORAL = 'var(--c-sand)';
 
 export interface RhythmHistoryEntry {
   target: number;
@@ -154,7 +154,7 @@ function YearGrid({ days, palette, ui, onHover }: { days: DayCell[]; palette: st
   }, [days]);
 
   const rows = [monthBlocks.slice(0, 6), monthBlocks.slice(6, 12)];
-  const todayRing = ui.isDark ? 'inset 0 0 0 1.5px rgba(255,255,255,0.8)' : 'inset 0 0 0 1.5px rgba(26,29,36,0.7)';
+  const todayRing = ui.isDark ? 'inset 0 0 0 1.5px rgba(255,255,255,0.8)' : 'inset 0 0 0 1.5px rgba(13,27,42,0.7)';
 
   return (
     <div className="flex flex-col gap-5">
@@ -218,12 +218,12 @@ function YearGrid({ days, palette, ui, onHover }: { days: DayCell[]; palette: st
 
 /* ═══════════════════════════ Aylık (1A) — gün kutuları ═══════════════════════════ */
 function MonthGrid({ days, palette, ui, onHover }: { days: DayCell[]; palette: string[]; ui: RhythmUi; onHover: HoverFn }) {
-  const todayRing = ui.isDark ? 'inset 0 0 0 1.5px rgba(255,255,255,0.8)' : 'inset 0 0 0 1.5px rgba(26,29,36,0.7)';
+  const todayRing = ui.isDark ? 'inset 0 0 0 1.5px rgba(255,255,255,0.8)' : 'inset 0 0 0 1.5px rgba(13,27,42,0.7)';
   return (
     <div className="grid grid-cols-6 sm:grid-cols-10 sm:grid-rows-3 gap-2.5 flex-1 h-full min-h-[260px]">
       {days.map((d, i) => {
         const showMonth = d.date.getDate() === 1 || d.isToday;
-        const color = d.level >= 2 ? '#FFFFFF' : d.level === 1 ? (ui.isDark ? '#F3C9C5' : '#A63329') : ui.ts;
+        const color = d.level >= 2 ? '#FFFFFF' : d.level === 1 ? (ui.isDark ? '#EDCCC1' : '#944734') : ui.ts;
         return (
           <div
             key={d.iso}
@@ -297,7 +297,7 @@ function DetailPane({ ui, detail, isHover }: { ui: RhythmUi; detail: DayDetail; 
     <div
       className="rounded-2xl p-5 h-full"
       style={{
-        background: ui.isDark ? 'rgba(255,255,255,0.035)' : 'rgba(26,29,36,0.03)',
+        background: ui.isDark ? 'rgba(255,255,255,0.035)' : 'rgba(13,27,42,0.03)',
         border: `1px solid ${ui.line}`,
         minHeight: 250,
       }}
@@ -312,7 +312,7 @@ function DetailPane({ ui, detail, isHover }: { ui: RhythmUi; detail: DayDetail; 
               {!isHover && (
                 <span
                   className="px-1.5 py-px rounded-full text-[9px] font-bold uppercase tracking-wider"
-                  style={{ color: '#FFB4AC', background: 'rgba(255,90,77,0.12)', border: '1px solid rgba(255,90,77,0.28)' }}
+                  style={{ color: 'var(--sand-ink)', background: 'rgba(183,154,102,0.12)', border: '1px solid rgba(183,154,102,0.28)' }}
                 >
                   Bugün
                 </span>
@@ -361,10 +361,10 @@ function DetailPane({ ui, detail, isHover }: { ui: RhythmUi; detail: DayDetail; 
                 %{rate}
               </span>
             </div>
-            <div className="mt-2 h-2 rounded-full overflow-hidden" style={{ background: ui.isDark ? 'rgba(255,255,255,0.07)' : 'rgba(26,29,36,0.08)' }}>
+            <div className="mt-2 h-2 rounded-full overflow-hidden" style={{ background: ui.isDark ? 'rgba(255,255,255,0.07)' : 'rgba(13,27,42,0.08)' }}>
               <motion.div
                 className="h-full rounded-full"
-                style={{ background: `linear-gradient(90deg, #B0463F, ${CORAL})`, boxShadow: rate > 0 ? `0 0 10px rgba(255,90,77,0.55)` : 'none' }}
+                style={{ background: `linear-gradient(90deg, #8B7346, ${CORAL})`, boxShadow: rate > 0 ? `0 0 10px rgba(183,154,102,0.55)` : 'none' }}
                 initial={{ width: 0 }}
                 animate={{ width: `${rate}%` }}
                 transition={{ duration: 0.8, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
@@ -393,8 +393,8 @@ function RhythmPanel({ ui, activity }: { ui: RhythmUi; activity: RhythmActivity 
   const [hovered, setHovered] = useState<DayCell | null>(null);
 
   const palette = isDark
-    ? ['rgba(255,255,255,0.055)', '#5B2F2D', '#B0463F', CORAL]
-    : ['rgba(26,29,36,0.06)', '#F9CFC9', '#EE8B81', CORAL];
+    ? ['rgba(255,255,255,0.055)', '#4A402F', '#8B7346', CORAL]
+    : ['rgba(13,27,42,0.06)', '#E6D9BF', '#C4AE88', CORAL];
 
   const allDays = useMemo(() => buildDays(activity, 365), [activity]);
   const days = range === '1H' ? allDays.slice(-7) : range === '1A' ? allDays.slice(-30) : allDays;
@@ -429,16 +429,12 @@ function RhythmPanel({ ui, activity }: { ui: RhythmUi; activity: RhythmActivity 
       className="relative rounded-[24px] p-5 sm:p-6"
       style={
         {
-          '--oltvia-ring': isDark ? 'rgba(255,255,255,0.85)' : 'rgba(26,29,36,0.75)',
-          background: isDark
-            ? 'linear-gradient(135deg, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0.025) 100%)'
-            : 'linear-gradient(135deg, rgba(255,255,255,0.86) 0%, rgba(255,255,255,0.58) 100%)',
-          border: isDark ? '1px solid rgba(255,255,255,0.10)' : '1px solid rgba(255,255,255,0.95)',
-          boxShadow: isDark
-            ? '0 12px 36px -8px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.14)'
-            : '0 10px 30px -8px rgba(26,29,36,0.09), inset 0 1px 0 rgba(255,255,255,1)',
-          backdropFilter: 'blur(14px) saturate(145%)',
-          WebkitBackdropFilter: 'blur(14px) saturate(145%)',
+          '--oltvia-ring': isDark ? 'rgba(255,255,255,0.85)' : 'rgba(13,27,42,0.75)',
+          background: 'var(--glass-bg)',
+          border: 'var(--glass-border)',
+          boxShadow: 'var(--glass-shadow)',
+          backdropFilter: 'var(--glass-filter)',
+          WebkitBackdropFilter: 'var(--glass-filter)',
         } as React.CSSProperties
       }
     >
@@ -459,9 +455,9 @@ function RhythmPanel({ ui, activity }: { ui: RhythmUi; activity: RhythmActivity 
           <span
             className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[12.5px] font-semibold"
             style={{
-              color: isDark ? '#FFB4AC' : '#C23A2E',
-              background: 'rgba(255,90,77,0.10)',
-              border: '1px solid rgba(255,90,77,0.30)',
+              color: isDark ? '#DCCDB2' : '#6A5228',
+              background: 'rgba(183,154,102,0.10)',
+              border: '1px solid rgba(183,154,102,0.30)',
             }}
           >
             <span className="w-2.5 h-2.5 rounded-full" style={{ background: CORAL, boxShadow: `0 0 10px ${CORAL}` }} />
@@ -472,7 +468,7 @@ function RhythmPanel({ ui, activity }: { ui: RhythmUi; activity: RhythmActivity 
         <div
           className="inline-flex p-1 rounded-xl gap-0.5"
           style={{
-            background: isDark ? 'rgba(255,255,255,0.05)' : 'rgba(26,29,36,0.05)',
+            background: isDark ? 'rgba(255,255,255,0.05)' : 'rgba(13,27,42,0.05)',
             border: `1px solid ${ui.line}`,
           }}
           role="tablist"
@@ -494,7 +490,7 @@ function RhythmPanel({ ui, activity }: { ui: RhythmUi; activity: RhythmActivity 
                 style={{
                   color: on ? ui.tp : ui.ts,
                   background: on ? (isDark ? 'rgba(255,255,255,0.12)' : '#FFFFFF') : 'transparent',
-                  boxShadow: on && !isDark ? '0 1px 3px rgba(26,29,36,0.12)' : 'none',
+                  boxShadow: on && !isDark ? '0 1px 3px rgba(13,27,42,0.12)' : 'none',
                 }}
               >
                 {r}

@@ -442,7 +442,7 @@ export default function SuperAdminPage() {
   // Yükleme sırasında titreşimi engelle
   if (authChecking) {
     return (
-      <div className="min-h-screen bg-slate-950 flex flex-col items-center justify-center gap-3">
+      <div className="dark min-h-screen bg-slate-950 flex flex-col items-center justify-center gap-3">
         <Loader2 className="w-8 h-8 text-purple-500 animate-spin" />
         <span className="text-xs text-slate-400 font-mono">Güvenlik protokolleri doğrulanıyor...</span>
       </div>
@@ -452,10 +452,10 @@ export default function SuperAdminPage() {
   // Yetkisiz ise Kurucu Giriş Kapısını Göster
   if (!isAuthenticated) {
     return (
-      <div className="min-h-screen bg-[#07090E] text-slate-100 flex items-center justify-center p-4 relative overflow-hidden font-sans selection:bg-purple-500/30">
+      <div className="dark min-h-screen oltvia-wave !pointer-events-auto text-slate-100 flex items-center justify-center p-4 relative overflow-hidden font-sans">
         {/* Glow Arka Plan Efektleri */}
-        <div className="absolute top-1/4 -left-20 w-96 h-96 rounded-full pointer-events-none" style={{ background: 'radial-gradient(circle, rgba(147,51,234,0.16) 0%, transparent 68%)' }} />
-        <div className="absolute bottom-1/4 -right-20 w-96 h-96 rounded-full pointer-events-none" style={{ background: 'radial-gradient(circle, rgba(79,70,229,0.16) 0%, transparent 68%)' }} />
+        <div className="absolute top-1/4 -left-20 w-96 h-96 rounded-full pointer-events-none" style={{ background: 'radial-gradient(circle, rgba(91,118,147,0.16) 0%, transparent 68%)' }} />
+        <div className="absolute bottom-1/4 -right-20 w-96 h-96 rounded-full pointer-events-none" style={{ background: 'radial-gradient(circle, rgba(79,105,134,0.16) 0%, transparent 68%)' }} />
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#1e1b4b08_1px,transparent_1px),linear-gradient(to_bottom,#1e1b4b08_1px,transparent_1px)] bg-[size:32px_32px] pointer-events-none" />
 
         <div className="w-full max-w-md relative z-10 animate-in fade-in zoom-in-95 duration-300">
@@ -482,7 +482,7 @@ export default function SuperAdminPage() {
           </div>
 
           {/* Giriş Formu Kartı */}
-          <div className="p-6 sm:p-8 rounded-2xl bg-slate-900/60 border border-slate-800/80 backdrop-blur-xl shadow-2xl relative">
+          <div className="p-6 sm:p-8 rounded-2xl liquid-glass relative">
             <form onSubmit={handleSuperAdminLogin} className="space-y-4">
               
               {/* Hata Bildirimi */}
@@ -582,7 +582,8 @@ export default function SuperAdminPage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 font-sans antialiased p-4 sm:p-6 lg:p-8">
+    <div className="dark relative min-h-screen text-slate-100 font-sans antialiased p-4 sm:p-6 lg:p-8">
+      <div className="oltvia-wave fixed inset-0 -z-10" aria-hidden="true" />
       <div className="max-w-6xl mx-auto space-y-6">
         
         {/* ÜST BAŞLIK & TABS */}
@@ -734,7 +735,7 @@ export default function SuperAdminPage() {
             </div>
 
             {/* Data Grid Tablosu */}
-            <div className="rounded-xl border border-slate-800 bg-slate-900/60 overflow-hidden shadow">
+            <div className="rounded-xl liquid-glass overflow-hidden shadow">
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs border-collapse">
                   <thead>
@@ -849,7 +850,7 @@ export default function SuperAdminPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             
             {/* Form Alanı (8 Kolon) */}
-            <div className="lg:col-span-7 rounded-xl border border-slate-800 bg-slate-900/60 p-6 shadow">
+            <div className="lg:col-span-7 rounded-xl liquid-glass p-6 shadow">
               <div className="mb-5 pb-4 border-b border-slate-800">
                 <h2 className="text-base font-bold text-white flex items-center gap-2">
                   <ShieldCheck size={18} className="text-purple-400" />
@@ -977,7 +978,7 @@ export default function SuperAdminPage() {
 
             {/* Sağ Bilgi & Şema Önizleme Paneli (5 Kolon) */}
             <div className="lg:col-span-5 space-y-4">
-              <div className="rounded-xl border border-slate-800 bg-slate-900/40 p-5 space-y-3">
+              <div className="rounded-xl liquid-glass p-5 space-y-3">
                 <h3 className="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center gap-2">
                   <Database size={14} className="text-purple-400" />
                   Şema İzolasyonu Önizlemesi
@@ -1016,8 +1017,8 @@ export default function SuperAdminPage() {
 
         {/* OKUL SİLME VE VERİTABANI ŞEMA TEMİZLEME ONAY MODALI */}
         {schoolToDelete && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200">
-            <div className="w-full max-w-lg rounded-2xl bg-slate-900 border border-rose-500/30 p-6 shadow-2xl relative animate-in zoom-in-95 duration-200">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 !mt-0 bg-[#0D1B2A]/60 backdrop-blur-sm animate-in fade-in duration-200">
+            <div className="w-full max-w-lg rounded-2xl liquid-glass-solid p-6 shadow-2xl relative animate-in zoom-in-95 duration-200">
               
               <button
                 onClick={() => setSchoolToDelete(null)}

@@ -1,22 +1,22 @@
 /* Ana sayfa ve giriş ekranı: panellerle aynı Liquid Glass dili. Yalnızca .lp içinde geçerlidir. */
 .lp {
-  --bg: #ffffff;
-  --tint: #f6f4fb;
-  --card: #ffffff;
-  --ink: #1a1d24;
-  --muted: #4a4f5c;
-  --line: rgba(26, 29, 36, 0.12);
-  --coral: #ff5a4d;
-  --coral-t: #d8301f;
-  --violet: #5b3fd9;
-  --violet-t: #5b3fd9;
-  --amber: #f59e0b;
-  --amber-t: #a85b00;
-  --emerald: #10b981;
-  --emerald-t: #047857;
-  --btn: #1a1d24;
-  --btn-ink: #ffffff;
-  --shadow: 0 1px 2px rgba(20, 10, 50, 0.05), 0 18px 50px -18px rgba(40, 20, 100, 0.2);
+  --bg: #F4F1DE;
+  --tint: rgba(255, 255, 255, 0.72);
+  --card: #FBF9F0;
+  --ink: #0D1B2A;
+  --muted: #3F4E5E;
+  --line: rgba(13, 27, 42, 0.12);
+  --coral: var(--c-sand);
+  --coral-t: var(--sand-ink);
+  --violet: var(--c-steel);
+  --violet-t: var(--steel-ink);
+  --amber: var(--c-ochre);
+  --amber-t: var(--ochre-ink);
+  --emerald: var(--c-sage);
+  --emerald-t: var(--sage-ink);
+  --btn: #0D1B2A;
+  --btn-ink: #FFFFFF;
+  --shadow: 0 1px 2px rgba(13, 27, 42, 0.05), 0 18px 50px -18px rgba(29, 41, 62, 0.2);
   --ease: cubic-bezier(0.23, 1, 0.32, 1);
   background: var(--bg);
   color: var(--ink);
@@ -25,19 +25,14 @@
 }
 html.theme-pending .lp { visibility: hidden; }
 html.dark .lp {
-  --bg: #080411;
-  --tint: #1a1130;
-  --card: #130b24;
-  --ink: #f3f5f8;
-  --muted: #b9b3c9;
+  --bg: #0D1B2A;
+  --tint: rgba(13, 27, 42, 0.55);
+  --card: #142336;
+  --ink: #F4F1DE;
+  --muted: #BFC3BF;
   --line: rgba(255, 255, 255, 0.14);
-  --coral-t: #ff7a6f;
-  --violet: #8b6cff;
-  --violet-t: #a78bfa;
-  --amber-t: #fbb53c;
-  --emerald-t: #34d399;
-  --btn: #ffffff;
-  --btn-ink: #080411;
+  --btn: #F4F1DE;
+  --btn-ink: #0D1B2A;
   --shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.7);
 }
 .lp :is(a, button, input, textarea):focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; }
@@ -52,18 +47,38 @@ html.dark .lp {
 }
 .lp-lead { font-size: clamp(1.125rem, 1.45vw, 1.375rem); line-height: 1.6; color: var(--muted); font-weight: 450; }
 .lp-card {
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.7)); border: 1px solid var(--line);
-  box-shadow: var(--shadow), inset 0 1px 0 #fff; backdrop-filter: blur(14px) saturate(145%); -webkit-backdrop-filter: blur(14px) saturate(145%);
+  background: var(--glass-bg); border: var(--glass-border); box-shadow: var(--glass-shadow);
+  backdrop-filter: var(--glass-filter); -webkit-backdrop-filter: var(--glass-filter);
 }
-html.dark .lp .lp-card {
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.085), rgba(255, 255, 255, 0.028)); box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+/* Cam kartın içindeki alt kutu: ikinci bir cam yok, yalnızca hafif ton farkı */
+.lp-soft { background: rgba(255, 255, 255, 0.5); border: 1px solid var(--line); }
+html.dark .lp .lp-soft { background: rgba(255, 255, 255, 0.05); }
+
+/* Açılış ekranının canlı dalgası */
+.lp-wave-hero {
+  position: absolute; inset: 0 0 auto; height: 115vh; pointer-events: none; background: var(--wave-vivid) center / cover no-repeat;
+  -webkit-mask-image: linear-gradient(#000 45%, transparent); mask-image: linear-gradient(#000 45%, transparent);
 }
+/* Başlık: harf biçimi SVG'den, renk temadan gelir */
+.lp-title {
+  aspect-ratio: 936 / 130; background: linear-gradient(95deg, #0D1B2A 0%, #415A77 42%, #4C6552 72%, #7A6135 100%);
+  -webkit-mask: url('/beyond-learning.svg') center / contain no-repeat; mask: url('/beyond-learning.svg') center / contain no-repeat;
+}
+html.dark .lp .lp-title { background: linear-gradient(95deg, #FBF9F0 0%, #F4F1DE 35%, #E0D2B6 68%, #C5D0DA 100%); }
+
+.lp-ink-grad {
+  background: linear-gradient(95deg, #7A6135, #415A77); -webkit-background-clip: text; background-clip: text; color: transparent;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+html.dark .lp .lp-ink-grad { background-image: linear-gradient(95deg, #DCC79F, #C5D0DA); }
+.lp-cta { background: #1B263B; box-shadow: 0 14px 34px -18px rgba(13, 27, 42, 0.7); }
+html.dark .lp .lp-cta { background: var(--c-action); }
 
 /* Üst çubuk: tek parça cam kapsül */
-.lp-bar { border: 1px solid transparent; transition: background-color 300ms ease, border-color 300ms ease, box-shadow 300ms ease; }
+.lp-bar { border: 1.5px solid transparent; transition: background-color 300ms ease, border-color 300ms ease, box-shadow 300ms ease; }
 .lp-bar[data-solid='true'] {
-  background: color-mix(in srgb, var(--card) 80%, transparent); border-color: var(--line);
-  box-shadow: 0 12px 36px -14px rgba(20, 10, 50, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.16); backdrop-filter: blur(22px) saturate(170%); -webkit-backdrop-filter: blur(22px) saturate(170%);
+  background: var(--glass-bg); border: var(--glass-border); box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(22px) saturate(130%); -webkit-backdrop-filter: blur(22px) saturate(130%);
 }
 .lp-pill { background: color-mix(in srgb, var(--violet) 12%, transparent); border: 1px solid color-mix(in srgb, var(--violet) 22%, transparent); }
 .lp-answer { background: color-mix(in srgb, var(--violet) 9%, transparent); border-color: color-mix(in srgb, var(--violet) 24%, transparent); }
@@ -76,7 +91,7 @@ html.dark .lp .lp-card {
 }
 .lp-btn:active { transform: scale(0.97); }
 @media (hover: hover) {
-  .lp-btn:hover { background: var(--coral); color: #1a0705; }
+  .lp-btn:hover { background: var(--coral); color: #0D1B2A; }
   .lp-btn-calm:hover { background: color-mix(in srgb, var(--btn) 86%, var(--violet)); color: var(--btn-ink); }
 }
 
@@ -94,15 +109,12 @@ html.dark .lp .lp-card {
 @keyframes lp-turn { to { --lp-a: 360deg; } }
 
 /* Portal kartları: hover'da zemin boyanmaz; ince renkli kenarlık ve alttan hafif ışıma gelir */
-.lp-portal { background: var(--line); }
 .lp-portal::before {
   content: ''; position: absolute; inset: 1px; z-index: 11; border-radius: inherit; opacity: 0; transition: opacity 400ms ease; pointer-events: none;
   background: radial-gradient(90% 65% at 50% 112%, color-mix(in srgb, var(--c) 30%, transparent), transparent 72%);
 }
-.lp-portal:focus-within { background: color-mix(in srgb, var(--c) 60%, transparent); }
 .lp-portal:focus-within::before { opacity: 1; }
 @media (hover: hover) {
-  .lp-portal:hover { background: color-mix(in srgb, var(--c) 60%, transparent); }
   .lp-portal:hover::before { opacity: 1; }
 }
 
@@ -158,19 +170,23 @@ html.dark .lp .lp-tone { --tone: color-mix(in srgb, var(--c) 80%, var(--ink)); }
 
 /* Giriş düğmesi */
 .lp-submit {
-  width: 100%; height: 3.6rem; border-radius: 1rem; color: #fff; font-size: 1.0625rem; font-weight: 700; background: #5b3fd9;
-  box-shadow: 0 14px 34px -16px rgba(91, 63, 217, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.22); transition: transform 160ms var(--ease), background-color 200ms ease;
+  width: 100%; height: 3.6rem; border-radius: 1rem; color: #fff; font-size: 1.0625rem; font-weight: 700; background: var(--c-action);
+  box-shadow: 0 14px 34px -16px rgba(65, 90, 119, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.22); transition: transform 160ms var(--ease), background-color 200ms ease;
 }
 .lp-submit:active { transform: scale(0.985); }
 .lp-submit:disabled { cursor: progress; opacity: 0.85; }
-@media (hover: hover) { .lp-submit:hover { background: #4c33bd; } }
+@media (hover: hover) { .lp-submit:hover { background: var(--c-action-hover); } }
 
-/* Giriş ekranının sol yarısı: ana sayfayla aynı yumuşak zemin ışığı */
-.ls-stage {
-  background: radial-gradient(60% 60% at 95% 0%, rgba(91, 63, 217, 0.13), transparent 70%), radial-gradient(60% 55% at 0% 100%, rgba(255, 90, 77, 0.11), transparent 70%), var(--bg);
-}
-html.dark .lp .ls-stage {
-  background: radial-gradient(65% 60% at 95% 0%, rgba(124, 58, 237, 0.26), transparent 72%), radial-gradient(65% 60% at 0% 100%, rgba(139, 92, 246, 0.24), transparent 72%), var(--bg);
+/* Giriş ekranı: sol yarıda canlı dalga, sağ yarıda aynı dalganın üstünde yoğun cam */
+.ls-stage { background: var(--wave-vivid) center / cover no-repeat; }
+.ls-form { background: var(--glass-bg-solid); }
+html.dark .lp .ls-form { background: linear-gradient(160deg, #17263A, #0F1D2E); }
+html.dark .lp .ls-stage .lp-card { background: linear-gradient(150deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.02)), rgba(13, 27, 42, 0.66); }
+@media (min-width: 1024px) { .ls-form { border-left: var(--glass-border); } }
+/* Telefonda tek parça zemin: dalga formun arkasında da sürer */
+@media (max-width: 1023px) {
+  .lp:has(> .ls-form) { background: var(--wave) center / cover no-repeat fixed; }
+  .ls-stage, html.dark .lp .ls-form, .ls-form { background: none; }
 }
 .lp-shake { animation: lp-shake 380ms ease; }
 @keyframes lp-shake { 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }

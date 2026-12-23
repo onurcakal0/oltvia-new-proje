@@ -67,7 +67,7 @@ export function Logo({ size = 36 }: { size?: number }) {
     <svg width={size} height={size} viewBox="0 0 100 100" fill="none" aria-hidden="true" className="shrink-0">
       <path d="M 78 28 A 36 36 0 1 0 78 72" stroke="var(--ink)" strokeWidth="16" />
       <circle cx="78" cy="28" r="8" fill="var(--violet)" />
-      <circle cx="78" cy="72" r="8" fill="#FF5A4D" />
+      <circle cx="78" cy="72" r="8" fill="var(--c-sand)" />
       <circle cx="45" cy="40" r="10" fill="var(--ink)" />
       <path d="M 25 68 A 20 20 0 0 1 65 68 Z" fill="var(--ink)" />
     </svg>

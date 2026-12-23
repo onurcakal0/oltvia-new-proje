@@ -104,7 +104,7 @@ export default function OltviaInterventionForm({
     }
   };
 
-  const field = 'w-full rounded-2xl px-4 py-3 text-[15px] outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6]';
+  const field = 'w-full rounded-2xl px-4 py-3 text-[15px] outline-none focus-visible:ring-2 focus-visible:ring-[#6B859F]';
   const fieldStyle = { color: ui.tp, background: ui.soft, border: `1px solid ${ui.line}`, colorScheme: ui.isDark ? 'dark' : 'light' } as React.CSSProperties;
 
   return (
@@ -127,7 +127,7 @@ export default function OltviaInterventionForm({
             aria-pressed={k.id === kind}
             onClick={() => { setKind(k.id); setState('idle'); setError(null); }}
             className="h-10 rounded-xl text-[14px] font-semibold transition-colors"
-            style={k.id === kind ? { background: '#5B3FD9', color: '#fff' } : { color: ui.tp }}
+            style={k.id === kind ? { background: 'var(--c-action)', color: '#fff' } : { color: ui.tp }}
           >
             {k.label}
           </button>
@@ -150,7 +150,7 @@ export default function OltviaInterventionForm({
       </label>
 
       <div className="mt-auto pt-6">
-        <p role="status" className="min-h-6 mb-3 text-[14px] font-medium flex items-center gap-2" style={{ color: state === 'sent' ? (ui.isDark ? '#34D399' : '#047857') : ui.isDark ? '#FCA5A5' : '#B91C1C' }}>
+        <p role="status" className="min-h-6 mb-3 text-[14px] font-medium flex items-center gap-2" style={{ color: state === 'sent' ? (ui.isDark ? 'var(--c-sage)' : '#576C5B') : ui.isDark ? '#E3B4A5' : '#9A4A36' }}>
           {state === 'sent' && <><CheckCircle2 size={17} /> {meta.sent}{recipients.length > 1 ? `: ${recipients.length} öğrenci` : ''}</>}
           {error}
           {!error && students && recipients.length === 0 && 'Bu öğrenci sınıf listenizde yok; gönderim yapılamaz.'}
@@ -159,7 +159,7 @@ export default function OltviaInterventionForm({
           type="submit"
           disabled={state !== 'idle' || recipients.length === 0}
           className="w-full h-12 rounded-2xl inline-flex items-center justify-center gap-2 text-[15px] font-semibold text-white disabled:opacity-50 active:scale-[0.99] transition-transform"
-          style={{ background: '#5B3FD9' }}
+          style={{ background: 'var(--c-action)' }}
         >
           {state === 'sending' ? <Loader2 size={17} className="animate-spin" /> : <Send size={16} />} {meta.send}
         </button>

@@ -149,12 +149,12 @@ export default function OltviaCommandPalette({ ui, items, placeholder, onClose }
   };
 
   return (
-    <div className="fixed inset-0 z-[90] flex items-start justify-center px-4 pt-[12vh]" style={{ background: ui.isDark ? 'rgba(5,6,10,0.6)' : 'rgba(26,29,36,0.28)' }} onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
+    <div className="fixed inset-0 z-[90] flex items-start justify-center px-4 pt-[12vh]" style={{ background: ui.isDark ? 'rgba(13,27,42,0.6)' : 'rgba(13,27,42,0.28)' }} onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
       <motion.div
         role="dialog" aria-modal="true" aria-label="Ara ve git"
         initial={{ opacity: 0, scale: 0.98 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.14 }}
         className="w-full max-w-[40rem] rounded-[24px] overflow-hidden"
-        style={{ ...ui.glass, background: ui.isDark ? 'rgba(20,22,31,0.97)' : 'rgba(255,255,255,0.98)', border: `1px solid ${ui.line}`, boxShadow: '0 40px 90px -24px rgba(0,0,0,0.5)' }}
+        style={{ ...ui.glass, boxShadow: '0 40px 90px -24px rgba(4,9,16,0.55)' }}
         onKeyDown={onKeyDown}
       >
         <div className="flex items-center gap-3 px-5 h-[60px]" style={{ borderBottom: `1px solid ${ui.line}` }}>
@@ -176,7 +176,7 @@ export default function OltviaCommandPalette({ ui, items, placeholder, onClose }
                 role="option" id={`${uid}-${i}`} aria-selected={i === active}
                 onMouseMove={() => setActive(i)} onClick={() => run(item)}
                 className="flex items-center gap-3 px-3 h-11 rounded-xl cursor-pointer"
-                style={{ background: i === active ? (ui.isDark ? 'rgba(139,92,246,0.22)' : 'rgba(91,63,217,0.10)') : 'transparent' }}
+                style={{ background: i === active ? (ui.isDark ? 'rgba(107,133,159,0.22)' : 'rgba(65,90,119,0.10)') : 'transparent' }}
               >
                 <item.icon size={18} strokeWidth={1.9} style={{ color: ui.ts }} />
                 <span className="text-[15px] font-medium truncate" style={{ color: ui.tp }}>{item.label}</span>

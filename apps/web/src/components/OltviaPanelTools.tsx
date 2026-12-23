@@ -24,17 +24,17 @@ export default function OltviaPanelTools({ role, isDark, onFocusChange }: { role
   const ui = useMemo<AiCardUi>(() => ({
     isDark,
     glass: {
-      background: isDark ? 'rgba(20,22,31,0.94)' : 'rgba(255,255,255,0.95)',
-      border: isDark ? '1px solid rgba(255,255,255,0.12)' : '1px solid rgba(26,29,36,0.10)',
-      boxShadow: isDark ? '0 30px 80px -20px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.14)' : '0 30px 80px -24px rgba(26,29,36,0.32), inset 0 1px 0 #fff',
-      backdropFilter: 'blur(24px) saturate(160%)',
-      WebkitBackdropFilter: 'blur(24px) saturate(160%)',
+      background: 'var(--glass-bg-solid)',
+      border: 'var(--glass-border)',
+      boxShadow: 'var(--glass-shadow)',
+      backdropFilter: 'var(--glass-filter)',
+      WebkitBackdropFilter: 'var(--glass-filter)',
     },
-    tp: isDark ? '#F3F5F8' : '#1A1D24',
-    ts: isDark ? 'rgba(243,245,248,0.72)' : 'rgba(26,29,36,0.72)',
-    tm: isDark ? 'rgba(243,245,248,0.62)' : 'rgba(26,29,36,0.65)',
-    line: isDark ? 'rgba(255,255,255,0.10)' : 'rgba(26,29,36,0.10)',
-    soft: isDark ? 'rgba(255,255,255,0.07)' : 'rgba(26,29,36,0.055)',
+    tp: isDark ? '#F4F1DE' : '#0D1B2A',
+    ts: isDark ? 'rgba(244,241,222,0.72)' : 'rgba(13,27,42,0.72)',
+    tm: isDark ? 'rgba(244,241,222,0.62)' : 'rgba(13,27,42,0.65)',
+    line: isDark ? 'rgba(255,255,255,0.10)' : 'rgba(13,27,42,0.10)',
+    soft: isDark ? 'rgba(255,255,255,0.07)' : 'rgba(13,27,42,0.055)',
   }), [isDark]);
 
   const changeFocus = useCallback((next: FocusSession | null) => {

@@ -30,11 +30,11 @@ interface CockpitUi {
   soft: string;
 }
 
-const CORAL = '#FF5A4D';
-const VIOLET = '#8B5CF6';
-const VIOLET_LIGHT = '#A78BFA';
-const EMERALD = '#34D399';
-const AMBER = '#FBBF24';
+const CORAL = 'var(--c-sand)';
+const VIOLET = 'var(--c-steel)';
+const VIOLET_LIGHT = 'var(--c-steel-soft)';
+const EMERALD = 'var(--c-sage)';
+const AMBER = 'var(--c-ochre)';
 
 const YKS_DATE = new Date(2027, 5, 19); // 19 Haziran 2027
 /** Grafikte gösterilen en fazla deneme sayısı. */
@@ -130,9 +130,9 @@ function IconChip({ ui, color, children }: { ui: CockpitUi; color: string; child
       style={{
         color,
         background: ui.isDark
-          ? `linear-gradient(145deg, ${color}2B 0%, rgba(255,255,255,0.03) 100%)`
-          : `linear-gradient(145deg, ${color}1F 0%, rgba(255,255,255,0.8) 100%)`,
-        border: `1px solid ${color}47`,
+          ? `linear-gradient(145deg, color-mix(in srgb, ${color} 17%, transparent) 0%, rgba(255,255,255,0.03) 100%)`
+          : `linear-gradient(145deg, color-mix(in srgb, ${color} 12%, transparent) 0%, rgba(255,255,255,0.8) 100%)`,
+        border: `1px solid color-mix(in srgb, ${color} 28%, transparent)`,
         boxShadow: ui.isDark ? 'inset 0 1px 0 rgba(255,255,255,0.14)' : 'inset 0 1px 0 #fff',
       }}
     >
@@ -158,14 +158,14 @@ function StatusBadge({
         color: ui.isDark
           ? color
           : tone === 'amber'
-          ? '#92400E'
+          ? '#8D4331'
           : tone === 'emerald'
-          ? '#065F46'
+          ? '#435647'
           : tone === 'coral'
-          ? '#B91C1C'
-          : '#4C1D95',
-        background: `${color}1A`,
-        border: `1px solid ${color}47`,
+          ? '#9A4A36'
+          : '#2F445C',
+        background: `color-mix(in srgb, ${color} 10%, transparent)`,
+        border: `1px solid color-mix(in srgb, ${color} 28%, transparent)`,
       }}
     >
       <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: color, boxShadow: `0 0 6px ${color}` }} />
@@ -322,7 +322,7 @@ export default function OltviaStudentHomeCockpit({ ui }: { ui: CockpitUi }) {
 
   const surface: React.CSSProperties = { ...ui.glass, borderRadius: 28 };
   const innerRow: React.CSSProperties = {
-    background: ui.isDark ? 'rgba(255,255,255,0.035)' : 'rgba(26,29,36,0.035)',
+    background: ui.isDark ? 'rgba(255,255,255,0.035)' : 'rgba(13,27,42,0.035)',
     border: `1px solid ${ui.line}`,
   };
 
@@ -365,8 +365,8 @@ export default function OltviaStudentHomeCockpit({ ui }: { ui: CockpitUi }) {
   const lastAyt = overview?.ayt[overview.ayt.length - 1]?.net;
   const activeIdx = hoveredIdx ?? trials.length - 1;
   const activeTrial = trials[activeIdx];
-  const tytLineColor = ui.isDark ? '#F3F5F8' : '#1A1D24';
-  const aytLineColor = ui.isDark ? VIOLET_LIGHT : '#5B3FD9';
+  const tytLineColor = ui.isDark ? '#F4F1DE' : '#0D1B2A';
+  const aytLineColor = ui.isDark ? VIOLET_LIGHT : 'var(--c-steel)';
 
   return (
     <div className="space-y-6 pb-4">
@@ -475,7 +475,7 @@ export default function OltviaStudentHomeCockpit({ ui }: { ui: CockpitUi }) {
               <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto block overflow-visible select-none">
                 <defs>
                   <linearGradient id="heroTytArea" x1="0%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stopColor={ui.isDark ? '#FFFFFF' : '#1A1D24'} stopOpacity={ui.isDark ? '0.10' : '0.07'} />
+                    <stop offset="0%" stopColor={ui.isDark ? '#FFFFFF' : '#0D1B2A'} stopOpacity={ui.isDark ? '0.10' : '0.07'} />
                     <stop offset="100%" stopColor="transparent" stopOpacity="0" />
                   </linearGradient>
                   <clipPath id="heroChartSweep">
@@ -500,7 +500,7 @@ export default function OltviaStudentHomeCockpit({ ui }: { ui: CockpitUi }) {
                         y1={y}
                         x2={W - padR}
                         y2={y}
-                        stroke={ui.isDark ? 'rgba(255,255,255,0.06)' : 'rgba(26,29,36,0.07)'}
+                        stroke={ui.isDark ? 'rgba(255,255,255,0.06)' : 'rgba(13,27,42,0.07)'}
                         strokeWidth="1"
                         strokeDasharray="2 5"
                       />
@@ -526,7 +526,7 @@ export default function OltviaStudentHomeCockpit({ ui }: { ui: CockpitUi }) {
                     y1={padT}
                     x2={mapX(hoveredIdx)}
                     y2={baselineY}
-                    stroke={ui.isDark ? 'rgba(255,255,255,0.20)' : 'rgba(26,29,36,0.18)'}
+                    stroke={ui.isDark ? 'rgba(255,255,255,0.20)' : 'rgba(13,27,42,0.18)'}
                     strokeWidth="1"
                     strokeDasharray="3 4"
                   />
@@ -593,8 +593,8 @@ export default function OltviaStudentHomeCockpit({ ui }: { ui: CockpitUi }) {
                       {/* Hover'da kısa hedef çizgilerinin üzerindeki hedef noktaları */}
                       {hoveredIdx === i && (
                         <>
-                          {tytTarget !== null && <circle cx={x} cy={mapY(tytTarget)} r="3" fill={ui.isDark ? '#0D0F14' : '#FFF'} stroke={CORAL} strokeWidth="1.5" />}
-                          {aytTarget !== null && <circle cx={x} cy={mapY(aytTarget)} r="2.6" fill={ui.isDark ? '#0D0F14' : '#FFF'} stroke={CORAL} strokeWidth="1.4" />}
+                          {tytTarget !== null && <circle cx={x} cy={mapY(tytTarget)} r="3" fill={ui.isDark ? '#0D1B2A' : '#FFF'} stroke={CORAL} strokeWidth="1.5" />}
+                          {aytTarget !== null && <circle cx={x} cy={mapY(aytTarget)} r="2.6" fill={ui.isDark ? '#0D1B2A' : '#FFF'} stroke={CORAL} strokeWidth="1.4" />}
                         </>
                       )}
 
@@ -604,8 +604,8 @@ export default function OltviaStudentHomeCockpit({ ui }: { ui: CockpitUi }) {
                           cx={x}
                           cy={mapY(d.tyt ?? 0)}
                           r="7"
-                          fill={ui.isDark ? 'rgba(255,255,255,0.12)' : 'rgba(26,29,36,0.10)'}
-                          stroke={ui.isDark ? 'rgba(255,255,255,0.22)' : 'rgba(26,29,36,0.18)'}
+                          fill={ui.isDark ? 'rgba(255,255,255,0.12)' : 'rgba(13,27,42,0.10)'}
+                          stroke={ui.isDark ? 'rgba(255,255,255,0.22)' : 'rgba(13,27,42,0.18)'}
                           strokeWidth="1"
                         />
                       )}
@@ -614,7 +614,7 @@ export default function OltviaStudentHomeCockpit({ ui }: { ui: CockpitUi }) {
                         cy={mapY(d.tyt ?? 0)}
                         r={d.tyt === null ? 0 : isFocused ? 3.8 : 2.6}
                         fill={tytLineColor}
-                        stroke={ui.isDark ? '#0D0F14' : '#FFFFFF'}
+                        stroke={ui.isDark ? '#0D1B2A' : '#FFFFFF'}
                         strokeWidth="1.5"
                       />
 
@@ -624,7 +624,7 @@ export default function OltviaStudentHomeCockpit({ ui }: { ui: CockpitUi }) {
                           cx={x}
                           cy={mapY(d.ayt ?? 0)}
                           r="6.5"
-                          fill={ui.isDark ? 'rgba(167,139,250,0.18)' : 'rgba(91,63,217,0.14)'}
+                          fill={ui.isDark ? 'rgba(143,164,184,0.18)' : 'rgba(65,90,119,0.14)'}
                         />
                       )}
                       <circle
@@ -632,7 +632,7 @@ export default function OltviaStudentHomeCockpit({ ui }: { ui: CockpitUi }) {
                         cy={mapY(d.ayt ?? 0)}
                         r={d.ayt === null ? 0 : isFocused ? 3.5 : 2.5}
                         fill={aytLineColor}
-                        stroke={ui.isDark ? '#0D0F14' : '#FFFFFF'}
+                        stroke={ui.isDark ? '#0D1B2A' : '#FFFFFF'}
                         strokeWidth="1.5"
                       />
 
@@ -672,12 +672,12 @@ export default function OltviaStudentHomeCockpit({ ui }: { ui: CockpitUi }) {
                       left: mapX(hoveredIdx) > W * 0.6 ? undefined : `${Math.min(62, (mapX(hoveredIdx) / W) * 74 + 6)}%`,
                       right: mapX(hoveredIdx) > W * 0.6 ? '6%' : undefined,
                       background: ui.isDark
-                        ? 'linear-gradient(145deg, rgba(20,23,34,0.92) 0%, rgba(12,14,22,0.96) 100%)'
-                        : 'linear-gradient(145deg, rgba(255,255,255,0.96) 0%, rgba(246,247,251,0.94) 100%)',
-                      border: ui.isDark ? '1px solid rgba(255,255,255,0.14)' : '1px solid rgba(26,29,36,0.10)',
+                        ? 'linear-gradient(145deg, rgba(13,27,42,0.92) 0%, rgba(13,27,42,0.96) 100%)'
+                        : 'linear-gradient(145deg, rgba(255,255,255,0.96) 0%, rgba(250,248,237,0.94) 100%)',
+                      border: ui.isDark ? '1px solid rgba(255,255,255,0.14)' : '1px solid rgba(13,27,42,0.10)',
                       boxShadow: ui.isDark
                         ? '0 16px 36px -10px rgba(0,0,0,0.75), inset 0 1px 0 rgba(255,255,255,0.18)'
-                        : '0 14px 32px -10px rgba(26,29,36,0.16), inset 0 1px 0 #FFFFFF',
+                        : '0 14px 32px -10px rgba(13,27,42,0.16), inset 0 1px 0 #FFFFFF',
                     }}
                   >
                     <div className="flex items-center justify-between gap-3 mb-2">
@@ -696,7 +696,7 @@ export default function OltviaStudentHomeCockpit({ ui }: { ui: CockpitUi }) {
                         </span>
                         <span className="font-bold" style={{ color: ui.tp }}>
                           {formatNet(activeTrial.tyt)}{' '}
-                          <span className="font-medium text-[10px]" style={{ color: CORAL }}>
+                          <span className="font-medium text-[10px]" style={{ color: 'var(--sand-ink)' }}>
                             {tytTarget !== null && `/ ${tytTarget}`}
                           </span>
                         </span>
@@ -708,7 +708,7 @@ export default function OltviaStudentHomeCockpit({ ui }: { ui: CockpitUi }) {
                         </span>
                         <span className="font-bold" style={{ color: ui.tp }}>
                           {formatNet(activeTrial.ayt)}{' '}
-                          <span className="font-medium text-[10px]" style={{ color: CORAL }}>
+                          <span className="font-medium text-[10px]" style={{ color: 'var(--sand-ink)' }}>
                             {aytTarget !== null && `/ ${aytTarget}`}
                           </span>
                         </span>
@@ -730,13 +730,11 @@ export default function OltviaStudentHomeCockpit({ ui }: { ui: CockpitUi }) {
             tabIndex={0}
             className="group relative w-full h-full min-h-[300px] rounded-[24px] p-6 flex flex-col justify-between text-left focus:outline-none overflow-hidden"
             style={{
-              background: ui.isDark
-                ? 'radial-gradient(115% 65% at 50% 100%, rgba(255,90,77,0.17) 0%, transparent 66%), linear-gradient(155deg, rgba(255,255,255,0.085) 0%, rgba(255,255,255,0.024) 100%)'
-                : 'radial-gradient(115% 65% at 50% 100%, rgba(255,90,77,0.11) 0%, transparent 66%), linear-gradient(155deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.68) 100%)',
-              border: `1px solid rgba(255,90,77,${ui.isDark ? 0.38 : 0.42})`,
-              boxShadow: `0 20px 48px -14px rgba(255,90,77,${ui.isDark ? 0.30 : 0.20}), inset 0 1px 0 ${ui.isDark ? 'rgba(255,255,255,0.20)' : '#FFFFFF'}`,
-              backdropFilter: 'blur(10px)',
-              WebkitBackdropFilter: 'blur(10px)',
+              background: 'radial-gradient(115% 65% at 50% 100%, color-mix(in srgb, var(--c-sand) 20%, transparent) 0%, transparent 66%), var(--glass-bg)',
+              border: 'var(--glass-border-sand)',
+              boxShadow: 'var(--glass-shadow)',
+              backdropFilter: 'var(--glass-filter)',
+              WebkitBackdropFilter: 'var(--glass-filter)',
               contain: 'layout paint',
             }}
           >
@@ -744,7 +742,7 @@ export default function OltviaStudentHomeCockpit({ ui }: { ui: CockpitUi }) {
             <div className="flex items-center justify-between gap-2 w-full shrink-0">
               <span
                 className="text-[10.5px] font-bold uppercase tracking-[0.16em]"
-                style={{ color: ui.isDark ? '#FFB4AC' : '#E0483C' }}
+                style={{ color: ui.isDark ? '#DCCDB2' : '#6A5228' }}
               >
                 {todayMeta.short}
               </span>
@@ -762,8 +760,8 @@ export default function OltviaStudentHomeCockpit({ ui }: { ui: CockpitUi }) {
                   style={{
                     fontSize: 'clamp(1.75rem, 2.2vw, 2.15rem)',
                     backgroundImage: ui.isDark
-                      ? 'linear-gradient(105deg, rgba(226,232,240,0.82) 0%, rgba(226,232,240,0.82) 40%, rgba(255,255,255,0.98) 50%, rgba(226,232,240,0.82) 60%, rgba(226,232,240,0.82) 100%)'
-                      : 'linear-gradient(105deg, rgba(26,29,36,0.86) 0%, rgba(26,29,36,0.86) 40%, rgba(100,116,139,0.95) 50%, rgba(26,29,36,0.86) 60%, rgba(26,29,36,0.86) 100%)',
+                      ? 'linear-gradient(105deg, rgba(244,241,222,0.82) 0%, rgba(244,241,222,0.82) 40%, rgba(255,255,255,0.98) 50%, rgba(244,241,222,0.82) 60%, rgba(244,241,222,0.82) 100%)'
+                      : 'linear-gradient(105deg, rgba(13,27,42,0.86) 0%, rgba(13,27,42,0.86) 40%, rgba(91,118,147,0.95) 50%, rgba(13,27,42,0.86) 60%, rgba(13,27,42,0.86) 100%)',
                     WebkitBackgroundClip: 'text',
                     WebkitTextFillColor: 'transparent',
                   }}
@@ -786,7 +784,7 @@ export default function OltviaStudentHomeCockpit({ ui }: { ui: CockpitUi }) {
                     className="rounded-xl px-3 py-2 flex items-center justify-between gap-2.5"
                     style={{
                       background: ui.isDark ? 'rgba(255,255,255,0.055)' : 'rgba(255,255,255,0.74)',
-                      border: ui.isDark ? '1px solid rgba(255,255,255,0.10)' : '1px solid rgba(26,29,36,0.08)',
+                      border: ui.isDark ? '1px solid rgba(255,255,255,0.10)' : '1px solid rgba(13,27,42,0.08)',
                       boxShadow: ui.isDark ? 'inset 0 1px 0 rgba(255,255,255,0.10)' : 'inset 0 1px 0 #FFFFFF',
                     }}
                   >
@@ -816,7 +814,7 @@ export default function OltviaStudentHomeCockpit({ ui }: { ui: CockpitUi }) {
               className="pt-3.5 flex items-center justify-between text-[11.5px] font-semibold w-full shrink-0 cursor-pointer"
               style={{
                 borderTop: `1px solid ${ui.line}`,
-                color: ui.isDark ? '#FFB4AC' : '#E0483C',
+                color: ui.isDark ? '#DCCDB2' : '#6A5228',
               }}
             >
               <span className="transition-opacity duration-200 group-hover:opacity-100 opacity-85">

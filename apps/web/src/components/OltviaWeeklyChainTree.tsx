@@ -7,18 +7,18 @@ import OltviaBorderBeam from './OltviaBorderBeam';
  * Haftalık Zincir Ağacı + GPU-Hızlandırmalı OLTVIA Yükleme Halkası
  * ────────────────────────────────────────────────────────────────
  * Son 7 gün; liquid glass kutular halinde hafif kavisli bir yay üzerinde dizilir.
- * Her kutudan OLTVIA mercan kırmızısı (#FF5A4D) LED çizgiler çıkar ve alttaki
+ * Her kutudan OLTVIA mercan kırmızısı (#B79A66) LED çizgiler çıkar ve alttaki
  * 72 kısa çizgiden oluşan açık halkada birleşir.
  * Sayfa aşağı kaydırıldıkça saf OLTVIA logosu GPU transform + rAF interpolasyonu
  * ile takılmadan halkanın tam merkezine süzülür; yaklaşırken 72 kısa çizgi saat
  * yönünde dolar ve logo tam oturduğunda tüm çizgiler eksiksiz mor renge bürünür.
  */
 
-const CORAL = '#FF5A4D';
-const CORAL_SOFT = '#FF8A7E';
-const PURPLE = '#5B3FD9';
-const PURPLE_BRIGHT = '#8B5CF6';
-const PURPLE_HEAD = '#A78BFA';
+const CORAL = 'var(--c-sand)';
+const CORAL_SOFT = 'var(--c-sand-soft)';
+const PURPLE = 'var(--c-steel)';
+const PURPLE_BRIGHT = 'var(--c-steel)';
+const PURPLE_HEAD = 'var(--c-steel-soft)';
 const TICK_COUNT = 72;
 
 export interface ChainDay {
@@ -85,7 +85,7 @@ function findScrollParent(el: HTMLElement | null): HTMLElement | Window {
 
 /* ═════════════════════════ Saf OLTVIA Amblemi ═════════════════════════ */
 function OltviaEmblem({ size = 44, isDark = true }: { size?: number; isDark?: boolean }) {
-  const ink = isDark ? '#FFFFFF' : '#1A1D24';
+  const ink = isDark ? '#FFFFFF' : '#0D1B2A';
   return (
     <svg width={size} height={size} viewBox="0 0 100 100" fill="none" aria-hidden="true">
       <path d="M 78 28 A 36 36 0 1 0 78 72" stroke={ink} strokeWidth="15" strokeLinecap="round" />
@@ -117,17 +117,11 @@ function DayBox({
   const done = day.isCompleted;
 
   const glass: React.CSSProperties = {
-    background: isDark
-      ? 'linear-gradient(135deg, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0.025) 100%)'
-      : 'linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.6) 100%)',
-    border: isDark ? '1px solid rgba(255,255,255,0.10)' : '1px solid rgba(255,255,255,0.95)',
-    boxShadow: day.isToday
-      ? `0 12px 32px -10px rgba(255,90,77,${isDark ? 0.32 : 0.24}), inset 0 1px 0 ${isDark ? 'rgba(255,255,255,0.14)' : '#fff'}`
-      : isDark
-      ? '0 12px 32px -10px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.12)'
-      : '0 10px 28px -10px rgba(26,29,36,0.12), inset 0 1px 0 #fff',
-    backdropFilter: 'blur(14px) saturate(145%)',
-    WebkitBackdropFilter: 'blur(14px) saturate(145%)',
+    background: 'var(--glass-bg)',
+    border: day.isToday ? 'var(--glass-border-sand)' : 'var(--glass-border)',
+    boxShadow: 'var(--glass-shadow)',
+    backdropFilter: 'var(--glass-filter)',
+    WebkitBackdropFilter: 'var(--glass-filter)',
   };
 
   const icon = (
@@ -136,20 +130,20 @@ function DayBox({
       style={{
         width: 40,
         height: 40,
-        background: done ? 'rgba(255,90,77,0.14)' : ui.soft,
-        border: done ? '1px solid rgba(255,90,77,0.4)' : `1px solid ${ui.line}`,
-        boxShadow: done ? '0 0 18px -2px rgba(255,90,77,0.55)' : 'none',
+        background: done ? 'rgba(183,154,102,0.14)' : ui.soft,
+        border: done ? '1px solid rgba(183,154,102,0.4)' : `1px solid ${ui.line}`,
+        boxShadow: done ? '0 0 18px -2px rgba(183,154,102,0.55)' : 'none',
       }}
     >
       {done ? (
-        <Flame size={18} strokeWidth={2.2} style={{ color: CORAL }} fill={CORAL} fillOpacity={0.3} />
+        <Flame size={18} strokeWidth={2.2} style={{ color: 'var(--sand-ink)' }} fill={CORAL} fillOpacity={0.3} />
       ) : (
         <Lock size={15} strokeWidth={2} style={{ color: ui.ts, opacity: 0.7 }} />
       )}
     </div>
   );
 
-  const statusColor = done ? (isDark ? CORAL_SOFT : '#E0483C') : ui.ts;
+  const statusColor = done ? (isDark ? CORAL_SOFT : '#6A5228') : ui.ts;
 
   return (
     <div
@@ -165,8 +159,8 @@ function DayBox({
 
       {day.isToday && (
         <span
-          className="absolute -top-2.5 left-1/2 -translate-x-1/2 z-20 px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-[0.14em] text-white"
-          style={{ background: CORAL, boxShadow: '0 4px 12px rgba(255,90,77,0.5)' }}
+          className="absolute -top-2.5 left-1/2 -translate-x-1/2 z-20 px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-[0.14em] text-[#0D1B2A]"
+          style={{ background: CORAL, boxShadow: '0 4px 12px rgba(183,154,102,0.5)' }}
         >
           Bugün
         </span>
@@ -247,7 +241,7 @@ export default function OltviaWeeklyChainTree({ ui, days }: Props) {
     if (!el) return;
 
     const scroller = findScrollParent(el);
-    const dimColor = ui.isDark ? '#FFFFFF' : '#1A1D24';
+    const dimColor = ui.isDark ? '#FFFFFF' : '#0D1B2A';
     const dimOpacity = ui.isDark ? '0.14' : '0.13';
 
     let target = 0;
@@ -285,9 +279,9 @@ export default function OltviaWeeklyChainTree({ ui, days }: Props) {
 
         if (ringSvgRef.current) {
           ringSvgRef.current.style.filter = isComplete
-            ? 'drop-shadow(0 0 8px rgba(139,92,246,0.65))'
+            ? 'drop-shadow(0 0 8px rgba(107,133,159,0.65))'
             : litCount > 0
-            ? 'drop-shadow(0 0 5px rgba(139,92,246,0.45))'
+            ? 'drop-shadow(0 0 5px rgba(107,133,159,0.45))'
             : 'none';
         }
 
@@ -381,7 +375,7 @@ export default function OltviaWeeklyChainTree({ ui, days }: Props) {
               <div
                 className="absolute inset-[-24px] rounded-full pointer-events-none"
                 style={{
-                  background: `radial-gradient(closest-side, rgba(139,92,246,${ui.isDark ? 0.22 : 0.14}), transparent 72%)`,
+                  background: `radial-gradient(closest-side, rgba(107,133,159,${ui.isDark ? 0.22 : 0.14}), transparent 72%)`,
                 }}
               />
               <svg
@@ -389,7 +383,7 @@ export default function OltviaWeeklyChainTree({ ui, days }: Props) {
                 width={HUB_R * 2}
                 height={HUB_R * 2}
                 className="absolute inset-0"
-                style={{ filter: 'drop-shadow(0 0 7px rgba(139,92,246,0.55))' }}
+                style={{ filter: 'drop-shadow(0 0 7px rgba(107,133,159,0.55))' }}
                 aria-hidden="true"
               >
                 {TICKS.map((t, i) => (
@@ -414,7 +408,7 @@ export default function OltviaWeeklyChainTree({ ui, days }: Props) {
             <div className="relative w-full mt-10 pl-9">
               <div
                 className="absolute left-[11px] -top-8 bottom-6 w-px"
-                style={{ background: 'linear-gradient(180deg, rgba(255,90,77,0.5), rgba(255,90,77,0.12))' }}
+                style={{ background: 'linear-gradient(180deg, rgba(183,154,102,0.5), rgba(183,154,102,0.12))' }}
               >
                 <span
                   className="oltvia-chain-anim absolute -left-[2px] w-[5px] h-[5px] rounded-full"
@@ -438,7 +432,7 @@ export default function OltviaWeeklyChainTree({ ui, days }: Props) {
                     />
                     <span
                       className="absolute -left-[22px] top-1/2 w-[22px] h-px"
-                      style={{ background: d.isCompleted ? 'rgba(255,90,77,0.55)' : ui.line }}
+                      style={{ background: d.isCompleted ? 'rgba(183,154,102,0.55)' : ui.line }}
                     />
                     <DayBox ui={ui} day={d} index={i} compact />
                   </div>
@@ -531,7 +525,7 @@ export default function OltviaWeeklyChainTree({ ui, days }: Props) {
                 className="absolute inset-[-28px] rounded-full pointer-events-none"
                 style={{
                   opacity: 0.15,
-                  background: `radial-gradient(closest-side, rgba(139,92,246,${ui.isDark ? 0.24 : 0.14}) 0%, transparent 72%)`,
+                  background: `radial-gradient(closest-side, rgba(107,133,159,${ui.isDark ? 0.24 : 0.14}) 0%, transparent 72%)`,
                 }}
               />
               <svg
@@ -552,7 +546,7 @@ export default function OltviaWeeklyChainTree({ ui, days }: Props) {
                     y1={t.y1}
                     x2={t.x2}
                     y2={t.y2}
-                    stroke={ui.isDark ? '#FFFFFF' : '#1A1D24'}
+                    stroke={ui.isDark ? '#FFFFFF' : '#0D1B2A'}
                     strokeOpacity={ui.isDark ? '0.14' : '0.13'}
                     strokeWidth="1.5"
                     strokeLinecap="round"
@@ -572,8 +566,8 @@ export default function OltviaWeeklyChainTree({ ui, days }: Props) {
                 height: 44,
                 transform: 'translate3d(-50%, 0px, 0) scale(0.88)',
                 filter: ui.isDark
-                  ? 'drop-shadow(0 0 14px rgba(139,92,246,0.4))'
-                  : 'drop-shadow(0 4px 10px rgba(91,63,217,0.22))',
+                  ? 'drop-shadow(0 0 14px rgba(107,133,159,0.4))'
+                  : 'drop-shadow(0 4px 10px rgba(65,90,119,0.22))',
               }}
             >
               <OltviaEmblem size={44} isDark={ui.isDark} />

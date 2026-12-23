@@ -97,214 +97,214 @@ const FRAME_DESIGNS: FrameDesign[] = [
   {
     // 1. Hafta — Fırçalanmış Bronz
     tierLabel: 'Başlangıç',
-    gradient: 'conic-gradient(from 20deg, #5C3A2155 0deg, #A46A3C99 110deg, #E8B88AE6 165deg, #FFF3E0F2 182deg, #A46A3C88 210deg, #5C3A2155 360deg)',
-    accent: '#D99B66',
+    gradient: 'conic-gradient(from 20deg, #563E1C55 0deg, #9B703299 110deg, #DBBE8CE6 165deg, #F8F5E7F2 182deg, #9B703288 210deg, #563E1C55 360deg)',
+    accent: '#CBA364',
     duration: '14s',
     thickness: 2,
-    glow: '0 0 22px -6px rgba(217,155,102,0.55)',
-    tint: 'rgba(217,155,102,0.08)',
+    glow: '0 0 22px -6px rgba(203,163,100,0.55)',
+    tint: 'rgba(203,163,100,0.08)',
   },
   {
     // 2. Hafta — Sıcak Kehribar
     tierLabel: 'Başlangıç',
-    gradient: 'conic-gradient(from 0deg, #78350F44 0deg, #D97706BB 130deg, #FCD34DF0 178deg, #FFFBEBF5 192deg, #B4530999 225deg, #78350F44 360deg)',
-    accent: '#F59E0B',
+    gradient: 'conic-gradient(from 0deg, #74372844 0deg, #B88B46BB 130deg, #E8D5AFF0 178deg, #FBF9F0F5 192deg, #936B2F99 225deg, #74372844 360deg)',
+    accent: 'var(--c-ochre)',
     duration: '13s',
     thickness: 2,
-    glow: '0 0 22px -6px rgba(245,158,11,0.55)',
-    tint: 'rgba(245,158,11,0.08)',
+    glow: '0 0 22px -6px rgba(209,174,116,0.55)',
+    tint: 'rgba(209,174,116,0.08)',
   },
   {
     // 3. Hafta — OLTVIA Mercan İmzası
     tierLabel: 'Başlangıç',
-    gradient: 'conic-gradient(from 0deg, #7F1D1D44 0deg, #FF5A4DCC 125deg, #FFB4ACF2 175deg, #FFFFFFF0 190deg, #FF5A4D88 225deg, #7F1D1D44 360deg)',
-    accent: '#FF5A4D',
+    gradient: 'conic-gradient(from 0deg, #6D342644 0deg, #B79A66CC 125deg, #DCCDB2F2 175deg, #FFFFFFF0 190deg, #B79A6688 225deg, #6D342644 360deg)',
+    accent: 'var(--c-sand)',
     duration: '12s',
     thickness: 2.2,
-    glow: '0 0 24px -5px rgba(255,90,77,0.6)',
-    tint: 'rgba(255,90,77,0.08)',
+    glow: '0 0 24px -5px rgba(183,154,102,0.6)',
+    tint: 'rgba(183,154,102,0.08)',
   },
   {
     // 4. Hafta — Mat Şampanya Altın
     tierLabel: 'Başlangıç',
-    gradient: 'conic-gradient(from 0deg, #713F1244 0deg, #CA8A04BB 115deg, #FEF08AF0 170deg, #FFFFFFFA 186deg, #EAB30899 220deg, #713F1244 360deg)',
-    accent: '#EAB308',
+    gradient: 'conic-gradient(from 0deg, #63481F44 0deg, #BC904DBB 115deg, #F5EBD6F0 170deg, #FFFFFFFA 186deg, #D7B78299 220deg, #63481F44 360deg)',
+    accent: '#D7B782',
     duration: '11.5s',
     thickness: 2.2,
-    glow: '0 0 24px -5px rgba(234,179,8,0.58)',
-    tint: 'rgba(234,179,8,0.08)',
+    glow: '0 0 24px -5px rgba(215,183,130,0.58)',
+    tint: 'rgba(215,183,130,0.08)',
   },
   {
     // 5. Hafta — Saten Ametist
     tierLabel: 'Başlangıç',
-    gradient: 'conic-gradient(from 0deg, #4C1D9544 0deg, #9333EACC 120deg, #D8B4FEF0 174deg, #FFFFFFF2 188deg, #7E22CE99 225deg, #4C1D9544 360deg)',
-    accent: '#A855F7',
+    gradient: 'conic-gradient(from 0deg, #2F445C44 0deg, #5B7693CC 120deg, #BBC8D4F0 174deg, #FFFFFFF2 188deg, #4A648199 225deg, #2F445C44 360deg)',
+    accent: '#728BA4',
     duration: '11s',
     thickness: 2.25,
-    glow: '0 0 24px -5px rgba(168,85,247,0.6)',
-    tint: 'rgba(168,85,247,0.08)',
+    glow: '0 0 24px -5px rgba(114,139,164,0.6)',
+    tint: 'rgba(114,139,164,0.08)',
   },
 
   // ── BÖLÜM II: RİTİM & DİSİPLİN (6–10. Hafta) — Hassas Saat Kadranları ──
   {
     // 6. Hafta — Gece Safiri (Çift Işık)
     tierLabel: 'Disiplin',
-    gradient: 'conic-gradient(from 0deg, #312E8144 0deg, #6366F1DD 70deg, #E0E7FFF5 88deg, #4338CA44 115deg, #312E8144 180deg, #818CF8CC 250deg, #FFFFFFE6 268deg, #312E8144 300deg)',
-    accent: '#818CF8',
+    gradient: 'conic-gradient(from 0deg, #2B3E5544 0deg, #647F9ADD 70deg, #E3E9EDF5 88deg, #40597644 115deg, #2B3E5544 180deg, #849BB1CC 250deg, #FFFFFFE6 268deg, #2B3E5544 300deg)',
+    accent: '#849BB1',
     duration: '11s',
     thickness: 2.3,
-    glow: '0 0 26px -5px rgba(99,102,241,0.6)',
-    tint: 'rgba(99,102,241,0.09)',
+    glow: '0 0 26px -5px rgba(100,127,154,0.6)',
+    tint: 'rgba(100,127,154,0.09)',
   },
   {
     // 7. Hafta — Bakır Yörünge
     tierLabel: 'Disiplin',
-    gradient: 'conic-gradient(from 0deg, #7C2D1244 0deg, #F97316DD 75deg, #FFEDD5F5 92deg, #EA580C33 125deg, #7C2D1244 180deg, #FB923CCC 255deg, #FFFFFFE6 272deg, #7C2D1244 305deg)',
-    accent: '#FB923C',
+    gradient: 'conic-gradient(from 0deg, #72362844 0deg, #D38B77DD 75deg, #F5EBD6F5 92deg, #C6755F33 125deg, #72362844 180deg, #CFAA6ECC 255deg, #FFFFFFE6 272deg, #72362844 305deg)',
+    accent: '#CFAA6E',
     duration: '10.5s',
     thickness: 2.35,
-    glow: '0 0 26px -5px rgba(249,115,22,0.62)',
-    tint: 'rgba(249,115,22,0.09)',
+    glow: '0 0 26px -5px rgba(211,139,119,0.62)',
+    tint: 'rgba(211,139,119,0.09)',
   },
   {
     // 8. Hafta — Zümrüt Kalkan
     tierLabel: 'Disiplin',
-    gradient: 'conic-gradient(from 0deg, #064E3B44 0deg, #10B981DD 70deg, #D1FAE5F5 90deg, #05966944 125deg, #064E3B44 180deg, #34D399CC 252deg, #FFFFFFE6 270deg, #064E3B44 305deg)',
-    accent: '#34D399',
+    gradient: 'conic-gradient(from 0deg, #37463B44 0deg, #8FA491DD 70deg, #ECF0EAF5 90deg, #70867344 125deg, #37463B44 180deg, #A9BBAACC 252deg, #FFFFFFE6 270deg, #37463B44 305deg)',
+    accent: 'var(--c-sage)',
     duration: '10.5s',
     thickness: 2.4,
-    glow: '0 0 26px -5px rgba(16,185,129,0.6)',
-    tint: 'rgba(16,185,129,0.09)',
+    glow: '0 0 26px -5px rgba(143,164,145,0.6)',
+    tint: 'rgba(143,164,145,0.09)',
   },
   {
     // 9. Hafta — Fırçalanmış Titanyum Platin
     tierLabel: 'Disiplin',
-    gradient: 'conic-gradient(from 0deg, #33415555 0deg, #CBD5E1DD 65deg, #FFFFFFFA 88deg, #64748B55 120deg, #33415555 180deg, #E2E8F0DD 248deg, #FFFFFFF0 268deg, #33415555 305deg)',
-    accent: '#E2E8F0',
+    gradient: 'conic-gradient(from 0deg, #2E425955 0deg, #DBD4BFDD 65deg, #FFFFFFFA 88deg, #5B769355 120deg, #2E425955 180deg, #F4F1DEDD 248deg, #FFFFFFF0 268deg, #2E425955 305deg)',
+    accent: '#F4F1DE',
     duration: '10s',
     thickness: 2.45,
-    glow: '0 0 26px -5px rgba(226,232,240,0.52)',
-    tint: 'rgba(226,232,240,0.07)',
+    glow: '0 0 26px -5px rgba(244,241,222,0.52)',
+    tint: 'rgba(244,241,222,0.07)',
   },
   {
     // 10. Hafta — Buzul Turkuaz
     tierLabel: 'Disiplin',
-    gradient: 'conic-gradient(from 0deg, #164E6344 0deg, #06B6D4DD 68deg, #CFFAFEF5 88deg, #0891B244 120deg, #164E6344 180deg, #22D3EECC 250deg, #FFFFFFEA 268deg, #164E6344 305deg)',
-    accent: '#22D3EE',
+    gradient: 'conic-gradient(from 0deg, #33496244 0deg, #91A6B9DD 68deg, #EEF1F3F5 88deg, #6C86A044 120deg, #33496244 180deg, #B0BFCDCC 250deg, #FFFFFFEA 268deg, #33496244 305deg)',
+    accent: '#B0BFCD',
     duration: '10s',
     thickness: 2.45,
-    glow: '0 0 26px -5px rgba(6,182,212,0.62)',
-    tint: 'rgba(6,182,212,0.09)',
+    glow: '0 0 26px -5px rgba(145,166,185,0.62)',
+    tint: 'rgba(145,166,185,0.09)',
   },
 
   // ── BÖLÜM III: USTALIK (11–15. Hafta) — Mimari Geometri & Değerli Taşlar ──
   {
     // 11. Hafta — Gül Kuvarsı
     tierLabel: 'Ustalık',
-    gradient: 'conic-gradient(from 0deg, #83184344 0deg, #EC4899CC 65deg, #FCE7F3F5 92deg, #F472B655 130deg, #83184344 195deg, #F9A8D4DD 265deg, #FFFFFFEE 285deg, #83184344 325deg)',
-    accent: '#F472B6',
+    gradient: 'conic-gradient(from 0deg, #72362844 0deg, #C97962CC 65deg, #F2EFDBF5 92deg, #D6938055 130deg, #72362844 195deg, #E6BAABDD 265deg, #FFFFFFEE 285deg, #72362844 325deg)',
+    accent: '#D69380',
     duration: '9.5s',
     thickness: 2.5,
-    glow: '0 0 28px -4px rgba(236,72,153,0.6)',
-    tint: 'rgba(236,72,153,0.09)',
+    glow: '0 0 28px -4px rgba(201,121,98,0.6)',
+    tint: 'rgba(201,121,98,0.09)',
   },
   {
     // 12. Hafta — Ay Taşı Gümüş (3 Aylık Eşik)
     tierLabel: 'Ustalık',
-    gradient: 'conic-gradient(from 0deg, #47556955 0deg, #94A3B8CC 50deg, #FFFFFFFA 85deg, #BAE6FDAA 125deg, #47556944 180deg, #E2E8F0DD 245deg, #FFFFFFF5 275deg, #47556955 320deg)',
-    accent: '#CBD5E1',
+    gradient: 'conic-gradient(from 0deg, #3E567255 0deg, #90A4B8CC 50deg, #FFFFFFFA 85deg, #D8E0E6AA 125deg, #3E567244 180deg, #F4F1DEDD 245deg, #FFFFFFF5 275deg, #3E567255 320deg)',
+    accent: '#DBD4BF',
     duration: '9.5s',
     thickness: 2.55,
-    glow: '0 0 28px -4px rgba(203,213,225,0.58)',
-    tint: 'rgba(203,213,225,0.08)',
+    glow: '0 0 28px -4px rgba(219,212,191,0.58)',
+    tint: 'rgba(219,212,191,0.08)',
   },
   {
     // 13. Hafta — 18K Şampanya Altın & 4 Elmas İşaret
     tierLabel: 'Ustalık',
-    gradient: 'conic-gradient(from 0deg, #78350F55 0deg, #D97706CC 70deg, #FEF08AF5 112deg, #FFFFFFFA 130deg, #B4530999 175deg, #78350F44 235deg, #FBBF24DD 305deg, #78350F55 360deg)',
-    accent: '#FBBF24',
+    gradient: 'conic-gradient(from 0deg, #74372855 0deg, #B88B46CC 70deg, #F5EBD6F5 112deg, #FFFFFFFA 130deg, #936B2F99 175deg, #74372844 235deg, #E0C698DD 305deg, #74372855 360deg)',
+    accent: 'var(--c-ochre)',
     duration: '9.5s',
     thickness: 2.6,
-    glow: '0 0 30px -4px rgba(251,191,36,0.65)',
-    tint: 'rgba(251,191,36,0.09)',
+    glow: '0 0 30px -4px rgba(224,198,152,0.65)',
+    tint: 'rgba(224,198,152,0.09)',
   },
   {
     // 14. Hafta — Solar Kronograf (24 Güneş Çentiği)
     tierLabel: 'Ustalık',
-    gradient: 'conic-gradient(from 0deg, #9A341244 0deg, #F59E0BDD 60deg, #FEF3C7F5 92deg, #EA580C55 135deg, #9A341244 190deg, #FB923CDD 252deg, #FFFFFFF0 274deg, #9A341244 320deg)',
-    accent: '#F59E0B',
+    gradient: 'conic-gradient(from 0deg, #8B423044 0deg, #D1AE74DD 60deg, #F5EBD6F5 92deg, #C6755F55 135deg, #8B423044 190deg, #CFAA6EDD 252deg, #FFFFFFF0 274deg, #8B423044 320deg)',
+    accent: 'var(--c-ochre)',
     duration: '9s',
     thickness: 2.5,
-    glow: '0 0 30px -4px rgba(245,158,11,0.66)',
-    tint: 'rgba(245,158,11,0.09)',
+    glow: '0 0 30px -4px rgba(209,174,116,0.66)',
+    tint: 'rgba(209,174,116,0.09)',
   },
   {
     // 15. Hafta — Derin Nebula (Mor-Safir Çift Uydu Yörüngesi)
     tierLabel: 'Ustalık',
-    gradient: 'conic-gradient(from 0deg, #3B076455 0deg, #8B5CF6DD 75deg, #7DD3FCF5 140deg, #FFFFFFF2 162deg, #6366F1AA 210deg, #3B076444 285deg, #3B076455 360deg)',
-    accent: '#A78BFA',
+    gradient: 'conic-gradient(from 0deg, #1F2C4155 0deg, #6B859FDD 75deg, #BCC8D4F5 140deg, #FFFFFFF2 162deg, #647F9AAA 210deg, #1F2C4144 285deg, #1F2C4155 360deg)',
+    accent: 'var(--c-steel-soft)',
     duration: '9s',
     thickness: 2.55,
-    glow: '0 0 30px -4px rgba(139,92,246,0.68)',
-    tint: 'rgba(139,92,246,0.10)',
+    glow: '0 0 30px -4px rgba(107,133,159,0.68)',
+    tint: 'rgba(107,133,159,0.10)',
   },
 
   // ── BÖLÜM IV: ZİRVE KOLEKSİYON (16–20. Hafta) — Sınırlı Prestij Serisi ──
   {
     // 16. Hafta — Bordo-Mercan İsviçre Takimetre (4 Segmentli)
     tierLabel: 'Zirve',
-    gradient: 'conic-gradient(from 0deg, #991B1B44 0deg, #EF4444EE 38deg, #FCA5A5FA 54deg, transparent 66deg, transparent 90deg, #991B1B44 90deg, #FF5A4DEE 128deg, #FFFFFFF0 144deg, transparent 156deg, transparent 180deg, #991B1B44 180deg, #EF4444EE 218deg, #FCA5A5FA 234deg, transparent 246deg, transparent 270deg, #991B1B44 270deg, #FF5A4DEE 308deg, #FFFFFFF0 324deg, transparent 336deg, transparent 360deg)',
-    accent: '#F87171',
+    gradient: 'conic-gradient(from 0deg, #803D2C44 0deg, #C4725BEE 38deg, #E3B4A5FA 54deg, transparent 66deg, transparent 90deg, #803D2C44 90deg, #B79A66EE 128deg, #FFFFFFF0 144deg, transparent 156deg, transparent 180deg, #803D2C44 180deg, #C4725BEE 218deg, #E3B4A5FA 234deg, transparent 246deg, transparent 270deg, #803D2C44 270deg, #B79A66EE 308deg, #FFFFFFF0 324deg, transparent 336deg, transparent 360deg)',
+    accent: '#D48D79',
     duration: '8.5s',
     thickness: 2.7,
-    glow: '0 0 32px -4px rgba(239,68,68,0.65)',
-    tint: 'rgba(239,68,68,0.09)',
+    glow: '0 0 32px -4px rgba(196,114,91,0.65)',
+    tint: 'rgba(196,114,91,0.09)',
   },
   {
     // 17. Hafta — Kutup Safiri (12-Kenarlı Elmas Kesim)
     tierLabel: 'Zirve',
-    gradient: 'conic-gradient(from 0deg, #0C4A6E55 0deg, #38BDF8DD 65deg, #FFFFFFFA 98deg, #BAE6FDDD 135deg, #0284C755 190deg, #E0F2FEF5 268deg, #38BDF8CC 312deg, #0C4A6E55 360deg)',
-    accent: '#38BDF8',
+    gradient: 'conic-gradient(from 0deg, #32475F55 0deg, #A0B1C2DD 65deg, #FFFFFFFA 98deg, #D8E0E6DD 135deg, #657F9B55 190deg, #F3F0DCF5 268deg, #A0B1C2CC 312deg, #32475F55 360deg)',
+    accent: '#A0B1C2',
     duration: '9s',
     thickness: 2.65,
-    glow: '0 0 32px -4px rgba(56,189,248,0.68)',
-    tint: 'rgba(56,189,248,0.09)',
+    glow: '0 0 32px -4px rgba(160,177,194,0.68)',
+    tint: 'rgba(160,177,194,0.09)',
   },
   {
     // 18. Hafta — Sedef İridyum (Düşük Doygunluklu İnci Spektrumu)
     tierLabel: 'Zirve',
-    gradient: 'conic-gradient(from 0deg, #DDD6FEE6 0deg, #BAE6FDE6 72deg, #D1FAE5DD 144deg, #FEF3C7E6 216deg, #FCE7F3E6 288deg, #FFFFFFFA 332deg, #DDD6FEE6 360deg)',
-    accent: '#DDD6FE',
+    gradient: 'conic-gradient(from 0deg, #D5DDE4E6 0deg, #D8E0E6E6 72deg, #ECF0EADD 144deg, #F5EBD6E6 216deg, #F2EFDBE6 288deg, #FFFFFFFA 332deg, #D5DDE4E6 360deg)',
+    accent: '#D5DDE4',
     duration: '9.5s',
     thickness: 2.65,
-    glow: '0 0 32px -4px rgba(196,181,253,0.65)',
-    tint: 'rgba(221,214,254,0.09)',
+    glow: '0 0 32px -4px rgba(181,195,208,0.65)',
+    tint: 'rgba(213,221,228,0.09)',
   },
   {
     // 19. Hafta — Kraliyet Altın & Obsidyen (12 Mücevher Kadranı)
     tierLabel: 'Zirve',
-    gradient: 'conic-gradient(from 0deg, #451A0366 0deg, #F59E0BEE 55deg, #FEF08AFA 88deg, #7C3AEDBB 145deg, #312E8155 195deg, #FBBF24EE 255deg, #FFFFFFFA 288deg, #8B5CF6CC 330deg, #451A0366 360deg)',
-    accent: '#FBBF24',
+    gradient: 'conic-gradient(from 0deg, #42211A66 0deg, #D1AE74EE 55deg, #F5EBD6FA 88deg, #57728FBB 145deg, #2B3E5555 195deg, #E0C698EE 255deg, #FFFFFFFA 288deg, #6B859FCC 330deg, #42211A66 360deg)',
+    accent: 'var(--c-ochre)',
     duration: '8.5s',
     thickness: 2.75,
-    glow: '0 0 34px -3px rgba(251,191,36,0.7)',
-    tint: 'rgba(251,191,36,0.10)',
+    glow: '0 0 34px -3px rgba(224,198,152,0.7)',
+    tint: 'rgba(224,198,152,0.10)',
   },
   {
     // 20. Hafta — OLTVIA Grandmaster (Marka İmzası: Mor–Mercan–İnci + 48 Çentikli Kronograf)
     tierLabel: 'Efsane',
-    gradient: 'conic-gradient(from 0deg, #5B3FD9EE 0deg, #A78BFAFA 58deg, #FFFFFFFA 92deg, #38BDF8DD 142deg, #FBBF24EE 208deg, #FF5A4DFA 268deg, #FFFFFFF5 304deg, #5B3FD9EE 360deg)',
-    accent: '#C4B5FD',
+    gradient: 'conic-gradient(from 0deg, #415A77EE 0deg, #8FA4B8FA 58deg, #FFFFFFFA 92deg, #A0B1C2DD 142deg, #E0C698EE 208deg, #B79A66FA 268deg, #FFFFFFF5 304deg, #415A77EE 360deg)',
+    accent: '#B5C3D0',
     duration: '7.5s',
     thickness: 2.9,
-    glow: '0 0 38px -2px rgba(139,92,246,0.75)',
-    tint: 'rgba(139,92,246,0.12)',
+    glow: '0 0 38px -2px rgba(107,133,159,0.75)',
+    tint: 'rgba(107,133,159,0.12)',
   },
 ];
 
 // Her çerçeve seviyesine özel hassas mimari / saat bezeli SVG detayı
 function BezelDetail({ index, accent, isDark }: { index: number; accent: string; isDark: boolean }) {
-  const hairline = isDark ? 'rgba(255,255,255,0.22)' : 'rgba(26,29,36,0.18)';
+  const hairline = isDark ? 'rgba(255,255,255,0.22)' : 'rgba(13,27,42,0.18)';
 
   // 1–5. Hafta (Başlangıç): Saat 12 yönünde minimal tek çentik + ince iç hat
   if (index < 5) {
@@ -378,7 +378,7 @@ function BezelDetail({ index, accent, isDark }: { index: number; accent: string;
             width="3.6"
             height="3.6"
             rx="0.5"
-            fill="#FEF08A"
+            fill="#F5EBD6"
             transform={`rotate(${deg} 50 50) rotate(45 50 3.6)`}
           />
         ))}
@@ -397,7 +397,7 @@ function BezelDetail({ index, accent, isDark }: { index: number; accent: string;
             y1="1.6"
             x2="50"
             y2={i % 2 === 0 ? '4.8' : '3.4'}
-            stroke={i % 2 === 0 ? '#FEF08A' : accent}
+            stroke={i % 2 === 0 ? '#F5EBD6' : accent}
             strokeOpacity={i % 2 === 0 ? '0.85' : '0.45'}
             strokeWidth="1.1"
             strokeLinecap="round"
@@ -413,8 +413,8 @@ function BezelDetail({ index, accent, isDark }: { index: number; accent: string;
     return (
       <svg viewBox="0 0 100 100" className="pointer-events-none absolute -inset-[5px] w-[calc(100%+10px)] h-[calc(100%+10px)] z-10 oltvia-ring-anim" style={{ animation: 'oltvia-ring-spin-rev 16s linear infinite' }} aria-hidden="true">
         <circle cx="50" cy="50" r="47.6" fill="none" stroke={accent} strokeOpacity="0.38" strokeWidth="0.9" strokeDasharray="3 5" />
-        <circle cx="50" cy="2.4" r="2.1" fill="#E0F2FE" />
-        <circle cx="50" cy="97.6" r="1.7" fill="#C4B5FD" />
+        <circle cx="50" cy="2.4" r="2.1" fill="#F3F0DC" />
+        <circle cx="50" cy="97.6" r="1.7" fill="#B5C3D0" />
       </svg>
     );
   }
@@ -423,7 +423,7 @@ function BezelDetail({ index, accent, isDark }: { index: number; accent: string;
   if (index === 15) {
     return (
       <svg viewBox="0 0 100 100" className="pointer-events-none absolute inset-[4px] w-[calc(100%-8px)] h-[calc(100%-8px)] z-10 oltvia-ring-anim" style={{ animation: 'oltvia-ring-spin-rev 20s linear infinite' }} aria-hidden="true">
-        <circle cx="50" cy="50" r="45.5" fill="none" stroke="#FCA5A5" strokeOpacity="0.52" strokeWidth="1.1" strokeDasharray="10 6 2 6" strokeLinecap="round" />
+        <circle cx="50" cy="50" r="45.5" fill="none" stroke="#E3B4A5" strokeOpacity="0.52" strokeWidth="1.1" strokeDasharray="10 6 2 6" strokeLinecap="round" />
       </svg>
     );
   }
@@ -436,7 +436,7 @@ function BezelDetail({ index, accent, isDark }: { index: number; accent: string;
     }).join(' ');
     return (
       <svg viewBox="0 0 100 100" className="pointer-events-none absolute inset-0 w-full h-full z-10" aria-hidden="true">
-        <polygon points={pts} fill="none" stroke="#BAE6FD" strokeOpacity="0.58" strokeWidth="1.1" />
+        <polygon points={pts} fill="none" stroke="#D8E0E6" strokeOpacity="0.58" strokeWidth="1.1" />
       </svg>
     );
   }
@@ -455,7 +455,7 @@ function BezelDetail({ index, accent, isDark }: { index: number; accent: string;
   if (index === 18) {
     return (
       <svg viewBox="0 0 100 100" className="pointer-events-none absolute -inset-[4px] w-[calc(100%+8px)] h-[calc(100%+8px)] z-10" aria-hidden="true">
-        <circle cx="50" cy="50" r="43" fill="none" stroke="#FDE68A" strokeOpacity="0.32" strokeWidth="0.9" />
+        <circle cx="50" cy="50" r="43" fill="none" stroke="#F1E5CB" strokeOpacity="0.32" strokeWidth="0.9" />
         {Array.from({ length: 12 }).map((_, i) => {
           const a = (i * 30 - 90) * (Math.PI / 180);
           const x = 50 + 47.6 * Math.cos(a);
@@ -466,7 +466,7 @@ function BezelDetail({ index, accent, isDark }: { index: number; accent: string;
               cx={x.toFixed(1)}
               cy={y.toFixed(1)}
               r={i % 3 === 0 ? '1.8' : '1.05'}
-              fill={i % 3 === 0 ? '#FEF08A' : '#C4B5FD'}
+              fill={i % 3 === 0 ? '#F5EBD6' : '#B5C3D0'}
             />
           );
         })}
@@ -486,7 +486,7 @@ function BezelDetail({ index, accent, isDark }: { index: number; accent: string;
             y1="1.6"
             x2="50"
             y2={isMajor ? '5.4' : '3.4'}
-            stroke={isMajor ? '#FFFFFF' : i % 2 === 0 ? '#A78BFA' : '#FF8A7E'}
+            stroke={isMajor ? '#FFFFFF' : i % 2 === 0 ? 'var(--c-steel-soft)' : 'var(--c-sand-soft)'}
             strokeOpacity={isMajor ? '0.95' : '0.52'}
             strokeWidth={isMajor ? '1.5' : '0.9'}
             strokeLinecap="round"
@@ -542,7 +542,7 @@ export function OltviaFramedAvatar({
           ? design.glow
           : isDark
           ? '0 0 0 1px rgba(255,255,255,0.2), 0 2px 6px rgba(0,0,0,0.4)'
-          : '0 2px 6px rgba(26,29,36,0.2)',
+          : '0 2px 6px rgba(13,27,42,0.2)',
       }}
     >
       {/* 1. Seçili koleksiyon çerçevesinin dönen ışık/materyal halkası */}
@@ -583,11 +583,11 @@ export function OltviaFramedAvatar({
           color: '#FFFFFF',
           background: design
             ? isDark
-              ? `radial-gradient(circle at 35% 30%, ${design.tint}, transparent 72%), linear-gradient(145deg, #1E2130 0%, #11131C 100%)`
-              : `radial-gradient(circle at 35% 30%, ${design.tint}, transparent 72%), linear-gradient(145deg, #272B3B 0%, #171A24 100%)`
+              ? `radial-gradient(circle at 35% 30%, ${design.tint}, transparent 72%), linear-gradient(145deg, #142336 0%, #0D1B2A 100%)`
+              : `radial-gradient(circle at 35% 30%, ${design.tint}, transparent 72%), linear-gradient(145deg, #1F2C41 0%, #0D1B2B 100%)`
             : isDark
-            ? '#14171F'
-            : '#1A1D24',
+            ? '#0D1B2A'
+            : '#0D1B2A',
           boxShadow: 'inset 0 1px 1px rgba(255,255,255,0.25)',
         }}
       >
@@ -602,8 +602,8 @@ export function OltviaFramedAvatar({
             width: dotSize,
             height: dotSize,
             boxShadow: isDark
-              ? '0 0 0 1.8px #0D0F14, 0 0 6px rgba(16,185,129,0.8)'
-              : '0 0 0 1.8px #FFFFFF, 0 0 6px rgba(16,185,129,0.7)',
+              ? '0 0 0 1.8px #0D1B2A, 0 0 6px rgba(143,164,145,0.8)'
+              : '0 0 0 1.8px #FFFFFF, 0 0 6px rgba(143,164,145,0.7)',
           }}
         />
       )}
@@ -845,23 +845,19 @@ export default function OltviaMilestoneArcCarousel({
           <span
             className="inline-flex items-center justify-center gap-2 h-7 px-3 rounded-full text-[11.5px] font-semibold tabular-nums select-none"
             style={{
-              color: isDark ? '#F3F5F8' : '#1A1D24',
-              background: isDark
-                ? 'linear-gradient(135deg, rgba(255,255,255,0.09) 0%, rgba(255,255,255,0.025) 100%)'
-                : 'linear-gradient(135deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.65) 100%)',
-              border: isDark ? '1px solid rgba(255,255,255,0.14)' : '1px solid rgba(26,29,36,0.10)',
-              boxShadow: isDark
-                ? 'inset 0 1px 0 rgba(255,255,255,0.20), 0 6px 16px -6px rgba(0,0,0,0.45)'
-                : 'inset 0 1px 0 #FFFFFF, 0 4px 12px -4px rgba(26,29,36,0.08)',
-              backdropFilter: 'blur(10px) saturate(135%)',
-              WebkitBackdropFilter: 'blur(10px) saturate(135%)',
+              color: isDark ? '#F4F1DE' : '#0D1B2A',
+              background: 'var(--glass-bg)',
+              border: 'var(--glass-border)',
+              boxShadow: 'var(--glass-shadow)',
+              backdropFilter: 'var(--glass-filter)',
+              WebkitBackdropFilter: 'var(--glass-filter)',
             }}
           >
             <span
               className="w-1.5 h-1.5 rounded-full shrink-0"
               style={{
-                backgroundColor: '#A78BFA',
-                boxShadow: '0 0 8px #A78BFA',
+                backgroundColor: 'var(--c-steel-soft)',
+                boxShadow: '0 0 8px #8FA4B8',
               }}
             />
             <span>{unlockedCount} / {total} Kazanıldı</span>
@@ -896,7 +892,7 @@ export default function OltviaMilestoneArcCarousel({
             cy={cy}
             r={radius}
             fill="none"
-            stroke={isDark ? 'rgba(255,255,255,0.07)' : 'rgba(26,29,36,0.08)'}
+            stroke={isDark ? 'rgba(255,255,255,0.07)' : 'rgba(13,27,42,0.08)'}
             strokeWidth="1"
             strokeDasharray="4 6"
           />
@@ -968,14 +964,10 @@ export default function OltviaMilestoneArcCarousel({
                 style={{
                   width: `calc(100% - ${design.thickness * 2}px)`,
                   height: `calc(100% - ${design.thickness * 2}px)`,
-                  background: isDark
-                    ? `radial-gradient(circle at 50% 35%, ${design.tint}, transparent 70%), linear-gradient(145deg, rgba(255,255,255,0.11) 0%, rgba(255,255,255,0.03) 55%, rgba(255,255,255,0.06) 100%)`
-                    : `radial-gradient(circle at 50% 35%, ${design.tint}, transparent 70%), linear-gradient(145deg, rgba(255,255,255,0.90) 0%, rgba(255,255,255,0.54) 55%, rgba(255,255,255,0.74) 100%)`,
-                  boxShadow: isDark
-                    ? 'inset 0 1px 1px rgba(255,255,255,0.28), inset 0 -1px 2px rgba(0,0,0,0.45)'
-                    : 'inset 0 1px 1px rgba(255,255,255,1), inset 0 -1px 2px rgba(26,29,36,0.08)',
-                  backdropFilter: 'blur(14px) saturate(145%)',
-                  WebkitBackdropFilter: 'blur(14px) saturate(145%)',
+                  background: `radial-gradient(circle at 50% 35%, ${design.tint}, transparent 70%), var(--glass-bg)`,
+                  boxShadow: 'var(--glass-shadow)',
+                  backdropFilter: 'var(--glass-filter)',
+                  WebkitBackdropFilter: 'var(--glass-filter)',
                 }}
               >
                 {/* Diyagonal cam yansıması */}
@@ -991,8 +983,8 @@ export default function OltviaMilestoneArcCarousel({
                 <div
                   className="relative z-10 w-10 h-10 rounded-full flex items-center justify-center"
                   style={{
-                    background: isDark ? `${design.accent}18` : `${design.accent}14`,
-                    border: `1px solid ${design.accent}35`,
+                    background: isDark ? `color-mix(in srgb, ${design.accent} 9%, transparent)` : `color-mix(in srgb, ${design.accent} 8%, transparent)`,
+                    border: `1px solid color-mix(in srgb, ${design.accent} 21%, transparent)`,
                   }}
                 >
                   <IconComp
@@ -1000,7 +992,7 @@ export default function OltviaMilestoneArcCarousel({
                     strokeWidth={1.9}
                     style={{
                       color: design.accent,
-                      filter: isCenter ? `drop-shadow(0 0 8px ${design.accent}88)` : 'none',
+                      filter: isCenter ? `drop-shadow(0 0 8px color-mix(in srgb, ${design.accent} 53%, transparent))` : 'none',
                     }}
                   />
                 </div>
@@ -1017,8 +1009,8 @@ export default function OltviaMilestoneArcCarousel({
               {/* Kuşanıldı rozeti */}
               {isEquipped && (
                 <span
-                  className="absolute -top-0.5 -right-0.5 z-20 w-6 h-6 rounded-full flex items-center justify-center text-white shadow-md"
-                  style={{ background: '#10B981', border: `2px solid ${isDark ? '#0D0F14' : '#E9E3DE'}` }}
+                  className="absolute -top-0.5 -right-0.5 z-20 w-6 h-6 rounded-full flex items-center justify-center text-[#0D1B2A] shadow-md"
+                  style={{ background: 'var(--c-sage)', border: `2px solid ${isDark ? '#0D1B2A' : '#F4F1DE'}` }}
                   title="Kuşanıldı"
                 >
                   <Check size={12} strokeWidth={3} />
@@ -1030,7 +1022,7 @@ export default function OltviaMilestoneArcCarousel({
                 <span
                   className="absolute -bottom-0.5 -right-0.5 z-20 w-6 h-6 rounded-full flex items-center justify-center"
                   style={{
-                    background: isDark ? 'rgba(20,23,32,0.92)' : 'rgba(255,255,255,0.95)',
+                    background: isDark ? 'rgba(13,27,42,0.92)' : 'rgba(255,255,255,0.95)',
                     border: `1.5px solid ${ui.line}`,
                     color: ui.ts,
                   }}
@@ -1070,9 +1062,9 @@ export default function OltviaMilestoneArcCarousel({
               <span
                 className="px-2.5 py-0.5 rounded-full text-[10.5px] font-bold uppercase tracking-wider"
                 style={{
-                  color: activeDesign.accent,
-                  background: `${activeDesign.accent}18`,
-                  border: `1px solid ${activeDesign.accent}42`,
+                  color: 'var(--steel-ink)',
+                  background: `color-mix(in srgb, ${activeDesign.accent} 9%, transparent)`,
+                  border: `1px solid color-mix(in srgb, ${activeDesign.accent} 26%, transparent)`,
                 }}
               >
                 {activeWeek}. Hafta • {active.days} Gün
@@ -1081,9 +1073,9 @@ export default function OltviaMilestoneArcCarousel({
                 <span
                   className="px-2.5 py-0.5 rounded-full text-[10.5px] font-bold uppercase tracking-wider"
                   style={{
-                    color: '#10B981',
-                    background: 'rgba(16,185,129,0.14)',
-                    border: '1px solid rgba(16,185,129,0.32)',
+                    color: 'var(--sage-ink)',
+                    background: 'rgba(143,164,145,0.14)',
+                    border: '1px solid rgba(143,164,145,0.32)',
                   }}
                 >
                   Kuşanıldı
@@ -1102,7 +1094,7 @@ export default function OltviaMilestoneArcCarousel({
             {/* Çerçeve Adı */}
             <div
               className="mt-2 inline-flex items-center gap-1.5 text-[11.5px] font-semibold"
-              style={{ color: isDark ? '#E2E8F0' : '#334155' }}
+              style={{ color: isDark ? '#F4F1DE' : '#2E4259' }}
             >
               <Sparkles size={12} style={{ color: activeDesign.accent }} />
               <span>{active.frameName}</span>
@@ -1119,14 +1111,14 @@ export default function OltviaMilestoneArcCarousel({
                   style={
                     activeEquipped
                       ? {
-                          background: 'rgba(16,185,129,0.16)',
-                          color: '#10B981',
-                          border: '1px solid rgba(16,185,129,0.4)',
+                          background: 'rgba(143,164,145,0.16)',
+                          color: 'var(--sage-ink)',
+                          border: '1px solid rgba(143,164,145,0.4)',
                         }
                       : {
-                          background: 'linear-gradient(135deg, #5B3FD9, #8B5CF6)',
+                          background: 'linear-gradient(135deg, #3A5170, #52708F)',
                           color: '#FFFFFF',
-                          boxShadow: '0 8px 22px -6px rgba(91,63,217,0.65)',
+                          boxShadow: '0 8px 22px -6px rgba(65,90,119,0.65)',
                         }
                   }
                 >
@@ -1178,11 +1170,11 @@ export default function OltviaMilestoneArcCarousel({
                   : isUnlocked
                   ? isDark
                     ? 'rgba(255,255,255,0.32)'
-                    : 'rgba(26,29,36,0.28)'
+                    : 'rgba(13,27,42,0.28)'
                   : isDark
                   ? 'rgba(255,255,255,0.12)'
-                  : 'rgba(26,29,36,0.12)',
-                boxShadow: isCurrent ? `0 0 10px ${d.accent}90` : 'none',
+                  : 'rgba(13,27,42,0.12)',
+                boxShadow: isCurrent ? `0 0 10px color-mix(in srgb, ${d.accent} 56%, transparent)` : 'none',
               }}
             />
           );
