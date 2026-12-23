@@ -38,6 +38,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { authFetch } from "@/lib/authFetch";
+import { openTool, topicContext } from "@/lib/panelTools";
 
 /* ═══════════════════════════════════════════════════════════════════════════
    Tipler
@@ -643,6 +644,25 @@ function RiskCard({ ui, risk }: { ui: ExamUi; risk: RiskBlock }) {
   );
 }
 
+/** Satırın konusunu OLTVAI çekmecesinde açar. */
+function InspectButton({ ui, topic }: { ui: ExamUi; topic: TopicRow }) {
+  return (
+    <button
+      type="button"
+      onClick={() => openTool("assistant", topicContext(topic))}
+      aria-label={`${topic.topic_name} konusunu OLTVAI ile incele`}
+      className="h-8 px-3 rounded-full text-[12.5px] font-semibold whitespace-nowrap cursor-pointer active:scale-[0.98] transition-transform"
+      style={{
+        color: ui.isDark ? "#C4B5FD" : "#4C32C4",
+        background: ui.isDark ? "rgba(139,92,246,0.14)" : "rgba(91,63,217,0.07)",
+        border: `1px solid ${ui.isDark ? "rgba(139,92,246,0.32)" : "rgba(91,63,217,0.22)"}`,
+      }}
+    >
+      OLTVAI ile İncele
+    </button>
+  );
+}
+
 function TopicTable({
   ui,
   rows,
@@ -679,6 +699,7 @@ function TopicTable({
           <div className="mt-2 flex items-center gap-2">
             <Bar ui={ui} ratio={t.accuracy / 100} color={accent} height={5} />
             <span className="text-[11px] font-bold tabular-nums shrink-0" style={{ color: accent }}>%{t.accuracy}</span>
+            {variant === "wrong" && <InspectButton ui={ui} topic={t} />}
           </div>
         </div>
       ))}
@@ -893,10 +914,10 @@ function DenemeAnalizi({
               }
             />
             <div className="overflow-x-auto -mx-1 px-1">
-              <table className="w-full border-collapse" style={{ minWidth: 640 }}>
+              <table className="w-full border-collapse" style={{ minWidth: 760 }}>
                 <thead>
                   <tr>
-                    {["Ders", "Konu", "Kazanım", "Soru", "D", "Y", "B", "Başarı"].map((h) => (
+                    {["Ders", "Konu", "Kazanım", "Soru", "D", "Y", "B", "Başarı", ""].map((h) => (
                       <th key={h} className="text-left text-[11px] font-bold uppercase tracking-wide pb-2 pr-3" style={{ color: ui.ts }}>{h}</th>
                     ))}
                   </tr>
@@ -912,6 +933,7 @@ function DenemeAnalizi({
                       <td className="py-2 pr-3 text-[12px] font-bold tabular-nums" style={{ color: ui.isDark ? "#FCA5A5" : "#B91C1C" }}>{t.wrong_count}</td>
                       <td className="py-2 pr-3 text-[12px] font-bold tabular-nums" style={{ color: ui.isDark ? "#FBBF24" : "#92400E" }}>{t.blank_count}</td>
                       <td className="py-2 pr-3 text-[12px] font-bold tabular-nums" style={{ color: ui.tp }}>%{t.accuracy}</td>
+                      <td className="py-2 text-right">{(t.wrong_count > 0 || t.blank_count > 0) && <InspectButton ui={ui} topic={t} />}</td>
                     </tr>
                   ))}
                 </tbody>

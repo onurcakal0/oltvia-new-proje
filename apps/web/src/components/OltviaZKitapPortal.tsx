@@ -49,6 +49,7 @@ import {
   Maximize,
 } from 'lucide-react';
 import { SidebarTheme } from './OltviaStudentSidebar';
+import { useUserState } from '@/lib/useUserState';
 
 // ============================================================================
 // TYPES & DATA STRUCTURES
@@ -91,6 +92,9 @@ export interface LibraryResource {
   description: string;
   questions: QuestionItem[];
 }
+
+/** Saklanan en fazla çözüm; kayıt boyutu sınırının altında kalması için. */
+const MAX_HISTORY = 150;
 
 export interface SolvedTestRecord {
   id: string;
@@ -401,20 +405,10 @@ export default function OltviaZKitapPortal({
   // Test Results state
   const [testResult, setTestResult] = useState<SolvedTestRecord | null>(null);
 
-  // History & Statistics stored in localStorage
-  const [solvedHistory, setSolvedHistory] = useState<SolvedTestRecord[]>([]);
-
-  // Load history from localStorage
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem('oltvia_zkitap_history');
-      if (saved) {
-        setSolvedHistory(JSON.parse(saved));
-      }
-    } catch (e) {
-      console.error(e);
-    }
-  }, []);
+  // Çözüm geçmişi hesaba bağlıdır; her cihazda aynı liste görünür
+  const [solvedHistory, updateHistory] = useUserState<SolvedTestRecord[]>('zkitap_history', [], (raw) =>
+    Array.isArray(raw) ? (raw as SolvedTestRecord[]) : null
+  );
 
   // Splash Screen Trigger whenever modal opens
   useEffect(() => {
@@ -743,19 +737,8 @@ export default function OltviaZKitapPortal({
 
     setTestResult(record);
 
-    // Save to history & localStorage
-    const updatedHistory = [record, ...solvedHistory];
-    setSolvedHistory(updatedHistory);
-    try {
-      localStorage.setItem('oltvia_zkitap_history', JSON.stringify(updatedHistory));
-      window.dispatchEvent(
-        new CustomEvent('oltvia_test_completed', {
-          detail: record,
-        })
-      );
-    } catch (e) {
-      console.error(e);
-    }
+    updateHistory((prev) => [record, ...prev].slice(0, MAX_HISTORY));
+    window.dispatchEvent(new CustomEvent('oltvia_test_completed', { detail: record }));
   };
 
   const exitSolver = () => {

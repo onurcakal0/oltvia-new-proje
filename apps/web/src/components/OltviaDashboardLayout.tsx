@@ -6,6 +6,7 @@ import OltviaStudentHeader from './OltviaStudentHeader';
 import OltviaStudentDashboardView from './OltviaStudentDashboardView';
 import OltviaSchoolAdminDashboardView from './OltviaSchoolAdminDashboardView';
 import OltviaTeacherDashboardView from './OltviaTeacherDashboardView';
+import OltviaPanelTools from './OltviaPanelTools';
 
 interface OltviaDashboardLayoutProps {
   role: PortalRole;
@@ -20,8 +21,9 @@ function DashboardLayoutContent({
   onTabChange,
   children,
 }: OltviaDashboardLayoutProps) {
-  const [theme, setTheme] = useState<SidebarTheme>('light');
+  const [theme, setTheme] = useState<SidebarTheme | null>(null);
   const [isExpanded, setIsExpanded] = useState(false);
+  const [focused, setFocused] = useState(false);
   const [internalActiveTab, setInternalActiveTab] = useState('ana-sayfa');
 
   const activeTab = controlledActiveTab !== undefined ? controlledActiveTab : internalActiveTab;
@@ -32,11 +34,10 @@ function DashboardLayoutContent({
 
   useEffect(() => {
     const saved = localStorage.getItem('oltvia-theme');
-    if (saved === 'light' || saved === 'dark') {
-      setTheme(saved);
-      document.documentElement.classList.toggle('dark', saved === 'dark');
-      document.documentElement.classList.toggle('light', saved === 'light');
-    }
+    const initial: SidebarTheme = saved === 'dark' ? 'dark' : 'light';
+    setTheme(initial);
+    document.documentElement.classList.toggle('dark', initial === 'dark');
+    document.documentElement.classList.toggle('light', initial === 'light');
 
     const handleSwitch = (e: any) => {
       if (e.detail?.tab) {
@@ -53,6 +54,9 @@ function DashboardLayoutContent({
     document.documentElement.classList.toggle('dark', next === 'dark');
     document.documentElement.classList.toggle('light', next === 'light');
   };
+
+  // Kayıtlı tema okunmadan panel çizilmez; koyu temada açık renkli bir an görünmesin.
+  if (!theme) return <div className="h-screen bg-[#E9E3DE] dark:bg-[#0D0F14]" />;
 
   const isDark = theme === 'dark';
 
@@ -73,6 +77,10 @@ function DashboardLayoutContent({
         }}
       />
 
+      <OltviaPanelTools role={role} isDark={isDark} onFocusChange={setFocused} />
+
+      {/* Odak modunda menüler ve panel gizlenir; durumları korunur. */}
+      <div style={{ visibility: focused ? 'hidden' : undefined }}>
       {/* Üst Header Bar */}
       <OltviaStudentHeader
         theme={theme}
@@ -114,6 +122,7 @@ function DashboardLayoutContent({
           <OltviaSchoolAdminDashboardView />
         </main>
       ) : null}
+      </div>
     </div>
   );
 }

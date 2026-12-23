@@ -20,6 +20,7 @@ import {
   TrendingUp,
   Users,
 } from 'lucide-react';
+import { logout } from '@/lib/session';
 
 export type SidebarTheme = 'light' | 'dark';
 export type PortalRole = 'ogrenci' | 'ogretmen' | 'veli' | 'yonetim' | 'idare';
@@ -188,7 +189,6 @@ export default function OltviaStudentSidebar({
   };
   const [hoveredTab, setHoveredTab] = useState<string | null>(null);
   const [viewportH, setViewportH] = useState(900);
-  const [viewportW, setViewportW] = useState(1440);
   const [isAiMode, setIsAiMode] = useState(false);
 
   // OLTVIΛ <-> OLTVΛI geçişi: sakin, acele etmeyen ve akıcı bir döngü
@@ -211,10 +211,7 @@ export default function OltviaStudentSidebar({
   }, []);
 
   useEffect(() => {
-    const update = () => {
-      setViewportH(window.innerHeight);
-      setViewportW(window.innerWidth);
-    };
+    const update = () => setViewportH(window.innerHeight);
     update();
     window.addEventListener('resize', update);
     return () => window.removeEventListener('resize', update);
@@ -222,23 +219,6 @@ export default function OltviaStudentSidebar({
 
   // 12 öğeli menünün ekrana rahatça sığması için dikey boyuta göre satır yüksekliği
   const compact = viewportH < 860;
-
-  /**
-   * Kapalı menüde OLTVIΛ yazısı, içerik alanındaki sayfa başlığıyla aynı dikey
-   * çizgide durur. İçerik kapsayıcısı 1360px'i aşan ekranlarda ortalandığı için
-   * aynı kayma burada da hesaplanır. Menü açılınca yazı logoya geri kayar.
-   */
-  const CONTENT_PAD_LEFT = 116; // kapalı menüde içerik alanının sol dolgusu
-  const CONTENT_PAD_RIGHT = 36;
-  const CONTENT_MAX_W = 1360;
-  const CONTENT_INNER_PAD = 40; // kapsayıcı px-4 + başlık bloğu px-6
-  const WORDMARK_BASE_LEFT = 70; // logo + dolgular (marginLeft hariç)
-  const contentCentering = Math.max(
-    0,
-    (viewportW - CONTENT_PAD_LEFT - CONTENT_PAD_RIGHT - CONTENT_MAX_W) / 2,
-  );
-  const collapsedWordmarkOffset =
-    CONTENT_PAD_LEFT + CONTENT_INNER_PAD + contentCentering - WORDMARK_BASE_LEFT;
   const rowH = compact ? 33 : 37;
 
   // Menü kapalıyken OLTVIΛ yazısı, sayfa içeriğinin ("Hoş geldin, ..." başlığının) sol kenarına hizalanır.
@@ -250,6 +230,7 @@ export default function OltviaStudentSidebar({
     const COLLAPSED_PAD_RIGHT = 36;
     const EMBLEM_RIGHT_EDGE = 70; // 12 (kapsayıcı) + 1 (kenarlık) + 8 (px-2) + 5 (pl) + 44 (amblem)
     const EXPANDED_GAP = 12;
+    const WORDMARK_WIDTH = 106; // yazının genişliği + küçük bir nefes payı
 
     const measure = () => {
       const anchor = document.querySelector<HTMLElement>('[data-oltvia-content-anchor]');
@@ -260,8 +241,13 @@ export default function OltviaStudentSidebar({
         const avail = scroller.clientWidth - COLLAPSED_PAD_LEFT - COLLAPSED_PAD_RIGHT;
         const maxW = parseFloat(getComputedStyle(anchor).maxWidth) || avail;
         const innerW = Math.min(maxW, avail);
-        titleLeft = COLLAPSED_PAD_LEFT + Math.max(0, (avail - innerW) / 2) + inner;
+        // Başlığı kapsayıcıdan daha içeride başlayan sayfalar bu farkı kendileri bildirir
+        const inset = Number(anchor.dataset.oltviaTitleInset) || 0;
+        titleLeft = COLLAPSED_PAD_LEFT + Math.max(0, (avail - innerW) / 2) + inner + inset;
       }
+      // Dar pencerede yazı arama çubuğunun altına girmesin: hizadan önce çakışmama gelir
+      const search = document.querySelector<HTMLElement>('[data-oltvia-header-search]');
+      if (search) titleLeft = Math.min(titleLeft, search.getBoundingClientRect().left - WORDMARK_WIDTH);
       // Menü açıkken sabit marginLeft(12) kullanılır; kapalıyken bu farkla sağa kaydırılır.
       setWordmarkOffset(Math.max(0, Math.round(titleLeft - EMBLEM_RIGHT_EDGE - EXPANDED_GAP)));
     };
@@ -281,7 +267,7 @@ export default function OltviaStudentSidebar({
         surface: 'linear-gradient(145deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.05) 55%, rgba(255,255,255,0.09) 100%)',
         edge: '1px solid rgba(255,255,255,0.18)',
         text: '#F3F5F8',
-        sub: 'rgba(243,245,248,0.62)',
+        sub: 'rgba(243,245,248,0.68)',
         divider: 'rgba(255,255,255,0.10)',
         card: 'rgba(255,255,255,0.06)',
         cardBorder: 'rgba(255,255,255,0.12)',
@@ -299,7 +285,7 @@ export default function OltviaStudentSidebar({
         surface: 'linear-gradient(145deg, rgba(255,255,255,0.62) 0%, rgba(255,255,255,0.28) 55%, rgba(255,255,255,0.46) 100%)',
         edge: '1px solid rgba(255,255,255,0.75)',
         text: '#1A1D24',
-        sub: 'rgba(26,29,36,0.58)',
+        sub: 'rgba(26,29,36,0.68)',
         divider: 'rgba(26,29,36,0.08)',
         card: 'rgba(255,255,255,0.40)',
         cardBorder: 'rgba(255,255,255,0.7)',
@@ -392,14 +378,13 @@ export default function OltviaStudentSidebar({
               <OltviaEmblem size={23} />
             </motion.div>
 
-            {/* Logonun yanına kilitlenmiş, açılıp kapanırken mesafesini koruyan OLTVIΛ yazısı ve STUDENT rozeti */}
             {/* OLTVIΛ yazısı: menü kapalıyken sayfa başlığının sol kenarına hizalı, açılırken menü çubuğuna süzülür.
                 Yalnızca GPU transform (x) animasyonu: layout hesabı yok, takılma yok. */}
             <motion.div
               initial={false}
-              animate={{ marginLeft: isExpanded ? 12 : 20 }}
+              animate={{ x: isExpanded ? 0 : wordmarkOffset }}
               transition={{ type: 'spring', stiffness: 260, damping: 26 }}
-              className="flex items-center gap-2.5 whitespace-nowrap"
+              className="ml-3 flex items-center gap-2.5 whitespace-nowrap"
             >
               <span
                 className="animate-text-shimmer font-black text-[21px] tracking-[0.20em] font-sans inline-block cursor-default leading-none"
@@ -840,15 +825,7 @@ export default function OltviaStudentSidebar({
           >
             <button
               type="button"
-              onClick={() => {
-                if (typeof window !== 'undefined') {
-                  localStorage.removeItem('oltvia_token');
-                  localStorage.removeItem('edux_token');
-                  localStorage.removeItem('oltvia_user');
-                  localStorage.removeItem('oltvia_active_school_code');
-                  window.location.href = '/giris';
-                }
-              }}
+              onClick={logout}
               className="relative w-full flex items-center rounded-xl pl-2 pr-2.5 focus:outline-none transition-colors duration-200 group/logout"
               style={{
                 height: rowH,

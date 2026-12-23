@@ -1,6 +1,7 @@
 "use client";
 import React, { useEffect, useRef, useState, useMemo } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { openTool } from '@/lib/panelTools';
 import { authFetch } from '@/lib/authFetch';
 import { OltviaFramedAvatar } from './OltviaMilestoneArcCarousel';
 import {
@@ -36,7 +37,9 @@ import {
   School
 } from 'lucide-react';
 import { PortalRole, ROLE_CONFIGS, SidebarTheme } from './OltviaStudentSidebar';
-import { recordStudentLogin, getEquippedAvatarFrame, MILESTONES } from '../lib/streakManager';
+import { recordStudentLogin,
+  syncStreakFromBackend, getEquippedAvatarFrame, MILESTONES } from '../lib/streakManager';
+import { logout } from '@/lib/session';
 
 /**
  * Öğrencinin kazandığı emojileri profil kartının arkasında
@@ -168,11 +171,9 @@ export default function OltviaStudentHeader({
   onTabChange,
 }: OltviaStudentHeaderProps) {
   const isDark = theme === 'dark';
-  const inputRef = useRef<HTMLInputElement>(null);
   const notifDropdownRef = useRef<HTMLDivElement>(null);
   const profileDropdownRef = useRef<HTMLDivElement>(null);
 
-  const [searchValue, setSearchValue] = useState('');
   const [isOpenNotifications, setIsOpenNotifications] = useState(false);
   const [isOpenProfile, setIsOpenProfile] = useState(false);
   const [notifications, setNotifications] = useState<NotificationItem[]>([]);
@@ -245,6 +246,8 @@ export default function OltviaStudentHeader({
 
       window.addEventListener('oltvia_streak_updated', handleStreak);
       window.addEventListener('oltvia_frame_updated', handleFrame);
+      // Yerel kopya hızlı açılış içindir; asıl seri hesaptan gelir
+      void syncStreakFromBackend();
       return () => {
         window.removeEventListener('oltvia_streak_updated', handleStreak);
         window.removeEventListener('oltvia_frame_updated', handleFrame);
@@ -638,18 +641,6 @@ export default function OltviaStudentHeader({
     ];
   }, [roleKey, streakCount, studentRank, teacherBranchCount, teacherHomeworkCount]);
 
-  // ⌘K veya Ctrl+K kısayolu ile arama çubuğuna odaklanma
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault();
-        inputRef.current?.focus();
-      }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, []);
-
   const toggleTheme = () => {
     const next = isDark ? 'light' : 'dark';
     if (onThemeChange) onThemeChange(next);
@@ -718,9 +709,13 @@ export default function OltviaStudentHeader({
       <div className="w-12 shrink-0 pointer-events-none" />
 
       {/* ───────── ORTA: Liquid Glass Arama Çubuğu (Logo ile Kusursuz Hizada) ───────── */}
-      <div className="pointer-events-auto absolute left-1/2 top-0 -translate-x-1/2 h-full flex items-center justify-center w-full max-w-[340px] sm:max-w-[440px] md:max-w-[520px] lg:max-w-[600px] px-2">
-        <div
-          className="relative w-full h-11 rounded-full flex items-center px-4 gap-3 transition-all duration-200 group"
+      <div data-oltvia-header-search="true" className="pointer-events-auto absolute left-1/2 top-0 -translate-x-1/2 h-full flex items-center justify-center w-full max-w-[340px] sm:max-w-[440px] md:max-w-[520px] lg:max-w-[600px] px-2">
+        <button
+          type="button"
+          onClick={() => openTool('palette', null)}
+          aria-label="Ara ve git"
+          aria-keyshortcuts="Meta+K Control+K"
+          className="relative w-full h-11 rounded-full flex items-center px-4 gap-3 cursor-pointer active:scale-[0.99] transition-transform duration-200"
           style={{
             background: isDark
               ? 'linear-gradient(135deg, rgba(255,255,255,0.09) 0%, rgba(255,255,255,0.04) 100%)'
@@ -740,27 +735,19 @@ export default function OltviaStudentHeader({
             strokeWidth={2.2}
             className="shrink-0 transition-colors duration-150"
             style={{
-              color: isDark ? 'rgba(255,255,255,0.55)' : 'rgba(26,29,36,0.55)',
+              color: isDark ? 'rgba(255,255,255,0.68)' : 'rgba(26,29,36,0.68)',
             }}
           />
 
-          <input
-            ref={inputRef}
-            type="text"
-            value={searchValue}
-            onChange={(e) => setSearchValue(e.target.value)}
-            placeholder={roleConfig.searchPlaceholder}
-            className="w-full bg-transparent border-none outline-none text-xs sm:text-sm font-medium tracking-tight placeholder:transition-opacity"
-            style={{
-              color: isDark ? '#F3F5F8' : '#1A1D24',
-            }}
-          />
+          <span className="flex-1 text-left truncate text-sm font-medium tracking-tight" style={{ color: isDark ? 'rgba(243,245,248,0.72)' : 'rgba(26,29,36,0.72)' }}>
+            {roleConfig.searchPlaceholder}
+          </span>
 
           <div
             className="shrink-0 flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold tracking-wider select-none"
             style={{
               background: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(26,29,36,0.06)',
-              color: isDark ? 'rgba(255,255,255,0.65)' : 'rgba(26,29,36,0.6)',
+              color: isDark ? 'rgba(255,255,255,0.68)' : 'rgba(26,29,36,0.68)',
               border: isDark
                 ? '1px solid rgba(255,255,255,0.12)'
                 : '1px solid rgba(26,29,36,0.08)',
@@ -769,7 +756,7 @@ export default function OltviaStudentHeader({
             <span className="text-[10px]">⌘</span>
             <span>K</span>
           </div>
-        </div>
+        </button>
       </div>
 
       {/* ───────── SAĞ: Eclipse Butonu + Yuvarlak Bildirimler + Profil ───────── */}
@@ -926,7 +913,7 @@ export default function OltviaStudentHeader({
                       >
                         Bildirimler
                       </h3>
-                      <p className="text-[10.5px] font-medium" style={{ color: isDark ? 'rgba(243,245,248,0.5)' : 'rgba(26,29,36,0.5)' }}>
+                      <p className="text-[10.5px] font-medium" style={{ color: isDark ? 'rgba(243,245,248,0.68)' : 'rgba(26,29,36,0.68)' }}>
                         İdare, öğretmen ve sınav duyuruları
                       </p>
                     </div>
@@ -953,7 +940,7 @@ export default function OltviaStudentHeader({
                     <button
                       onClick={() => setIsOpenNotifications(false)}
                       className="p-1.5 rounded-full transition-colors cursor-pointer hover:bg-white/10"
-                      style={{ color: isDark ? 'rgba(255,255,255,0.55)' : 'rgba(26,29,36,0.55)' }}
+                      style={{ color: isDark ? 'rgba(255,255,255,0.68)' : 'rgba(26,29,36,0.68)' }}
                     >
                       <X size={15} />
                     </button>
@@ -1061,7 +1048,7 @@ export default function OltviaStudentHeader({
                         className="w-12 h-12 rounded-2xl flex items-center justify-center mb-2.5"
                         style={{
                           backgroundColor: isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.04)',
-                          color: isDark ? 'rgba(255,255,255,0.3)' : 'rgba(0,0,0,0.3)',
+                          color: isDark ? 'rgba(255,255,255,0.68)' : 'rgba(0,0,0,0.68)',
                         }}
                       >
                         <Sparkles size={24} />
@@ -1069,7 +1056,7 @@ export default function OltviaStudentHeader({
                       <p className="text-xs font-bold" style={{ color: isDark ? '#F3F5F8' : '#1A1D24' }}>
                         {notifFilter === 'unread' ? 'Okunmamış bildiriminiz yok.' : 'Henüz bildirim bulunmuyor.'}
                       </p>
-                      <p className="text-[11px] mt-0.5" style={{ color: isDark ? 'rgba(243,245,248,0.45)' : 'rgba(26,29,36,0.45)' }}>
+                      <p className="text-[11px] mt-0.5" style={{ color: isDark ? 'rgba(243,245,248,0.68)' : 'rgba(26,29,36,0.68)' }}>
                         Sınav sonuçları ve ders uyarıları burada görünür.
                       </p>
                     </div>
@@ -1121,7 +1108,7 @@ export default function OltviaStudentHeader({
                                 <div className="flex items-center gap-1.5 shrink-0">
                                   <span
                                     className="text-[10px] font-mono font-medium"
-                                    style={{ color: isDark ? 'rgba(243,245,248,0.45)' : 'rgba(26,29,36,0.45)' }}
+                                    style={{ color: isDark ? 'rgba(243,245,248,0.68)' : 'rgba(26,29,36,0.68)' }}
                                   >
                                     {n.time_ago}
                                   </span>
@@ -1183,7 +1170,7 @@ export default function OltviaStudentHeader({
                   className="mt-3 pt-2.5 border-t text-[10px] text-center font-medium flex items-center justify-center gap-1"
                   style={{
                     borderColor: isDark ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.06)',
-                    color: isDark ? 'rgba(243,245,248,0.4)' : 'rgba(26,29,36,0.4)',
+                    color: isDark ? 'rgba(243,245,248,0.68)' : 'rgba(26,29,36,0.68)',
                   }}
                 >
                   <Sparkles size={11} className="text-purple-400" />
@@ -1227,7 +1214,7 @@ export default function OltviaStudentHeader({
               </span>
               <span
                 className="text-[10.5px] font-medium"
-                style={{ color: isDark ? 'rgba(243,245,248,0.55)' : 'rgba(26,29,36,0.55)' }}
+                style={{ color: isDark ? 'rgba(243,245,248,0.68)' : 'rgba(26,29,36,0.68)' }}
               >
                 {userSubtitle}
               </span>
@@ -1238,7 +1225,7 @@ export default function OltviaStudentHeader({
               strokeWidth={2.4}
               className={`transition-transform duration-200 relative z-10 ${isOpenProfile ? 'rotate-180 text-purple-500' : ''}`}
               style={{
-                color: isDark ? 'rgba(243,245,248,0.5)' : 'rgba(26,29,36,0.5)',
+                color: isDark ? 'rgba(243,245,248,0.68)' : 'rgba(26,29,36,0.68)',
               }}
             />
           </div>
@@ -1286,7 +1273,7 @@ export default function OltviaStudentHeader({
                     </h4>
                     <p
                       className="text-[11.5px] font-medium truncate mt-0.5"
-                      style={{ color: isDark ? 'rgba(243,245,248,0.55)' : 'rgba(26,29,36,0.58)' }}
+                      style={{ color: isDark ? 'rgba(243,245,248,0.68)' : 'rgba(26,29,36,0.68)' }}
                     >
                       {userSubtitle}
                     </p>
@@ -1387,7 +1374,7 @@ export default function OltviaStudentHeader({
                             </div>
                             <div
                               className="text-[11px] font-medium truncate"
-                              style={{ color: isDark ? 'rgba(243,245,248,0.48)' : 'rgba(26,29,36,0.52)' }}
+                              style={{ color: isDark ? 'rgba(243,245,248,0.68)' : 'rgba(26,29,36,0.68)' }}
                             >
                               {item.subtitle}
                             </div>
@@ -1413,7 +1400,7 @@ export default function OltviaStudentHeader({
                           <ChevronRight
                             size={15}
                             className="shrink-0 transition-transform duration-200 group-hover:translate-x-0.5"
-                            style={{ color: isDark ? 'rgba(243,245,248,0.4)' : 'rgba(26,29,36,0.4)' }}
+                            style={{ color: isDark ? 'rgba(243,245,248,0.68)' : 'rgba(26,29,36,0.68)' }}
                           />
                         )}
                       </button>
@@ -1444,11 +1431,7 @@ export default function OltviaStudentHeader({
                     type="button"
                     onClick={() => {
                       setIsOpenProfile(false);
-                      if (typeof window !== "undefined") {
-                        localStorage.removeItem("oltvia_token");
-                        localStorage.removeItem("oltvia_user");
-                        window.location.href = "/giris";
-                      }
+                      logout();
                     }}
                     className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11.5px] font-semibold transition-colors cursor-pointer hover:bg-[#FF5A4D]/15"
                     style={{ color: '#FF5A4D' }}
