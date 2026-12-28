@@ -1010,7 +1010,7 @@ export default function OltviaMilestoneArcCarousel({
               {isEquipped && (
                 <span
                   className="absolute -top-0.5 -right-0.5 z-20 w-6 h-6 rounded-full flex items-center justify-center text-[#0D1B2A] shadow-md"
-                  style={{ background: 'var(--c-sage)', border: `2px solid ${isDark ? '#0D1B2A' : '#F4F1DE'}` }}
+                  style={{ background: 'var(--c-sage)', border: `2px solid ${isDark ? '#0D1B2A' : '#F0F4F8'}` }}
                   title="Kuşanıldı"
                 >
                   <Check size={12} strokeWidth={3} />

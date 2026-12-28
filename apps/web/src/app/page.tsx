@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import Nav, { PORTALS, goTo } from '../components/landing/Nav';
 import SocraticChat from '../components/landing/SocraticChat';
+import LiveCockpitPreview from '../components/landing/LiveCockpitPreview';
 import Flywheel from '../components/landing/Flywheel';
 import Faq from '../components/landing/Faq';
 import Segmented from '../components/landing/Segmented';
@@ -189,6 +190,9 @@ export default function OltivaLandingPage() {
 
         </section>
 
+        {/* CANLI OLTVIA KOKPİT ÖNİZLEMESİ */}
+        <LiveCockpitPreview dark={theme === 'dark'} />
+
         {/* 4 ENTRY PORTALS (Revealed upon scroll) */}
         <section id="girisler" className="scroll-mt-24 max-w-7xl mx-auto px-6 mb-40 relative reveal-on-scroll">
           <div id="portal-cards" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -238,7 +242,7 @@ export default function OltivaLandingPage() {
                   </span>
                 </span>
               </h2>
-              <p className={(theme === 'dark' ? "text-[#BFC3BF]" : "text-[#3F4E5E]") + " text-lg leading-relaxed font-medium"}>
+              <p className={(theme === 'dark' ? "text-[#B8C7D6]" : "text-[#334A61]") + " text-lg leading-relaxed font-medium"}>
                 Klasik yapay zeka araçlarının aksine OLTVIA, ezberci cevaplar yerine öğrencinin bilişsel hızına göre şekillenen Sokratik diyaloglar kurarak kalıcı öğrenmeyi ve eleştirel düşünmeyi tetikler.
               </p>
             </div>
@@ -257,7 +261,7 @@ export default function OltivaLandingPage() {
               <h2 className={"text-4xl md:text-5xl font-black tracking-tight " + (theme === 'dark' ? "text-[#F4F1DE]" : "text-[#0D1B2A]")}>
                 Sıfır Sapma ile <span className="text-[var(--coral-t)]">Hedef Rotası</span>
               </h2>
-              <p className={(theme === 'dark' ? "text-[#BFC3BF]" : "text-[#3F4E5E]") + " text-lg leading-relaxed font-medium"}>
+              <p className={(theme === 'dark' ? "text-[#B8C7D6]" : "text-[#334A61]") + " text-lg leading-relaxed font-medium"}>
                 Öğrencinin mevcut TYT-AYT netleri ile hayalindeki üniversitenin gerektirdiği net eğrisi arasındaki farkı milimetrik olarak analiz eder. Sistemin tek bir amacı vardır: Eksikleri anında tespit ederek bu iki eğriyi kusursuzca birleştirmek.
               </p>
             </div>
@@ -278,7 +282,7 @@ export default function OltivaLandingPage() {
                 <div className="absolute inset-0 pt-16 pb-8 px-4 transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.12] group-hover:-translate-y-2">
                   
                   {/* Y-Axis Labels */}
-                  <div className={"absolute left-0 top-14 bottom-8 flex flex-col justify-between text-[13px] font-numeral font-bold transition-opacity duration-500 group-hover:opacity-0 " + (theme === 'dark' ? "text-white/40" : "text-[#3F4E5E]")}>
+                  <div className={"absolute left-0 top-14 bottom-8 flex flex-col justify-between text-[13px] font-numeral font-bold transition-opacity duration-500 group-hover:opacity-0 " + (theme === 'dark' ? "text-white/40" : "text-[#334A61]")}>
                     <span>120</span>
                     <span>90</span>
                     <span>60</span>
@@ -334,7 +338,7 @@ export default function OltivaLandingPage() {
                   </div>
 
                   {/* X-Axis Labels */}
-                  <div className={"absolute bottom-0 left-12 right-4 flex justify-between text-[11px] font-bold transition-opacity duration-500 group-hover:opacity-0 uppercase tracking-widest " + (theme === 'dark' ? "text-white/40" : "text-[#3F4E5E]")}>
+                  <div className={"absolute bottom-0 left-12 right-4 flex justify-between text-[11px] font-bold transition-opacity duration-500 group-hover:opacity-0 uppercase tracking-widest " + (theme === 'dark' ? "text-white/40" : "text-[#334A61]")}>
                     <span>Eyl</span>
                     <span>Kas</span>
                     <span>Oca</span>
@@ -371,7 +375,7 @@ export default function OltivaLandingPage() {
               </h2>
 
               <p className={"text-base sm:text-lg leading-relaxed font-normal transition-colors duration-300 " + (
-                theme === 'dark' ? "text-[#BFC3BF]" : "text-[#3F4E5E]"
+                theme === 'dark' ? "text-[#B8C7D6]" : "text-[#334A61]"
               )}>
                 <strong className={"font-semibold " + (theme === 'dark' ? "text-[#F4F1DE]" : "text-[#0D1B2A]")}>OLTVIA;</strong> disiplin, adanmışlık ve yapay zeka teknolojisini tek bir yapıda buluşturarak öğrenme süreçlerini veriye dayalı bir kesinliğe dönüştürür. Geleneksel müfredatın sınırlarını aşan bu ekosistem, her öğrenciyi potansiyelini zirveye taşıyacak stratejik hedeflere odaklar. Çünkü OLTVIA'da başarı bir tesadüf değil, kusursuz kurgulanmış bir sistemin kaçınılmaz sonucudur.
               </p>
@@ -396,21 +400,21 @@ export default function OltivaLandingPage() {
                   {["Pzt", "Sal", "Çar", "Per"].map((d, i) => (
                     <div key={i} className="flex flex-col items-center gap-3">
                        <Flame size={24} className="text-[var(--coral-t)] drop-shadow-[0_0_8px_rgba(183,154,102,0.8)]" />
-                       <span className={"text-[13px] font-sans font-bold uppercase " + (theme === 'dark' ? "text-white/60" : "text-[#3F4E5E]")}>{d}</span>
+                       <span className={"text-[13px] font-sans font-bold uppercase " + (theme === 'dark' ? "text-white/60" : "text-[#334A61]")}>{d}</span>
                     </div>
                   ))}
                   
                   {/* Today (Animates on hover) */}
                   <div className="flex flex-col items-center gap-3 relative">
                      <div className="absolute inset-0 bg-[#B79A66] blur-xl opacity-0 group-hover:opacity-30 transition-opacity duration-1000 delay-300 rounded-full scale-150"></div>
-                     <Flame size={28} className={"group-hover:text-[var(--coral-t)] group-hover:drop-shadow-[0_0_15px_rgba(183,154,102,1)] transition-colors duration-1000 delay-300 relative z-10 group-hover:scale-110 " + (theme === 'dark' ? "text-white/10" : "text-[#3F4E5E]/30")} />
-                     <span className={"text-[13px] font-sans font-black group-hover:text-[var(--coral-t)] transition-colors duration-1000 delay-300 uppercase " + (theme === 'dark' ? "text-white/70" : "text-[#3F4E5E]")}>Cum</span>
+                     <Flame size={28} className={"group-hover:text-[var(--coral-t)] group-hover:drop-shadow-[0_0_15px_rgba(183,154,102,1)] transition-colors duration-1000 delay-300 relative z-10 group-hover:scale-110 " + (theme === 'dark' ? "text-white/10" : "text-[#334A61]/30")} />
+                     <span className={"text-[13px] font-sans font-black group-hover:text-[var(--coral-t)] transition-colors duration-1000 delay-300 uppercase " + (theme === 'dark' ? "text-white/70" : "text-[#334A61]")}>Cum</span>
                   </div>
                   
                   {["Cmt", "Paz"].map((d, i) => (
                     <div key={i} className="flex flex-col items-center gap-3">
                        <Flame size={24} className={theme === 'dark' ? "text-white/10" : "text-[#E2DBC6]"} />
-                       <span className={"text-[13px] font-sans font-bold uppercase " + (theme === 'dark' ? "text-white/30" : "text-[#3F4E5E]/40")}>{d}</span>
+                       <span className={"text-[13px] font-sans font-bold uppercase " + (theme === 'dark' ? "text-white/30" : "text-[#334A61]/40")}>{d}</span>
                     </div>
                   ))}
                 </div>
@@ -434,7 +438,7 @@ export default function OltivaLandingPage() {
               <h2 className={"text-4xl md:text-5xl font-black tracking-tight mb-6 " + (theme === 'dark' ? "text-[#F4F1DE]" : "text-[#0D1B2A]")}>
                 Oyunlaştırılmış <span className="text-[var(--amber-t)]">Eğitim</span>
               </h2>
-              <p className={(theme === 'dark' ? "text-[#BFC3BF]" : "text-[#3F4E5E]") + " text-lg leading-relaxed font-medium"}>
+              <p className={(theme === 'dark' ? "text-[#B8C7D6]" : "text-[#334A61]") + " text-lg leading-relaxed font-medium"}>
                 Öğrenmeyi sıkıcı bir zorunluluk olmaktan çıkarıp, keşfetme tutkusunu tetikleyen sürükleyici bir serüvene dönüştürüyoruz. Günlük çalışma serilerini <span className="text-[var(--coral-t)] font-bold">(Streak)</span> koruyarak disiplinini güçlendir, sınıfının liderlik tablosunda zirveye oynayarak rekabetin heyecanını yaşa!
               </p>
             </div>
@@ -446,18 +450,18 @@ export default function OltivaLandingPage() {
                 <div className={"rounded-[inherit] p-8 h-[420px] flex flex-col justify-center relative z-10 overflow-hidden cursor-crosshair liquid-glass "}>
                 <div className="absolute inset-0 bg-gradient-to-t from-[#D1AE74]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-1000"></div>
 
-                <div className={"flex justify-between items-center mb-8 border-b pb-4 z-10 " + (theme === 'dark' ? "border-white/5" : "border-[#E2DBC6]")}>
+                <div className={"flex justify-between items-center mb-8 border-b pb-4 z-10 " + (theme === 'dark' ? "border-white/5" : "border-[#0D1B2A]/10")}>
                   <span className={"text-sm sm:text-base font-sans font-black tracking-[0.22em] uppercase " + (theme === 'dark' ? "text-[#F4F1DE]" : "text-[#0D1B2A]")}>SINIF LİDERLERİ</span>
                   <Trophy className="text-[var(--amber-t)] w-5 h-5 drop-shadow-[0_0_10px_rgba(209,174,116,0.5)] flex-shrink-0" />
                 </div>
 
                 <div className="relative h-56 w-full z-10">
                    {/* Row 1 (Drops from rank 1 to rank 2) */}
-                   <div className={"absolute top-0 w-full flex items-center justify-between p-4 rounded-xl border transition-all duration-[1000ms] delay-[800ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:top-[4.5rem] " + (theme === 'dark' ? "bg-white/5 border-white/5" : "bg-white/70 border-[#E2DBC6]")}>
+                   <div className={"absolute top-0 w-full flex items-center justify-between p-4 rounded-xl border transition-all duration-[1000ms] delay-[800ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:top-[4.5rem] " + (theme === 'dark' ? "bg-white/5 border-white/5" : "bg-white/70 border-[#0D1B2A]/10")}>
                      <div className="flex items-center gap-4">
                         <div className="relative w-5 h-5 flex items-center justify-center font-numeral font-bold text-base">
-                          <span className={"absolute transition-all duration-500 group-hover:opacity-0 group-hover:-translate-y-2 " + (theme === 'dark' ? "text-[#BFC3BF]" : "text-[#3F4E5E]")}>1</span>
-                          <span className={"absolute opacity-0 translate-y-2 transition-all duration-500 delay-[800ms] group-hover:opacity-100 group-hover:translate-y-0 " + (theme === 'dark' ? "text-[#BFC3BF]" : "text-[#3F4E5E]")}>2</span>
+                          <span className={"absolute transition-all duration-500 group-hover:opacity-0 group-hover:-translate-y-2 " + (theme === 'dark' ? "text-[#B8C7D6]" : "text-[#334A61]")}>1</span>
+                          <span className={"absolute opacity-0 translate-y-2 transition-all duration-500 delay-[800ms] group-hover:opacity-100 group-hover:translate-y-0 " + (theme === 'dark' ? "text-[#B8C7D6]" : "text-[#334A61]")}>2</span>
                         </div>
                         <div className="w-8 h-8 rounded-full bg-gradient-to-br from-blue-500 to-[#415A77] flex items-center justify-center text-[13px] font-bold text-white">DK</div>
                         <span className={"font-semibold text-base " + (theme === 'dark' ? "text-[#F4F1DE]" : "text-[#0D1B2A]")}>Deniz K.</span>
@@ -466,11 +470,11 @@ export default function OltivaLandingPage() {
                    </div>
 
                    {/* Row 2 (Drops from rank 2 to rank 3) */}
-                   <div className={"absolute top-[4.5rem] w-full flex items-center justify-between p-4 rounded-xl border transition-all duration-[1000ms] delay-[800ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:top-[9rem] " + (theme === 'dark' ? "bg-white/5 border-white/5" : "bg-white/70 border-[#E2DBC6]")}>
+                   <div className={"absolute top-[4.5rem] w-full flex items-center justify-between p-4 rounded-xl border transition-all duration-[1000ms] delay-[800ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:top-[9rem] " + (theme === 'dark' ? "bg-white/5 border-white/5" : "bg-white/70 border-[#0D1B2A]/10")}>
                      <div className="flex items-center gap-4">
                         <div className="relative w-5 h-5 flex items-center justify-center font-numeral font-bold text-base">
-                          <span className={"absolute transition-all duration-500 group-hover:opacity-0 group-hover:-translate-y-2 " + (theme === 'dark' ? "text-[#BFC3BF]" : "text-[#3F4E5E]")}>2</span>
-                          <span className={"absolute opacity-0 translate-y-2 transition-all duration-500 delay-[800ms] group-hover:opacity-100 group-hover:translate-y-0 " + (theme === 'dark' ? "text-[#BFC3BF]" : "text-[#3F4E5E]")}>3</span>
+                          <span className={"absolute transition-all duration-500 group-hover:opacity-0 group-hover:-translate-y-2 " + (theme === 'dark' ? "text-[#B8C7D6]" : "text-[#334A61]")}>2</span>
+                          <span className={"absolute opacity-0 translate-y-2 transition-all duration-500 delay-[800ms] group-hover:opacity-100 group-hover:translate-y-0 " + (theme === 'dark' ? "text-[#B8C7D6]" : "text-[#334A61]")}>3</span>
                         </div>
                         <div className="w-8 h-8 rounded-full bg-gradient-to-br from-green-400 to-cyan-500 flex items-center justify-center text-[13px] font-bold text-white">AD</div>
                         <span className={"font-semibold text-base " + (theme === 'dark' ? "text-[#F4F1DE]" : "text-[#0D1B2A]")}>Ayşe D.</span>
@@ -519,7 +523,7 @@ export default function OltivaLandingPage() {
               <h2 className={"text-4xl md:text-5xl font-black tracking-tight leading-tight mb-6 " + (theme === 'dark' ? "text-[#F4F1DE]" : "text-[#0D1B2A]")}>
                 Sınırların Ötesinde Bir <span className="lp-ink-grad">Eğitim Devrimi</span>
               </h2>
-              <p className={"text-lg md:text-xl leading-relaxed font-normal " + (theme === 'dark' ? "text-[#BFC3BF]" : "text-[#3F4E5E]")}>
+              <p className={"text-lg md:text-xl leading-relaxed font-normal " + (theme === 'dark' ? "text-[#B8C7D6]" : "text-[#334A61]")}>
                 Ezbere dayalı, tek tip ve pasif eğitim modellerini geride bırakıyoruz. OLTVIA; yapay zekanın analitik gücünü insan odaklı pedagoji ve Sokratik sorgulama ile birleştirerek her öğrencinin benzersiz potansiyelini açığa çıkarır.
               </p>
             </div>
@@ -532,7 +536,7 @@ export default function OltivaLandingPage() {
                     <Brain className="lp-ico w-7 h-7" />
                   </div>
                   <h3 className={"text-xl sm:text-2xl font-bold mb-3 " + (theme === 'dark' ? "text-[#F4F1DE]" : "text-[#0D1B2A]")}>Sokratik Bilişsel Mentörlük</h3>
-                  <p className={(theme === 'dark' ? "text-[#BFC3BF]" : "text-[#3F4E5E]") + " text-base sm:text-[17px] leading-relaxed font-normal"}>
+                  <p className={(theme === 'dark' ? "text-[#B8C7D6]" : "text-[#334A61]") + " text-base sm:text-[17px] leading-relaxed font-normal"}>
                     Cevapları hazır sunmak yerine, zihni açan doğru sorular ve analojilerle öğrencinin mantık yürütmesini sağlarız. Ezber değil, kalıcı ve derin kavrayış inşa ederiz.
                   </p>
                 </div>
@@ -545,7 +549,7 @@ export default function OltivaLandingPage() {
                     <Target className="lp-ico w-7 h-7" />
                   </div>
                   <h3 className={"text-xl sm:text-2xl font-bold mb-3 " + (theme === 'dark' ? "text-[#F4F1DE]" : "text-[#0D1B2A]")}>Sıfır Sapma ile Hedef Rotası</h3>
-                  <p className={(theme === 'dark' ? "text-[#BFC3BF]" : "text-[#3F4E5E]") + " text-base sm:text-[17px] leading-relaxed font-normal"}>
+                  <p className={(theme === 'dark' ? "text-[#B8C7D6]" : "text-[#334A61]") + " text-base sm:text-[17px] leading-relaxed font-normal"}>
                     Her deneme ve soruyu analiz eden algoritmamız, öğrencinin bilişsel zayıf noktalarını milimetrik hassasiyetle tespit ederek hedefe giden en optimize rotayı çizer.
                   </p>
                 </div>
@@ -558,7 +562,7 @@ export default function OltivaLandingPage() {
                     <Flame className="lp-ico w-7 h-7" />
                   </div>
                   <h3 className={"text-xl sm:text-2xl font-bold mb-3 " + (theme === 'dark' ? "text-[#F4F1DE]" : "text-[#0D1B2A]")}>Bütünleşik & Canlı Ekosistem</h3>
-                  <p className={(theme === 'dark' ? "text-[#BFC3BF]" : "text-[#3F4E5E]") + " text-base sm:text-[17px] leading-relaxed font-normal"}>
+                  <p className={(theme === 'dark' ? "text-[#B8C7D6]" : "text-[#334A61]") + " text-base sm:text-[17px] leading-relaxed font-normal"}>
                     Öğrenci, öğretmen, veli ve okulu tek bir şeffaf veri ağında birleştirir; streak ve seviye sistemleriyle çalışma disiplinini bağımlılık yaratan bir tutkuya dönüştürürüz.
                   </p>
                 </div>
@@ -568,7 +572,7 @@ export default function OltivaLandingPage() {
             {/* Manifesto Callout Box */}
             <div className={"p-8 rounded-2xl text-center max-w-4xl mx-auto " + "lp-soft"}>
               <h4 className={"text-lg sm:text-xl font-bold mb-2 " + (theme === 'dark' ? "text-white" : "text-[#0D1B2A]")}>Eğitim Manifestomuz</h4>
-              <p className={(theme === 'dark' ? "text-[#BFC3BF]" : "text-[#3F4E5E]") + " text-base sm:text-[17px] leading-relaxed italic font-normal"}>
+              <p className={(theme === 'dark' ? "text-[#B8C7D6]" : "text-[#334A61]") + " text-base sm:text-[17px] leading-relaxed italic font-normal"}>
                 "Hiçbir öğrenci yeteneksiz değildir; yalnızca kendi hızına ve zihinsel ritmine uygun bir yol göstericiye ihtiyaç duyar. OLTVIA, her öğrencinin öğrenme ritmine kusursuzca uyum sağlayarak imkânsız sanılan hedefleri ulaşılabilir bir gerçeğe dönüştürmek için tasarlandı."
               </p>
             </div>
@@ -590,20 +594,20 @@ export default function OltivaLandingPage() {
             <h2 className={"text-4xl md:text-5xl font-black tracking-tight mb-4 " + (theme === 'dark' ? "text-[#F4F1DE]" : "text-[#0D1B2A]")}>
               Şartlar, Koşullar ve Gizlilik
             </h2>
-            <p className={(theme === 'dark' ? "text-[#BFC3BF]" : "text-[#3F4E5E]") + " text-base md:text-lg max-w-2xl mx-auto"}>
+            <p className={(theme === 'dark' ? "text-[#B8C7D6]" : "text-[#334A61]") + " text-base md:text-lg max-w-2xl mx-auto"}>
               Şeffaflık, güvenilirlik ve veri koruma standartlarımız; tüm platform kullanımınızı yasal güvence altına alır.
             </p>
           </div>
 
           <div className={"rounded-3xl overflow-hidden transition-colors duration-300 liquid-glass "}>
             {/* Interactive Tab Switcher */}
-            <div className={"flex border-b overflow-x-auto " + (theme === 'dark' ? "border-white/[0.08] bg-[#0D1B2A]/80" : "border-[#E2DBC6] bg-white/70")}>
+            <div className={"flex border-b overflow-x-auto " + (theme === 'dark' ? "border-white/[0.08] bg-[#0D1B2A]/80" : "border-[#0D1B2A]/10 bg-white/70")}>
               <button
                 onClick={() => setLegalTab('terms')}
                 className={`py-4 px-6 text-[13px] md:text-sm font-bold uppercase tracking-wider transition-all border-b-2 whitespace-nowrap flex items-center gap-2 ${
                   legalTab === 'terms' 
                     ? (theme === 'dark' ? 'border-[#B79A66] text-[var(--coral-t)] bg-white/[0.04]' : 'border-[#B79A66] text-[var(--coral-t)] bg-[#B79A66]/10 font-bold') 
-                    : (theme === 'dark' ? 'border-transparent text-[#BFC3BF] hover:text-[#F4F1DE]' : 'border-transparent text-[#3F4E5E] hover:text-[#0D1B2A]')
+                    : (theme === 'dark' ? 'border-transparent text-[#B8C7D6] hover:text-[#F4F1DE]' : 'border-transparent text-[#334A61] hover:text-[#0D1B2A]')
                 }`}
               >
                 <FileText className="w-4 h-4" /> Kullanım Şartları
@@ -613,7 +617,7 @@ export default function OltivaLandingPage() {
                 className={`py-4 px-6 text-[13px] md:text-sm font-bold uppercase tracking-wider transition-all border-b-2 whitespace-nowrap flex items-center gap-2 ${
                   legalTab === 'conditions' 
                     ? (theme === 'dark' ? 'border-[#758EA7] text-[var(--violet-t)] bg-white/[0.04]' : 'border-[#415A77] text-[var(--violet-t)] bg-[#415A77]/10 font-bold') 
-                    : (theme === 'dark' ? 'border-transparent text-[#BFC3BF] hover:text-[#F4F1DE]' : 'border-transparent text-[#3F4E5E] hover:text-[#0D1B2A]')
+                    : (theme === 'dark' ? 'border-transparent text-[#B8C7D6] hover:text-[#F4F1DE]' : 'border-transparent text-[#334A61] hover:text-[#0D1B2A]')
                 }`}
               >
                 <Check className="w-4 h-4" /> Şartlar ve Koşullar
@@ -623,7 +627,7 @@ export default function OltivaLandingPage() {
                 className={`py-4 px-6 text-[13px] md:text-sm font-bold uppercase tracking-wider transition-all border-b-2 whitespace-nowrap flex items-center gap-2 ${
                   legalTab === 'privacy' 
                     ? (theme === 'dark' ? 'border-[#758EA7] text-[var(--violet-t)] bg-white/[0.04]' : 'border-[#415A77] text-[var(--violet-t)] bg-[#415A77]/10 font-bold') 
-                    : (theme === 'dark' ? 'border-transparent text-[#BFC3BF] hover:text-[#F4F1DE]' : 'border-transparent text-[#3F4E5E] hover:text-[#0D1B2A]')
+                    : (theme === 'dark' ? 'border-transparent text-[#B8C7D6] hover:text-[#F4F1DE]' : 'border-transparent text-[#334A61] hover:text-[#0D1B2A]')
                 }`}
               >
                 <Lock className="w-4 h-4" /> Gizlilik & KVKK
@@ -631,14 +635,14 @@ export default function OltivaLandingPage() {
             </div>
 
             {/* Active Tab Content Area */}
-            <div className={"p-8 md:p-12 text-base md:text-lg leading-relaxed space-y-6 " + (theme === 'dark' ? "text-[#BFC3BF]" : "text-[#3F4E5E]")}>
+            <div className={"p-8 md:p-12 text-base md:text-lg leading-relaxed space-y-6 " + (theme === 'dark' ? "text-[#B8C7D6]" : "text-[#334A61]")}>
               
               {legalTab === 'terms' && (
                 <div className="space-y-6 animate-fade-in">
-                  <div className={"flex items-center justify-between pb-4 border-b " + (theme === 'dark' ? "border-white/[0.06]" : "border-[#E2DBC6]")}>
+                  <div className={"flex items-center justify-between pb-4 border-b " + (theme === 'dark' ? "border-white/[0.06]" : "border-[#0D1B2A]/10")}>
                     <div>
                       <h3 className={"text-xl md:text-2xl font-bold " + (theme === 'dark' ? "text-[#F4F1DE]" : "text-[#0D1B2A]")}>Kullanım Şartları Sözleşmesi</h3>
-                      <p className={"text-[13px] sm:text-sm mt-1 " + (theme === 'dark' ? "text-[#BFC3BF]" : "text-[#3F4E5E] font-medium")}>Son Güncelleme: 13 Ekim 2026 • Versiyon 2.4</p>
+                      <p className={"text-[13px] sm:text-sm mt-1 " + (theme === 'dark' ? "text-[#B8C7D6]" : "text-[#334A61] font-medium")}>Son Güncelleme: 13 Ekim 2026 • Versiyon 2.4</p>
                     </div>
                     <span className="text-[13px] font-mono text-[var(--coral-t)] px-3 py-1 rounded bg-[#B79A66]/10">RESMİ SÖZLEŞME</span>
                   </div>
@@ -646,28 +650,28 @@ export default function OltivaLandingPage() {
                   <div className="space-y-5">
                     <div>
                       <h4 className={"font-bold text-lg mb-1.5 " + (theme === 'dark' ? "text-[#F4F1DE]" : "text-[#0D1B2A]")}>1. Taraflar ve Hizmetin Tanımı</h4>
-                      <p className={theme === 'dark' ? "text-[#BFC3BF]" : "text-[#3F4E5E] font-normal"}>
+                      <p className={theme === 'dark' ? "text-[#B8C7D6]" : "text-[#334A61] font-normal"}>
                         İşbu Kullanım Şartları, OLTVIA Eğitim Teknolojileri A.Ş. ("OLTVIA") tarafından sunulan internet sitesi, mobil uygulamalar, Sokratik yapay zeka ders asistanı ve kurumsal yönetim panellerini kapsar. Platforma kaydolan veya içeriklerden faydalanan her gerçek ve tüzel kişi ("Kullanıcı"), işbu şartları peşinen kabul etmiş sayılır.
                       </p>
                     </div>
 
                     <div>
                       <h4 className={"font-bold text-lg mb-1.5 " + (theme === 'dark' ? "text-[#F4F1DE]" : "text-[#0D1B2A]")}>2. Hesap Güvenliği ve Tekil Kullanım İlkesi</h4>
-                      <p className={theme === 'dark' ? "text-[#BFC3BF]" : "text-[#3F4E5E] font-normal"}>
+                      <p className={theme === 'dark' ? "text-[#B8C7D6]" : "text-[#334A61] font-normal"}>
                         Kullanıcı, oluşturduğu hesabın kullanıcı adı ve şifre güvenliğinden bizzat sorumludur. Hesabın üçüncü kişilere devredilmesi, satılması veya eşzamanlı olarak yetkisiz kişilerce paylaşılması yasaktır. OLTVIA, tek hesap üzerinden olağandışı çoklu IP erişimi veya şüpheli aktivite tespit etmesi halinde hesabı geçici veya kalıcı olarak askıya alma hakkını saklı tutar.
                       </p>
                     </div>
 
                     <div>
                       <h4 className={"font-bold text-lg mb-1.5 " + (theme === 'dark' ? "text-[#F4F1DE]" : "text-[#0D1B2A]")}>3. Kabul Edilebilir Kullanım ve Yasak Faaliyetler</h4>
-                      <p className={theme === 'dark' ? "text-[#BFC3BF]" : "text-[#3F4E5E] font-normal"}>
+                      <p className={theme === 'dark' ? "text-[#B8C7D6]" : "text-[#334A61] font-normal"}>
                         Kullanıcılar; platform üzerindeki soru havuzlarını, yapay zeka yanıt modellerini, algoritmik gelişim eğrilerini veya arayüz tasarımlarını kazıma (scraping), tersine mühendislik (reverse engineering) veya bot yazılımlar vasıtasıyla kopyalayamaz. Ayrıca hileli yöntemlerle XP, puan veya seri (Streak) artışı üretmek kesinlikle yasaktır.
                       </p>
                     </div>
 
                     <div>
                       <h4 className={"font-bold text-lg mb-1.5 " + (theme === 'dark' ? "text-[#F4F1DE]" : "text-[#0D1B2A]")}>4. Fikri Mülkiyet Hakları</h4>
-                      <p className={theme === 'dark' ? "text-[#BFC3BF]" : "text-[#3F4E5E] font-normal"}>
+                      <p className={theme === 'dark' ? "text-[#B8C7D6]" : "text-[#334A61] font-normal"}>
                         Platformda yer alan tüm yazılımlar, Sokratik AI istem mühendisliği (prompt engineering) modelleri, logolar, grafikler ve özgün eğitim içerikleri OLTVIA'nın münhasır mülkiyetindedir ve 5846 sayılı Fikir ve Sanat Eserleri Kanunu ile korunmaktadır.
                       </p>
                     </div>
@@ -677,10 +681,10 @@ export default function OltivaLandingPage() {
 
               {legalTab === 'conditions' && (
                 <div className="space-y-6 animate-fade-in">
-                  <div className={"flex items-center justify-between pb-4 border-b " + (theme === 'dark' ? "border-white/[0.06]" : "border-[#E2DBC6]")}>
+                  <div className={"flex items-center justify-between pb-4 border-b " + (theme === 'dark' ? "border-white/[0.06]" : "border-[#0D1B2A]/10")}>
                     <div>
                       <h3 className={"text-xl md:text-2xl font-bold " + (theme === 'dark' ? "text-[#F4F1DE]" : "text-[#0D1B2A]")}>Şartlar ve Koşullar (Abonelik Esasları)</h3>
-                      <p className={"text-[13px] sm:text-sm mt-1 " + (theme === 'dark' ? "text-[#BFC3BF]" : "text-[#3F4E5E] font-medium")}>Yürürlük Tarihi: 13 Ekim 2026</p>
+                      <p className={"text-[13px] sm:text-sm mt-1 " + (theme === 'dark' ? "text-[#B8C7D6]" : "text-[#334A61] font-medium")}>Yürürlük Tarihi: 13 Ekim 2026</p>
                     </div>
                     <span className="text-[13px] font-mono text-[var(--violet-t)] px-3 py-1 rounded bg-[#415A77]/10">HİZMET POLİTİKASI</span>
                   </div>
@@ -688,28 +692,28 @@ export default function OltivaLandingPage() {
                   <div className="space-y-5">
                     <div>
                       <h4 className={"font-bold text-lg mb-1.5 " + (theme === 'dark' ? "text-[#F4F1DE]" : "text-[#0D1B2A]")}>1. Abonelik Paketleri ve Ödeme Koşulları</h4>
-                      <p className={theme === 'dark' ? "text-[#BFC3BF]" : "text-[#3F4E5E] font-normal"}>
+                      <p className={theme === 'dark' ? "text-[#B8C7D6]" : "text-[#334A61] font-normal"}>
                         OLTVIA, bireysel öğrencilere yönelik aylık/yıllık B2C abonelikler ile okullara ve kurs merkezlerine yönelik çoklu lisanslı B2B kurumsal paketler sunar. Abonelik bedelleri, kayıt esnasında belirtilen periyotlarla kredi kartı veya kurumsal faturalandırma kanalıyla peşin tahsil edilir. Fiyat değişiklikleri en az 30 gün önceden kullanıcılara bildirilir.
                       </p>
                     </div>
 
                     <div>
                       <h4 className={"font-bold text-lg mb-1.5 " + (theme === 'dark' ? "text-[#F4F1DE]" : "text-[#0D1B2A]")}>2. Cayma Hakkı ve İade Politikası</h4>
-                      <p className={theme === 'dark' ? "text-[#BFC3BF]" : "text-[#3F4E5E] font-normal"}>
+                      <p className={theme === 'dark' ? "text-[#B8C7D6]" : "text-[#334A61] font-normal"}>
                         Tüketicinin Korunması Hakkında Kanun ve Mesafeli Sözleşmeler Yönetmeliği uyarınca; anında ifa edilen dijital hizmetler ve elektronik ortamda teslim edilen yapay zeka eğitim yazılımlarında, kullanıcı hizmeti aktif olarak kullanmaya başladıktan sonra cayma hakkı istisna kapsamındadır. Bununla birlikte, teknik arızalardan kaynaklanan ve 72 saat içinde giderilemeyen aksaklıklarda orantılı iade süreci işletilir.
                       </p>
                     </div>
 
                     <div>
                       <h4 className={"font-bold text-lg mb-1.5 " + (theme === 'dark' ? "text-[#F4F1DE]" : "text-[#0D1B2A]")}>3. Yapay Zeka Çıktıları ve Pedagojik Sorumluluk Sınırı</h4>
-                      <p className={theme === 'dark' ? "text-[#BFC3BF]" : "text-[#3F4E5E] font-normal"}>
+                      <p className={theme === 'dark' ? "text-[#B8C7D6]" : "text-[#334A61] font-normal"}>
                         OLTVIA'nın sunduğu Sokratik Yapay Zeka asistanı, öğrencinin zihinsel gelişimine rehberlik etmek üzere tasarlanmış ileri düzey bir pedagojik araçtır. Yapay zekanın sağladığı ipuçları ve yönlendirmeler resmi sınav başarısını doğrudan garanti eden bir taahhüt niteliğinde olmayıp, öğrencinin bireysel çalışma disiplinini destekleme amacı taşır.
                       </p>
                     </div>
 
                     <div>
                       <h4 className={"font-bold text-lg mb-1.5 " + (theme === 'dark' ? "text-[#F4F1DE]" : "text-[#0D1B2A]")}>4. Uyuşmazlıkların Çözümü ve Yetkili Mahkeme</h4>
-                      <p className={theme === 'dark' ? "text-[#BFC3BF]" : "text-[#3F4E5E] font-normal"}>
+                      <p className={theme === 'dark' ? "text-[#B8C7D6]" : "text-[#334A61] font-normal"}>
                         İşbu sözleşmeden doğabilecek her türlü ihtilafın çözümünde Türk Hukuku uygulanacak olup, İstanbul (Çağlayan) Mahkemeleri ve İcra Daireleri münhasıran yetkilidir.
                       </p>
                     </div>
@@ -719,10 +723,10 @@ export default function OltivaLandingPage() {
 
               {legalTab === 'privacy' && (
                 <div className="space-y-6 animate-fade-in">
-                  <div className={"flex items-center justify-between pb-4 border-b " + (theme === 'dark' ? "border-white/[0.06]" : "border-[#E2DBC6]")}>
+                  <div className={"flex items-center justify-between pb-4 border-b " + (theme === 'dark' ? "border-white/[0.06]" : "border-[#0D1B2A]/10")}>
                     <div>
                       <h3 className={"text-xl md:text-2xl font-bold " + (theme === 'dark' ? "text-[#F4F1DE]" : "text-[#0D1B2A]")}>Gizlilik Politikası ve KVKK Aydınlatma Metni</h3>
-                      <p className={"text-[13px] sm:text-sm mt-1 " + (theme === 'dark' ? "text-[#BFC3BF]" : "text-[#3F4E5E] font-medium")}>6698 sayılı KVKK ve Uluslararası GDPR Uyumlu</p>
+                      <p className={"text-[13px] sm:text-sm mt-1 " + (theme === 'dark' ? "text-[#B8C7D6]" : "text-[#334A61] font-medium")}>6698 sayılı KVKK ve Uluslararası GDPR Uyumlu</p>
                     </div>
                     <span className="text-[13px] font-mono text-[var(--emerald-t)] px-3 py-1 rounded bg-[#8FA491]/10">VERİ GÜVENCESİ</span>
                   </div>
@@ -730,14 +734,14 @@ export default function OltivaLandingPage() {
                   <div className="space-y-5">
                     <div>
                       <h4 className={"font-bold text-lg mb-1.5 " + (theme === 'dark' ? "text-[#F4F1DE]" : "text-[#0D1B2A]")}>1. Veri Sorumlusu ve Kapsam</h4>
-                      <p className={theme === 'dark' ? "text-[#BFC3BF]" : "text-[#3F4E5E] font-normal"}>
+                      <p className={theme === 'dark' ? "text-[#B8C7D6]" : "text-[#334A61] font-normal"}>
                         6698 sayılı KVKK uyarınca, OLTVIA Eğitim Teknolojileri A.Ş. veri sorumlusu sıfatıyla hareket etmektedir. Kişisel verileriniz; hukuka ve dürüstlük kurallarına uygun, doğru ve güncel olarak, pedagojik analiz ve kişiselleştirilmiş öğrenme amacıyla sınırlı şekilde işlenmektedir.
                       </p>
                     </div>
 
                     <div>
                       <h4 className={"font-bold text-lg mb-1.5 " + (theme === 'dark' ? "text-[#F4F1DE]" : "text-[#0D1B2A]")}>2. İşlenen Kişisel Veri Kategorileri</h4>
-                      <ul className={"list-disc pl-5 space-y-2 text-base md:text-lg " + (theme === 'dark' ? "text-[#BFC3BF]" : "text-[#3F4E5E]")}>
+                      <ul className={"list-disc pl-5 space-y-2 text-base md:text-lg " + (theme === 'dark' ? "text-[#B8C7D6]" : "text-[#334A61]")}>
                         <li><strong className={theme === 'dark' ? "text-[#F4F1DE]" : "text-[#0D1B2A]"}>Kimlik ve İletişim Bilgileri:</strong> Ad, soyad, e-posta adresi, telefon numarası, sınıf düzeyi.</li>
                         <li><strong className={theme === 'dark' ? "text-[#F4F1DE]" : "text-[#0D1B2A]"}>Akademik ve Bilişsel Veriler:</strong> Çözülen deneme netleri, soru çözüm süreleri, yanlış yapılan konu haritaları, yapay zeka mentörlük diyalogları.</li>
                         <li><strong className={theme === 'dark' ? "text-[#F4F1DE]" : "text-[#0D1B2A]"}>İşlem ve Güvenlik Logları:</strong> IP adresi, cihaz bilgisi, oturum açma süreleri ve Streak serisi kayıtları.</li>
@@ -746,14 +750,14 @@ export default function OltivaLandingPage() {
 
                     <div>
                       <h4 className={"font-bold text-lg mb-1.5 " + (theme === 'dark' ? "text-[#F4F1DE]" : "text-[#0D1B2A]")}>3. Veri Güvenliği ve Şifreleme İlkeleri</h4>
-                      <p className={theme === 'dark' ? "text-[#BFC3BF]" : "text-[#3F4E5E] font-normal"}>
+                      <p className={theme === 'dark' ? "text-[#B8C7D6]" : "text-[#334A61] font-normal"}>
                         Platformumuzda saklanan tüm hassas öğrenci verileri AES-256 standardıyla şifrelenir. Ağ üzerindeki tüm iletişim TLS 1.3 güvenlik protokolü ile korunur. OLTVIA, öğrenci verilerini reklam ağlarıyla asla paylaşmaz ve hiçbir ticari kuruluşa satmaz.
                       </p>
                     </div>
 
                     <div>
                       <h4 className={"font-bold text-lg mb-1.5 " + (theme === 'dark' ? "text-[#F4F1DE]" : "text-[#0D1B2A]")}>4. KVKK Madde 11 Kapsamındaki Haklarınız</h4>
-                      <p className={theme === 'dark' ? "text-[#BFC3BF]" : "text-[#3F4E5E] font-normal"}>
+                      <p className={theme === 'dark' ? "text-[#B8C7D6]" : "text-[#334A61] font-normal"}>
                         Veri sahibi olarak; verilerinizin işlenip işlenmediğini öğrenme, işlenmişse buna ilişkin bilgi talep etme, eksik veya yanlış işlenmişse düzeltilmesini isteme ve silinmesini talep etme hakkına sahipsiniz. Başvurularınızı <span className={"font-mono font-bold " + (theme === 'dark' ? "text-[#F4F1DE]" : "text-[#0D1B2A]")}>kvkk@oltvia.com</span> adresine iletebilirsiniz.
                       </p>
                     </div>
@@ -778,7 +782,7 @@ export default function OltivaLandingPage() {
                   Yeni Nesil Eğitim Serüvenine <span className="lp-ink-grad">Birlikte Başlayalım</span>
                 </h2>
                 <p className={"text-base leading-relaxed transition-colors duration-300 " + (
-                  theme === 'dark' ? "text-[#BFC3BF]" : "text-[#3F4E5E]"
+                  theme === 'dark' ? "text-[#B8C7D6]" : "text-[#334A61]"
                 )}>
                   Özel okullar, kurs merkezleri ve devlet okulları için yapay zeka destekli, kuruma özel Sokratik öğrenme ekosistemi. Kurumunuza özel canlı demo sunumu, ücretsiz pilot uygulama ve toplu lisanslama seçenekleri için eğitim teknolojileri ekibimizle hemen iletişime geçin.
                 </p>
@@ -791,7 +795,7 @@ export default function OltivaLandingPage() {
                   </div>
                   <div>
                     <h4 className={"text-base md:text-lg font-bold mb-1 " + (theme === 'dark' ? "text-[#F4F1DE]" : "text-[#0D1B2A]")}>Genel Merkez & Ar-Ge</h4>
-                    <p className={"text-sm sm:text-base leading-relaxed " + (theme === 'dark' ? "text-[#BFC3BF]" : "text-[#3F4E5E]")}>Büyükdere Caddesi No: 195, Kanyon Ofis Kuleleri, Levent / İstanbul</p>
+                    <p className={"text-sm sm:text-base leading-relaxed " + (theme === 'dark' ? "text-[#B8C7D6]" : "text-[#334A61]")}>Büyükdere Caddesi No: 195, Kanyon Ofis Kuleleri, Levent / İstanbul</p>
                   </div>
                 </div>
 
@@ -801,8 +805,8 @@ export default function OltivaLandingPage() {
                   </div>
                   <div>
                     <h4 className={"text-base md:text-lg font-bold mb-1 " + (theme === 'dark' ? "text-[#F4F1DE]" : "text-[#0D1B2A]")}>Kurumsal E-Posta Masası</h4>
-                    <p className={"text-sm sm:text-base " + (theme === 'dark' ? "text-[#BFC3BF]" : "text-[#3F4E5E]")}>Kurumsal Demo & Lisanslama: <span className={"font-semibold " + (theme === 'dark' ? "text-[#F4F1DE]" : "text-[#0D1B2A]")}>kurumsal@oltvia.com</span></p>
-                    <p className={"text-sm sm:text-base mt-1 " + (theme === 'dark' ? "text-[#BFC3BF]" : "text-[#3F4E5E]")}>Okul Entegrasyon Destek: <span className={"font-semibold " + (theme === 'dark' ? "text-[#F4F1DE]" : "text-[#0D1B2A]")}>okul@oltvia.com</span></p>
+                    <p className={"text-sm sm:text-base " + (theme === 'dark' ? "text-[#B8C7D6]" : "text-[#334A61]")}>Kurumsal Demo & Lisanslama: <span className={"font-semibold " + (theme === 'dark' ? "text-[#F4F1DE]" : "text-[#0D1B2A]")}>kurumsal@oltvia.com</span></p>
+                    <p className={"text-sm sm:text-base mt-1 " + (theme === 'dark' ? "text-[#B8C7D6]" : "text-[#334A61]")}>Okul Entegrasyon Destek: <span className={"font-semibold " + (theme === 'dark' ? "text-[#F4F1DE]" : "text-[#0D1B2A]")}>okul@oltvia.com</span></p>
                   </div>
                 </div>
 
@@ -812,7 +816,7 @@ export default function OltivaLandingPage() {
                   </div>
                   <div>
                     <h4 className={"text-base md:text-lg font-bold mb-1 " + (theme === 'dark' ? "text-[#F4F1DE]" : "text-[#0D1B2A]")}>Kurumsal Danışma & Destek Hattı</h4>
-                    <p className={"text-sm sm:text-base " + (theme === 'dark' ? "text-[#BFC3BF]" : "text-[#3F4E5E]")}>
+                    <p className={"text-sm sm:text-base " + (theme === 'dark' ? "text-[#B8C7D6]" : "text-[#334A61]")}>
                       <span className="font-numeral font-bold tracking-wider text-base">+90 (212) 800 12 12</span> • Hafta içi <span className="font-numeral font-bold">09:00 - 18:30</span>
                     </p>
                   </div>
@@ -831,7 +835,7 @@ export default function OltivaLandingPage() {
                       <Check className="w-8 h-8" />
                     </div>
                     <h3 className={"text-2xl font-bold " + (theme === 'dark' ? "text-[#F4F1DE]" : "text-[#0D1B2A]")}>Kurumsal Talebiniz Başarıyla Alındı!</h3>
-                    <p className={"text-sm max-w-md mx-auto " + (theme === 'dark' ? "text-[#BFC3BF]" : "text-[#3F4E5E]")}>
+                    <p className={"text-sm max-w-md mx-auto " + (theme === 'dark' ? "text-[#B8C7D6]" : "text-[#334A61]")}>
                       Kurumunuza özel demo takvimi ve teknik entegrasyon bilgilendirmesi için eğitim teknolojileri direktörümüz en geç 2 iş saati içinde yetkili e-posta adresinizden sizinle iletişime geçecektir.
                     </p>
                     <button
@@ -856,7 +860,7 @@ export default function OltivaLandingPage() {
                   >
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                       <div>
-                        <label className={"block text-[13px] font-bold uppercase tracking-wider mb-2 " + (theme === 'dark' ? "text-[#BFC3BF]" : "text-[#0D1B2A]")}>
+                        <label className={"block text-[13px] font-bold uppercase tracking-wider mb-2 " + (theme === 'dark' ? "text-[#B8C7D6]" : "text-[#0D1B2A]")}>
                           Kurum Adı
                         </label>
                         <input
@@ -868,12 +872,12 @@ export default function OltivaLandingPage() {
                           className={"w-full px-4 py-3.5 rounded-xl border transition-colors font-medium text-base focus:outline-none " + (
                             theme === 'dark' 
                               ? "bg-[#142336]/80 border-white/10 text-[#F4F1DE] placeholder-white/55 focus:border-[#B79A66] focus:ring-2 focus:ring-[#B79A66]/20" 
-                              : "bg-white/70 border-[#E2DBC6] text-[#0D1B2A] placeholder-[#64717F]/70 focus:border-[#B79A66]"
+                              : "bg-white/70 border-[#0D1B2A]/10 text-[#0D1B2A] placeholder-[#64717F]/70 focus:border-[#B79A66]"
                           )}
                         />
                       </div>
                       <div>
-                        <label className={"block text-[13px] font-bold uppercase tracking-wider mb-2 " + (theme === 'dark' ? "text-[#BFC3BF]" : "text-[#0D1B2A]")}>
+                        <label className={"block text-[13px] font-bold uppercase tracking-wider mb-2 " + (theme === 'dark' ? "text-[#B8C7D6]" : "text-[#0D1B2A]")}>
                           Yetkili Adı Soyadı
                         </label>
                         <input
@@ -885,7 +889,7 @@ export default function OltivaLandingPage() {
                           className={"w-full px-4 py-3.5 rounded-xl border transition-colors font-medium text-base focus:outline-none " + (
                             theme === 'dark' 
                               ? "bg-[#142336]/80 border-white/10 text-[#F4F1DE] placeholder-white/55 focus:border-[#B79A66] focus:ring-2 focus:ring-[#B79A66]/20" 
-                              : "bg-white/70 border-[#E2DBC6] text-[#0D1B2A] placeholder-[#64717F]/70 focus:border-[#B79A66]"
+                              : "bg-white/70 border-[#0D1B2A]/10 text-[#0D1B2A] placeholder-[#64717F]/70 focus:border-[#B79A66]"
                           )}
                         />
                       </div>
@@ -893,7 +897,7 @@ export default function OltivaLandingPage() {
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                       <div>
-                        <label className={"block text-[13px] font-bold uppercase tracking-wider mb-2 " + (theme === 'dark' ? "text-[#BFC3BF]" : "text-[#0D1B2A]")}>
+                        <label className={"block text-[13px] font-bold uppercase tracking-wider mb-2 " + (theme === 'dark' ? "text-[#B8C7D6]" : "text-[#0D1B2A]")}>
                           Kurumsal E-Posta Adresi
                         </label>
                         <input
@@ -905,12 +909,12 @@ export default function OltivaLandingPage() {
                           className={"w-full px-4 py-3.5 rounded-xl border transition-colors font-medium text-base focus:outline-none " + (
                             theme === 'dark' 
                               ? "bg-[#142336]/80 border-white/10 text-[#F4F1DE] placeholder-white/55 focus:border-[#B79A66] focus:ring-2 focus:ring-[#B79A66]/20" 
-                              : "bg-white/70 border-[#E2DBC6] text-[#0D1B2A] placeholder-[#64717F]/70 focus:border-[#B79A66]"
+                              : "bg-white/70 border-[#0D1B2A]/10 text-[#0D1B2A] placeholder-[#64717F]/70 focus:border-[#B79A66]"
                           )}
                         />
                       </div>
                       <div>
-                        <label className={"block text-[13px] font-bold uppercase tracking-wider mb-2 " + (theme === 'dark' ? "text-[#BFC3BF]" : "text-[#0D1B2A]")}>
+                        <label className={"block text-[13px] font-bold uppercase tracking-wider mb-2 " + (theme === 'dark' ? "text-[#B8C7D6]" : "text-[#0D1B2A]")}>
                           İletişim / Telefon Numarası
                         </label>
                         <input
@@ -922,28 +926,28 @@ export default function OltivaLandingPage() {
                           className={"w-full px-4 py-3.5 rounded-xl border transition-colors font-medium text-base tracking-wide focus:outline-none " + (
                             theme === 'dark' 
                               ? "bg-[#142336]/80 border-white/10 text-[#F4F1DE] placeholder-white/55 focus:border-[#B79A66] focus:ring-2 focus:ring-[#B79A66]/20" 
-                              : "bg-white/70 border-[#E2DBC6] text-[#0D1B2A] placeholder-[#64717F]/70 focus:border-[#B79A66]"
+                              : "bg-white/70 border-[#0D1B2A]/10 text-[#0D1B2A] placeholder-[#64717F]/70 focus:border-[#B79A66]"
                           )}
                         />
                       </div>
                     </div>
 
                     <div>
-                      <label className={"block text-[13px] font-bold uppercase tracking-wider mb-2 " + (theme === 'dark' ? "text-[#BFC3BF]" : "text-[#0D1B2A]")}>
+                      <label className={"block text-[13px] font-bold uppercase tracking-wider mb-2 " + (theme === 'dark' ? "text-[#B8C7D6]" : "text-[#0D1B2A]")}>
                         Kurum Türü
                       </label>
                       <Segmented id="tur" options={['Özel Okul', 'Dershane', 'Devlet Okulu']} value={contactForm.institutionType} onPick={(v) => setContactForm({ ...contactForm, institutionType: v })} />
                     </div>
 
                     <div>
-                      <label className={"block text-[13px] font-bold uppercase tracking-wider mb-2 " + (theme === 'dark' ? "text-[#BFC3BF]" : "text-[#0D1B2A]")}>
+                      <label className={"block text-[13px] font-bold uppercase tracking-wider mb-2 " + (theme === 'dark' ? "text-[#B8C7D6]" : "text-[#0D1B2A]")}>
                         Tahmini Öğrenci / Lisans Kapasitesi
                       </label>
                       <Segmented id="kapasite" options={['100 - 500 Öğrenci', '500 - 1500 Öğrenci', '1500+ Öğrenci']} value={contactForm.capacity} onPick={(v) => setContactForm({ ...contactForm, capacity: v })} />
                     </div>
 
                     <div>
-                      <label className={"block text-[13px] font-bold uppercase tracking-wider mb-2 " + (theme === 'dark' ? "text-[#BFC3BF]" : "text-[#0D1B2A]")}>
+                      <label className={"block text-[13px] font-bold uppercase tracking-wider mb-2 " + (theme === 'dark' ? "text-[#B8C7D6]" : "text-[#0D1B2A]")}>
                         Kurumsal Talep / Mesajınız
                       </label>
                       <textarea
@@ -955,7 +959,7 @@ export default function OltivaLandingPage() {
                         className={"w-full px-4 py-3.5 rounded-xl border transition-colors font-medium text-base focus:outline-none " + (
                           theme === 'dark' 
                             ? "bg-[#142336]/80 border-white/10 text-[#F4F1DE] placeholder-white/55 focus:border-[#758EA7] focus:ring-2 focus:ring-[#758EA7]/20" 
-                            : "bg-white/70 border-[#E2DBC6] text-[#0D1B2A] placeholder-[#64717F]/70 focus:border-[#415A77]"
+                            : "bg-white/70 border-[#0D1B2A]/10 text-[#0D1B2A] placeholder-[#64717F]/70 focus:border-[#415A77]"
                         )}
                       />
                     </div>
@@ -981,9 +985,9 @@ export default function OltivaLandingPage() {
       </main>
 
       {/* FOOTER */}
-      <footer className={"border-t pt-20 pb-12 relative z-10 reveal-on-scroll " + (theme === 'dark' ? "border-white/20 bg-[#0D1B2A]/60" : "border-white bg-[#F4F1DE]/70")}>
+      <footer className={"border-t pt-20 pb-12 relative z-10 reveal-on-scroll " + (theme === 'dark' ? "border-white/20 bg-[#0D1B2A]/60" : "border-[#0D1B2A]/10 bg-[#F0F4F8]/80")}>
         <div className="max-w-7xl mx-auto px-6">
-          <div className={"grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 pb-16 border-b " + (theme === 'dark' ? "border-white/[0.06]" : "border-[#E2DBC6]")}>
+          <div className={"grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 pb-16 border-b " + (theme === 'dark' ? "border-white/[0.06]" : "border-[#0D1B2A]/10")}>
             
             {/* Col 1: Brand & Bio */}
             <div className="lg:col-span-2 space-y-4">
@@ -997,7 +1001,7 @@ export default function OltivaLandingPage() {
                 </svg>
                 <span className={"text-2xl font-black tracking-widest font-sans " + (theme === 'dark' ? "text-[#F4F1DE]" : "text-[#0D1B2A]")}>OLTVIΛ</span>
               </div>
-              <p className={(theme === 'dark' ? "text-[#BFC3BF]" : "text-[#3F4E5E]") + " text-base max-w-md leading-relaxed"}>
+              <p className={(theme === 'dark' ? "text-[#B8C7D6]" : "text-[#334A61]") + " text-base max-w-md leading-relaxed"}>
                 Yapay zekanın bilişsel gücüyle her öğrenciye özel Sokratik eğitim ekosistemi. Sıfır sapma, yüksek motivasyon ve hedefe tam odaklanma.
               </p>
               <div className="pt-2 text-[13px] font-mono text-[var(--violet-t)] tracking-widest uppercase">
@@ -1008,7 +1012,7 @@ export default function OltivaLandingPage() {
             {/* Col 2: Platform Links */}
             <div>
               <h4 className={"text-[13px] font-bold uppercase tracking-[0.25em] mb-4 " + (theme === 'dark' ? "text-white" : "text-[#0D1B2A]")}>Platform</h4>
-              <ul className={"space-y-3 text-[15px] " + (theme === 'dark' ? "text-[#BFC3BF]" : "text-[#3F4E5E]")}>
+              <ul className={"space-y-3 text-[15px] " + (theme === 'dark' ? "text-[#B8C7D6]" : "text-[#334A61]")}>
                 <li><a href="#ozellikler" className="hover:text-[var(--coral-t)] transition-colors">Sokratik Mentör</a></li>
                 <li><a href="#ozellikler" className="hover:text-[var(--coral-t)] transition-colors">Hedef Rotası Analizi</a></li>
                 <li><a href="#ozellikler" className="hover:text-[var(--coral-t)] transition-colors">Performans Çarkı (Flywheel)</a></li>
@@ -1020,7 +1024,7 @@ export default function OltivaLandingPage() {
             {/* Col 3: Kurumsal Links */}
             <div>
               <h4 className={"text-[13px] font-bold uppercase tracking-[0.25em] mb-4 " + (theme === 'dark' ? "text-white" : "text-[#0D1B2A]")}>Kurumsal</h4>
-              <ul className={"space-y-3 text-[15px] " + (theme === 'dark' ? "text-[#BFC3BF]" : "text-[#3F4E5E]")}>
+              <ul className={"space-y-3 text-[15px] " + (theme === 'dark' ? "text-[#B8C7D6]" : "text-[#334A61]")}>
                 <li><a href="#misyonumuz" className="hover:text-[var(--violet-t)] transition-colors">Misyonumuz</a></li>
                 <li><a href="#sss" className="hover:text-[var(--violet-t)] transition-colors">Sıkça Sorulan Sorular</a></li>
                 <li><a href="#yasal" className="hover:text-[var(--violet-t)] transition-colors">Yasal İlkeler</a></li>
@@ -1032,7 +1036,7 @@ export default function OltivaLandingPage() {
             {/* Col 4: Yasal & Güvenlik Links */}
             <div>
               <h4 className={"text-[13px] font-bold uppercase tracking-[0.25em] mb-4 " + (theme === 'dark' ? "text-white" : "text-[#0D1B2A]")}>Yasal & Güvenlik</h4>
-              <ul className={"space-y-3 text-[15px] " + (theme === 'dark' ? "text-[#BFC3BF]" : "text-[#3F4E5E]")}>
+              <ul className={"space-y-3 text-[15px] " + (theme === 'dark' ? "text-[#B8C7D6]" : "text-[#334A61]")}>
                 <li>
                   <button 
                     onClick={() => {
@@ -1082,7 +1086,7 @@ export default function OltivaLandingPage() {
 
           </div>
 
-          <div className={"pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-[13px] " + (theme === 'dark' ? "text-[#BFC3BF]" : "text-[#3F4E5E] font-medium")}>
+          <div className={"pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-[13px] " + (theme === 'dark' ? "text-[#B8C7D6]" : "text-[#334A61] font-medium")}>
             <div>
               © {new Date().getFullYear()} OLTVIA INC. TÜM HAKLARI SAKLIDIR.
             </div>
@@ -1090,7 +1094,7 @@ export default function OltivaLandingPage() {
               <span className="flex items-center gap-1.5 text-[var(--emerald-t)]">
                 <Shield className="w-3.5 h-3.5" /> KVKK & GDPR Uyumlu
               </span>
-              <span className={theme === 'dark' ? "text-[#BFC3BF]" : "text-[#3F4E5E]"}>256-Bit Uçtan Uca Şifreleme</span>
+              <span className={theme === 'dark' ? "text-[#B8C7D6]" : "text-[#334A61]"}>256-Bit Uçtan Uca Şifreleme</span>
             </div>
           </div>
         </div>

@@ -5,42 +5,42 @@
 @tailwind utilities;
 
 @layer base {
-  /* Holst paleti: #0D1B2A #1B263B #415A77 #778D7A #D4C4A8 #F4F1DE */
+  /* Porcelain Frost Light Mode & Holst Deep Navy Dark Mode */
   :root {
-    --background: 52 50% 91%; /* #F4F1DE */
+    --background: 210 33% 96%; /* #F0F4F8 */
     --foreground: 211 53% 11%; /* #0D1B2A */
-    --card: 49 58% 96%; /* #FBF9F0 */
+    --card: 0 0% 100%; /* #FFFFFF */
     --card-foreground: 211 53% 11%; /* #0D1B2A */
-    --popover: 49 58% 96%; /* #FBF9F0 */
+    --popover: 0 0% 100%; /* #FFFFFF */
     --popover-foreground: 211 53% 11%; /* #0D1B2A */
-    --primary: 212 29% 36%; /* #415A77 */
+    --primary: 211 51% 35%; /* #2C5886 */
     --primary-foreground: 0 0% 100%; /* #FFFFFF */
-    --secondary: 128 9% 51%; /* #778D7A */
+    --secondary: 153 47% 31%; /* #2A7654 */
     --secondary-foreground: 0 0% 100%; /* #FFFFFF */
-    --muted: 46 37% 88%; /* #ECE7D6 */
-    --muted-foreground: 210 17% 35%; /* #4A5968 */
-    --accent: 38 34% 75%; /* #D4C4A8 */
+    --muted: 210 31% 93%; /* #E6EDF4 */
+    --muted-foreground: 211 28% 34%; /* #3E556E */
+    --accent: 210 30% 92%; /* #E4ECF4 */
     --accent-foreground: 211 53% 11%; /* #0D1B2A */
-    --destructive: 12 48% 41%; /* #9C4B37 */
+    --destructive: 9 56% 47%; /* #BD4835 */
     --destructive-foreground: 0 0% 100%; /* #FFFFFF */
-    --border: 44 28% 81%; /* #DDD6C2 */
-    --input: 44 28% 81%; /* #DDD6C2 */
-    --ring: 212 29% 36%; /* #415A77 */
+    --border: 210 24% 86%; /* #D4DEE8 */
+    --input: 210 24% 86%; /* #D4DEE8 */
+    --ring: 211 51% 35%; /* #2C5886 */
     --radius: 0.625rem;
 
-    /* Vurgu: çizgi, nokta, dolgu */
-    --c-sand: #A98A52; --c-sand-soft: #C4AE88; --c-steel: #415A77; --c-steel-soft: #6B859F;
-    --c-sage: #64806A; --c-ochre: #A8762F; --c-clay: #A9523B; --c-action: #415A77; --c-action-hover: #344A63;
+    /* Vurgu: çizgi, nokta, dolgu (Porcelain Frost) */
+    --c-sand: #A27935; --c-sand-soft: #C49E5A; --c-steel: #2C5886; --c-steel-soft: #5A82AA;
+    --c-sage: #2A7654; --c-ochre: #A96E1E; --c-clay: #BD4835; --c-action: #2C5886; --c-action-hover: #22466B;
     /* Aynı vurguların yazı olarak okunan tonu */
-    --sand-ink: #735A2F; --steel-ink: #3A5170; --sage-ink: #47604D; --ochre-ink: #7D5519; --clay-ink: #92412D;
+    --sand-ink: #7C5B22; --steel-ink: #254B73; --sage-ink: #226145; --ochre-ink: #845312; --clay-ink: #9E3726;
 
-    /* Cam: ince, parlak beyaz kenar; içi berrak, arkası hafif bulanık */
-    --glass-bg: linear-gradient(150deg, rgba(255,255,255,0.80) 0%, rgba(255,255,255,0.46) 48%, rgba(255,255,255,0.62) 100%);
-    --glass-bg-solid: linear-gradient(150deg, rgba(255,255,255,0.97), rgba(250,248,239,0.95));
-    --glass-border: 1.5px solid #FFFFFF;
-    --glass-border-sand: 1.5px solid #D4C4A8;
-    --glass-shadow: 0 0 0 1px rgba(13,27,42,0.07), 0 18px 40px -22px rgba(13,27,42,0.30), inset 0 1px 5px rgba(255,255,255,0.95);
-    --glass-filter: blur(16px) saturate(125%);
+    /* Sapphire Tension Liquid Glass (Açık Mod): berrak kristal cam + parlak buzlu çerçeve + iç ışık kırılımı */
+    --glass-bg: linear-gradient(145deg, rgba(255,255,255,0.66) 0%, rgba(238,244,248,0.38) 46%, rgba(255,255,255,0.52) 100%);
+    --glass-bg-solid: linear-gradient(145deg, rgba(255,255,255,0.97), rgba(238,244,248,0.94));
+    --glass-border: 1.5px solid rgba(255,255,255,0.90);
+    --glass-border-sand: 1.5px solid rgba(212,186,136,0.72);
+    --glass-shadow: 0 0 0 1px rgba(22,49,72,0.11), 0 22px 50px -18px rgba(22,49,72,0.22), inset 0 0 22px rgba(255,255,255,0.46), inset 0 1.5px 2px rgba(255,255,255,0.98), inset 1px 0 2px rgba(255,255,255,0.68), inset 0 -1px 4px rgba(173,197,216,0.26);
+    --glass-filter: blur(18px) saturate(140%);
 
     --wave: url('/images/dalga-acik-sakin.webp');
     --wave-vivid: url('/images/dalga-acik.webp');
@@ -58,7 +58,7 @@
     --secondary: 219 37% 17%; /* #1B263B */
     --secondary-foreground: 52 50% 91%; /* #F4F1DE */
     --muted: 219 37% 17%; /* #1B263B */
-    --muted-foreground: 170 4% 72%; /* #B4BAB9 */
+    --muted-foreground: 210 26% 78%; /* #B8C7D6 */
     --accent: 215 31% 24%; /* #2A3A50 */
     --accent-foreground: 52 50% 91%; /* #F4F1DE */
     --destructive: 13 44% 51%; /* #B9624B */
@@ -67,15 +67,16 @@
     --input: 215 29% 25%; /* #2E3E54 */
     --ring: 38 34% 75%; /* #D4C4A8 */
 
-    --c-sand: #D4C4A8; --c-sand-soft: #E6D9BF; --c-steel: #7F9BB8; --c-steel-soft: #A9BED2;
-    --c-sage: #93AB97; --c-ochre: #D3AC6C; --c-clay: #CF806A; --c-action: #4A6788; --c-action-hover: #587799;
-    --sand-ink: #DCCDB2; --steel-ink: #AFC3D6; --sage-ink: #AFC3B2; --ochre-ink: #DDBB84; --clay-ink: #E3A392;
+    --c-sand: #DEC292; --c-sand-soft: #EED9B3; --c-steel: #7DA3C9; --c-steel-soft: #9CBCE0;
+    --c-sage: #7BB392; --c-ochre: #DFB062; --c-clay: #DC7D66; --c-action: #4A6788; --c-action-hover: #587799;
+    --sand-ink: #E6CFA3; --steel-ink: #A8C4E0; --sage-ink: #94C9A9; --ochre-ink: #E7BF7B; --clay-ink: #E99A87;
 
-    --glass-bg: linear-gradient(150deg, rgba(255,255,255,0.13) 0%, rgba(255,255,255,0.045) 46%, rgba(255,255,255,0.08) 100%), rgba(13,27,42,0.36);
-    --glass-bg-solid: linear-gradient(150deg, rgba(255,255,255,0.09), rgba(255,255,255,0.03)), rgba(17,31,48,0.95);
-    --glass-border: 1.5px solid rgba(236,243,250,0.52);
-    --glass-border-sand: 1.5px solid rgba(230,217,191,0.82);
-    --glass-shadow: 0 22px 48px -20px rgba(4,9,16,0.70), inset 0 1px 6px rgba(255,255,255,0.16);
+    /* Sapphire Tension Liquid Glass (Koyu Mod): ultra berrak safir cam + belirgin #EEF4F8 buzlu çerçeve + iç kenar ışıması */
+    --glass-bg: linear-gradient(145deg, rgba(238,244,248,0.14) 0%, rgba(173,197,216,0.05) 44%, rgba(22,49,72,0.20) 100%), rgba(8,18,28,0.22);
+    --glass-bg-solid: linear-gradient(145deg, rgba(238,244,248,0.11), rgba(22,49,72,0.12)), rgba(13,27,42,0.94);
+    --glass-border: 1.5px solid rgba(238,244,248,0.58);
+    --glass-border-sand: 1.5px solid rgba(238,220,188,0.76);
+    --glass-shadow: 0 24px 56px -18px rgba(8,18,28,0.68), inset 0 0 24px rgba(238,244,248,0.11), inset 0 1.5px 2px rgba(255,255,255,0.42), inset 1px 0 2px rgba(238,244,248,0.24), inset 0 -1px 4px rgba(173,197,216,0.18);
 
     --wave: url('/images/dalga-koyu-sakin.webp');
     --wave-vivid: url('/images/dalga-koyu.webp');
@@ -84,12 +85,24 @@
 
 html.dark { color-scheme: dark; }
 
-/* Sitenin arka planı: Holst paletine boyanmış dalga. "sakin" sürümde tepe ışığı kısıktır ki yazı her yerde okunsun. */
+/* Sitenin arka planı: Light Mode'da sarı sızıntıyı önlemek için serin sis filtresi uygulanır. */
 .oltvia-wave { background: var(--wave) center / cover no-repeat; pointer-events: none; }
+html:not(.dark) .oltvia-wave { filter: grayscale(0.48) brightness(1.02) contrast(1.05); opacity: 0.50; }
 
 .liquid-glass {
   background: var(--glass-bg); border: var(--glass-border); box-shadow: var(--glass-shadow);
   backdrop-filter: var(--glass-filter); -webkit-backdrop-filter: var(--glass-filter);
+  transition: border-color 220ms ease, box-shadow 260ms ease;
+}
+@media (hover: hover) {
+  html:not(.dark) .liquid-glass:hover {
+    border-color: rgba(255, 255, 255, 0.98);
+    box-shadow: 0 0 0 1px rgba(22, 49, 72, 0.16), 0 26px 56px -18px rgba(22, 49, 72, 0.26), inset 0 0 26px rgba(255, 255, 255, 0.56), inset 0 1.5px 2px #FFFFFF, inset 1px 0 2px rgba(255, 255, 255, 0.78), inset 0 -1px 4px rgba(173, 197, 216, 0.30);
+  }
+  html.dark .liquid-glass:hover {
+    border-color: rgba(238, 244, 248, 0.74);
+    box-shadow: 0 28px 62px -18px rgba(8, 18, 28, 0.76), inset 0 0 28px rgba(238, 244, 248, 0.15), inset 0 1.5px 2px rgba(255, 255, 255, 0.52), inset 1px 0 2px rgba(238, 244, 248, 0.30), inset 0 -1px 4px rgba(173, 197, 216, 0.22);
+  }
 }
 /* Pencere ve çekmece gibi arkası okunmaması gereken yüzeyler */
 .liquid-glass-solid {
@@ -106,7 +119,7 @@ html.dark { color-scheme: dark; }
     scroll-behavior: smooth;
   }
   body {
-    @apply bg-[#F4F1DE] dark:bg-[#0D1B2A] text-foreground antialiased;
+    @apply bg-[#EBF1F7] dark:bg-[#0D1B2A] text-foreground antialiased;
     font-family: 'Cormorant Garamond', 'Cinzel', serif;
   }
   ::selection {
@@ -146,22 +159,20 @@ html.dark { color-scheme: dark; }
     font-family: 'Cormorant Garamond', 'Cinzel', serif;
   }
   .font-numeral {
-    font-family: 'Playfair Display', 'Bodoni Moda', 'Bodoni 72', 'Didot', Georgia, serif !important;
+    font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif !important;
     font-variant-numeric: lining-nums tabular-nums !important;
     font-feature-settings: "lnum" 1, "tnum" 1 !important;
   }
-  /* Küçük rakamlar (saat, eksen, tablo) okunur düz yazı tipiyle; yalnızca 20px ve üstü göstergeler serif. */
-  .oltvia-dashboard-numerals :is(.tabular-nums, .tnum, .font-mono):not(.font-numeral),
+  /* Tüm panel rakamları temiz sans-serif tabular-nums ile tutarlı görünür. */
+  .oltvia-dashboard-numerals :is(.tabular-nums, .tnum, .font-mono),
   .oltvia-dashboard-numerals svg text[data-numeral="true"] {
     font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
     font-variant-numeric: lining-nums tabular-nums;
     font-feature-settings: "lnum" 1, "tnum" 1;
   }
-  .oltvia-dashboard-numerals :is(.tabular-nums, .tnum, .font-mono):is(
-    .text-2xl, .text-3xl, .text-4xl, .text-5xl, .text-6xl,
-    [class*="text-[2"], [class*="text-[3"], [class*="text-[4"], [class*="text-[5"], [class*="text-[6"]
-  ) {
-    font-family: 'Playfair Display', 'Bodoni Moda', 'Bodoni 72', 'Didot', Georgia, serif;
+  /* Light Mode optik incelme telafisi: küçük rakam ve eksenler yarım ton daha tok görünür */
+  html:not(.dark) .oltvia-dashboard-numerals :is(.tabular-nums, .tnum, .font-mono):not(.font-numeral) {
+    font-weight: 500;
   }
   /* Risk satırındaki hızlı eylemler. Dokunmatik ekranda hover olmadığı için hep açıktır. */
   .oltvia-row-actions { display: grid; grid-template-rows: 1fr; }

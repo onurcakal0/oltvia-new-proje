@@ -30,8 +30,8 @@ export default function OltviaTeacherPortalView({
       WebkitBackdropFilter: 'var(--glass-filter)',
     },
     tp: isDark ? '#F4F1DE' : '#0D1B2A',
-    ts: isDark ? 'rgba(244,241,222,0.74)' : 'rgba(13,27,42,0.76)',
-    tm: isDark ? 'rgba(244,241,222,0.62)' : 'rgba(13,27,42,0.68)',
+    ts: isDark ? '#B8C7D6' : '#3E556E',
+    tm: isDark ? '#8296AB' : '#6A8096',
     line: isDark ? 'rgba(255,255,255,0.07)' : 'rgba(13,27,42,0.08)',
     soft: isDark ? 'rgba(255,255,255,0.07)' : 'rgba(13,27,42,0.06)',
   };

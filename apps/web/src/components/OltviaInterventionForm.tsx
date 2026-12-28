@@ -98,6 +98,25 @@ export default function OltviaInterventionForm({
         throw new Error(typeof body?.detail === 'string' ? body.detail : `Sunucu ${res.status} döndürdü.`);
       }
       setState('sent');
+      if (target.studentName) {
+        const record = {
+          kind,
+          label: meta.sent,
+          time: new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' }),
+        };
+        try {
+          const prev = JSON.parse(sessionStorage.getItem('oltvia_risk_actions_v1') || '{}');
+          prev[target.studentName] = record;
+          sessionStorage.setItem('oltvia_risk_actions_v1', JSON.stringify(prev));
+        } catch {
+          // ignore
+        }
+        window.dispatchEvent(
+          new CustomEvent('oltvia_intervention_sent', {
+            detail: { studentName: target.studentName, ...record },
+          }),
+        );
+      }
     } catch (err) {
       setState('idle');
       setError(err instanceof Error && err.message !== 'Failed to fetch' ? err.message : 'Sunucuya ulaşılamadı.');

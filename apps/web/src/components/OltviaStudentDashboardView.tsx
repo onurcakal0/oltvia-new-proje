@@ -447,8 +447,8 @@ export default function OltviaStudentDashboardView({ activeTab, theme, isExpande
       WebkitBackdropFilter: 'var(--glass-filter)',
     },
     tp: isDark ? '#F4F1DE' : '#0D1B2A',
-    ts: isDark ? 'rgba(244,241,222,0.74)' : 'rgba(13,27,42,0.76)',
-    tm: isDark ? 'rgba(244,241,222,0.62)' : 'rgba(13,27,42,0.68)',
+    ts: isDark ? '#B8C7D6' : '#3E556E',
+    tm: isDark ? '#8296AB' : '#6A8096',
     line: isDark ? 'rgba(255,255,255,0.07)' : 'rgba(13,27,42,0.08)',
     soft: isDark ? 'rgba(255,255,255,0.07)' : 'rgba(13,27,42,0.06)',
   };
@@ -671,14 +671,14 @@ function DersProgrami({ ui }: { ui: Ui }) {
         border: isDark ? "rgba(100, 127, 154, 0.28)" : "#CCD6DE",
       },
       cyan: {
-        cardBg: isDark ? "rgba(145, 166, 185, 0.10)" : "#FBF9F0",
+        cardBg: isDark ? "rgba(145, 166, 185, 0.10)" : "#FFFFFF",
         accent: "#91A6B9",
         text: isDark ? "#DEE4EA" : "#334962",
         pillBg: isDark ? "rgba(145, 166, 185, 0.22)" : "#EDF1EB",
         border: isDark ? "rgba(145, 166, 185, 0.28)" : "#DCE4DB",
       },
       emerald: {
-        cardBg: isDark ? "rgba(143, 164, 145, 0.10)" : "#FBF9F0",
+        cardBg: isDark ? "rgba(143, 164, 145, 0.10)" : "#FFFFFF",
         accent: "var(--c-sage)",
         text: isDark ? "#DAE2D9" : "#37463B",
         pillBg: isDark ? "rgba(143, 164, 145, 0.22)" : "#ECF0EA",
@@ -699,7 +699,7 @@ function DersProgrami({ ui }: { ui: Ui }) {
         border: isDark ? "rgba(198, 117, 94, 0.28)" : "#F0D5CB",
       },
       amber: {
-        cardBg: isDark ? "rgba(209, 174, 116, 0.10)" : "#FBF9F0",
+        cardBg: isDark ? "rgba(209, 174, 116, 0.10)" : "#FFFFFF",
         accent: "var(--c-ochre)",
         text: isDark ? "#F1E5CB" : "#743728",
         pillBg: isDark ? "rgba(209, 174, 116, 0.22)" : "#F5EBD6",
@@ -2980,7 +2980,7 @@ function ZincirVeHedef({ ui }: { ui: Ui }) {
     <OltviaStudentZincirVeHedefView
       ui={{
         ...ui,
-        bg: ui.isDark ? '#0D1B2A' : '#F4F1DE',
+        bg: ui.isDark ? '#0D1B2A' : '#F0F4F8',
         card: ui.isDark ? 'rgba(13, 27, 42, 0.75)' : '#FFFFFF',
         cardBorder: ui.line,
         hover: ui.isDark ? 'rgba(255, 255, 255, 0.05)' : 'rgba(0, 0, 0, 0.03)',
@@ -2997,7 +2997,7 @@ function Siralamam({ ui }: { ui: Ui }) {
     <OltviaStudentSiralamamView
       ui={{
         ...ui,
-        bg: ui.isDark ? '#0D1B2A' : '#F4F1DE',
+        bg: ui.isDark ? '#0D1B2A' : '#F0F4F8',
         card: ui.isDark ? 'rgba(13, 27, 42, 0.75)' : '#FFFFFF',
         cardBorder: ui.line,
         hover: ui.isDark ? 'rgba(255, 255, 255, 0.05)' : 'rgba(0, 0, 0, 0.03)',

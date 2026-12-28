@@ -729,7 +729,7 @@ export default function OltviaStudentHeader({
             strokeWidth={2.2}
             className="shrink-0 transition-colors duration-150"
             style={{
-              color: isDark ? 'rgba(255,255,255,0.68)' : 'rgba(13,27,42,0.68)',
+              color: isDark ? '#B8C7D6' : '#334A61',
             }}
           />
 
@@ -741,7 +741,7 @@ export default function OltviaStudentHeader({
             className="shrink-0 flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold tracking-wider select-none"
             style={{
               background: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(13,27,42,0.06)',
-              color: isDark ? 'rgba(255,255,255,0.68)' : 'rgba(13,27,42,0.68)',
+              color: isDark ? '#B8C7D6' : '#334A61',
               border: isDark
                 ? '1px solid rgba(255,255,255,0.12)'
                 : '1px solid rgba(13,27,42,0.08)',
@@ -898,7 +898,7 @@ export default function OltviaStudentHeader({
                       >
                         Bildirimler
                       </h3>
-                      <p className="text-[10.5px] font-medium" style={{ color: isDark ? 'rgba(244,241,222,0.68)' : 'rgba(13,27,42,0.68)' }}>
+                      <p className="text-[10.5px] font-medium" style={{ color: isDark ? '#B8C7D6' : '#334A61' }}>
                         İdare, öğretmen ve sınav duyuruları
                       </p>
                     </div>
@@ -925,7 +925,7 @@ export default function OltviaStudentHeader({
                     <button
                       onClick={() => setIsOpenNotifications(false)}
                       className="p-1.5 rounded-full transition-colors cursor-pointer hover:bg-white/10"
-                      style={{ color: isDark ? 'rgba(255,255,255,0.68)' : 'rgba(13,27,42,0.68)' }}
+                      style={{ color: isDark ? '#B8C7D6' : '#334A61' }}
                     >
                       <X size={15} />
                     </button>
@@ -1041,7 +1041,7 @@ export default function OltviaStudentHeader({
                       <p className="text-xs font-bold" style={{ color: isDark ? '#F4F1DE' : '#0D1B2A' }}>
                         {notifFilter === 'unread' ? 'Okunmamış bildiriminiz yok.' : 'Henüz bildirim bulunmuyor.'}
                       </p>
-                      <p className="text-[11px] mt-0.5" style={{ color: isDark ? 'rgba(244,241,222,0.68)' : 'rgba(13,27,42,0.68)' }}>
+                      <p className="text-[11px] mt-0.5" style={{ color: isDark ? '#B8C7D6' : '#334A61' }}>
                         Sınav sonuçları ve ders uyarıları burada görünür.
                       </p>
                     </div>
@@ -1093,7 +1093,7 @@ export default function OltviaStudentHeader({
                                 <div className="flex items-center gap-1.5 shrink-0">
                                   <span
                                     className="text-[10px] font-mono font-medium"
-                                    style={{ color: isDark ? 'rgba(244,241,222,0.68)' : 'rgba(13,27,42,0.68)' }}
+                                    style={{ color: isDark ? '#B8C7D6' : '#334A61' }}
                                   >
                                     {n.time_ago}
                                   </span>
@@ -1155,7 +1155,7 @@ export default function OltviaStudentHeader({
                   className="mt-3 pt-2.5 border-t text-[10px] text-center font-medium flex items-center justify-center gap-1"
                   style={{
                     borderColor: isDark ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.06)',
-                    color: isDark ? 'rgba(244,241,222,0.68)' : 'rgba(13,27,42,0.68)',
+                    color: isDark ? '#B8C7D6' : '#334A61',
                   }}
                 >
                   <Sparkles size={11} className="text-purple-400" />
@@ -1193,7 +1193,7 @@ export default function OltviaStudentHeader({
               </span>
               <span
                 className="text-[10.5px] font-medium"
-                style={{ color: isDark ? 'rgba(244,241,222,0.68)' : 'rgba(13,27,42,0.68)' }}
+                style={{ color: isDark ? '#B8C7D6' : '#334A61' }}
               >
                 {userSubtitle}
               </span>
@@ -1204,7 +1204,7 @@ export default function OltviaStudentHeader({
               strokeWidth={2.4}
               className={`transition-transform duration-200 relative z-10 ${isOpenProfile ? 'rotate-180 text-purple-500' : ''}`}
               style={{
-                color: isDark ? 'rgba(244,241,222,0.68)' : 'rgba(13,27,42,0.68)',
+                color: isDark ? '#B8C7D6' : '#334A61',
               }}
             />
           </div>
@@ -1248,7 +1248,7 @@ export default function OltviaStudentHeader({
                     </h4>
                     <p
                       className="text-[11.5px] font-medium truncate mt-0.5"
-                      style={{ color: isDark ? 'rgba(244,241,222,0.68)' : 'rgba(13,27,42,0.68)' }}
+                      style={{ color: isDark ? '#B8C7D6' : '#334A61' }}
                     >
                       {userSubtitle}
                     </p>
@@ -1349,7 +1349,7 @@ export default function OltviaStudentHeader({
                             </div>
                             <div
                               className="text-[11px] font-medium truncate"
-                              style={{ color: isDark ? 'rgba(244,241,222,0.68)' : 'rgba(13,27,42,0.68)' }}
+                              style={{ color: isDark ? '#B8C7D6' : '#334A61' }}
                             >
                               {item.subtitle}
                             </div>
@@ -1375,7 +1375,7 @@ export default function OltviaStudentHeader({
                           <ChevronRight
                             size={15}
                             className="shrink-0 transition-transform duration-200 group-hover:translate-x-0.5"
-                            style={{ color: isDark ? 'rgba(244,241,222,0.68)' : 'rgba(13,27,42,0.68)' }}
+                            style={{ color: isDark ? '#B8C7D6' : '#334A61' }}
                           />
                         )}
                       </button>

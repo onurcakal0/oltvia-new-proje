@@ -77,10 +77,10 @@ export function AnimatedOltvaiWordmark({ isDark, size = 'md' }: { isDark: boolea
       : 'text-[21px] sm:text-[24px] tracking-[0.03em]';
 
   const baseColor = isDark ? '#F4F1DE' : '#0D1B2A';
-  const aiColor = isDark ? '#758EA7' : 'var(--c-steel)';
+  const aiColor = isDark ? 'var(--c-steel-soft)' : 'var(--c-steel)';
   const aiGlow = isDark
-    ? '0 0 18px rgba(107,133,159,0.72)'
-    : '0 0 14px rgba(65,90,119,0.30)';
+    ? '0 0 18px color-mix(in srgb, var(--c-steel) 68%, transparent)'
+    : '0 0 14px color-mix(in srgb, var(--c-steel) 32%, transparent)';
 
   return (
     <span
@@ -152,8 +152,11 @@ export default function OltviaAiChatCard({
   }, [storageKey]);
 
   useEffect(() => {
-    if (scrollRef.current) {
+    if (!scrollRef.current) return;
+    if (messages.length > 0 || isThinking) {
       scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
+    } else {
+      scrollRef.current.scrollTop = 0;
     }
   }, [messages, isThinking]);
 
@@ -288,20 +291,22 @@ export default function OltviaAiChatCard({
       <div
         ref={scrollRef}
         className={`flex-1 overflow-y-auto my-4 pr-1 space-y-3 ${
-          isFull ? 'max-h-[calc(100vh-390px)]' : isPanel ? 'min-h-0' : 'max-h-[176px]'
+          isFull ? 'max-h-[calc(100vh-390px)]' : isPanel || context ? 'min-h-0' : 'max-h-[176px]'
         }`}
         aria-live="polite"
       >
         {context && (
           <div className="pb-1">
-            <h3 className="text-[19px] font-bold tracking-tight leading-snug" style={{ color: ui.tp }}>{context.title}</h3>
-            <p className="text-[13px] mt-1" style={{ color: ui.ts }}>{context.meta}</p>
+            <h3 className="text-[17px] font-bold tracking-tight leading-snug" style={{ color: ui.tp }}>{context.title}</h3>
+            <p className="text-[12.5px] mt-1" style={{ color: ui.ts }}>{context.meta}</p>
             <p
-              className="mt-4 rounded-2xl rounded-tl-sm px-4 py-3 text-[14px] leading-relaxed whitespace-pre-line"
+              className="mt-3.5 rounded-2xl rounded-tl-sm px-4 py-3 text-[13.5px] leading-relaxed whitespace-pre-line"
               style={{
-                color: ui.isDark ? '#E4E9ED' : '#0D1B2A',
-                background: ui.isDark ? 'rgba(107,133,159,0.12)' : 'rgba(65,90,119,0.08)',
-                border: ui.isDark ? '1px solid rgba(107,133,159,0.26)' : '1px solid rgba(65,90,119,0.18)',
+                color: ui.isDark ? '#E9EFF5' : '#0D1B2A',
+                background: ui.isDark
+                  ? 'linear-gradient(135deg, color-mix(in srgb, var(--c-steel) 18%, transparent), rgba(255,255,255,0.03))'
+                  : 'linear-gradient(135deg, color-mix(in srgb, var(--c-steel) 11%, transparent), rgba(255,255,255,0.62))',
+                border: `1px solid color-mix(in srgb, var(--c-steel) ${ui.isDark ? '34%' : '22%'}, transparent)`,
               }}
             >
               {context.opening}
@@ -313,8 +318,12 @@ export default function OltviaAiChatCard({
                     key={p}
                     type="button"
                     onClick={() => handleSend(p)}
-                    className="px-3.5 py-2 rounded-full text-[13px] font-medium cursor-pointer active:scale-[0.98] transition-transform"
-                    style={{ color: ui.tp, background: ui.soft, border: `1px solid ${ui.line}` }}
+                    className="px-3.5 py-2 rounded-full text-[12.5px] font-medium cursor-pointer active:scale-[0.98] transition-all hover:brightness-110"
+                    style={{
+                      color: ui.tp,
+                      background: `color-mix(in srgb, var(--c-steel) ${ui.isDark ? '14%' : '8%'}, transparent)`,
+                      border: `1px solid color-mix(in srgb, var(--c-steel) ${ui.isDark ? '28%' : '20%'}, transparent)`,
+                    }}
                   >
                     {p}
                   </button>

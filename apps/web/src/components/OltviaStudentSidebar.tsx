@@ -31,7 +31,14 @@ export interface NavItem {
   icon: LucideIcon;
   badge: string | null;
   isOltvia?: boolean;
+  group?: 'flow' | 'intel' | 'org';
 }
+
+const GROUP_LABELS: Record<'flow' | 'intel' | 'org', string> = {
+  flow: 'Günlük Akış',
+  intel: 'Analitik & Zeka',
+  org: 'Kurum & Destek',
+};
 
 export interface RoleConfig {
   badge: string;
@@ -50,17 +57,17 @@ export const ROLE_CONFIGS: Record<'ogrenci' | 'ogretmen' | 'veli' | 'yonetim', R
     userInitials: 'AK',
     searchPlaceholder: 'Ders, konu, ödev veya soru ara...',
     navItems: [
-      { id: 'ana-sayfa', label: 'Ana Sayfa', icon: Home, badge: null },
-      { id: 'ders-programi', label: 'Ders Programı', icon: CalendarDays, badge: null },
-      { id: 'gunluk-ilerleme', label: 'Günlük İlerleme Durumu', icon: TrendingUp, badge: null },
-      { id: 'gorevler-odevler', label: 'Görevler & Ödevler', icon: CheckSquare, badge: null },
-      { id: 'oltvia', label: 'OLTVIA', icon: Sparkles, badge: null, isOltvia: true },
-      { id: 'sinav-sonuclari', label: 'Sınav Sonuçları', icon: GraduationCap, badge: null },
-      { id: 'yks-not-analizi', label: 'YKS Not Analizi', icon: BarChart3, badge: null },
-      { id: 'detayli-rapor', label: 'Detaylı Rapor', icon: FileText, badge: null },
-      { id: 'okulum', label: 'Okulum', icon: School, badge: null },
-      { id: 'ogretmenler', label: 'Öğretmenler', icon: Users, badge: null },
-      { id: 'rehberlik-pdr', label: 'Rehberlik & PDR', icon: HeartHandshake, badge: null },
+      { id: 'ana-sayfa', label: 'Ana Sayfa', icon: Home, badge: null, group: 'flow' },
+      { id: 'ders-programi', label: 'Ders Programı', icon: CalendarDays, badge: null, group: 'flow' },
+      { id: 'gunluk-ilerleme', label: 'Günlük İlerleme Durumu', icon: TrendingUp, badge: null, group: 'flow' },
+      { id: 'gorevler-odevler', label: 'Görevler & Ödevler', icon: CheckSquare, badge: null, group: 'flow' },
+      { id: 'oltvia', label: 'OLTVIA', icon: Sparkles, badge: null, isOltvia: true, group: 'intel' },
+      { id: 'sinav-sonuclari', label: 'Sınav Sonuçları', icon: GraduationCap, badge: null, group: 'intel' },
+      { id: 'yks-not-analizi', label: 'YKS Not Analizi', icon: BarChart3, badge: null, group: 'intel' },
+      { id: 'detayli-rapor', label: 'Detaylı Rapor', icon: FileText, badge: null, group: 'intel' },
+      { id: 'okulum', label: 'Okulum', icon: School, badge: null, group: 'org' },
+      { id: 'ogretmenler', label: 'Öğretmenler', icon: Users, badge: null, group: 'org' },
+      { id: 'rehberlik-pdr', label: 'Rehberlik & PDR', icon: HeartHandshake, badge: null, group: 'org' },
     ],
   },
   ogretmen: {
@@ -70,18 +77,18 @@ export const ROLE_CONFIGS: Record<'ogrenci' | 'ogretmen' | 'veli' | 'yonetim', R
     userInitials: 'BA',
     searchPlaceholder: 'Öğrenci, sınıf, sınav veya ödev ara...',
     navItems: [
-      { id: 'ana-sayfa', label: 'Ana Sayfa', icon: Home, badge: null },
-      { id: 'ders-programi', label: 'Ders Programı', icon: CalendarDays, badge: null },
-      { id: 'siniflarim', label: 'Sınıflarım & Öğrenciler', icon: Users, badge: null },
-      { id: 'odev-takip', label: 'Ödev & Görev Takibi', icon: CheckSquare, badge: null },
-      { id: 'mesajlar', label: 'Mesajlar', icon: MessageSquareText, badge: null },
-      { id: 'oltvia', label: 'OLTVIA', icon: Sparkles, badge: null, isOltvia: true },
-      { id: 'sinav-degerlendirme', label: 'Sınav Değerlendirme', icon: GraduationCap, badge: null },
-      { id: 'kazanim-analizi', label: 'Başarı & Kazanım Analizi', icon: BarChart3, badge: null },
-      { id: 'sinif-raporu', label: 'Detaylı Sınıf Raporu', icon: FileText, badge: null },
-      { id: 'zumre-mufredat', label: 'Zümre & Müfredat', icon: School, badge: null },
-      { id: 'veli-gorusmeleri', label: 'Veli Görüşmeleri', icon: HeartHandshake, badge: null },
-      { id: 'rehberlik-pdr', label: 'Rehberlik & PDR', icon: TrendingUp, badge: null },
+      { id: 'ana-sayfa', label: 'Ana Sayfa', icon: Home, badge: null, group: 'flow' },
+      { id: 'ders-programi', label: 'Ders Programı', icon: CalendarDays, badge: null, group: 'flow' },
+      { id: 'odev-takip', label: 'Ödev & Görev Takibi', icon: CheckSquare, badge: null, group: 'flow' },
+      { id: 'mesajlar', label: 'Mesajlar', icon: MessageSquareText, badge: null, group: 'flow' },
+      { id: 'oltvia', label: 'OLTVIA', icon: Sparkles, badge: null, isOltvia: true, group: 'intel' },
+      { id: 'sinav-degerlendirme', label: 'Sınav Değerlendirme', icon: GraduationCap, badge: null, group: 'intel' },
+      { id: 'kazanim-analizi', label: 'Başarı & Kazanım Analizi', icon: BarChart3, badge: null, group: 'intel' },
+      { id: 'sinif-raporu', label: 'Detaylı Sınıf Raporu', icon: FileText, badge: null, group: 'intel' },
+      { id: 'siniflarim', label: 'Sınıflarım & Öğrenciler', icon: Users, badge: null, group: 'org' },
+      { id: 'zumre-mufredat', label: 'Zümre & Müfredat', icon: School, badge: null, group: 'org' },
+      { id: 'veli-gorusmeleri', label: 'Veli Görüşmeleri', icon: HeartHandshake, badge: null, group: 'org' },
+      { id: 'rehberlik-pdr', label: 'Rehberlik & PDR', icon: TrendingUp, badge: null, group: 'org' },
     ],
   },
   veli: {
@@ -91,17 +98,17 @@ export const ROLE_CONFIGS: Record<'ogrenci' | 'ogretmen' | 'veli' | 'yonetim', R
     userInitials: 'MK',
     searchPlaceholder: 'Gelişim raporu, devamsızlık veya ödev ara...',
     navItems: [
-      { id: 'ana-sayfa', label: 'Ana Sayfa', icon: Home, badge: null },
-      { id: 'haftalik-program', label: 'Haftalık Ders Programı', icon: CalendarDays, badge: null },
-      { id: 'gunluk-takip', label: 'Günlük İlerleme & Takip', icon: TrendingUp, badge: null },
-      { id: 'odev-durumu', label: 'Ödev & Proje Durumu', icon: CheckSquare, badge: null },
-      { id: 'oltvia', label: 'OLTVIA', icon: Sparkles, badge: null, isOltvia: true },
-      { id: 'sinav-sonuclari', label: 'Sınav & Deneme Sonuçları', icon: GraduationCap, badge: null },
-      { id: 'gelisim-analizi', label: 'Akademik Gelişim Analizi', icon: BarChart3, badge: null },
-      { id: 'detayli-karne', label: 'Detaylı Gelişim Raporu', icon: FileText, badge: null },
-      { id: 'devamsizlik', label: 'Devamsızlık Durumu', icon: CalendarDays, badge: null },
-      { id: 'ogretmen-iletisim', label: 'Öğretmen İletişim', icon: Users, badge: null },
-      { id: 'rehberlik-pdr', label: 'Rehberlik & PDR', icon: HeartHandshake, badge: null },
+      { id: 'ana-sayfa', label: 'Ana Sayfa', icon: Home, badge: null, group: 'flow' },
+      { id: 'haftalik-program', label: 'Haftalık Ders Programı', icon: CalendarDays, badge: null, group: 'flow' },
+      { id: 'gunluk-takip', label: 'Günlük İlerleme & Takip', icon: TrendingUp, badge: null, group: 'flow' },
+      { id: 'odev-durumu', label: 'Ödev & Proje Durumu', icon: CheckSquare, badge: null, group: 'flow' },
+      { id: 'oltvia', label: 'OLTVIA', icon: Sparkles, badge: null, isOltvia: true, group: 'intel' },
+      { id: 'sinav-sonuclari', label: 'Sınav & Deneme Sonuçları', icon: GraduationCap, badge: null, group: 'intel' },
+      { id: 'gelisim-analizi', label: 'Akademik Gelişim Analizi', icon: BarChart3, badge: null, group: 'intel' },
+      { id: 'detayli-karne', label: 'Detaylı Gelişim Raporu', icon: FileText, badge: null, group: 'intel' },
+      { id: 'devamsizlik', label: 'Devamsızlık Durumu', icon: CalendarDays, badge: null, group: 'org' },
+      { id: 'ogretmen-iletisim', label: 'Öğretmen İletişim', icon: Users, badge: null, group: 'org' },
+      { id: 'rehberlik-pdr', label: 'Rehberlik & PDR', icon: HeartHandshake, badge: null, group: 'org' },
     ],
   },
   yonetim: {
@@ -111,13 +118,13 @@ export const ROLE_CONFIGS: Record<'ogrenci' | 'ogretmen' | 'veli' | 'yonetim', R
     userInitials: 'KD',
     searchPlaceholder: 'Öğrenci, öğretmen, sınıf veya kurumsal rapor ara...',
     navItems: [
-      { id: 'ana-sayfa', label: 'Ana Sayfa', icon: Home, badge: null },
-      { id: 'kurumsal-genel-bakis', label: 'Kurumsal Genel Bakış', icon: BarChart3, badge: null },
-      { id: 'siniflar-subeler', label: 'Sınıflar & Şubeler', icon: School, badge: null },
-      { id: 'akademik-performans', label: 'Akademik Performans', icon: TrendingUp, badge: null },
-      { id: 'oltvia', label: 'OLTVIA', icon: Sparkles, badge: null, isOltvia: true },
-      { id: 'deneme-istatistikleri', label: 'Deneme & Sınav İstatistikleri', icon: GraduationCap, badge: null },
-      { id: 'ogretmen-zumre-takip', label: 'Öğretmen & Zümre Takibi', icon: Users, badge: null },
+      { id: 'ana-sayfa', label: 'Ana Sayfa', icon: Home, badge: null, group: 'flow' },
+      { id: 'kurumsal-genel-bakis', label: 'Kurumsal Genel Bakış', icon: BarChart3, badge: null, group: 'flow' },
+      { id: 'siniflar-subeler', label: 'Sınıflar & Şubeler', icon: School, badge: null, group: 'flow' },
+      { id: 'akademik-performans', label: 'Akademik Performans', icon: TrendingUp, badge: null, group: 'intel' },
+      { id: 'oltvia', label: 'OLTVIA', icon: Sparkles, badge: null, isOltvia: true, group: 'intel' },
+      { id: 'deneme-istatistikleri', label: 'Deneme & Sınav İstatistikleri', icon: GraduationCap, badge: null, group: 'intel' },
+      { id: 'ogretmen-zumre-takip', label: 'Öğretmen & Zümre Takibi', icon: Users, badge: null, group: 'org' },
       { id: 'kurumsal-rapor', label: 'Detaylı Kurumsal Rapor', icon: FileText, badge: null },
       { id: 'devamsizlik-disiplin', label: 'Devamsızlık & Disiplin', icon: CalendarDays, badge: null },
       { id: 'pdr-yonetimi', label: 'Rehberlik & PDR Yönetimi', icon: HeartHandshake, badge: null },
@@ -265,7 +272,7 @@ export default function OltviaStudentSidebar({
   const t = isDark
     ? {
         text: '#F4F1DE',
-        sub: 'rgba(244,241,222,0.68)',
+        sub: '#B8C7D6',
         divider: 'rgba(255,255,255,0.10)',
         card: 'rgba(255,255,255,0.06)',
         cardBorder: 'rgba(255,255,255,0.12)',
@@ -279,17 +286,17 @@ export default function OltviaStudentSidebar({
       }
     : {
         text: '#0D1B2A',
-        sub: 'rgba(13,27,42,0.68)',
+        sub: '#3E556E',
         divider: 'rgba(13,27,42,0.08)',
-        card: 'rgba(255,255,255,0.40)',
-        cardBorder: 'rgba(255,255,255,0.7)',
-        pill: 'rgba(255,255,255,0.62)',
-        pillBorder: 'rgba(255,255,255,0.9)',
-        chip: 'rgba(13,27,42,0.08)',
+        card: 'rgba(255,255,255,0.72)',
+        cardBorder: 'rgba(13,27,42,0.08)',
+        pill: 'rgba(255,255,255,0.88)',
+        pillBorder: 'rgba(13,27,42,0.10)',
+        chip: 'rgba(13,27,42,0.07)',
         chipText: '#0D1B2A',
         ink: '#0D1B2A',
         inkText: '#FFFFFF',
-        ring: 'rgba(255,255,255,0.9)',
+        ring: 'rgba(13,27,42,0.12)',
       };
 
   return (
@@ -426,36 +433,43 @@ export default function OltviaStudentSidebar({
             scrollbarWidth: 'none',
           }}
         >
-          {/* MENU Kategori Başlığı */}
+          {/* 3 Mantıksal Küme: Günlük Akış · Analitik & Zeka · Kurum & Destek */}
           <div className="px-2 pt-1 pb-2 shrink-0">
-            <AnimatePresence initial={false}>
-              {isExpanded && (
-                <motion.div
-                  initial={{ opacity: 0, x: -8 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -8 }}
-                  className="pl-3 pb-1 text-[10px] font-bold uppercase tracking-[0.22em]"
-                  style={{ color: t.sub }}
-                >
-                  Menu
-                </motion.div>
-              )}
-            </AnimatePresence>
-
             <LayoutGroup id="oltvia-nav">
               <nav className="flex flex-col gap-0.5">
                 {navItems.map((item, index) => {
                   const Icon = item.icon;
                   const highlighted = (hoveredTab ?? activeTab) === item.id;
                   const isHovered = hoveredTab === item.id;
+                  const prevGroup = index > 0 ? navItems[index - 1].group : undefined;
+                  const showGroupBreak = item.group && item.group !== prevGroup;
 
                   return (
-                    <div
-                      key={item.id}
-                      className="relative"
-                      onMouseEnter={() => setHoveredTab(item.id)}
-                      onMouseLeave={() => setHoveredTab(null)}
-                    >
+                    <React.Fragment key={item.id}>
+                      {showGroupBreak && (
+                        <div className={index === 0 ? 'pt-0.5 pb-1' : 'pt-2.5 pb-1'}>
+                          {isExpanded ? (
+                            <div
+                              className="pl-3 text-[9.5px] font-bold uppercase tracking-[0.2em] select-none"
+                              style={{ color: t.sub, opacity: 0.72 }}
+                            >
+                              {GROUP_LABELS[item.group!]}
+                            </div>
+                          ) : (
+                            index > 0 && (
+                              <div
+                                className="mx-3 h-px"
+                                style={{ backgroundColor: t.divider }}
+                              />
+                            )
+                          )}
+                        </div>
+                      )}
+                      <div
+                        className="relative"
+                        onMouseEnter={() => setHoveredTab(item.id)}
+                        onMouseLeave={() => setHoveredTab(null)}
+                      >
                       {/* 1. ÖZEL OLTVIA BUTONU: Yalnızca seçili/hover iken aktif hap görünür (diğer sekmelerle tek aktif durum) */}
                       {item.isOltvia ? (
                         <button
@@ -622,7 +636,7 @@ export default function OltviaStudentSidebar({
                           )}
 
                           <span className="relative z-10 w-9 flex items-center justify-center shrink-0">
-                            <Icon size={18} strokeWidth={highlighted ? 2.3 : 1.9} />
+                            <Icon size={18} strokeWidth={highlighted ? 2.35 : isDark ? 1.85 : 2.05} />
                           </span>
 
                           <AnimatePresence initial={false}>
@@ -709,6 +723,7 @@ export default function OltviaStudentSidebar({
                         )}
                       </AnimatePresence>
                     </div>
+                    </React.Fragment>
                   );
                 })}
               </nav>

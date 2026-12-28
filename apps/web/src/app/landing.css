@@ -1,11 +1,11 @@
 /* Ana sayfa ve giriş ekranı: panellerle aynı Liquid Glass dili. Yalnızca .lp içinde geçerlidir. */
 .lp {
-  --bg: #F4F1DE;
-  --tint: rgba(255, 255, 255, 0.72);
-  --card: #FBF9F0;
+  --bg: #EBF1F7;
+  --tint: rgba(255, 255, 255, 0.78);
+  --card: #FFFFFF;
   --ink: #0D1B2A;
-  --muted: #3F4E5E;
-  --line: rgba(13, 27, 42, 0.12);
+  --muted: #3E556E;
+  --line: rgba(13, 27, 42, 0.09);
   --coral: var(--c-sand);
   --coral-t: var(--sand-ink);
   --violet: var(--c-steel);
@@ -24,12 +24,17 @@
   overflow-x: clip;
 }
 html.theme-pending .lp { visibility: hidden; }
+html:not(.dark) .lp {
+  background-image:
+    radial-gradient(ellipse 65% 40% at 14% 6%, rgba(44, 88, 134, 0.16), transparent 62%),
+    radial-gradient(ellipse 55% 40% at 86% 18%, rgba(64, 122, 152, 0.12), transparent 58%);
+}
 html.dark .lp {
   --bg: #0D1B2A;
   --tint: rgba(13, 27, 42, 0.55);
   --card: #142336;
   --ink: #F4F1DE;
-  --muted: #BFC3BF;
+  --muted: #B8C7D6;
   --line: rgba(255, 255, 255, 0.14);
   --btn: #F4F1DE;
   --btn-ink: #0D1B2A;
@@ -51,7 +56,7 @@ html.dark .lp {
   backdrop-filter: var(--glass-filter); -webkit-backdrop-filter: var(--glass-filter);
 }
 /* Cam kartın içindeki alt kutu: ikinci bir cam yok, yalnızca hafif ton farkı */
-.lp-soft { background: rgba(255, 255, 255, 0.5); border: 1px solid var(--line); }
+.lp-soft { background: rgba(255, 255, 255, 0.72); border: 1px solid rgba(13, 27, 42, 0.08); }
 html.dark .lp .lp-soft { background: rgba(255, 255, 255, 0.05); }
 
 /* Açılış ekranının canlı dalgası */
@@ -59,9 +64,13 @@ html.dark .lp .lp-soft { background: rgba(255, 255, 255, 0.05); }
   position: absolute; inset: 0 0 auto; height: 115vh; pointer-events: none; background: var(--wave-vivid) center / cover no-repeat;
   -webkit-mask-image: linear-gradient(#000 45%, transparent); mask-image: linear-gradient(#000 45%, transparent);
 }
+html:not(.dark) .lp-wave-hero {
+  filter: grayscale(0.44) brightness(1.02) contrast(1.05);
+  opacity: 0.56;
+}
 /* Başlık: harf biçimi SVG'den, renk temadan gelir */
 .lp-title {
-  aspect-ratio: 936 / 130; background: linear-gradient(95deg, #0D1B2A 0%, #415A77 42%, #4C6552 72%, #7A6135 100%);
+  aspect-ratio: 936 / 130; background: linear-gradient(95deg, #0D1B2A 0%, #2C5886 46%, #2A7654 76%, #7C5B22 100%);
   -webkit-mask: url('/beyond-learning.svg') center / contain no-repeat; mask: url('/beyond-learning.svg') center / contain no-repeat;
 }
 html.dark .lp .lp-title { background: linear-gradient(95deg, #FBF9F0 0%, #F4F1DE 35%, #E0D2B6 68%, #C5D0DA 100%); }
@@ -181,7 +190,7 @@ html.dark .lp .lp-tone { --tone: color-mix(in srgb, var(--c) 80%, var(--ink)); }
 .ls-stage { background: var(--wave-vivid) center / cover no-repeat; }
 .ls-form { background: var(--glass-bg-solid); }
 html.dark .lp .ls-form { background: linear-gradient(160deg, #17263A, #0F1D2E); }
-html.dark .lp .ls-stage .lp-card { background: linear-gradient(150deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.02)), rgba(13, 27, 42, 0.66); }
+html.dark .lp .ls-stage .lp-card { background: var(--glass-bg); }
 @media (min-width: 1024px) { .ls-form { border-left: var(--glass-border); } }
 /* Telefonda tek parça zemin: dalga formun arkasında da sürer */
 @media (max-width: 1023px) {

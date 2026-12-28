@@ -3,13 +3,13 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { motion, AnimatePresence, LayoutGroup, useInView, useReducedMotion } from 'framer-motion';
 import {
   AlertTriangle,
-  ArrowRight,
+  ArrowUpRight,
   BarChart3,
   BookOpen,
   CalendarDays,
   CheckCircle2,
   ChevronRight,
-  ChevronUp,
+  Layers,
   School,
   Trophy,
   Clock,
@@ -19,7 +19,12 @@ import {
 } from 'lucide-react';
 import { SidebarTheme } from './OltviaStudentSidebar';
 import OltviaMessagesInbox from './OltviaMessaging';
-import { CLASS_DERIVATIVE_CONTEXT, openTool, riskContext, type InterventionKind } from '@/lib/panelTools';
+import { openTool, riskContext, type AssistantContext, type InterventionKind } from '@/lib/panelTools';
+import OltviaDailyRoadmap from './OltviaDailyRoadmap';
+import type { RoadmapStep } from './OltviaDailyRoadmap';
+import OltviaTodayHoverCard from './OltviaTodayHoverCard';
+import type { TodayHoverRow } from './OltviaTodayHoverCard';
+import OltviaAiChatCard from './OltviaAiChatCard';
 
 /* ═══════════════════════════════════════════════════════════════════════════
    ÖĞRETMEN PANELİ — ANA SAYFA
@@ -41,9 +46,10 @@ interface Ui {
 }
 
 const ACCENT = 'var(--c-steel)';
-/** Mor yazı ve simge: koyu zeminde okunması için açık tonu kullanılır. */
-const accentInk = (ui: { isDark: boolean }) => (ui.isDark ? 'var(--c-steel-soft)' : ACCENT);
+/** Koyu zeminde okunması için açık çelik tonu. */
+const accentInk = (ui: { isDark: boolean }) => (ui.isDark ? 'var(--steel-ink)' : ACCENT);
 const CORAL = 'var(--c-sand)';
+const CLAY = 'var(--c-clay)';
 const MINT = 'var(--c-sage)';
 const AMBER = 'var(--c-ochre)';
 
@@ -106,7 +112,7 @@ function GlassCard({
   style?: React.CSSProperties;
 }) {
   return (
-    <div className={`relative rounded-[26px] overflow-hidden ${className}`} style={{ ...ui.glass, ...style }}>
+    <div className={`relative rounded-[28px] overflow-hidden ${className}`} style={{ ...ui.glass, ...style }}>
       {children}
     </div>
   );
@@ -131,10 +137,14 @@ function CardHead({
     <div className="flex items-start justify-between gap-4 px-6 pt-5 pb-4">
       <div className="flex items-center gap-3 min-w-0">
         <div
-          className="w-10 h-10 rounded-2xl flex items-center justify-center shrink-0"
-          style={{ background: `color-mix(in srgb, ${tint} 10%, transparent)`, border: `1px solid color-mix(in srgb, ${tint} 18%, transparent)` }}
+          className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0"
+          style={{
+            background: `linear-gradient(145deg, color-mix(in srgb, ${tint} 20%, transparent) 0%, color-mix(in srgb, ${tint} 7%, transparent) 100%)`,
+            border: `1px solid color-mix(in srgb, ${tint} 32%, transparent)`,
+            boxShadow: ui.isDark ? 'inset 0 1px 0 rgba(255,255,255,0.14)' : 'inset 0 1px 0 #FFFFFF',
+          }}
         >
-          <Icon size={18} style={{ color: tint }} />
+          <Icon size={16} strokeWidth={2.1} style={{ color: tint }} />
         </div>
         <div className="min-w-0">
           <h3 className="text-[15px] font-semibold tracking-tight truncate" style={{ color: ui.tp }}>
@@ -339,7 +349,7 @@ const MATH_TOPIC_WORST = [
 ];
 
 const RANK_LIMIT = 3;
-const SERIF = 'Georgia, "Times New Roman", serif';
+const SERIF = "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif";
 
 const RISK = [
   { name: 'Elif Demir', branch: '12-A', delta: -14, note: 'Türev kazanımı 3 denemedir düşüyor', topic: 'Türev', trend: [86, 82, 76, 74, 72] },
@@ -349,10 +359,10 @@ const RISK = [
 ];
 
 /** Düşüş oranına göre risk seviyesi ve rengi. */
-function riskLevel(delta: number): { label: string; color: string; dots: number } {
-  if (delta <= -12) return { label: 'Kritik', color: 'var(--clay-ink)', dots: 3 };
-  if (delta <= -9) return { label: 'Yüksek', color: 'var(--sand-ink)', dots: 2 };
-  return { label: 'Orta', color: 'var(--ochre-ink)', dots: 1 };
+function riskLevel(delta: number): { label: string; color: string; ink: string; dots: number } {
+  if (delta <= -12) return { label: 'Kritik', color: 'var(--c-clay)', ink: 'var(--clay-ink)', dots: 3 };
+  if (delta <= -9) return { label: 'Yüksek', color: 'var(--c-ochre)', ink: 'var(--ochre-ink)', dots: 2 };
+  return { label: 'Orta', color: 'var(--c-sand)', ink: 'var(--sand-ink)', dots: 1 };
 }
 
 /** Haftalık ajanda: her gün için sınav, etkinlik, görüşme ve görevler. */
@@ -421,537 +431,6 @@ const TODAY_INDEX = 5;
 function goTab(tab: string) {
   window.dispatchEvent(new CustomEvent('oltvia_switch_tab', { detail: { tab } }));
 }
-
-/* ─────────────────────────── 1. Kahraman bant (çerçevesiz) ─────────────── */
-
-/** "HH:MM" -> gün başından beri geçen dakika */
-function toMinutes(hhmm: string): number {
-  const [h, m] = hhmm.split(':').map(Number);
-  return h * 60 + m;
-}
-
-/**
- * Sunum saati: gerçek saat yerine ders programıyla tutarlı bir demo saati
- * işletilir, böylece ilerleme çubuğu ve geri sayım anlamlı görünür.
- */
-const DEMO_CLOCK_START_MIN = 10 * 60 + 38; // 10:38
-
-function NowCard({ ui }: { ui: Ui }) {
-  const [elapsedSec, setElapsedSec] = useState(0);
-  useEffect(() => {
-    const t = setInterval(() => setElapsedSec(s => s + 1), 1000);
-    return () => clearInterval(t);
-  }, []);
-
-  const current = LESSONS.find(l => l.state === 'now');
-  const next = LESSONS.find(l => l.state === 'next');
-
-  const nowSec = DEMO_CLOCK_START_MIN * 60 + elapsedSec;
-  const hh = String(Math.floor(nowSec / 3600) % 24).padStart(2, '0');
-  const mm = String(Math.floor(nowSec / 60) % 60).padStart(2, '0');
-  const ss = String(nowSec % 60).padStart(2, '0');
-
-  const startMin = current ? toMinutes(current.time) : 0;
-  const endMin = current ? toMinutes(current.end) : 1;
-  const nowMin = nowSec / 60;
-  const progress = Math.min(1, Math.max(0, (nowMin - startMin) / (endMin - startMin)));
-  const leftMin = Math.max(0, Math.ceil(endMin - nowMin));
-
-  const nextStartMin = next ? toMinutes(next.time) : 0;
-  const toNextTotalSec = Math.max(0, Math.round(nextStartMin * 60 - nowSec));
-  const toNextMin = String(Math.floor(toNextTotalSec / 60)).padStart(2, '0');
-  const toNextSec = String(toNextTotalSec % 60).padStart(2, '0');
-
-  return (
-    <motion.div
-      initial={{ opacity: 0, scale: 0.95, y: 14 }}
-      animate={{ opacity: 1, scale: 1, y: 0 }}
-      transition={{ duration: 0.8, ease: EASE, delay: 0.15 }}
-      className="relative w-full"
-    >
-      {/* Cam katmanı yok: blok hero ile aynı zemin üzerinde durur. */}
-      <div className="relative z-10">
-        {/* Üst satır: etiket + büyük saat */}
-        <div className="flex items-end justify-between gap-4">
-          <span className="text-[10.5px] font-bold uppercase tracking-[0.22em] pb-1.5" style={{ color: ui.tm }}>
-            Şu an
-          </span>
-          <div className="flex items-baseline gap-1">
-            <span className="text-[34px] font-bold tabular-nums leading-none tracking-[-0.03em]" style={{ color: ui.tp }}>
-              {hh}:{mm}
-            </span>
-            <span className="text-[16px] font-semibold tabular-nums leading-none" style={{ color: ui.tm }}>
-              :{ss}
-            </span>
-          </div>
-        </div>
-
-        {/* Ders kuyruğu: tek gövde — üstte işleyen ders, altında sıradaki ders.
-            Windows amblemindeki gibi sağa doğru kaçan perspektifle durur. */}
-        <div className="mt-4 rounded-[20px] overflow-hidden" style={ui.glass}>
-          {current ? (
-            <div
-              className="px-4 py-3.5"
-              style={{ background: ui.isDark ? 'rgba(255,255,255,0.05)' : 'rgba(65,90,119,0.05)' }}
-            >
-              <div className="flex items-center gap-2.5">
-                <span className="relative flex h-2.5 w-2.5 shrink-0">
-                  <motion.span
-                    className="absolute inline-flex h-full w-full rounded-full"
-                    style={{ background: MINT }}
-                    animate={{ scale: [1, 2.6], opacity: [0.65, 0] }}
-                    transition={{ duration: 1.9, repeat: Infinity, ease: 'easeOut' }}
-                  />
-                  <span className="relative inline-flex rounded-full h-2.5 w-2.5" style={{ background: MINT }} />
-                </span>
-                <span className="text-[11px] font-bold uppercase tracking-[0.16em]" style={{ color: 'var(--sage-ink)' }}>
-                  Ders devam ediyor
-                </span>
-                <span className="ml-auto text-[11.5px] font-semibold tabular-nums" style={{ color: ui.ts }}>
-                  {leftMin} dk kaldı
-                </span>
-              </div>
-
-              <div className="mt-3 flex items-baseline gap-2.5 flex-wrap">
-                <span className="text-[26px] font-bold tracking-[-0.03em] leading-none" style={{ color: ui.tp }}>
-                  {current.branch}
-                </span>
-                <span className="text-[17px] font-semibold leading-none" style={{ color: ui.ts }}>
-                  {current.subject}
-                </span>
-              </div>
-
-              <p className="mt-2.5 text-[14.5px] font-semibold leading-snug" style={{ color: ui.tp }}>
-                {current.topic}
-              </p>
-
-              <div className="mt-3 flex items-center gap-4 text-[12.5px] font-medium" style={{ color: ui.ts }}>
-                <span className="inline-flex items-center gap-1.5">
-                  <MapPin size={13} style={{ color: accentInk(ui) }} /> {current.room}
-                </span>
-                <span className="inline-flex items-center gap-1.5 tabular-nums">
-                  <Clock size={13} style={{ color: accentInk(ui) }} /> {current.time} – {current.end}
-                </span>
-              </div>
-            </div>
-          ) : null}
-
-          {/* İki bölümü ayıran ders ilerleme çubuğu */}
-          <div className="h-[3px] w-full" style={{ background: `color-mix(in srgb, ${ACCENT} 15%, transparent)` }}>
-            <motion.div
-              className="h-full"
-              style={{ background: 'var(--c-action)' }}
-              initial={{ width: 0 }}
-              animate={{ width: `${progress * 100}%` }}
-              transition={{ duration: 1.1, ease: EASE }}
-            />
-          </div>
-
-          {next ? (
-            <div
-              className="px-4 py-3"
-              style={{ background: ui.isDark ? 'rgba(255,255,255,0.028)' : 'rgba(13,27,42,0.028)' }}
-            >
-              <div className="flex items-center justify-between gap-3">
-                <div className="min-w-0">
-                  <div className="flex items-center gap-1.5">
-                    <motion.span
-                      animate={{ y: [2, -2, 2] }}
-                      transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
-                      className="inline-flex"
-                    >
-                      <ChevronUp size={13} style={{ color: ui.tm }} />
-                    </motion.span>
-                    <span className="text-[10px] font-bold uppercase tracking-[0.2em]" style={{ color: ui.tm }}>
-                      Sırada
-                    </span>
-                  </div>
-                  <p className="text-[14px] font-bold truncate mt-1.5" style={{ color: ui.ts }}>
-                    {next.branch} · {next.topic}
-                  </p>
-                  <p className="text-[11.5px] truncate tabular-nums" style={{ color: ui.tm }}>
-                    {next.time} · {next.room}
-                  </p>
-                </div>
-
-                <div className="shrink-0 text-right">
-                  <p className="text-[22px] font-bold tabular-nums leading-none tracking-[-0.02em]" style={{ color: ui.ts }}>
-                    {toNextMin}:{toNextSec}
-                  </p>
-                  <p className="text-[9.5px] font-semibold uppercase tracking-[0.16em] mt-1.5" style={{ color: ui.tm }}>
-                    Başlamasına
-                  </p>
-                </div>
-              </div>
-            </div>
-          ) : null}
-        </div>
-      </div>
-    </motion.div>
-  );
-}
-
-function Hero({ ui }: { ui: Ui }) {
-  const [now, setNow] = useState<Date | null>(null);
-  useEffect(() => {
-    setNow(new Date());
-  }, []);
-
-  const dateLabel = now ? now.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', weekday: 'long' }) : '';
-  const greeting = now ? (now.getHours() < 12 ? 'Günaydın' : now.getHours() < 18 ? 'İyi günler' : 'İyi akşamlar') : 'Merhaba';
-
-  return (
-    <div className="relative py-7 sm:py-8">
-      {/* Alttaki kart ızgarasıyla aynı sütun yapısı: sağdaki blok tam hizalanır */}
-      <div className="grid grid-cols-1 xl:grid-cols-3 gap-5 items-center">
-        <div className="xl:col-span-2 min-w-0 px-5 sm:px-6">
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: EASE }}
-            className="flex items-center gap-2.5 mb-3"
-          >
-            <OltviaEmblem size={18} isDark={ui.isDark} />
-            <span className="text-[11px] font-bold uppercase tracking-[0.2em]" style={{ color: ui.tm }}>
-              Öğretmen
-            </span>
-          </motion.div>
-
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: EASE, delay: 0.06 }}
-            className="text-[36px] sm:text-[46px] font-bold tracking-[-0.035em] leading-[1.04]"
-            style={{ color: ui.tp }}
-          >
-            {greeting}, {TEACHER.firstName} Hoca
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: EASE, delay: 0.12 }}
-            className="mt-3 text-[15px] leading-relaxed max-w-[62ch]"
-            style={{ color: ui.ts }}
-          >
-            Bugün <strong style={{ color: ui.tp }}>5 dersin</strong> var,{' '}
-            <strong style={{ color: ui.tp }}>23 ödev</strong> değerlendirmeni bekliyor. 12-A&apos;da türev kazanımı
-            kritik seviyede.
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: EASE, delay: 0.18 }}
-            className="mt-5 flex flex-wrap items-center gap-2.5"
-          >
-            <Chip ui={ui} tone="green">● {TEACHER.title}</Chip>
-            <Chip ui={ui}>{TEACHER.school}</Chip>
-            <Chip ui={ui}>{dateLabel}</Chip>
-          </motion.div>
-        </div>
-
-        <NowCard ui={ui} />
-      </div>
-    </div>
-  );
-}
-
-/* ─────────────────────────── 2. Bugünün ders akışı ─────────────────────── */
-
-/* Yol haritası geometrisi: gün, soldan sağa akan dalgalı bir güzergâh olarak çizilir. */
-const ROAD = {
-  x0: 36,
-  x1: 964,
-  cy: 150,
-  amp: 38,
-  stops: [110, 305, 500, 695, 890],
-  viewBox: '0 44 1000 250',
-};
-
-function roadY(x: number): number {
-  const span = ROAD.stops[ROAD.stops.length - 1] - ROAD.stops[0];
-  return ROAD.cy - ROAD.amp * Math.sin(((x - ROAD.stops[0]) / span) * 2 * Math.PI);
-}
-
-/**
- * Sayfa kaydırıldıkça güzergâhın ne kadarının geçildiğini veren oran.
- * Kart görüntü alanından geçerken 0'dan 1'e yükselir.
- */
-function useScrollRouteProgress(ref: React.RefObject<HTMLElement>) {
-  const [progress, setProgress] = useState(0);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-
-    let scroller: HTMLElement | null = el.parentElement;
-    while (scroller) {
-      const oy = getComputedStyle(scroller).overflowY;
-      if (oy === 'auto' || oy === 'scroll') break;
-      scroller = scroller.parentElement;
-    }
-
-    let raf = 0;
-    const measure = () => {
-      raf = 0;
-      const rect = el.getBoundingClientRect();
-      const viewH = scroller ? scroller.clientHeight : window.innerHeight;
-      const top = scroller ? rect.top - scroller.getBoundingClientRect().top : rect.top;
-      const raw = (viewH - top) / (viewH + rect.height);
-      setProgress(Math.min(1, Math.max(0, raw)));
-    };
-
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(measure);
-    };
-
-    measure();
-    const target: HTMLElement | Window = scroller ?? window;
-    target.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    return () => {
-      target.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-      if (raf) cancelAnimationFrame(raf);
-    };
-  }, [ref]);
-
-  return progress;
-}
-
-function TodayTimeline({ ui }: { ui: Ui }) {
-  const [hovered, setHovered] = useState<number | null>(null);
-  const wrapRef = useRef<HTMLDivElement>(null);
-  const pathRef = useRef<SVGPathElement>(null);
-  const [length, setLength] = useState(0);
-  const [marker, setMarker] = useState({ x: ROAD.x0, y: roadY(ROAD.x0) });
-
-  const progress = useScrollRouteProgress(wrapRef);
-
-  const roadPath = useMemo(() => {
-    let d = `M ${ROAD.x0} ${roadY(ROAD.x0).toFixed(2)}`;
-    for (let x = ROAD.x0 + 4; x <= ROAD.x1; x += 4) d += ` L ${x} ${roadY(x).toFixed(2)}`;
-    return d;
-  }, []);
-
-  const nowIdx = Math.max(0, LESSONS.findIndex(l => l.state === 'now'));
-
-  // Güzergâh başından mevcut derse kadar olan uzunluk: imleç buradan ileri gitmez.
-  const [limit, setLimit] = useState(0);
-
-  useEffect(() => {
-    const path = pathRef.current;
-    if (!path) return;
-    const total = path.getTotalLength();
-    setLength(total);
-
-    // Mevcut durağın x koordinatına denk gelen yay uzunluğu ikili aramayla bulunur
-    const targetX = ROAD.stops[nowIdx];
-    let lo = 0;
-    let hi = total;
-    for (let i = 0; i < 24; i += 1) {
-      const mid = (lo + hi) / 2;
-      if (path.getPointAtLength(mid).x < targetX) lo = mid;
-      else hi = mid;
-    }
-    setLimit((lo + hi) / 2);
-  }, [roadPath, nowIdx]);
-
-  useEffect(() => {
-    const path = pathRef.current;
-    if (!path || !limit) return;
-    const pt = path.getPointAtLength(progress * limit);
-    setMarker({ x: pt.x, y: pt.y });
-  }, [progress, limit]);
-
-  const doneCount = LESSONS.filter(l => l.state === 'done').length;
-
-  return (
-    <GlassCard ui={ui}>
-      <CardHead
-        ui={ui}
-        icon={CalendarDays}
-        title="Günün Yolculuğu"
-        sub={`${LESSONS.length} durak · ${doneCount} tamamlandı`}
-        tint={accentInk(ui)}
-        action={
-          <button
-            onClick={() => goTab('ders-programi')}
-            className="inline-flex items-center gap-1 text-[12px] font-semibold hover:opacity-70 transition-opacity"
-            style={{ color: accentInk(ui) }}
-          >
-            Tüm program <ChevronRight size={14} />
-          </button>
-        }
-      />
-
-      <div ref={wrapRef} className="px-3 pb-5 flex items-center">
-        <svg viewBox={ROAD.viewBox} className="w-full h-auto overflow-visible">
-          <defs>
-          </defs>
-
-          {/* Güzergâhın zemini */}
-          <path
-            ref={pathRef}
-            d={roadPath}
-            fill="none"
-            stroke={ui.isDark ? 'rgba(255,255,255,0.07)' : 'rgba(13,27,42,0.05)'}
-            strokeWidth={13}
-            strokeLinecap="round"
-          />
-
-          {/* Henüz geçilmemiş bölüm: noktalı yol */}
-          <path
-            d={roadPath}
-            fill="none"
-            stroke={ui.isDark ? 'rgba(255,255,255,0.20)' : 'rgba(13,27,42,0.20)'}
-            strokeWidth={3}
-            strokeLinecap="round"
-            strokeDasharray="1 11"
-          />
-
-          {/* Geçilen bölüm: kaydırmayla dolan gradyan şerit */}
-          {limit > 0 ? (
-            <path
-              d={roadPath}
-              fill="none"
-              stroke={ACCENT}
-              strokeWidth={4}
-              strokeLinecap="round"
-              strokeDasharray={`${limit * progress} ${length}`}
-            />
-          ) : null}
-
-          {/* Varış noktası: bayrak */}
-          <g transform={`translate(${ROAD.x1 - 2}, ${roadY(ROAD.x1)})`}>
-            <line x1="0" y1="2" x2="0" y2="-26" stroke={ui.tm} strokeWidth="2" strokeLinecap="round" />
-            <path d="M 0 -26 L 20 -20 L 0 -14 Z" fill={CORAL} />
-            <circle cx="0" cy="3" r="3" fill={ui.tm} />
-          </g>
-
-          {LESSONS.map((l, i) => {
-            const cx = ROAD.stops[i];
-            const cy = roadY(cx);
-            const isNow = l.state === 'now';
-            const isDone = l.state === 'done';
-            const tint = isNow ? ACCENT : isDone ? MINT : ui.isDark ? 'rgba(255,255,255,0.30)' : 'rgba(13,27,42,0.26)';
-
-            const above = i % 2 === 0;
-            const boxH = 62;
-            const boxW = 188;
-            const boxY = above ? cy - 26 - boxH : cy + 26;
-            const boxX = cx - boxW / 2;
-            const dim = hovered !== null && hovered !== i;
-
-            return (
-              <g
-                key={l.slot}
-                opacity={dim ? 0.4 : 1}
-                style={{ transition: 'opacity 0.25s', cursor: 'pointer' }}
-                onMouseEnter={() => setHovered(i)}
-                onMouseLeave={() => setHovered(null)}
-              >
-                <motion.line
-                  x1={cx}
-                  y1={above ? cy - 13 : cy + 13}
-                  x2={cx}
-                  y2={above ? boxY + boxH : boxY}
-                  stroke={tint}
-                  strokeWidth={1.5}
-                  strokeDasharray="2 3"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ duration: 0.4, delay: 0.5 + i * 0.1 }}
-                />
-
-                <motion.g
-                  initial={{ opacity: 0, y: above ? 12 : -12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, ease: EASE, delay: 0.5 + i * 0.1 }}
-                >
-                  <rect
-                    x={boxX}
-                    y={boxY}
-                    width={boxW}
-                    height={boxH}
-                    rx={16}
-                    fill={
-                      isNow
-                        ? ui.isDark
-                          ? 'rgba(65,90,119,0.22)'
-                          : 'rgba(65,90,119,0.10)'
-                        : ui.isDark
-                        ? 'rgba(255,255,255,0.045)'
-                        : 'rgba(255,255,255,0.78)'
-                    }
-                    stroke={isNow ? `color-mix(in srgb, ${ACCENT} 40%, transparent)` : ui.line}
-                    strokeWidth={1}
-                  />
-                  <text x={boxX + 16} y={boxY + 23} fontSize={15} fontWeight={700} fill={isNow ? accentInk(ui) : ui.tp}>
-                    {l.time}
-                  </text>
-                  <text x={boxX + 62} y={boxY + 23} fontSize={11} fill={ui.tm}>
-                    – {l.end}
-                  </text>
-                  <text x={boxX + 16} y={boxY + 41} fontSize={12.5} fontWeight={700} fill={ui.tp}>
-                    {l.branch} · {l.subject}
-                  </text>
-                  <text x={boxX + 16} y={boxY + 55} fontSize={10.5} fill={ui.tm}>
-                    {l.topic.length > 26 ? `${l.topic.slice(0, 25)}…` : l.topic} · {l.room}
-                  </text>
-                </motion.g>
-
-                {isNow ? (
-                  <>
-                    <circle cx={cx} cy={cy} r={13} fill={ACCENT} />
-                    <circle cx={cx} cy={cy} r={5} fill="#FFFFFF" />
-                  </>
-                ) : isDone ? (
-                  <>
-                    <circle cx={cx} cy={cy} r={12} fill={MINT} />
-                    <path
-                      d={`M ${cx - 5} ${cy} l 3.5 3.5 L ${cx + 5.5} ${cy - 4.5}`}
-                      fill="none"
-                      stroke={ui.isDark ? '#0D1B2A' : '#FFFFFF'}
-                      strokeWidth={2.2}
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </>
-                ) : (
-                  <>
-                    <circle cx={cx} cy={cy} r={11} fill={ui.isDark ? '#0D1B2A' : '#FFFFFF'} stroke={tint} strokeWidth={2} />
-                    <circle cx={cx} cy={cy} r={3} fill={tint} />
-                  </>
-                )}
-              </g>
-            );
-          })}
-
-          {/* Yolda ilerleyen OLTVIA amblemi — konumu sayfa kaydırmasıyla belirlenir */}
-          <g transform={`translate(${marker.x}, ${marker.y})`} style={{ pointerEvents: 'none' }}>
-            <circle r="19" fill={ACCENT} opacity="0.18" />
-            <circle
-              r="15"
-              fill={ui.isDark ? '#0D1B2A' : '#FFFFFF'}
-              stroke={ACCENT}
-              strokeWidth="2"
-            />
-            <g transform="translate(-10.5, -10.5) scale(0.21)">
-              <path d="M 78 28 A 36 36 0 1 0 78 72" stroke={ui.isDark ? '#FFFFFF' : '#0D1B2A'} strokeWidth="15" fill="none" />
-              <circle cx="78" cy="28" r="8.5" fill={ACCENT} />
-              <circle cx="78" cy="72" r="8.5" fill={CORAL} />
-              <circle cx="45" cy="40" r="10" fill={ui.isDark ? '#FFFFFF' : '#0D1B2A'} />
-              <path d="M 25 68 A 20 20 0 0 1 65 68 Z" fill={ui.isDark ? '#FFFFFF' : '#0D1B2A'} />
-            </g>
-          </g>
-        </svg>
-      </div>
-    </GlassCard>
-  );
-}
-
 
 /* ─────────────────────────── 3. Şube net trendi ────────────────────────── */
 /** Tek bir net ölçümünün şube sütunları. */
@@ -1030,6 +509,7 @@ function TopicStrip({
   label,
   rows,
   color,
+  ink,
   kind,
   icon: Icon,
   show,
@@ -1039,6 +519,7 @@ function TopicStrip({
   label: string;
   rows: { topic: string; rate: number }[];
   color: string;
+  ink: string;
   kind: 'correct' | 'wrong';
   icon: React.ElementType;
   show: boolean;
@@ -1058,56 +539,36 @@ function TopicStrip({
           return (
             <motion.div
               key={r.topic}
-              className="relative flex items-center gap-3 pl-4 pr-3 py-2.5 rounded-[16px] overflow-hidden"
+              className="relative flex items-center gap-3 px-3.5 py-2.5 rounded-[16px] overflow-hidden"
               style={{
-                background: ui.isDark ? 'rgba(255,255,255,0.035)' : 'rgba(255,255,255,0.55)',
-                border: `1px solid ${ui.line}`,
+                background: `linear-gradient(135deg, color-mix(in srgb, ${color} ${ui.isDark ? '14%' : '11%'}, transparent) 0%, ${ui.isDark ? 'rgba(255,255,255,0.03)' : 'rgba(255,255,255,0.62)'} 70%)`,
+                border: `1px solid color-mix(in srgb, ${color} 28%, transparent)`,
               }}
               initial={{ opacity: 0, x: -10 }}
               animate={show ? { opacity: 1, x: 0 } : { opacity: 0, x: -10 }}
               transition={{ duration: 0.4, ease: EASE, delay }}
-              whileHover={{ x: 3 }}
+              whileHover={{ x: 2 }}
             >
-              {/* Sol kenardaki renk şeridi */}
-              <motion.span
-                className="absolute left-0 top-0 bottom-0 w-[3px] rounded-r-full"
-                style={{ background: color }}
-                initial={{ scaleY: 0 }}
-                animate={{ scaleY: show ? 1 : 0 }}
-                transition={{ duration: 0.4, ease: EASE, delay }}
-              />
-
               <div
                 className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0"
-                style={{ background: `color-mix(in srgb, ${color} 11%, transparent)`, border: `1px solid color-mix(in srgb, ${color} 19%, transparent)` }}
+                style={{ background: `color-mix(in srgb, ${color} 18%, transparent)`, border: `1px solid color-mix(in srgb, ${color} 32%, transparent)` }}
               >
-                <Icon size={13} style={{ color }} />
+                <Icon size={13.5} style={{ color: ink }} />
               </div>
 
               <div className="min-w-0 flex-1">
                 <p className="text-[12.5px] font-semibold truncate" style={{ color: ui.tp }}>
                   {r.topic}
                 </p>
-                <div className="flex items-center gap-1.5 mt-1">
-                  <div className="flex items-center gap-[3px]">
-                    {[0, 1, 2].map(d => (
-                      <motion.span
-                        key={d}
-                        className="h-[3px] w-3.5 rounded-full"
-                        style={{ background: d < level.dots ? color : ui.soft }}
-                        initial={{ scaleX: 0 }}
-                        animate={{ scaleX: show ? 1 : 0 }}
-                        transition={{ duration: 0.3, ease: EASE, delay: delay + 0.15 + d * 0.07 }}
-                      />
-                    ))}
-                  </div>
-                  <span className="text-[9.5px] font-bold uppercase tracking-[0.12em]" style={{ color }}>
+                <div className="flex items-center gap-1.5 mt-0.5">
+                  <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: color }} />
+                  <span className="text-[10px] font-bold uppercase tracking-[0.12em]" style={{ color: ink }}>
                     {level.label}
                   </span>
                 </div>
               </div>
 
-              <span className="text-[14px] font-bold tabular-nums shrink-0" style={{ color }}>
+              <span className="text-[14.5px] font-bold tabular-nums shrink-0" style={{ color: ink }}>
                 %<Counter to={r.rate} duration={900} start={show} />
               </span>
             </motion.div>
@@ -1158,7 +619,10 @@ function ClassRanking({ ui }: { ui: Ui }) {
               className="relative flex items-center gap-3 py-2.5 rounded-xl"
               style={{
                 borderTop: i === 0 ? 'none' : `1px solid ${ui.line}`,
-                background: isFirst ? `color-mix(in srgb, ${CORAL} 5%, transparent)` : 'transparent',
+                background: isFirst
+                  ? `linear-gradient(135deg, color-mix(in srgb, ${CORAL} ${ui.isDark ? '14%' : '13%'}, transparent) 0%, rgba(255,255,255,${ui.isDark ? '0.025' : '0.52'}) 72%)`
+                  : 'transparent',
+                border: isFirst ? `1px solid color-mix(in srgb, ${CORAL} ${ui.isDark ? '28%' : '34%'}, transparent)` : undefined,
               }}
             >
               {isFirst && inView ? <FirstPlaceSweep color={CORAL} /> : null}
@@ -1178,10 +642,17 @@ function ClassRanking({ ui }: { ui: Ui }) {
                   </span>
                 </div>
 
-                <div className="mt-1.5 h-[2px] rounded-full" style={{ background: ui.soft }}>
+                <div
+                  className="mt-2 h-[3px] rounded-full overflow-hidden"
+                  style={{ background: ui.isDark ? 'rgba(255,255,255,0.08)' : 'rgba(13,27,42,0.08)' }}
+                >
                   <motion.div
                     className="h-full rounded-full"
-                    style={{ background: isFirst ? CORAL : `color-mix(in srgb, ${ACCENT} 60%, transparent)` }}
+                    style={{
+                      background: isFirst
+                        ? `linear-gradient(90deg, ${CORAL}, var(--c-sand-soft))`
+                        : `linear-gradient(90deg, color-mix(in srgb, ${ACCENT} 70%, transparent), var(--c-steel-soft))`,
+                    }}
                     initial={{ width: 0 }}
                     animate={{ width: inView ? `${pct}%` : 0 }}
                     transition={{ duration: 0.85, ease: EASE, delay: barDelay }}
@@ -1191,15 +662,15 @@ function ClassRanking({ ui }: { ui: Ui }) {
 
               <div className="shrink-0 text-right pr-1">
                 <span
-                  className="leading-none tabular-nums"
-                  style={{ fontFamily: SERIF, fontSize: isFirst ? 22 : 20, color: ui.tp }}
+                  className="leading-none tabular-nums font-bold tracking-tight"
+                  style={{ fontFamily: SERIF, fontSize: isFirst ? 20 : 18, color: ui.tp }}
                 >
                   <Counter to={c.net} decimals={2} duration={1100} start={inView} />
                 </span>
                 <span className="text-[10.5px] ml-1" style={{ color: ui.tm }}>
                   / {MATH_MAX}
                 </span>
-                <p className="text-[10px] font-semibold tabular-nums mt-0.5" style={{ color: 'var(--sage-ink)' }}>
+                <p className="text-[11px] font-semibold tabular-nums mt-0.5" style={{ color: 'var(--sage-ink)' }}>
                   +{diff}
                 </p>
               </div>
@@ -1212,6 +683,7 @@ function ClassRanking({ ui }: { ui: Ui }) {
           label="En Çok Doğru Yapılan Konu"
           rows={MATH_TOPIC_BEST.slice(0, 1)}
           color={MINT}
+          ink="var(--sage-ink)"
           kind="correct"
           icon={CheckCircle2}
           show={inView}
@@ -1258,7 +730,10 @@ function StudentRanking({ ui }: { ui: Ui }) {
               className="relative flex items-center gap-3 py-2.5 rounded-xl"
               style={{
                 borderTop: i === 0 ? 'none' : `1px solid ${ui.line}`,
-                background: isFirst ? `color-mix(in srgb, ${CORAL} 5%, transparent)` : 'transparent',
+                background: isFirst
+                  ? `linear-gradient(135deg, color-mix(in srgb, ${CORAL} ${ui.isDark ? '14%' : '13%'}, transparent) 0%, rgba(255,255,255,${ui.isDark ? '0.025' : '0.52'}) 72%)`
+                  : 'transparent',
+                border: isFirst ? `1px solid color-mix(in srgb, ${CORAL} ${ui.isDark ? '28%' : '34%'}, transparent)` : undefined,
               }}
             >
               {isFirst && inView ? <FirstPlaceSweep color={CORAL} /> : null}
@@ -1268,8 +743,13 @@ function StudentRanking({ ui }: { ui: Ui }) {
               <div
                 className="w-8 h-8 rounded-full flex items-center justify-center shrink-0 text-[11px] font-bold"
                 style={{
-                  background: isFirst ? CORAL : ui.soft,
-                  color: isFirst ? '#0D1B2A' : ui.ts,
+                  background: isFirst
+                    ? `linear-gradient(145deg, color-mix(in srgb, ${CORAL} 26%, transparent) 0%, color-mix(in srgb, ${CORAL} 11%, transparent) 100%)`
+                    : `linear-gradient(145deg, color-mix(in srgb, ${ACCENT} 18%, transparent) 0%, color-mix(in srgb, ${ACCENT} 7%, transparent) 100%)`,
+                  border: isFirst
+                    ? `1px solid color-mix(in srgb, ${CORAL} 42%, transparent)`
+                    : `1px solid color-mix(in srgb, ${ACCENT} 28%, transparent)`,
+                  color: isFirst ? 'var(--sand-ink)' : 'var(--steel-ink)',
                 }}
               >
                 {st.name.split(' ').map(n => n[0]).join('')}
@@ -1284,8 +764,12 @@ function StudentRanking({ ui }: { ui: Ui }) {
                     {st.name}
                   </span>
                   <span
-                    className="text-[10px] px-1.5 py-0.5 rounded-md shrink-0"
-                    style={{ color: ui.tm, background: ui.soft }}
+                    className="text-[10px] font-medium px-1.5 py-0.5 rounded-md shrink-0"
+                    style={{
+                      color: isFirst ? 'var(--sand-ink)' : ui.ts,
+                      background: isFirst ? `color-mix(in srgb, ${CORAL} 14%, transparent)` : ui.soft,
+                      border: `1px solid ${isFirst ? `color-mix(in srgb, ${CORAL} 26%, transparent)` : ui.line}`,
+                    }}
                   >
                     {st.branch}
                   </span>
@@ -1297,8 +781,8 @@ function StudentRanking({ ui }: { ui: Ui }) {
 
               <div className="shrink-0 text-right pr-1">
                 <span
-                  className="leading-none tabular-nums"
-                  style={{ fontFamily: SERIF, fontSize: isFirst ? 22 : 20, color: ui.tp }}
+                  className="leading-none tabular-nums font-bold tracking-tight"
+                  style={{ fontFamily: SERIF, fontSize: isFirst ? 20 : 18, color: ui.tp }}
                 >
                   <Counter to={st.net} decimals={2} duration={1100} start={inView} />
                 </span>
@@ -1314,7 +798,8 @@ function StudentRanking({ ui }: { ui: Ui }) {
           ui={ui}
           label="En Çok Yanlış Yapılan Konu"
           rows={MATH_TOPIC_WORST.slice(0, 1)}
-          color={CORAL}
+          color={CLAY}
+          ink="var(--clay-ink)"
           kind="wrong"
           icon={AlertTriangle}
           show={inView}
@@ -1334,134 +819,6 @@ function ExamRankings({ ui }: { ui: Ui }) {
   );
 }
 
-
-/* ─────────────────────────── 4. OLTVIA Asistan ─────────────────────────── */
-
-const AI_LINE =
-  '12-A sınıfında türev kazanımında başarı %38. Bu 3 denemedir düşüyor. Sınıfa özel 12 soruluk tekrar testi hazırladım.';
-
-/** Mesajlaşma uygulamalarındaki "yazıyor" göstergesi. */
-function TypingDots({ color }: { color: string }) {
-  return (
-    <span className="inline-flex items-center gap-[5px]">
-      {[0, 1, 2].map(i => (
-        <motion.span
-          key={i}
-          className="block w-[7px] h-[7px] rounded-full"
-          style={{ background: color }}
-          animate={{ y: [0, -5, 0], opacity: [0.45, 1, 0.45] }}
-          transition={{ duration: 1.1, repeat: Infinity, ease: 'easeInOut', delay: i * 0.16 }}
-        />
-      ))}
-    </span>
-  );
-}
-
-function AiCard({ ui }: { ui: Ui }) {
-  const reduce = useReducedMotion();
-  const [phase, setPhase] = useState<'typing' | 'message'>(reduce ? 'message' : 'typing');
-
-  useEffect(() => {
-    if (reduce) return;
-    const t = setTimeout(() => setPhase('message'), 2200);
-    return () => clearTimeout(t);
-  }, [reduce]);
-
-  return (
-    <div className="relative rounded-[26px] overflow-hidden h-full flex flex-col" style={ui.glass}>
-      <div className="px-6 py-6 flex-1 flex flex-col justify-center">
-        <div>
-          <div className="flex items-center gap-3">
-            <div
-              className="w-10 h-10 rounded-2xl flex items-center justify-center shrink-0"
-              style={{ background: ui.soft, border: `1px solid ${ui.line}` }}
-            >
-              <OltviaEmblem size={22} isDark={ui.isDark} />
-            </div>
-
-            <div className="min-w-0">
-              <div className="flex items-center gap-1.5">
-                <OltviaWordmark isDark={ui.isDark} />
-                <span className="text-[15px] font-bold tracking-tight" style={{ color: ui.tp }}>
-                  Asistan
-                </span>
-              </div>
-              <p className="text-[11px] mt-0.5" style={{ color: phase === 'typing' ? accentInk(ui) : ui.tm }}>
-                {phase === 'typing' ? 'yazıyor…' : 'Sınıf verilerini az önce analiz etti'}
-              </p>
-            </div>
-          </div>
-
-          <div className="mt-4 min-h-[132px]">
-            <AnimatePresence mode="wait">
-              {phase === 'typing' ? (
-                <motion.div
-                  key="typing"
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -8 }}
-                  transition={{ duration: 0.3, ease: EASE }}
-                  className="inline-flex items-center rounded-[18px] rounded-tl-md px-4 py-3.5"
-                  style={{
-                    background: ui.isDark ? 'rgba(255,255,255,0.055)' : 'rgba(65,90,119,0.07)',
-                    border: `1px solid ${ui.line}`,
-                  }}
-                >
-                  <TypingDots color={accentInk(ui)} />
-                </motion.div>
-              ) : (
-                <motion.div
-                  key="message"
-                  initial={{ opacity: 0, y: 12, scale: 0.97 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  transition={{ duration: 0.5, ease: EASE }}
-                >
-                  <div
-                    className="rounded-[18px] rounded-tl-md px-4 py-3.5"
-                    style={{
-                      background: ui.isDark ? 'rgba(255,255,255,0.045)' : 'rgba(65,90,119,0.055)',
-                      border: `1px solid ${ui.line}`,
-                    }}
-                  >
-                    <p className="text-[13.5px] leading-[1.65]" style={{ color: ui.ts }}>
-                      {AI_LINE}
-                    </p>
-                  </div>
-
-                  <motion.div
-                    className="mt-4 flex flex-wrap gap-2.5"
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.45, ease: EASE, delay: 0.35 }}
-                  >
-                    <motion.button
-                      whileHover={{ scale: 1.03 }}
-                      whileTap={{ scale: 0.97 }}
-                      onClick={() => openTool('intervention', { branch: '12-A', topic: 'Türev', kind: 'test' })}
-                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-[12.5px] font-semibold text-white"
-                      style={{ background: 'var(--c-action)' }}
-                    >
-                      Tekrar testini gönder <ArrowRight size={14} />
-                    </motion.button>
-                    <motion.button
-                      whileHover={{ scale: 1.03 }}
-                      whileTap={{ scale: 0.97 }}
-                      onClick={() => openTool('assistant', CLASS_DERIVATIVE_CONTEXT)}
-                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-[12.5px] font-semibold"
-                      style={{ color: ui.tp, background: ui.soft, border: `1px solid ${ui.line}` }}
-                    >
-                      OLTVAI ile İncele
-                    </motion.button>
-                  </motion.div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
 
 /* ─────────────────────────── 5. Risk listesi ───────────────────────────── */
 
@@ -1486,7 +843,7 @@ function FallChart({ points, color, delay }: { points: number[]; color: string; 
     <svg width={W} height={H} className="overflow-visible shrink-0">
       <defs>
         <linearGradient id={gid} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor={color} stopOpacity="0.32" />
+          <stop offset="0%" stopColor={color} stopOpacity="0.38" />
           <stop offset="100%" stopColor={color} stopOpacity="0" />
         </linearGradient>
       </defs>
@@ -1501,7 +858,7 @@ function FallChart({ points, color, delay }: { points: number[]; color: string; 
         d={line}
         fill="none"
         stroke={color}
-        strokeWidth={2}
+        strokeWidth={2.2}
         strokeLinecap="round"
         strokeLinejoin="round"
         initial={{ pathLength: 0 }}
@@ -1511,7 +868,7 @@ function FallChart({ points, color, delay }: { points: number[]; color: string; 
       <motion.circle
         cx={last[0]}
         cy={last[1]}
-        r={2.8}
+        r={3}
         fill={color}
         initial={{ scale: 0 }}
         animate={{ scale: [0, 1.5, 1] }}
@@ -1528,6 +885,28 @@ const RISK_ACTIONS: Array<{ kind: InterventionKind; label: string }> = [
 ];
 
 function RiskList({ ui }: { ui: Ui }) {
+  const [sentMap, setSentMap] = useState<Record<string, { kind: string; label: string; time: string }>>({});
+
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem('oltvia_risk_actions_v1') || '{}');
+      if (saved && typeof saved === 'object') setSentMap(saved);
+    } catch {
+      // ignore
+    }
+    const onSent = (e: Event) => {
+      const d = (e as CustomEvent).detail;
+      if (d?.studentName) {
+        setSentMap((prev) => ({
+          ...prev,
+          [d.studentName]: { kind: d.kind, label: d.label, time: d.time },
+        }));
+      }
+    };
+    window.addEventListener('oltvia_intervention_sent', onSent);
+    return () => window.removeEventListener('oltvia_intervention_sent', onSent);
+  }, []);
+
   return (
     <GlassCard ui={ui} className="h-full flex flex-col">
       <CardHead
@@ -1535,12 +914,12 @@ function RiskList({ ui }: { ui: Ui }) {
         icon={AlertTriangle}
         title="Risk Altındaki Öğrenciler"
         sub="4 öğrenci erken uyarı veriyor"
-        tint={CORAL}
+        tint={CLAY}
         action={
           <button
             onClick={() => goTab('rehberlik-pdr')}
             className="inline-flex items-center gap-1 text-[12px] font-semibold hover:opacity-70 transition-opacity"
-            style={{ color: 'var(--sand-ink)' }}
+            style={{ color: 'var(--clay-ink)' }}
           >
             PDR <ChevronRight size={14} />
           </button>
@@ -1558,25 +937,20 @@ function RiskList({ ui }: { ui: Ui }) {
               initial={{ opacity: 0, x: -12 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.5, ease: EASE, delay: 0.08 + i * 0.08 }}
-              className="group relative pl-5 pr-3 py-3 rounded-[18px] overflow-hidden"
+              className="group relative px-3.5 py-3 rounded-[18px] overflow-hidden"
               style={{
-                background: ui.isDark ? 'rgba(255,255,255,0.035)' : 'rgba(255,255,255,0.55)',
-                border: `1px solid ${ui.line}`,
+                background: `linear-gradient(135deg, color-mix(in srgb, ${level.color} ${ui.isDark ? '13%' : '10%'}, transparent) 0%, ${ui.isDark ? 'rgba(255,255,255,0.03)' : 'rgba(255,255,255,0.62)'} 70%)`,
+                border: `1px solid color-mix(in srgb, ${level.color} 26%, transparent)`,
               }}
             >
-              {/* Sol kenardaki risk şeridi */}
-              <motion.span
-                className="absolute left-0 top-0 bottom-0 w-[3px] rounded-r-full"
-                style={{ background: level.color }}
-                initial={{ scaleY: 0 }}
-                animate={{ scaleY: 1 }}
-                transition={{ duration: 0.5, ease: EASE, delay: 0.08 + i * 0.08 }}
-              />
-
               <div className="flex items-center gap-3">
               <div
-                className="w-9 h-9 rounded-full flex items-center justify-center shrink-0 text-[12px] font-bold text-white dark:text-[#0D1B2A]"
-                style={{ background: level.color }}
+                className="w-9 h-9 rounded-full flex items-center justify-center shrink-0 text-[11.5px] font-bold"
+                style={{
+                  background: `linear-gradient(145deg, color-mix(in srgb, ${level.color} 24%, transparent) 0%, color-mix(in srgb, ${level.color} 10%, transparent) 100%)`,
+                  border: `1px solid color-mix(in srgb, ${level.color} 40%, transparent)`,
+                  color: level.ink,
+                }}
               >
                 {r.name.split(' ').map(n => n[0]).join('')}
               </div>
@@ -1586,37 +960,45 @@ function RiskList({ ui }: { ui: Ui }) {
                   <p className="text-[13px] font-semibold truncate" style={{ color: ui.tp }}>
                     {r.name}
                   </p>
-                  <span className="text-[10.5px] px-1.5 py-0.5 rounded-md shrink-0" style={{ color: ui.tm, background: ui.soft }}>
+                  <span
+                    className="text-[10px] font-medium px-1.5 py-0.5 rounded-md shrink-0"
+                    style={{ color: ui.ts, background: ui.soft, border: `1px solid ${ui.line}` }}
+                  >
                     {r.branch}
                   </span>
                 </div>
-                <p className="text-[11.5px] truncate mt-0.5" style={{ color: ui.tm }}>
+                <p className="text-[11.5px] truncate mt-0.5" style={{ color: ui.ts }}>
                   {r.note}
                 </p>
-                {/* Risk seviyesi göstergesi */}
-                <div className="flex items-center gap-1.5 mt-1.5">
-                  <div className="flex items-center gap-[3px]">
-                    {[0, 1, 2].map(d => (
-                      <motion.span
-                        key={d}
-                        className="h-[3px] w-4 rounded-full"
-                        style={{ background: d < level.dots ? level.color : ui.soft }}
-                        initial={{ scaleX: 0 }}
-                        animate={{ scaleX: 1 }}
-                        transition={{ duration: 0.35, ease: EASE, delay: delay + d * 0.08 }}
-                      />
-                    ))}
-                  </div>
-                  <span className="text-[10px] font-bold uppercase tracking-[0.12em]" style={{ color: level.color }}>
-                    {level.label}
+                <div className="flex flex-wrap items-center gap-2 mt-1">
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: level.color }} />
+                    <span className="text-[10px] font-bold uppercase tracking-[0.12em]" style={{ color: level.ink }}>
+                      {level.label}
+                    </span>
                   </span>
+                  {sentMap[r.name] && (
+                    <span
+                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold"
+                      style={{
+                        color: 'var(--sage-ink)',
+                        background: 'color-mix(in srgb, var(--c-sage) 15%, transparent)',
+                        border: '1px solid color-mix(in srgb, var(--c-sage) 30%, transparent)',
+                      }}
+                    >
+                      <CheckCircle2 size={10.5} />
+                      {sentMap[r.name].label} · {sentMap[r.name].time}
+                    </span>
+                  )}
                 </div>
               </div>
 
               <div className="flex items-center gap-2.5 shrink-0">
-                <FallChart points={r.trend} color={level.color} delay={delay} />
-                <p className="inline-flex items-center gap-0.5 text-[15px] font-bold tabular-nums leading-none" style={{ color: level.color }}>
-                  <TrendingDown size={13} />−<Counter to={Math.abs(r.delta)} duration={1000} suffix="%" />
+                <div>
+                  <FallChart points={r.trend} color={level.color} delay={delay} />
+                </div>
+                <p className="inline-flex items-center gap-0.5 text-[14.5px] font-bold tabular-nums leading-none" style={{ color: level.ink }}>
+                  <TrendingDown size={12.5} />−<Counter to={Math.abs(r.delta)} duration={1000} suffix="%" />
                 </p>
               </div>
               </div>
@@ -1833,29 +1215,696 @@ function WeeklyAgenda({ ui }: { ui: Ui }) {
 }
 
 
+/* ─────────────────────────── Ana sayfa: yardımcılar ────────────────────── */
+
+/** "HH:MM" -> gün başından beri geçen dakika */
+function toMinutes(hhmm: string): number {
+  const [h, m] = hhmm.split(':').map(Number);
+  return h * 60 + m;
+}
+
+/**
+ * Sunum saati: gerçek saat yerine ders programıyla tutarlı bir demo saati
+ * işletilir, böylece geri sayım anlamlı görünür.
+ */
+const DEMO_CLOCK_START_MIN = 10 * 60 + 38; // 10:38
+
+/** Dersin bitmesine kalan dakika: yalnızca bu küçük parça saniyede bir yenilenir. */
+function LiveLeftMinutes({ endMin }: { endMin: number }) {
+  const [elapsedSec, setElapsedSec] = useState(0);
+  useEffect(() => {
+    const t = setInterval(() => setElapsedSec(s => s + 1), 1000);
+    return () => clearInterval(t);
+  }, []);
+  const nowMin = (DEMO_CLOCK_START_MIN * 60 + elapsedSec) / 60;
+  return <>{Math.max(0, Math.ceil(endMin - nowMin))}</>;
+}
+
+const TR_DAYS_FULL = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
+const TR_DAYS_SHORT = ['PAZ', 'PZT', 'SAL', 'ÇAR', 'PER', 'CUM', 'CMT'];
+
+/** Yol haritası durakları: 5 ders + gün içi ek görevler (sağa kaydırılabilir). */
+const ROADMAP_STEPS: RoadmapStep[] = [
+  ...LESSONS.map((l, i) => ({
+    id: i + 1,
+    title: `${l.branch} · ${l.subject}`,
+    note: l.topic,
+    durationMin: 40,
+    completed: l.state === 'done',
+  })),
+  { id: 6, title: 'Ödev Kontrolü', note: '23 ödev değerlendirmeni bekliyor', durationMin: 30, completed: false },
+  { id: 7, title: 'Veli Görüşmesi', note: 'Elif Demir velisi · 15:30', durationMin: 25, completed: false },
+  { id: 8, title: 'Zümre Toplantısı', note: 'Matematik zümresi · 16:30', durationMin: 40, completed: false },
+];
+
+type GradeLevel = 9 | 10 | 11 | 12;
+const GRADES: GradeLevel[] = [9, 10, 11, 12];
+
+interface GradeBranchPoint {
+  name: string;
+  students: number;
+  net: number;
+  prev: number;
+  /** Şubenin önceki denemelerdeki kendi matematik net ortalaması */
+  prevAvg: number;
+}
+
+/** Sınıf düzeyine göre şubelerin son deneme, önceki deneme ve kendi önceki deneme ortalamaları. */
+const GRADE_SERIES: Record<GradeLevel, GradeBranchPoint[]> = {
+  9: [
+    { name: '9-A', students: 32, net: 16.5, prev: 14.0, prevAvg: 15.1 },
+    { name: '9-B', students: 31, net: 15.25, prev: 14.5, prevAvg: 13.85 },
+    { name: '9-C', students: 30, net: 17.0, prev: 15.25, prevAvg: 16.05 },
+    { name: '9-D', students: 32, net: 16.0, prev: 14.75, prevAvg: 14.2 },
+  ],
+  10: [
+    { name: '10-A', students: 33, net: 18.25, prev: 17.0, prevAvg: 16.4 },
+    { name: '10-B', students: 34, net: 19.75, prev: 18.25, prevAvg: 18.9 },
+    { name: '10-C', students: 31, net: 17.75, prev: 16.5, prevAvg: 15.9 },
+    { name: '10-D', students: 32, net: 20.25, prev: 18.75, prevAvg: 19.35 },
+  ],
+  11: [
+    { name: '11-A', students: 29, net: 20.75, prev: 19.5, prevAvg: 18.9 },
+    { name: '11-B', students: 31, net: 22.5, prev: 20.25, prevAvg: 21.4 },
+    { name: '11-C', students: 30, net: 24.25, prev: 21.5, prevAvg: 22.85 },
+    { name: '11-D', students: 28, net: 21.75, prev: 20.0, prevAvg: 19.45 },
+  ],
+  12: [
+    { name: '12-A', students: 32, net: 28.5, prev: 24.75, prevAvg: 26.4 },
+    { name: '12-B', students: 31, net: 22.0, prev: 20.25, prevAvg: 21.15 },
+    { name: '12-C', students: 30, net: 25.25, prev: 22.5, prevAvg: 23.8 },
+    { name: '12-D', students: 29, net: 24.0, prev: 21.75, prevAvg: 22.65 },
+  ],
+};
+
+const TEACHER_AI_CONTEXT: AssistantContext = {
+  id: 'teacher-home-assistant',
+  title: 'Öğretmen Analiz Asistanı',
+  meta: 'Matematik Zümresi · TYT Deneme 8',
+  opening:
+    'Sınıf verilerini, kazanım eksiklerini veya risk altındaki öğrencileri sor; OLTVAI analiz edip aksiyon önersin.',
+  prompts: [
+    {
+      label: '12-A türev kazanımı',
+      reply:
+        '12-A sınıfında türev kazanımında başarı %38 ve son 3 denemedir geriliyor. Sınıfa özel 4 kolay, 5 orta, 3 zor sorudan oluşan 12 soruluk tekrar testi taslağı hazır; istersen risk kartından tek tıkla gönderebilirsin.',
+    },
+    {
+      label: 'Risk altındaki öğrenciler',
+      reply:
+        'Şu an 4 öğrenci erken uyarı veriyor: Elif Demir (−%14), Kerem Yıldız (−%11), Zeynep Arslan (−%9) ve Mert Özkan (−%7). En kritik olan Elif için türev kazanımına yönelik birebir etüt planlamanı öneriyorum.',
+    },
+    {
+      label: 'TYT Deneme 8 özeti',
+      reply:
+        'TYT Deneme 8 matematik neti en yüksek şube 12-A (28,50). En yüksek ivme 9-A\'da (+2,50 net); en çok zorlanılan konu ise Problemler — Hız (%64 yanlış oranı). Zümre toplantısında bu kazanımı öne çıkarabilirsin.',
+    },
+  ],
+  steps: [
+    '12-A sınıfında türev kazanımında başarı %38. Öncelikle hangi öğrenci grubuna (ilk 5 mi, riskteki 4 öğrenciye mi) odaklanmak istersin?',
+    'Anlaşıldı. Bu grup için 12 soruluk hedefli tekrar testi ve 25 dakikalık bir etüt bloğu önerebilirim; soldaki Risk kartından doğrudan "Etüt Ata" veya "Test Ata" ile iletebilirsin.',
+    'Zümre raporu için bu bulguları 12-A, 11-C ve 10-B kırılımında özetledim. Başka bir şube veya kazanım incelemek istersen yazabilirsin.',
+  ],
+};
+
+/* ─────────────────────────── Ana sayfa: birleşik Hero çerçevesi ────────── */
+
+function TeacherHeroFrame({ ui }: { ui: Ui }) {
+  const [selectedGrade, setSelectedGrade] = useState<GradeLevel>(12);
+  const [gradeMenuOpen, setGradeMenuOpen] = useState(false);
+  const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
+
+  const current = LESSONS.find(l => l.state === 'now') ?? LESSONS[0];
+  const next = LESSONS.find(l => l.state === 'next');
+  const currentNo = LESSONS.findIndex(l => l.state === 'now') + 1;
+
+  const surface: React.CSSProperties = { ...ui.glass, borderRadius: 28 };
+  const series = GRADE_SERIES[selectedGrade];
+
+  // Grafik geometrisi (tam genişlik; başlık ve tablo sol/sağ kenarları hizalı)
+  const W = 680;
+  const H = 186;
+  const padL = 26;
+  const padR = 16;
+  const padT = 14;
+  const padB = 24;
+  const minV = 8;
+  const maxV = 40;
+  const baselineY = H - padB;
+  const last = series.length - 1;
+  const mapX = (i: number) => padL + (i / last) * (W - padL - padR);
+  const mapY = (v: number) => padT + ((maxV - v) / (maxV - minV)) * (baselineY - padT);
+
+  const netPts = series.map((d, i) => ({ x: mapX(i), y: mapY(d.net) }));
+  const prevPts = series.map((d, i) => ({ x: mapX(i), y: mapY(d.prev) }));
+  const avgPts = series.map((d, i) => ({ x: mapX(i), y: mapY(d.prevAvg) }));
+
+  const smooth = (pts: Array<{ x: number; y: number }>) => {
+    let d = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+    for (let i = 0; i < pts.length - 1; i++) {
+      const p0 = pts[Math.max(0, i - 1)];
+      const p1 = pts[i];
+      const p2 = pts[i + 1];
+      const p3 = pts[Math.min(pts.length - 1, i + 2)];
+      d += ` C ${(p1.x + (p2.x - p0.x) / 6).toFixed(1)} ${(p1.y + (p2.y - p0.y) / 6).toFixed(1)}, ${(p2.x - (p3.x - p1.x) / 6).toFixed(1)} ${(p2.y - (p3.y - p1.y) / 6).toFixed(1)}, ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
+    }
+    return d;
+  };
+
+  const netPath = smooth(netPts);
+  const prevPath = smooth(prevPts);
+  const avgPath = smooth(avgPts);
+  const netAreaPath = `${netPath} L ${netPts[last].x.toFixed(1)} ${baselineY} L ${netPts[0].x.toFixed(1)} ${baselineY} Z`;
+
+  const activeIdx = hoveredIdx ?? last;
+  const activeBranch = series[activeIdx] ?? series[last];
+  const netLine = ui.isDark ? '#F4F1DE' : '#0D1B2A';
+  const prevLine = ui.isDark ? 'var(--c-steel-soft)' : 'var(--c-steel)';
+  const avgLine = 'var(--c-sand)';
+
+  return (
+    <div className="flex items-stretch">
+      <motion.section
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, ease: EASE }}
+        className="relative flex-1 min-w-0 overflow-hidden p-6 sm:p-7"
+        style={surface}
+      >
+        <div className="grid grid-cols-1 lg:grid-cols-[0.86fr_1.94fr] gap-7 lg:gap-0 items-stretch">
+          {/* Sol: canlı ders geri sayımı (sağ tarafla üst-alt birebir hizalı) */}
+          <div className="flex flex-col justify-between lg:pr-8 lg:border-r" style={{ borderColor: ui.line }}>
+            <div
+              className="h-7 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em]"
+              style={{ color: ui.tm }}
+            >
+              <span className="relative flex h-2 w-2 shrink-0">
+                <motion.span
+                  className="absolute inline-flex h-full w-full rounded-full"
+                  style={{ background: MINT }}
+                  animate={{ scale: [1, 2.6], opacity: [0.65, 0] }}
+                  transition={{ duration: 1.9, repeat: Infinity, ease: 'easeOut' }}
+                />
+                <span className="relative inline-flex rounded-full h-2 w-2" style={{ background: MINT }} />
+              </span>
+              Şu an · {current.branch} {current.subject}
+            </div>
+
+            <div className="my-5">
+              <div className="flex items-end gap-3">
+                <span
+                  className="font-numeral text-[66px] leading-none font-bold tracking-tight tabular-nums"
+                  style={{ color: ui.tp }}
+                >
+                  <LiveLeftMinutes endMin={toMinutes(current.end)} />
+                </span>
+                <span className="pb-2 text-[13.5px] font-semibold" style={{ color: ui.ts }}>
+                  dk kaldı
+                </span>
+              </div>
+              <p className="text-[12.5px] font-medium mt-3 leading-relaxed" style={{ color: ui.ts }}>
+                Konu: <span className="font-semibold" style={{ color: ui.tp }}>{current.topic}</span> · {current.room}
+              </p>
+            </div>
+
+            <div className="flex items-center gap-5 pt-4 border-t" style={{ borderColor: ui.line }}>
+              <div>
+                <div className="text-[10px] font-semibold uppercase tracking-[0.16em]" style={{ color: ui.tm }}>
+                  SIRADAKİ
+                </div>
+                <div className="flex items-baseline gap-1 mt-0.5">
+                  <span className="text-[18px] font-bold tabular-nums" style={{ color: ui.tp }}>
+                    {next ? next.time : '—'}
+                  </span>
+                  <span className="text-[11px] font-medium tabular-nums" style={{ color: ui.tm }}>
+                    / {next ? next.branch : '—'}
+                  </span>
+                </div>
+              </div>
+              <div className="w-px h-7" style={{ backgroundColor: ui.line }} />
+              <div>
+                <div className="text-[10px] font-semibold uppercase tracking-[0.16em]" style={{ color: ui.tm }}>
+                  BUGÜN
+                </div>
+                <div className="flex items-baseline gap-1 mt-0.5">
+                  <span className="text-[18px] font-bold tabular-nums" style={{ color: 'var(--steel-ink)' }}>
+                    {currentNo}
+                  </span>
+                  <span className="text-[11px] font-medium tabular-nums" style={{ color: ui.tm }}>
+                    / {LESSONS.length} ders
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Sağ: seçili sınıf düzeyinin matematik neti + şubeye özel önceki deneme ortalama eğrisi */}
+          <div className="relative flex flex-col justify-between lg:pl-8">
+            <div className="h-7 flex flex-wrap items-center justify-between gap-3 mb-4">
+              <div className="text-[11px] font-bold uppercase tracking-[0.2em]" style={{ color: ui.tp }}>
+                {LAST_EXAM.name} · {selectedGrade}. Sınıflar
+              </div>
+
+              <div className="flex items-center gap-3.5 text-[11px] font-medium">
+                <span className="inline-flex items-center gap-1.5" style={{ color: ui.ts }}>
+                  <span className="w-2 h-2 rounded-full" style={{ backgroundColor: netLine }} />
+                  Son deneme
+                </span>
+                <span className="inline-flex items-center gap-1.5" style={{ color: ui.ts }}>
+                  <span className="w-2 h-2 rounded-full" style={{ backgroundColor: prevLine }} />
+                  Önceki
+                </span>
+                <span className="inline-flex items-center gap-1.5" style={{ color: ui.ts }}>
+                  <span className="w-3.5 h-0 border-t-[1.5px] border-dashed" style={{ borderColor: avgLine }} />
+                  Önceki ort.
+                </span>
+
+                {/* Ok butonu */}
+                <button
+                  type="button"
+                  onClick={() => goTab('sinav-degerlendirme')}
+                  aria-label="Sınav Değerlendirme sayfasını aç"
+                  className="w-7 h-7 rounded-full flex items-center justify-center cursor-pointer transition-transform duration-200 hover:scale-105"
+                  style={{ color: ui.ts, background: ui.soft, border: `1px solid ${ui.line}` }}
+                >
+                  <ArrowUpRight size={13} strokeWidth={2.2} />
+                </button>
+
+                {/* Sınıf seçici yan menü tetikleyici butonu (okun hemen yanında) */}
+                <button
+                  type="button"
+                  onClick={() => setGradeMenuOpen(v => !v)}
+                  aria-expanded={gradeMenuOpen}
+                  aria-label="Sınıf düzeyini seç"
+                  title="Sınıf düzeyini seç (9, 10, 11, 12)"
+                  className="h-7 px-2.5 rounded-xl inline-flex items-center gap-1.5 cursor-pointer transition-all duration-200 hover:scale-[1.03] active:scale-95"
+                  style={{
+                    color: gradeMenuOpen ? ui.tp : ui.ts,
+                    background: gradeMenuOpen
+                      ? 'color-mix(in srgb, var(--c-steel) 20%, transparent)'
+                      : ui.soft,
+                    border: gradeMenuOpen
+                      ? '1px solid color-mix(in srgb, var(--c-steel) 44%, transparent)'
+                      : `1px solid ${ui.line}`,
+                  }}
+                >
+                  <Layers size={12.5} strokeWidth={2.2} />
+                  <span className="text-[11.5px] font-bold tabular-nums leading-none">
+                    {selectedGrade}
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            <div className="relative w-full mt-auto">
+              <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto block overflow-visible select-none">
+                <defs>
+                  <linearGradient id="teacherHeroArea" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stopColor={ui.isDark ? '#F4F1DE' : '#0D1B2A'} stopOpacity={ui.isDark ? '0.10' : '0.13'} />
+                    <stop offset="100%" stopColor="transparent" stopOpacity="0" />
+                  </linearGradient>
+                  <clipPath id={`teacherHeroSweep-${selectedGrade}`}>
+                    <motion.rect
+                      key={selectedGrade}
+                      x={padL - 6}
+                      y={0}
+                      height={H}
+                      initial={{ width: 0 }}
+                      animate={{ width: W - padL + 24 }}
+                      transition={{ duration: 0.95, delay: 0.08, ease: EASE }}
+                    />
+                  </clipPath>
+                </defs>
+
+                {[40, 30, 20, 10].map(val => {
+                  const y = mapY(val);
+                  return (
+                    <g key={val}>
+                      <line
+                        x1={padL}
+                        y1={y}
+                        x2={W - padR}
+                        y2={y}
+                        stroke={ui.isDark ? 'rgba(255,255,255,0.08)' : 'rgba(13,27,42,0.08)'}
+                        strokeWidth="1"
+                        strokeDasharray="2 5"
+                      />
+                      <text
+                        data-numeral="true"
+                        x={padL - 8}
+                        y={y + 3.5}
+                        textAnchor="end"
+                        fontSize="10.5"
+                        fontWeight="700"
+                        fill={ui.tm}
+                      >
+                        {val}
+                      </text>
+                    </g>
+                  );
+                })}
+
+                {hoveredIdx !== null && netPts[hoveredIdx] && (
+                  <line
+                    x1={netPts[hoveredIdx].x}
+                    y1={padT}
+                    x2={netPts[hoveredIdx].x}
+                    y2={baselineY}
+                    stroke={ui.isDark ? 'rgba(244,241,222,0.20)' : 'rgba(13,27,42,0.18)'}
+                    strokeWidth="1"
+                    strokeDasharray="3 4"
+                  />
+                )}
+
+                <g clipPath={`url(#teacherHeroSweep-${selectedGrade})`}>
+                  {/* Her şubenin kendi önceki deneme ortalamalarını birleştiren kesikli eğri */}
+                  <path
+                    d={avgPath}
+                    fill="none"
+                    stroke={avgLine}
+                    strokeWidth="1.5"
+                    strokeDasharray="4 6"
+                    opacity={ui.isDark ? 0.72 : 0.78}
+                  />
+
+                  <path d={netAreaPath} fill="url(#teacherHeroArea)" />
+                  <path d={netPath} fill="none" stroke={netLine} strokeWidth="2.2" strokeLinecap="round" />
+                  <path d={prevPath} fill="none" stroke={prevLine} strokeWidth="2.1" strokeLinecap="round" />
+                </g>
+
+                {series.map((d, i) => {
+                  const nPt = netPts[i];
+                  const pPt = prevPts[i];
+                  const aPt = avgPts[i];
+                  const focused = activeIdx === i;
+                  return (
+                    <motion.g
+                      key={`${selectedGrade}-${d.name}`}
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      transition={{ duration: 0.32, delay: 0.16 + i * 0.12, ease: EASE }}
+                      className="cursor-pointer"
+                      onMouseEnter={() => setHoveredIdx(i)}
+                      onMouseLeave={() => setHoveredIdx(null)}
+                      onClick={() => goTab('sinif-raporu')}
+                    >
+                      <rect x={nPt.x - 52} y={0} width={104} height={H} fill="transparent" />
+
+                      {hoveredIdx === i && (
+                        <circle
+                          cx={aPt.x}
+                          cy={aPt.y}
+                          r="2.8"
+                          fill={ui.isDark ? '#0D1B2A' : '#FFFFFF'}
+                          stroke={avgLine}
+                          strokeWidth="1.5"
+                        />
+                      )}
+
+                      {focused && (
+                        <circle
+                          cx={nPt.x}
+                          cy={nPt.y}
+                          r="7"
+                          fill={ui.isDark ? 'rgba(244,241,222,0.12)' : 'rgba(13,27,42,0.10)'}
+                          stroke={ui.isDark ? 'rgba(244,241,222,0.22)' : 'rgba(13,27,42,0.18)'}
+                          strokeWidth="1"
+                        />
+                      )}
+                      <circle
+                        cx={nPt.x}
+                        cy={nPt.y}
+                        r={focused ? 3.8 : 2.6}
+                        fill={netLine}
+                        stroke={ui.isDark ? '#0D1B2A' : '#FFFFFF'}
+                        strokeWidth="1.5"
+                      />
+
+                      {focused && (
+                        <circle
+                          cx={pPt.x}
+                          cy={pPt.y}
+                          r="6.5"
+                          fill="color-mix(in srgb, var(--c-steel) 20%, transparent)"
+                        />
+                      )}
+                      <circle
+                        cx={pPt.x}
+                        cy={pPt.y}
+                        r={focused ? 3.5 : 2.5}
+                        fill={prevLine}
+                        stroke={ui.isDark ? '#0D1B2A' : '#FFFFFF'}
+                        strokeWidth="1.5"
+                      />
+
+                      <text
+                        x={nPt.x}
+                        y={H - 5}
+                        textAnchor="middle"
+                        fontSize="10"
+                        fontWeight={focused ? 700 : 500}
+                        fill={focused ? ui.tp : ui.tm}
+                      >
+                        {d.name}
+                      </text>
+                    </motion.g>
+                  );
+                })}
+              </svg>
+
+              {/* Hover'da açılan animasyonlu Holst Liquid Glass bilgi kutusu */}
+              <AnimatePresence>
+                {hoveredIdx !== null && (
+                  <motion.div
+                    key={`${selectedGrade}-${hoveredIdx}`}
+                    initial={{ opacity: 0, y: 6, scale: 0.96 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: 4, scale: 0.96 }}
+                    transition={{ duration: 0.16, ease: EASE }}
+                    className="pointer-events-none absolute top-2 z-20 rounded-2xl px-3.5 py-2.5 min-w-[205px]"
+                    style={{
+                      left: hoveredIdx >= series.length - 2 ? undefined : `${Math.min(58, (hoveredIdx / last) * 70 + 6)}%`,
+                      right: hoveredIdx >= series.length - 2 ? '6%' : undefined,
+                      background: 'var(--glass-bg-solid)',
+                      border: 'var(--glass-border)',
+                      boxShadow: ui.isDark
+                        ? '0 16px 36px -10px rgba(4,9,16,0.75), inset 0 1px 0 rgba(255,255,255,0.16)'
+                        : '0 14px 32px -10px rgba(13,27,42,0.16), inset 0 1px 0 #FFFFFF',
+                    }}
+                  >
+                    <div className="flex items-center justify-between gap-3 mb-2">
+                      <span className="text-[11px] font-bold tracking-tight" style={{ color: ui.tp }}>
+                        {activeBranch.name} Şubesi
+                      </span>
+                      <span className="text-[10px] font-medium tabular-nums" style={{ color: ui.tm }}>
+                        {activeBranch.students} öğrenci
+                      </span>
+                    </div>
+                    <div className="space-y-1.5 text-[11px] tabular-nums">
+                      <div className="flex items-center justify-between gap-4">
+                        <span className="inline-flex items-center gap-1.5" style={{ color: ui.ts }}>
+                          <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: netLine }} />
+                          Son deneme
+                        </span>
+                        <span className="font-bold" style={{ color: ui.tp }}>
+                          {activeBranch.net.toFixed(2)}
+                        </span>
+                      </div>
+                      <div className="flex items-center justify-between gap-4">
+                        <span className="inline-flex items-center gap-1.5" style={{ color: ui.ts }}>
+                          <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: prevLine }} />
+                          Önceki
+                        </span>
+                        <span className="font-bold" style={{ color: ui.tp }}>
+                          {activeBranch.prev.toFixed(2)}
+                        </span>
+                      </div>
+                      <div
+                        className="flex items-center justify-between gap-4 pt-1.5 mt-1 border-t"
+                        style={{ borderColor: ui.line }}
+                      >
+                        <span className="inline-flex items-center gap-1.5" style={{ color: ui.ts }}>
+                          <span className="w-2.5 h-0 border-t-[1.5px] border-dashed" style={{ borderColor: avgLine }} />
+                          Önceki ort.
+                        </span>
+                        <span className="font-bold" style={{ color: 'var(--sand-ink)' }}>
+                          {activeBranch.prevAvg.toFixed(2)}
+                        </span>
+                      </div>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          </div>
+        </div>
+      </motion.section>
+
+      {/* Sağda animasyonla açılan dikey Holst Liquid Glass sınıf çubuğu: 9, 10, 11, 12 */}
+      <AnimatePresence initial={false}>
+        {gradeMenuOpen && (
+          <motion.aside
+            key="grade-rail"
+            initial={{ width: 0, opacity: 0, marginLeft: 0 }}
+            animate={{ width: 64, opacity: 1, marginLeft: 12 }}
+            exit={{ width: 0, opacity: 0, marginLeft: 0 }}
+            transition={{ duration: 0.34, ease: EASE }}
+            aria-label="Sınıf düzeyi seçimi"
+            className="shrink-0 overflow-hidden"
+          >
+            <div
+              className="w-16 h-full rounded-[24px] p-2 flex flex-col items-center justify-between gap-2"
+              style={{
+                ...ui.glass,
+                borderRadius: 24,
+              }}
+            >
+              {GRADES.map((g, idx) => {
+                const isActive = selectedGrade === g;
+                return (
+                  <motion.button
+                    key={g}
+                    type="button"
+                    initial={{ opacity: 0, scale: 0.86, x: 8 }}
+                    animate={{ opacity: 1, scale: 1, x: 0 }}
+                    transition={{ duration: 0.24, delay: 0.04 * idx, ease: EASE }}
+                    onClick={() => {
+                      setSelectedGrade(g);
+                      setHoveredIdx(null);
+                    }}
+                    className="w-11 flex-1 min-h-[44px] rounded-2xl flex items-center justify-center cursor-pointer transition-all duration-200 hover:scale-[1.04] active:scale-95 focus:outline-none"
+                    style={
+                      isActive
+                        ? {
+                            color: ui.tp,
+                            background: 'color-mix(in srgb, var(--c-steel) 24%, transparent)',
+                            border: '1px solid color-mix(in srgb, var(--c-steel) 52%, transparent)',
+                            boxShadow: ui.isDark
+                              ? '0 8px 20px -6px rgba(13,27,42,0.55), inset 0 1px 0 rgba(255,255,255,0.22)'
+                              : '0 8px 18px -6px rgba(65,90,119,0.24), inset 0 1px 0 #FFFFFF',
+                          }
+                        : {
+                            color: ui.ts,
+                            background: ui.isDark ? 'rgba(255,255,255,0.04)' : 'rgba(13,27,42,0.04)',
+                            border: `1px solid ${ui.line}`,
+                          }
+                    }
+                  >
+                    <span className="text-[15px] font-bold tabular-nums leading-none">
+                      {g}
+                    </span>
+                  </motion.button>
+                );
+              })}
+            </div>
+          </motion.aside>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
 /* ─────────────────────────── Ana sayfa bileşimi ────────────────────────── */
 
 function TeacherHome({ ui }: { ui: Ui }) {
+  const [today, setToday] = useState({ short: 'CMT', full: 'Cumartesi' });
+  useEffect(() => {
+    const dow = new Date().getDay();
+    setToday({ short: TR_DAYS_SHORT[dow] ?? 'CMT', full: TR_DAYS_FULL[dow] ?? 'Cumartesi' });
+  }, []);
+
+  const lessonRows: TodayHoverRow[] = (() => {
+    let nextTaken = false;
+    return LESSONS.map(l => {
+      let badge = 'Bitti';
+      let tone: TodayHoverRow['tone'] = 'violet';
+      if (l.state === 'now') {
+        badge = 'Şimdi';
+        tone = 'emerald';
+      } else if (l.state === 'next') {
+        if (!nextTaken) {
+          badge = 'Sıradaki';
+          tone = 'coral';
+          nextTaken = true;
+        } else {
+          badge = `${l.slot}. Ders`;
+        }
+      }
+      return {
+        id: String(l.slot),
+        time: `${l.time} – ${l.end}`,
+        title: `${l.branch} · ${l.subject}`,
+        meta: `${l.room} · ${l.topic}`,
+        badge,
+        tone,
+      };
+    });
+  })();
+
   return (
-    <div className="space-y-6">
-      <Hero ui={ui} />
+    <div className="space-y-6 pb-4">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-[34px] sm:text-[38px] font-black tracking-[-0.025em] leading-[1.12]" style={{ color: ui.tp }}>
+          Hoş geldin, {TEACHER.firstName} Hoca
+        </h1>
+        <button
+          type="button"
+          onClick={() => document.getElementById('teacher-risk-section')?.scrollIntoView({ behavior: 'smooth', block: 'center' })}
+          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-[12px] font-semibold cursor-pointer transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98]"
+          style={{
+            color: 'var(--clay-ink)',
+            background: `linear-gradient(135deg, color-mix(in srgb, var(--c-clay) ${ui.isDark ? '16%' : '12%'}, transparent), ${ui.isDark ? 'rgba(255,255,255,0.03)' : 'rgba(255,255,255,0.72)'})`,
+            border: `1px solid color-mix(in srgb, var(--c-clay) ${ui.isDark ? '34%' : '28%'}, transparent)`,
+            boxShadow: ui.isDark ? 'none' : '0 4px 14px -8px rgba(189,72,53,0.22)',
+          }}
+        >
+          <span className="w-2 h-2 rounded-full animate-pulse" style={{ backgroundColor: 'var(--c-clay)' }} />
+          <span>{RISK.length} Erken Uyarı</span>
+          <span style={{ opacity: 0.7 }}>· İncele</span>
+        </button>
+      </div>
 
-      {/* Izgara: her satırdaki kartlar aynı yükseklikte başlayıp biter */}
-      <div className="grid grid-cols-1 xl:grid-cols-3 gap-5">
-        <div className="xl:col-span-2">
-          <TodayTimeline ui={ui} />
-        </div>
-        <AiCard ui={ui} />
+      <TeacherHeroFrame ui={ui} />
 
-        <div className="xl:col-span-2">
-          <ExamRankings ui={ui} />
-        </div>
+      {/* Günün ders akışı: çerçevesiz sağa kayan rota + sağda hover'da program açan Holst gün kartı */}
+      <OltviaDailyRoadmap
+        ui={ui}
+        fixedSteps={ROADMAP_STEPS}
+        eyebrow="GÜNÜN AKIŞI"
+        heading="Günün Ders Akışı"
+        arrowTab="ders-programi"
+        rightSlot={
+          <OltviaTodayHoverCard
+            ui={ui}
+            shortDay={today.short}
+            fullDay={today.full}
+            countLabel={
+              <>
+                <span className="tabular-nums">{LESSONS.length}</span> Ders · Ders Programı
+              </>
+            }
+            rows={lessonRows}
+            onOpen={() => goTab('ders-programi')}
+          />
+        }
+      />
+
+      <ExamRankings ui={ui} />
+
+      {/* Alt sıra: sol risk listesi + sağ OLTVAI asistan (üstteki ExamRankings ile birebir 50/50 hizalı) */}
+      <div id="teacher-risk-section" className="grid grid-cols-1 lg:grid-cols-2 gap-5 items-stretch scroll-mt-24">
         <RiskList ui={ui} />
-
-        <div className="xl:col-span-3">
-          <WeeklyAgenda ui={ui} />
+        <div className="h-full">
+          <OltviaAiChatCard
+            ui={ui}
+            variant="compact"
+            context={TEACHER_AI_CONTEXT}
+            onOpenFull={() => goTab('oltvia')}
+          />
         </div>
       </div>
+
+      <WeeklyAgenda ui={ui} />
     </div>
   );
 }
@@ -1934,8 +1983,8 @@ export default function OltviaTeacherDashboardView({ activeTab, theme, isExpande
         WebkitBackdropFilter: 'var(--glass-filter)',
       },
       tp: isDark ? '#F4F1DE' : '#0D1B2A',
-      ts: isDark ? 'rgba(244,241,222,0.74)' : 'rgba(13,27,42,0.76)',
-      tm: isDark ? 'rgba(244,241,222,0.62)' : 'rgba(13,27,42,0.68)',
+      ts: isDark ? '#B8C7D6' : '#3E556E',
+      tm: isDark ? '#8296AB' : '#6A8096',
       line: isDark ? 'rgba(255,255,255,0.07)' : 'rgba(13,27,42,0.08)',
       soft: isDark ? 'rgba(255,255,255,0.07)' : 'rgba(13,27,42,0.06)',
     }),
@@ -1954,7 +2003,7 @@ export default function OltviaTeacherDashboardView({ activeTab, theme, isExpande
     >
       <div
         data-oltvia-content-anchor="true"
-        data-oltvia-title-inset={activeTab === 'ana-sayfa' || (activeTab !== 'mesajlar' && !TAB_LABELS[activeTab]) ? 24 : 0}
+        data-oltvia-title-inset={0}
         className="max-w-[1360px] mx-auto w-full px-2 sm:px-4"
       >
         <AnimatePresence mode="wait">
@@ -1967,6 +2016,8 @@ export default function OltviaTeacherDashboardView({ activeTab, theme, isExpande
           >
             {activeTab === 'mesajlar' ? (
               <TeacherMessages ui={ui} />
+            ) : activeTab === 'oltvia' ? (
+              <OltviaAiChatCard ui={ui} variant="full" context={TEACHER_AI_CONTEXT} />
             ) : activeTab === 'ana-sayfa' || !TAB_LABELS[activeTab] ? (
               <TeacherHome ui={ui} />
             ) : (

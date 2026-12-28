@@ -6,6 +6,7 @@ import OltviaStudentHeader from './OltviaStudentHeader';
 import OltviaStudentDashboardView from './OltviaStudentDashboardView';
 import OltviaSchoolAdminDashboardView from './OltviaSchoolAdminDashboardView';
 import OltviaTeacherDashboardView from './OltviaTeacherDashboardView';
+import OltviaParentDashboardView from './OltviaParentDashboardView';
 import OltviaPanelTools from './OltviaPanelTools';
 
 interface OltviaDashboardLayoutProps {
@@ -56,14 +57,19 @@ function DashboardLayoutContent({
   };
 
   // Kayıtlı tema okunmadan panel çizilmez; koyu temada açık renkli bir an görünmesin.
-  if (!theme) return <div className="h-screen bg-[#F4F1DE] dark:bg-[#0D1B2A]" />;
+  if (!theme) return <div className="h-screen bg-[#EBF1F7] dark:bg-[#0D1B2A]" />;
 
   const isDark = theme === 'dark';
 
   return (
     <div
       className="oltvia-dashboard-numerals relative w-full h-screen overflow-hidden font-sans antialiased transition-colors duration-300"
-      style={{ backgroundColor: isDark ? '#0D1B2A' : '#F4F1DE' }}
+      style={{
+        backgroundColor: isDark ? '#0D1B2A' : '#EBF1F7',
+        backgroundImage: isDark
+          ? undefined
+          : 'radial-gradient(ellipse 65% 55% at 12% 8%, rgba(44,88,134,0.18), transparent 62%), radial-gradient(ellipse 55% 50% at 88% 22%, rgba(64,122,152,0.14), transparent 58%), radial-gradient(ellipse 60% 50% at 74% 92%, rgba(162,121,53,0.10), transparent 58%)',
+      }}
     >
       <div className="oltvia-wave absolute inset-0" aria-hidden="true" />
 
@@ -103,6 +109,12 @@ function DashboardLayoutContent({
         />
       ) : role === 'ogretmen' ? (
         <OltviaTeacherDashboardView
+          activeTab={activeTab}
+          theme={theme}
+          isExpanded={isExpanded}
+        />
+      ) : role === 'veli' ? (
+        <OltviaParentDashboardView
           activeTab={activeTab}
           theme={theme}
           isExpanded={isExpanded}

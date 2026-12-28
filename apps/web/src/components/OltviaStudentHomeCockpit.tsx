@@ -403,6 +403,35 @@ export default function OltviaStudentHomeCockpit({ ui }: { ui: CockpitUi }) {
               <p className="text-[12.5px] font-medium mt-3 leading-relaxed" style={{ color: ui.ts }}>
                 Hedef: <span className="font-semibold" style={{ color: ui.tp }}>{overview?.target_major || (overview ? 'Henüz belirlenmedi' : '—')}</span>
               </p>
+              {(() => {
+                const tytArr = overview?.tyt ?? [];
+                const diff =
+                  tytArr.length >= 2
+                    ? +(tytArr[tytArr.length - 1].net - tytArr[tytArr.length - 2].net).toFixed(2)
+                    : null;
+                const positive = diff === null || diff >= 0;
+                const tone = positive ? 'var(--c-sage)' : 'var(--c-ochre)';
+                const ink = positive ? 'var(--sage-ink)' : 'var(--ochre-ink)';
+                const msg =
+                  diff === null
+                    ? 'Haftalık çalışma ritmi dengede'
+                    : diff >= 0
+                    ? `Son denemede +${diff.toFixed(2)} TYT ivmesi · Hedef rotasında`
+                    : `Son denemede ${diff.toFixed(2)} TYT · Odak telafi planı hazır`;
+                return (
+                  <div
+                    className="mt-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold"
+                    style={{
+                      color: ink,
+                      background: `color-mix(in srgb, ${tone} ${ui.isDark ? '14%' : '12%'}, transparent)`,
+                      border: `1px solid color-mix(in srgb, ${tone} ${ui.isDark ? '28%' : '26%'}, transparent)`,
+                    }}
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: tone }} />
+                    <span>{msg}</span>
+                  </div>
+                );
+              })()}
             </div>
 
             {/* Alt satır — sağdaki Deneme 1..6 taban çizgisiyle dengeli */}
@@ -558,16 +587,16 @@ export default function OltviaStudentHomeCockpit({ ui }: { ui: CockpitUi }) {
                     d={tytPath}
                     fill="none"
                     stroke={tytLineColor}
-                    strokeWidth="2.2"
+                    strokeWidth={ui.isDark ? '2.2' : '2.6'}
                     strokeLinecap="round"
                   />
 
-                  {/* 3. AYT ana eğri (rafine OLTVIA moru) */}
+                  {/* 3. AYT ana eğri */}
                   <path
                     d={aytPath}
                     fill="none"
                     stroke={aytLineColor}
-                    strokeWidth="2.1"
+                    strokeWidth={ui.isDark ? '2.1' : '2.45'}
                     strokeLinecap="round"
                   />
                 </g>

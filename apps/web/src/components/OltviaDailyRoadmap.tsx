@@ -1,7 +1,7 @@
 "use client";
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Check, Play } from 'lucide-react';
+import { ArrowUpRight, Check, Play, Plus } from 'lucide-react';
 import { getTodayStr } from '@/lib/streakManager';
 import { onTool, openTool } from '@/lib/panelTools';
 import { useUserState } from '@/lib/useUserState';
@@ -60,25 +60,19 @@ interface DailyRoadmapState {
 
 function parseRoadmap(raw: unknown): DailyRoadmapState | null {
   const r = raw as DailyRoadmapState | null;
-  return r && typeof r.date === 'string' && Array.isArray(r.steps) && r.steps.length === 6 ? r : null;
+  return r && typeof r.date === 'string' && Array.isArray(r.steps) && r.steps.length >= 2 ? r : null;
 }
 
 function stepsForToday(state: DailyRoadmapState | null): RoadmapStep[] {
   return state?.date === getTodayStr() ? state.steps : DEFAULT_STEPS;
 }
 
-// 6 organik durak koordinatı (viewBox 680 x 260)
-const VB_W = 680;
+// Dinamik organik durak geometrisi (eklendikçe sağa doğru genişler)
 const VB_H = 260;
+const PAD_X = 58;
+const STEP_X = 116;
 const NODE_CUTOUT_R = 30; // SVG maske yarıçapı — ip yuvarlağın tam dış çeperinde biter
-const NODES: Array<{ x: number; y: number }> = [
-  { x: 58, y: 188 },
-  { x: 170, y: 76 },
-  { x: 284, y: 158 },
-  { x: 398, y: 66 },
-  { x: 508, y: 196 },
-  { x: 620, y: 92 },
-];
+const Y_WAVE = [188, 76, 158, 66, 196, 92];
 
 function buildSegmentPath(a: { x: number; y: number }, b: { x: number; y: number }): string {
   const dx = (b.x - a.x) * 0.48;
@@ -136,20 +130,33 @@ function OltviaTravelerEmblem({ isDark }: { isDark: boolean }) {
   );
 }
 
+export type { RoadmapStep };
+
 export default function OltviaDailyRoadmap({
   ui,
   rightSlot,
+  fixedSteps,
+  eyebrow = 'GÜNLÜK ROTA',
+  heading = 'Günlük İlerleme Durumu',
+  arrowTab = 'gunluk-ilerleme',
 }: {
   ui: RoadmapUi;
   rightSlot?: React.ReactNode;
+  /** Verilirse rota bu başlangıç duraklarıyla çizilir (öğretmen akışı gibi). */
+  fixedSteps?: RoadmapStep[];
+  eyebrow?: string;
+  heading?: string;
+  arrowTab?: string;
 }) {
   const { isDark } = ui;
   const [roadmap, updateRoadmap] = useUserState<DailyRoadmapState | null>('daily_roadmap', null, parseRoadmap);
-  // Rota günlüktür: kayıt bugüne ait değilse yeni gün varsayılan duraklarla başlar
-  const steps = stepsForToday(roadmap);
+  const [localSteps, setLocalSteps] = useState<RoadmapStep[]>(fixedSteps ?? DEFAULT_STEPS);
+  // Rota günlüktür: fixedSteps verilmediyse kayıt bugüne ait değilse yeni gün varsayılan duraklarla başlar
+  const steps = fixedSteps ? localSteps : stepsForToday(roadmap);
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
 
   const sectionRef = useRef<HTMLElement>(null);
+  const scrollXRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const fullPathRef = useRef<SVGPathElement>(null);
   const litBasePathRef = useRef<SVGPathElement>(null);
@@ -162,13 +169,29 @@ export default function OltviaDailyRoadmap({
     return idx === -1 ? steps.length - 1 : idx;
   }, [steps]);
 
-  const fullPathD = useMemo(() => buildWindingPath(NODES), []);
+  const nodes = useMemo(
+    () => steps.map((_, i) => ({ x: PAD_X + i * STEP_X, y: Y_WAVE[i % Y_WAVE.length] })),
+    [steps]
+  );
+
+  const vbW = useMemo(
+    () => Math.max(680, PAD_X * 2 + Math.max(0, steps.length - 1) * STEP_X),
+    [steps.length]
+  );
+
+  const fullPathD = useMemo(() => buildWindingPath(nodes), [nodes]);
   const segments = useMemo(
-    () => NODES.slice(0, -1).map((a, i) => ({ d: buildSegmentPath(a, NODES[i + 1]), index: i })),
-    []
+    () => nodes.slice(0, -1).map((a, i) => ({ d: buildSegmentPath(a, nodes[i + 1]), index: i })),
+    [nodes]
   );
 
   const setCompleted = (idx: number, completed: boolean) => {
+    if (fixedSteps) {
+      setLocalSteps((prev) =>
+        prev.map((s, i) => (i === idx ? { ...s, completed } : s))
+      );
+      return;
+    }
     updateRoadmap((prev) => ({
       date: getTodayStr(),
       steps: stepsForToday(prev).map((s, i) =>
@@ -177,13 +200,36 @@ export default function OltviaDailyRoadmap({
     }));
   };
 
-  // Bekleyen durak odak modunu açar; bitmiş durağa tıklamak işareti geri alır.
+  // Öğrenci tarafında bekleyen durak odak modunu açar; öğretmen tarafında tıklama durumu değiştirir.
   const openStep = (idx: number) => {
     const step = steps[idx];
+    if (fixedSteps) {
+      setCompleted(idx, !step.completed);
+      return;
+    }
     if (step.completed) setCompleted(idx, false);
     else openTool('focus', { title: step.title.trim() || `${idx + 1}. Günlük Görev`, note: step.note || `${step.durationMin} dakika`, stepIndex: idx });
   };
   const allDone = steps.every((s) => s.completed);
+
+  const handleAddStop = () => {
+    const nextId = steps.length + 1;
+    const label = fixedSteps ? `${nextId}. Etkinlik` : `${nextId}. Günlük Görev`;
+    const newStep: RoadmapStep = { id: nextId, title: label, note: '', durationMin: 30, completed: false };
+    if (fixedSteps) {
+      setLocalSteps((prev) => [...prev, newStep]);
+    } else {
+      updateRoadmap((prev) => ({
+        date: getTodayStr(),
+        steps: [...stepsForToday(prev), newStep],
+      }));
+    }
+    requestAnimationFrame(() => {
+      if (scrollXRef.current) {
+        scrollXRef.current.scrollTo({ left: scrollXRef.current.scrollWidth, behavior: 'smooth' });
+      }
+    });
+  };
 
   // Odak modunda "Durağı tamamla" denince durak burada işaretlenir.
   const setCompletedRef = useRef(setCompleted);
@@ -206,10 +252,10 @@ export default function OltviaDailyRoadmap({
     const pathEl = fullPathRef.current;
     if (!pathEl) return;
     const total = pathEl.getTotalLength();
-    const samples = 260;
-    const nodeLens = NODES.map((n, idx) => {
+    const samples = Math.max(260, nodes.length * 60);
+    const nodeLens = nodes.map((n, idx) => {
       if (idx === 0) return 0;
-      if (idx === NODES.length - 1) return total;
+      if (idx === nodes.length - 1) return total;
       let bestL = 0;
       let bestDist = Infinity;
       for (let s = 0; s <= samples; s++) {
@@ -229,7 +275,7 @@ export default function OltviaDailyRoadmap({
 
     if (litBasePathRef.current) litBasePathRef.current.style.strokeDasharray = `${total}`;
     if (litGlowPathRef.current) litGlowPathRef.current.style.strokeDasharray = `${total}`;
-  }, [fullPathD]);
+  }, [fullPathD, nodes]);
 
   useEffect(() => {
     const el = sectionRef.current;
@@ -248,7 +294,7 @@ export default function OltviaDailyRoadmap({
       if (travelerRef.current && stageRef.current) {
         const pt = pathEl.getPointAtLength(clamped);
         const rect = stageRef.current.getBoundingClientRect();
-        const pxX = (pt.x / VB_W) * rect.width;
+        const pxX = (pt.x / vbW) * rect.width;
         const pxY = (pt.y / VB_H) * rect.height;
         travelerRef.current.style.transform = `translate3d(${pxX.toFixed(2)}px, ${pxY.toFixed(2)}px, 0) translate(-50%, -50%)`;
       }
@@ -302,7 +348,7 @@ export default function OltviaDailyRoadmap({
       scroller.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onResize);
     };
-  }, [activeGoalIdx]);
+  }, [activeGoalIdx, vbW, fullPathD]);
 
   return (
     <motion.section
@@ -325,62 +371,90 @@ export default function OltviaDailyRoadmap({
 
       {/* 2 Sütun: Sol (Başlık + Çerçevesiz Dalgalı Rota) + Sağ (GÜNLÜK ROTA ile üstten-alttan tam hizalı Kart) */}
       <div className="grid grid-cols-1 lg:grid-cols-[1.72fr_1fr] gap-8 items-stretch">
-        {/* ── SOL: BAŞLIK + ÇERÇEVESİZ MİNİMAL YOL HARİTASI ── */}
-        <div className="flex flex-col justify-between">
+        {/* ── SOL: BAŞLIK + SAĞA KAYDIRILABİLİR ÇERÇEVESİZ MİNİMAL YOL HARİTASI ── */}
+        <div className="flex flex-col justify-between min-w-0">
           <div className="mb-3 px-1 flex items-start justify-between gap-3">
             <div>
               <div className="text-[10.5px] font-bold uppercase tracking-[0.2em]" style={{ color: ui.tm }}>
-                GÜNLÜK ROTA
+                {eyebrow}
               </div>
               <h2 className="text-[18px] font-bold tracking-tight mt-0.5" style={{ color: ui.tp }}>
-                Günlük İlerleme Durumu
+                {heading}
               </h2>
             </div>
-            <div className="flex items-center gap-3 shrink-0">
-            {!allDone && (
+            <div className="flex items-center gap-2 shrink-0">
+              {!fixedSteps && !allDone && (
+                <button
+                  type="button"
+                  onClick={() => openStep(activeGoalIdx)}
+                  title={`Odak modu: ${steps[activeGoalIdx].title || `${activeGoalIdx + 1}. Günlük Görev`}`}
+                  className="h-9 px-4 rounded-full inline-flex items-center gap-1.5 text-[13px] font-semibold text-white cursor-pointer active:scale-[0.98] transition-transform"
+                  style={{ background: 'var(--c-action)', boxShadow: '0 10px 26px -12px rgba(65,90,119,0.9), inset 0 1px 0 rgba(255,255,255,0.22)' }}
+                >
+                  <Play size={13} fill="currentColor" /> Şimdi Başla
+                </button>
+              )}
               <button
                 type="button"
-                onClick={() => openStep(activeGoalIdx)}
-                title={`Odak modu: ${steps[activeGoalIdx].title || `${activeGoalIdx + 1}. Günlük Görev`}`}
-                className="h-10 px-5 rounded-full inline-flex items-center gap-2 text-[14px] font-semibold text-white cursor-pointer active:scale-[0.98] transition-transform"
-                style={{ background: 'var(--c-action)', boxShadow: '0 10px 26px -12px rgba(65,90,119,0.9), inset 0 1px 0 rgba(255,255,255,0.22)' }}
+                onClick={handleAddStop}
+                aria-label="Yeni durak ekle"
+                title="Yeni durak ekle"
+                className="h-7 px-2.5 rounded-full inline-flex items-center gap-1 text-[11px] font-semibold cursor-pointer transition-all duration-200 hover:scale-[1.03] active:scale-95 focus:outline-none"
+                style={{
+                  color: ui.ts,
+                  background: ui.soft,
+                  border: `1px solid ${ui.line}`,
+                }}
               >
-                <Play size={14} fill="currentColor" /> Şimdi Başla
+                <Plus size={12.5} strokeWidth={2.3} />
+                <span>Ekle</span>
               </button>
-            )}
-            <button
-              type="button"
-              onClick={() =>
-                window.dispatchEvent(new CustomEvent('oltvia_switch_tab', { detail: { tab: 'gunluk-ilerleme' } }))
-              }
-              aria-label="Günlük İlerleme Durumu sayfasını aç"
-              title="Günlük İlerleme Durumu"
-              className="p-1 cursor-pointer transition-all duration-200 opacity-70 hover:opacity-100 hover:translate-x-0.5 hover:-translate-y-0.5 focus:outline-none shrink-0"
-              style={{ color: ui.ts }}
-            >
-              <ArrowUpRight size={18} strokeWidth={2.1} />
-            </button>
+              <button
+                type="button"
+                onClick={() =>
+                  window.dispatchEvent(new CustomEvent('oltvia_switch_tab', { detail: { tab: arrowTab } }))
+                }
+                aria-label={`${heading} sayfasını aç`}
+                title={heading}
+                className="p-1 cursor-pointer transition-all duration-200 opacity-70 hover:opacity-100 hover:translate-x-0.5 hover:-translate-y-0.5 focus:outline-none shrink-0"
+                style={{ color: ui.ts }}
+              >
+                <ArrowUpRight size={18} strokeWidth={2.1} />
+              </button>
             </div>
           </div>
 
           <div
-            ref={stageRef}
-            className="relative w-full aspect-[680/260] min-h-[240px] select-none"
+            ref={scrollXRef}
+            className="w-full overflow-x-auto overflow-y-visible pb-2 [&::-webkit-scrollbar]:h-1 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-white/15"
+            style={{
+              scrollbarWidth: 'thin',
+              scrollbarColor: isDark ? 'rgba(244,241,222,0.18) transparent' : 'rgba(13,27,42,0.18) transparent',
+            }}
           >
-          {/* SVG İpler: <mask> ile yuvarlakların arkasından geçmesi %100 engellenir */}
-          <svg
-            viewBox={`0 0 ${VB_W} ${VB_H}`}
-            className="absolute inset-0 w-full h-full overflow-visible pointer-events-none"
-            preserveAspectRatio="none"
-          >
-            <defs>
-              <mask id="oltviaRoadmapCutout">
-                <rect x="-40" y="-40" width={VB_W + 80} height={VB_H + 80} fill="white" />
-                {NODES.map((n, i) => (
-                  <circle key={i} cx={n.x} cy={n.y} r={NODE_CUTOUT_R} fill="black" />
-                ))}
-              </mask>
-            </defs>
+            <div
+              ref={stageRef}
+              className="relative select-none"
+              style={{
+                width: steps.length > 6 ? `${vbW}px` : '100%',
+                minWidth: '100%',
+                height: `${VB_H}px`,
+              }}
+            >
+            {/* SVG İpler: <mask> ile yuvarlakların arkasından geçmesi %100 engellenir */}
+            <svg
+              viewBox={`0 0 ${vbW} ${VB_H}`}
+              className="absolute inset-0 w-full h-full overflow-visible pointer-events-none"
+              preserveAspectRatio="none"
+            >
+              <defs>
+                <mask id="oltviaRoadmapCutout">
+                  <rect x="-40" y="-40" width={vbW + 80} height={VB_H + 80} fill="white" />
+                  {nodes.map((n, i) => (
+                    <circle key={i} cx={n.x} cy={n.y} r={NODE_CUTOUT_R} fill="black" />
+                  ))}
+                </mask>
+              </defs>
 
             {/* Ölçüm için görünmez tam yol */}
             <path ref={fullPathRef} d={fullPathD} fill="none" stroke="none" />
@@ -441,13 +515,14 @@ export default function OltviaDailyRoadmap({
             </g>
           </svg>
 
-          {/* 6 Minimal Liquid Glass Durak (renkli kalabalık halkalar yok — saf cam + ince speküler kenar) */}
-          {NODES.map((pt, idx) => {
+          {/* Dinamik Minimal Liquid Glass Duraklar */}
+          {nodes.map((pt, idx) => {
             const step = steps[idx];
+            if (!step) return null;
             const isHovered = hoveredIdx === idx;
             const isDone = step.completed;
             const isCurrentGoal = idx === activeGoalIdx && !isDone;
-            const leftPct = `${(pt.x / VB_W) * 100}%`;
+            const leftPct = `${(pt.x / vbW) * 100}%`;
             const topPct = `${(pt.y / VB_H) * 100}%`;
 
             return (
@@ -510,7 +585,7 @@ export default function OltviaDailyRoadmap({
                       className="text-[12.5px] font-semibold tabular-nums tracking-tight"
                       style={{ color: isHovered || isCurrentGoal ? ui.tp : ui.ts }}
                     >
-                      0{step.id}
+                      {String(step.id).padStart(2, '0')}
                     </span>
                   )}
 
@@ -532,7 +607,7 @@ export default function OltviaDailyRoadmap({
                   className="absolute left-1/2 -translate-x-1/2 top-full mt-2 whitespace-nowrap text-[10px] font-medium tracking-tight transition-colors"
                   style={{ color: isHovered ? ui.tp : ui.tm }}
                 >
-                  {step.title ? (step.title.length > 14 ? `${step.title.slice(0, 13)}…` : step.title) : `Görev 0${step.id}`}
+                  {step.title ? (step.title.length > 16 ? `${step.title.slice(0, 15)}…` : step.title) : `Görev ${String(step.id).padStart(2, '0')}`}
                 </div>
               </button>
             );
@@ -546,7 +621,8 @@ export default function OltviaDailyRoadmap({
           >
             <OltviaTravelerEmblem isDark={isDark} />
           </div>
-        </div>
+          </div>
+          </div>
         </div>
 
         {/* ── SAĞ: DIŞARIDAN ENJEKTE EDİLEN KART (GÜNLÜK ROTA İLE TAM HİZALI) ── */}

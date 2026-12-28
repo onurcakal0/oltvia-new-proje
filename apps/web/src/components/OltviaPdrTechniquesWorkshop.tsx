@@ -619,8 +619,8 @@ export default function OltviaPdrTechniquesWorkshop({ ui }: { ui: RehberlikUi })
                 <div
                   className="my-3.5 p-3 rounded-2xl border text-xs leading-relaxed"
                   style={{
-                    backgroundColor: isDark ? 'rgba(255,255,255,0.03)' : '#FBF9F0',
-                    borderColor: isDark ? 'rgba(255,255,255,0.08)' : '#F4F1DE',
+                    backgroundColor: isDark ? 'rgba(255,255,255,0.03)' : '#FFFFFF',
+                    borderColor: isDark ? 'rgba(255,255,255,0.08)' : '#D4DEE8',
                   }}
                 >
                   <span className="font-bold text-purple-700 dark:text-purple-400 block mb-0.5">
@@ -680,7 +680,7 @@ export default function OltviaPdrTechniquesWorkshop({ ui }: { ui: RehberlikUi })
               {/* Modal Başlığı */}
               <div
                 className="flex items-center justify-between pb-4 border-b"
-                style={{ borderColor: isDark ? 'rgba(255,255,255,0.08)' : '#F4F1DE' }}
+                style={{ borderColor: isDark ? 'rgba(255,255,255,0.08)' : '#D4DEE8' }}
               >
                 <div className="flex items-center gap-3">
                   <div
@@ -793,7 +793,7 @@ export default function OltviaPdrTechniquesWorkshop({ ui }: { ui: RehberlikUi })
                   <div
                     className="p-6 rounded-3xl border text-center space-y-3"
                     style={{
-                      backgroundColor: isDark ? 'rgba(255,255,255,0.03)' : '#FBF9F0',
+                      backgroundColor: isDark ? 'rgba(255,255,255,0.03)' : '#FFFFFF',
                       borderColor: pmrMode === 'tense' ? '#C4725B' : 'var(--c-sage)',
                     }}
                   >
