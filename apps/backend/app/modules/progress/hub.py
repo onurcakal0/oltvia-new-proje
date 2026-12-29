@@ -13,6 +13,7 @@ from __future__ import annotations
 import asyncio
 import uuid
 from collections import defaultdict
+from collections.abc import Iterable
 from datetime import UTC, datetime
 from typing import Any
 
@@ -24,7 +25,8 @@ class ProgressEventHub:
 
     def __init__(self) -> None:
         self._student_channels: dict[tuple[str, str], set[WebSocket]] = defaultdict(set)
-        self._overview_channels: dict[str, set[WebSocket]] = defaultdict(set)
+        # Değer: abonenin görebileceği öğrenci kimlikleri; None = okulun tamamı (idare).
+        self._overview_channels: dict[str, dict[WebSocket, frozenset[str] | None]] = defaultdict(dict)
         self._lock = asyncio.Lock()
 
     async def subscribe_student(
@@ -55,10 +57,16 @@ class ProgressEventHub:
         self,
         websocket: WebSocket,
         tenant_id: uuid.UUID,
+        allowed_student_ids: Iterable[uuid.UUID] | None,
     ) -> None:
+        """
+        Okul özet kanalına abone eder. `allowed_student_ids` yalnızca bu öğrencilerin
+        olaylarını iletir; None okulun tamamıdır ve sadece okul idaresi için verilmelidir.
+        """
         tkey = str(tenant_id)
+        allowed = None if allowed_student_ids is None else frozenset(str(s) for s in allowed_student_ids)
         async with self._lock:
-            self._overview_channels[tkey].add(websocket)
+            self._overview_channels[tkey][websocket] = allowed
 
     async def unsubscribe_overview(
         self,
@@ -69,7 +77,7 @@ class ProgressEventHub:
         async with self._lock:
             sockets = self._overview_channels.get(tkey)
             if sockets:
-                sockets.discard(websocket)
+                sockets.pop(websocket, None)
                 if not sockets:
                     self._overview_channels.pop(tkey, None)
 
@@ -93,7 +101,11 @@ class ProgressEventHub:
 
         async with self._lock:
             student_sockets = list(self._student_channels.get((tkey, skey), ()))
-            overview_sockets = list(self._overview_channels.get(tkey, ()))
+            overview_sockets = [
+                ws
+                for ws, allowed in self._overview_channels.get(tkey, {}).items()
+                if allowed is None or skey in allowed
+            ]
 
         targets = list({id(ws): ws for ws in (*student_sockets, *overview_sockets)}.values())
         if not targets:
@@ -112,7 +124,7 @@ class ProgressEventHub:
                     if (tkey, skey) in self._student_channels:
                         self._student_channels[(tkey, skey)].discard(ws)
                     if tkey in self._overview_channels:
-                        self._overview_channels[tkey].discard(ws)
+                        self._overview_channels[tkey].pop(ws, None)
 
 
 # Uygulama genelinde paylaşılan tekil olay merkezi

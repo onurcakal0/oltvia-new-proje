@@ -25,7 +25,8 @@ from __future__ import annotations
 
 import argparse
 import asyncio
-from datetime import date
+import uuid
+from datetime import UTC, date, datetime, timedelta
 
 from sqlalchemy import delete, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -37,7 +38,7 @@ from app.models.branch import Branch, BranchTeacherAssignment
 from app.models.tenant import Tenant
 from app.models.time import LessonTimeSlot, SchoolTimeConfig
 from app.models.student_records import StudentGoal
-from app.models.teacher_records import BranchSchedule
+from app.models.teacher_records import BranchSchedule, TaskAssignment, TaskSubmission
 from app.models.user import (
     ParentProfile,
     ParentStudentLink,
@@ -276,6 +277,156 @@ async def seed_risk_students(db: AsyncSession, tenant_id, teacher_id) -> int:
     return added
 
 
+async def seed_demo_tasks(db: AsyncSession, tenant_id: uuid.UUID) -> None:
+    """
+    Demo okulda hiç görev/ödev yoksa 3 örnek ödev oluşturur.
+
+    Yalnızca demo kurulumundan çağrılır. Uç noktalardan çağrılmamalıdır: ödevi
+    olmayan gerçek bir okula, gerçek öğretmen adına sahte ödev ve puan yazar.
+    """
+    count = await db.scalar(
+        select(func.count(TaskAssignment.id)).where(TaskAssignment.tenant_id == tenant_id)
+    )
+    if count and count > 0:
+        return
+
+    teacher = (
+        await db.execute(
+            select(User).where(
+                User.tenant_id == tenant_id,
+                User.role == "teacher",
+                User.username == "burak.aksoy",
+                User.is_active.is_(True),
+            )
+        )
+    ).scalars().first() or (
+        await db.execute(
+            select(User).where(
+                User.tenant_id == tenant_id,
+                User.role == "teacher",
+                User.is_active.is_(True),
+            )
+        )
+    ).scalars().first()
+    branch = (
+        await db.execute(
+            select(Branch)
+            .where(Branch.tenant_id == tenant_id)
+            .order_by(Branch.grade_level.desc(), Branch.name)
+        )
+    ).scalars().first()
+    if not teacher or not branch:
+        return
+
+    branch_students = (
+        await db.execute(
+            select(User)
+            .join(StudentProfile, StudentProfile.user_id == User.id)
+            .where(
+                User.tenant_id == tenant_id,
+                User.role == "student",
+                User.is_active.is_(True),
+                StudentProfile.branch_id == branch.id,
+            )
+        )
+    ).scalars().all()
+    if not branch_students:
+        return
+
+    arda = next((s for s in branch_students if s.username == "arda"), branch_students[0])
+    now = datetime.now(UTC)
+
+    specs = [
+        (
+            "branch",
+            None,
+            "odev",
+            "Matematik",
+            "Türev Uygulamaları — 40 Soru Fasikülü",
+            "Maksimum-minimum problemleri ve teğet denklemi testlerini çözüp yanlış soruların numaralarını teslim notuna yazın.",
+            "high",
+            60,
+            now + timedelta(days=2),
+            branch_students,
+        ),
+        (
+            "student",
+            arda.id,
+            "tekrar_testi",
+            "Matematik",
+            "Bireysel Görev: Problemler — Hız Telafi Testi",
+            "Son denemede süre kaybı yaşanan hareket ve işçi problemlerinden 20 soruluk zamanlı tekrar.",
+            "critical",
+            35,
+            now + timedelta(days=1),
+            [arda],
+        ),
+        (
+            "branch",
+            None,
+            "odev",
+            "Fizik",
+            "Dalga Mekaniği — Kırınım & Girişim Çalışma Kağıdı",
+            "Su dalgalarında girişim ve çift yarıkta kırınım özet sorularını tamamlayın.",
+            "normal",
+            45,
+            now + timedelta(days=4),
+            branch_students,
+        ),
+    ]
+
+    for idx, (scope, target_sid, ttype, subj, title, desc_txt, prio, est, due, recipients) in enumerate(specs):
+        ta = TaskAssignment(
+            tenant_id=tenant_id,
+            teacher_user_id=teacher.id,
+            teacher_name=teacher.full_name,
+            target_scope=scope,
+            branch_id=branch.id if scope == "branch" else None,
+            branch_name=branch.name,
+            target_student_id=target_sid,
+            task_type=ttype,
+            subject_name=subj,
+            title=title,
+            description=desc_txt,
+            priority=prio,
+            estimated_min=est,
+            due_date=due,
+        )
+        db.add(ta)
+        await db.flush()
+        for st in recipients:
+            st_status = "pending"
+            st_note = None
+            st_sub_at = None
+            st_score = None
+            st_fb = None
+            st_graded_at = None
+            if idx == 2 and st.id == arda.id:
+                st_status = "graded"
+                st_note = "Tüm sorular çözüldü, 2 soru üzerinde tekrar durdum."
+                st_sub_at = now - timedelta(hours=6)
+                st_score = 95.0
+                st_fb = "Harika çalışma Arda, çözümlerin çok düzenli."
+                st_graded_at = now - timedelta(hours=3)
+            elif idx == 0 and st.id == arda.id:
+                st_status = "in_progress"
+            db.add(
+                TaskSubmission(
+                    tenant_id=tenant_id,
+                    task_id=ta.id,
+                    student_user_id=st.id,
+                    status=st_status,
+                    student_note=st_note,
+                    submitted_at=st_sub_at,
+                    score=st_score,
+                    teacher_feedback=st_fb,
+                    graded_at=st_graded_at,
+                )
+            )
+
+    await db.flush()
+
+
 async def seed_demo_data(db: AsyncSession, *, verbose: bool = True) -> dict:
     """Demo tenant'ları, kullanıcıları, şubeyi, ders saatlerini ve programı kurar."""
     if settings.is_production:
@@ -428,6 +579,7 @@ async def seed_demo_data(db: AsyncSession, *, verbose: bool = True) -> dict:
 
     if teacher:
         await seed_risk_students(db, ist.id, teacher.id)
+        await seed_demo_tasks(db, ist.id)
 
     if account_changes:
         print("[OLTVIA] Demo hesapları bu depodaki ortak değerlere sabitlendi:")

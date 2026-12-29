@@ -9,10 +9,10 @@ OLTVIA — Görev & Ödev Çekirdek Servis Katmanı.
 from __future__ import annotations
 
 import uuid
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, datetime
 from typing import Any
 
-from sqlalchemy import desc, func, select, union
+from sqlalchemy import desc, select, union
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.branch import Branch, BranchTeacherAssignment
@@ -54,158 +54,11 @@ def _serialize_student_task(task: TaskAssignment, sub: TaskSubmission) -> dict[s
     }
 
 
-async def ensure_initial_demo_tasks(db: AsyncSession, tenant_id: uuid.UUID) -> None:
-    """Kurumda hiç görev/ödev yoksa ilk kurulum için 3 gerçekçi demo ödev oluşturur."""
-    count = await db.scalar(
-        select(func.count(TaskAssignment.id)).where(TaskAssignment.tenant_id == tenant_id)
-    )
-    if count and count > 0:
-        return
-
-    teacher = (
-        await db.execute(
-            select(User).where(
-                User.tenant_id == tenant_id,
-                User.role == "teacher",
-                User.username == "burak.aksoy",
-                User.is_active.is_(True),
-            )
-        )
-    ).scalars().first() or (
-        await db.execute(
-            select(User).where(
-                User.tenant_id == tenant_id,
-                User.role == "teacher",
-                User.is_active.is_(True),
-            )
-        )
-    ).scalars().first()
-    branch = (
-        await db.execute(
-            select(Branch)
-            .where(Branch.tenant_id == tenant_id)
-            .order_by(Branch.grade_level.desc(), Branch.name)
-        )
-    ).scalars().first()
-    if not teacher or not branch:
-        return
-
-    branch_students = (
-        await db.execute(
-            select(User)
-            .join(StudentProfile, StudentProfile.user_id == User.id)
-            .where(
-                User.tenant_id == tenant_id,
-                User.role == "student",
-                User.is_active.is_(True),
-                StudentProfile.branch_id == branch.id,
-            )
-        )
-    ).scalars().all()
-    if not branch_students:
-        return
-
-    arda = next((s for s in branch_students if s.username == "arda"), branch_students[0])
-    now = datetime.now(UTC)
-
-    specs = [
-        (
-            "branch",
-            None,
-            "odev",
-            "Matematik",
-            "Türev Uygulamaları — 40 Soru Fasikülü",
-            "Maksimum-minimum problemleri ve teğet denklemi testlerini çözüp yanlış soruların numaralarını teslim notuna yazın.",
-            "high",
-            60,
-            now + timedelta(days=2),
-            branch_students,
-        ),
-        (
-            "student",
-            arda.id,
-            "tekrar_testi",
-            "Matematik",
-            "Bireysel Görev: Problemler — Hız Telafi Testi",
-            "Son denemede süre kaybı yaşanan hareket ve işçi problemlerinden 20 soruluk zamanlı tekrar.",
-            "critical",
-            35,
-            now + timedelta(days=1),
-            [arda],
-        ),
-        (
-            "branch",
-            None,
-            "odev",
-            "Fizik",
-            "Dalga Mekaniği — Kırınım & Girişim Çalışma Kağıdı",
-            "Su dalgalarında girişim ve çift yarıkta kırınım özet sorularını tamamlayın.",
-            "normal",
-            45,
-            now + timedelta(days=4),
-            branch_students,
-        ),
-    ]
-
-    for idx, (scope, target_sid, ttype, subj, title, desc_txt, prio, est, due, recipients) in enumerate(specs):
-        ta = TaskAssignment(
-            tenant_id=tenant_id,
-            teacher_user_id=teacher.id,
-            teacher_name=teacher.full_name,
-            target_scope=scope,
-            branch_id=branch.id if scope == "branch" else None,
-            branch_name=branch.name,
-            target_student_id=target_sid,
-            task_type=ttype,
-            subject_name=subj,
-            title=title,
-            description=desc_txt,
-            priority=prio,
-            estimated_min=est,
-            due_date=due,
-        )
-        db.add(ta)
-        await db.flush()
-        for st in recipients:
-            st_status = "pending"
-            st_note = None
-            st_sub_at = None
-            st_score = None
-            st_fb = None
-            st_graded_at = None
-            if idx == 2 and st.id == arda.id:
-                st_status = "graded"
-                st_note = "Tüm sorular çözüldü, 2 soru üzerinde tekrar durdum."
-                st_sub_at = now - timedelta(hours=6)
-                st_score = 95.0
-                st_fb = "Harika çalışma Arda, çözümlerin çok düzenli."
-                st_graded_at = now - timedelta(hours=3)
-            elif idx == 0 and st.id == arda.id:
-                st_status = "in_progress"
-            db.add(
-                TaskSubmission(
-                    tenant_id=tenant_id,
-                    task_id=ta.id,
-                    student_user_id=st.id,
-                    status=st_status,
-                    student_note=st_note,
-                    submitted_at=st_sub_at,
-                    score=st_score,
-                    teacher_feedback=st_fb,
-                    graded_at=st_graded_at,
-                )
-            )
-
-    await db.commit()
-
-
 async def get_student_tasks_snapshot(
     db: AsyncSession,
     tenant_id: uuid.UUID,
     student_user_id: uuid.UUID,
 ) -> dict[str, Any]:
-    await ensure_initial_demo_tasks(db, tenant_id)
-
     st_row = (
         await db.execute(
             select(User, StudentProfile, Branch.name)
@@ -263,8 +116,6 @@ async def get_teacher_tasks_overview(
     tenant_id: uuid.UUID,
     teacher_user_id: uuid.UUID,
 ) -> dict[str, Any]:
-    await ensure_initial_demo_tasks(db, tenant_id)
-
     # Öğretmenin atandığı şubeler
     my_branch_ids = union(
         select(BranchTeacherAssignment.branch_id).where(
@@ -411,8 +262,6 @@ async def get_admin_tasks_overview(
     db: AsyncSession,
     tenant_id: uuid.UUID,
 ) -> dict[str, Any]:
-    await ensure_initial_demo_tasks(db, tenant_id)
-
     tasks = (
         await db.execute(
             select(TaskAssignment)
