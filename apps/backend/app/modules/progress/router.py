@@ -21,7 +21,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
 from app.core.context import require_tenant_id, require_user_id, get_current_role
-from app.core.database import AsyncSessionLocal, get_db
+from app.core.database import AsyncSessionLocal, get_db, tenant_session
 from app.core.exceptions import NotFoundError, PermissionDeniedError
 from app.core.permissions import require_authenticated, require_roles
 from app.core.security import TokenType, decode_token
@@ -377,7 +377,8 @@ async def progress_realtime_ws(
     Gecikmesiz eş zamanlı ilerleme akışı.
     * JWT doğrulanır (query `token` veya `oltvia_at` cookie).
     * `scope=student`: belirtilen öğrenci (student rolü için kendisi) kanalına abone olur.
-    * `scope=overview`: öğretmen veya okul idaresi için kurum özet kanalına abone olur.
+    * `scope=overview`: okul idaresi kurumun tamamını, öğretmen yalnızca kendi
+      şubelerindeki öğrencileri izler. Veli ve öğrenci bu kanala bağlanamaz.
     """
     raw_token = token or websocket.cookies.get(settings.ACCESS_COOKIE_NAME)
     if not raw_token:
@@ -411,6 +412,7 @@ async def progress_realtime_ws(
     viewer_role = payload.role
 
     target_student_id: uuid.UUID | None = student_id
+    overview_student_ids: set[uuid.UUID] | None = None  # None = okulun tamamı
     if scope == "student":
         if viewer_role == "student":
             target_student_id = viewer_id
@@ -425,15 +427,18 @@ async def progress_realtime_ws(
                 await websocket.close(code=status.WS_1008_POLICY_VIOLATION)
                 return
     else:
-        if viewer_role not in ("teacher", "school_admin", "superadmin", "parent"):
+        if viewer_role not in ("teacher", "school_admin", "superadmin"):
             await websocket.close(code=status.WS_1008_POLICY_VIOLATION)
             return
+        if viewer_role == "teacher":
+            async with tenant_session(tenant_id=tenant_id, user_id=viewer_id) as db:
+                overview_student_ids = await get_teacher_allowed_student_ids(db, tenant_id, viewer_id)
 
     await websocket.accept()
     if scope == "student" and target_student_id is not None:
         await progress_hub.subscribe_student(websocket, tenant_id, target_student_id)
     else:
-        await progress_hub.subscribe_overview(websocket, tenant_id)
+        await progress_hub.subscribe_overview(websocket, tenant_id, overview_student_ids)
 
     try:
         await websocket.send_json({
