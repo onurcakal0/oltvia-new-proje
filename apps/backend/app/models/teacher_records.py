@@ -156,6 +156,82 @@ class HomeworkSubmission(Base, UUIDPrimaryKeyMixin, TenantScopedMixin, Timestamp
     teacher_feedback: Mapped[str | None] = mapped_column(Text, nullable=True)
 
 
+class TaskAssignment(Base, UUIDPrimaryKeyMixin, TenantScopedMixin, TimestampMixin):
+    """
+    Birleşik ödev & görev tanımı.
+    Öğretmen tüm bir şubeye (`target_scope='branch'`) veya tekil bir öğrenciye
+    (`target_scope='student'`) ödev, görev, proje veya tekrar testi atayabilir.
+    """
+
+    __tablename__ = "task_assignments"
+    __table_args__ = (
+        Index("ix_task_assignments_tenant_due", "tenant_id", "due_date"),
+        Index("ix_task_assignments_teacher", "tenant_id", "teacher_user_id"),
+    )
+
+    teacher_user_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid(as_uuid=True),
+        ForeignKey("users.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    )
+    teacher_name: Mapped[str] = mapped_column(String(150), nullable=False)
+    # target_scope: 'branch' | 'student'
+    target_scope: Mapped[str] = mapped_column(String(20), default="branch", nullable=False)
+    branch_id: Mapped[uuid.UUID | None] = mapped_column(
+        Uuid(as_uuid=True),
+        ForeignKey("branches.id", ondelete="CASCADE"),
+        nullable=True,
+        index=True,
+    )
+    branch_name: Mapped[str] = mapped_column(String(80), default="", nullable=False)
+    target_student_id: Mapped[uuid.UUID | None] = mapped_column(
+        Uuid(as_uuid=True),
+        ForeignKey("users.id", ondelete="CASCADE"),
+        nullable=True,
+        index=True,
+    )
+    # task_type: 'odev' | 'gorev' | 'proje' | 'tekrar_testi'
+    task_type: Mapped[str] = mapped_column(String(32), default="odev", nullable=False)
+    subject_name: Mapped[str] = mapped_column(String(100), nullable=False)
+    title: Mapped[str] = mapped_column(String(255), nullable=False)
+    description: Mapped[str] = mapped_column(Text, default="", nullable=False)
+    # priority: 'low' | 'normal' | 'high' | 'critical'
+    priority: Mapped[str] = mapped_column(String(20), default="normal", nullable=False)
+    estimated_min: Mapped[int] = mapped_column(Integer, default=45, nullable=False)
+    due_date: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, index=True)
+
+
+class TaskSubmission(Base, UUIDPrimaryKeyMixin, TenantScopedMixin, TimestampMixin):
+    """Her öğrenci için ödev/görev durum, teslim ve öğretmen değerlendirme kaydı."""
+
+    __tablename__ = "task_submissions"
+    __table_args__ = (
+        UniqueConstraint("tenant_id", "task_id", "student_user_id", name="uq_task_sub_tenant_task_student"),
+        Index("ix_task_sub_student", "tenant_id", "student_user_id"),
+    )
+
+    task_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid(as_uuid=True),
+        ForeignKey("task_assignments.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    )
+    student_user_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid(as_uuid=True),
+        ForeignKey("users.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    )
+    # status: 'pending' | 'in_progress' | 'submitted' | 'graded' | 'revision'
+    status: Mapped[str] = mapped_column(String(24), default="pending", nullable=False)
+    student_note: Mapped[str | None] = mapped_column(Text, nullable=True)
+    submitted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    score: Mapped[float | None] = mapped_column(Float, nullable=True)
+    teacher_feedback: Mapped[str | None] = mapped_column(Text, nullable=True)
+    graded_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+
 class ParentMeetingAnalysis(Base, UUIDPrimaryKeyMixin, TenantScopedMixin, TimestampMixin):
     """Veli görüşmesi analiz ve şifreli notları."""
 

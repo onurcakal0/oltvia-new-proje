@@ -37,6 +37,8 @@ from app.models.student_records import (
     StudentPDRRecord,
     StudentPersonalSchedule,
     StudentProfileProgress,
+    StudentProgressFeedback,
+    StudentStudySession,
 )
 from app.models.teacher_records import (
     Announcement,
@@ -45,6 +47,8 @@ from app.models.teacher_records import (
     Homework,
     HomeworkSubmission,
     ParentMeetingAnalysis,
+    TaskAssignment,
+    TaskSubmission,
     TeacherCurriculumTracking,
     TeacherDuty,
 )
@@ -95,11 +99,15 @@ __all__ = [
     "StudentGoal",
     "StudentProfileProgress",
     "StudentPDRRecord",
+    "StudentStudySession",
+    "StudentProgressFeedback",
     "TeacherCurriculumTracking",
     "BranchSchedule",
     "TeacherDuty",
     "Homework",
     "HomeworkSubmission",
+    "TaskAssignment",
+    "TaskSubmission",
     "ParentMeetingAnalysis",
     "Announcement",
     "AnnouncementRead",

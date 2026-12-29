@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import uuid
 from typing import Any
-from fastapi import APIRouter, Depends, Query, status
+from fastapi import APIRouter, Depends, Header, Query, status
 from pydantic import BaseModel, Field
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -34,25 +34,31 @@ router = APIRouter(
 
 
 # ---------------------------------------------------------------------- Tenant çözümleme
-async def resolve_tenant_id(db: AsyncSession, school_code: str | None = None) -> uuid.UUID:
+async def resolve_tenant_id(
+    db: AsyncSession,
+    school_code: str | None = None,
+    x_school_code: str | None = None,
+) -> uuid.UUID:
     """
     İsteğin üzerinde çalışacağı okulu (tenant) belirler.
 
     Öncelik sırası kasıtlıdır ve çapraz kiracı erişimini engeller:
     1. Doğrulanmış JWT bağlamındaki tenant HER ZAMAN kazanır. Okul yöneticisi
        kendi okulundan başkasını hedefleyemez; istemciden gelen `school_code`
-       bu durumda tamamen yok sayılır (bir yetki kanıtı değildir).
-    2. Yalnızca tenant'sız süperadmin bağlamında `school_code` ile okul seçilebilir.
+       veya `X-School-Code` bu durumda tamamen yok sayılır.
+    2. Yalnızca tenant'sız süperadmin bağlamında `school_code` / `X-School-Code`
+       ile okul seçilebilir.
     3. Hiçbiri yoksa fail-closed: `require_tenant_id()` 403 verir.
     """
     tenant_id = get_current_tenant_id()
     if tenant_id:
         return tenant_id
 
-    if is_superadmin() and school_code:
+    effective_code = school_code or x_school_code
+    if is_superadmin() and effective_code:
         res = await db.execute(
             select(Tenant).where(
-                Tenant.code == school_code.strip().upper(),
+                Tenant.code == effective_code.strip().upper(),
                 Tenant.is_deleted.is_(False),
             )
         )
@@ -64,9 +70,13 @@ async def resolve_tenant_id(db: AsyncSession, school_code: str | None = None) ->
     return require_tenant_id()
 
 
-async def resolve_tenant(db: AsyncSession, school_code: str | None = None) -> Tenant:
+async def resolve_tenant(
+    db: AsyncSession,
+    school_code: str | None = None,
+    x_school_code: str | None = None,
+) -> Tenant:
     """`resolve_tenant_id` ile aynı kuralları uygular, Tenant nesnesini döndürür."""
-    tenant_id = await resolve_tenant_id(db, school_code)
+    tenant_id = await resolve_tenant_id(db, school_code, x_school_code)
     res = await db.execute(select(Tenant).where(Tenant.id == tenant_id))
     tenant = res.scalars().first()
     if not tenant:
@@ -108,9 +118,11 @@ class UserCreateRequest(BaseModel):
 # ---------------------------------------------------------------------- Şubeler
 @router.get("/branches", summary="Okulun Şubelerini Listele")
 async def list_branches(
+    school_code: str | None = Query(default=None),
+    x_school_code: str | None = Header(default=None, alias="X-School-Code"),
     db: AsyncSession = Depends(get_db),
 ) -> list[dict[str, Any]]:
-    tenant_id = require_tenant_id()
+    tenant_id = await resolve_tenant_id(db, school_code, x_school_code)
     stmt = (
         select(Branch)
         .where(Branch.tenant_id == tenant_id, Branch.is_deleted.is_(False))
@@ -133,9 +145,11 @@ async def list_branches(
 @router.post("/branches", summary="Yeni Şube Oluştur", status_code=status.HTTP_201_CREATED)
 async def create_branch(
     req: BranchCreateRequest,
+    school_code: str | None = Query(default=None),
+    x_school_code: str | None = Header(default=None, alias="X-School-Code"),
     db: AsyncSession = Depends(get_db),
 ) -> dict[str, Any]:
-    tenant_id = require_tenant_id()
+    tenant_id = await resolve_tenant_id(db, school_code, x_school_code)
     branch = Branch(
         tenant_id=tenant_id,
         name=req.name,
@@ -152,9 +166,11 @@ async def create_branch(
 async def assign_teacher_to_branch(
     branch_id: uuid.UUID,
     req: AssignTeacherRequest,
+    school_code: str | None = Query(default=None),
+    x_school_code: str | None = Header(default=None, alias="X-School-Code"),
     db: AsyncSession = Depends(get_db),
 ) -> dict[str, str]:
-    tenant_id = require_tenant_id()
+    tenant_id = await resolve_tenant_id(db, school_code, x_school_code)
     assignment = BranchTeacherAssignment(
         tenant_id=tenant_id,
         branch_id=branch_id,
@@ -172,12 +188,13 @@ async def assign_teacher_to_branch(
 async def list_users(
     role: str | None = Query(default=None),
     school_code: str | None = Query(default=None),
+    x_school_code: str | None = Header(default=None, alias="X-School-Code"),
     db: AsyncSession = Depends(get_db),
 ) -> Any:
     from app.models.tenant import Tenant
     from app.models.user import ParentStudentLink
 
-    tenant_id = await resolve_tenant_id(db, school_code)
+    tenant_id = await resolve_tenant_id(db, school_code, x_school_code)
 
     stmt = select(User).where(User.tenant_id == tenant_id, User.is_deleted.is_(False))
     if role and role != "all":
@@ -278,9 +295,11 @@ async def list_users(
 @router.post("/users", summary="Okula Kullanıcı Ekle", status_code=status.HTTP_201_CREATED)
 async def create_user(
     req: UserCreateRequest,
+    school_code: str | None = Query(default=None),
+    x_school_code: str | None = Header(default=None, alias="X-School-Code"),
     db: AsyncSession = Depends(get_db),
 ) -> dict[str, Any]:
-    tenant_id = require_tenant_id()
+    tenant_id = await resolve_tenant_id(db, school_code, x_school_code)
 
     user = User(
         tenant_id=tenant_id,
@@ -329,9 +348,11 @@ async def create_user(
 # ---------------------------------------------------------------------- İstatistikler
 @router.get("/stats", summary="Okul Genel İstatistikleri")
 async def get_school_stats(
+    school_code: str | None = Query(default=None),
+    x_school_code: str | None = Header(default=None, alias="X-School-Code"),
     db: AsyncSession = Depends(get_db),
 ) -> dict[str, Any]:
-    tenant_id = require_tenant_id()
+    tenant_id = await resolve_tenant_id(db, school_code, x_school_code)
 
     s_count = await db.scalar(
         select(func.count(User.id)).where(User.tenant_id == tenant_id, User.role == "student", User.is_deleted.is_(False))
@@ -606,10 +627,8 @@ async def get_admin_schedule(
     if not isinstance(school_code, str):
         school_code = None
 
-    # Tenant bağlamı YALNIZCA doğrulanmış JWT'den gelir (fail-closed).
-    # İstemciden gelen school_code bir yetki kanıtı değildir; veri okuma
-    # yollarında dikkate alınmaz (yalnızca giriş akışında geçerlidir).
-    tenant_id = require_tenant_id()
+    # Normal kullanıcıda JWT tenant_id kazanır; yalnızca superadmin school_code ile hedef seçebilir.
+    tenant_id = await resolve_tenant_id(db, school_code)
 
     branches_res = await db.execute(select(Branch).where(Branch.tenant_id == tenant_id).order_by(Branch.grade_level.desc(), Branch.name))
     branches = branches_res.scalars().all()
@@ -695,6 +714,7 @@ async def get_admin_schedule(
 @router.post("/schedule/time-config", summary="Okul Ders Saatlerini Güncelle")
 async def update_school_time_config(
     req: SchoolTimeConfigRequest,
+    x_school_code: str | None = Header(default=None, alias="X-School-Code"),
     db: AsyncSession = Depends(get_db),
 ) -> dict[str, Any]:
     from datetime import datetime, timedelta
@@ -702,10 +722,7 @@ async def update_school_time_config(
     from app.models.time import SchoolTimeConfig, LessonTimeSlot
     from app.core.context import get_current_tenant_id
 
-    # Tenant bağlamı YALNIZCA doğrulanmış JWT'den gelir (fail-closed).
-    # İstemciden gelen school_code bir yetki kanıtı değildir; veri okuma
-    # yollarında dikkate alınmaz (yalnızca giriş akışında geçerlidir).
-    tenant_id = require_tenant_id()
+    tenant_id = await resolve_tenant_id(db, getattr(req, "school_code", None), x_school_code)
 
     if not tenant_id:
         raise NotFoundError("Okul bilgisi bulunamadı.")
@@ -774,6 +791,7 @@ async def update_school_time_config(
 @router.post("/schedule/cell", summary="Ders Programı Hücresini Güncelle")
 async def update_schedule_cell(
     req: ScheduleCellRequest,
+    x_school_code: str | None = Header(default=None, alias="X-School-Code"),
     db: AsyncSession = Depends(get_db),
 ) -> dict[str, Any]:
     from app.models.tenant import Tenant
@@ -781,10 +799,7 @@ async def update_schedule_cell(
     from app.models.teacher_records import BranchSchedule
     from app.core.context import get_current_tenant_id
 
-    # Tenant bağlamı YALNIZCA doğrulanmış JWT'den gelir (fail-closed).
-    # İstemciden gelen school_code bir yetki kanıtı değildir; veri okuma
-    # yollarında dikkate alınmaz (yalnızca giriş akışında geçerlidir).
-    tenant_id = require_tenant_id()
+    tenant_id = await resolve_tenant_id(db, getattr(req, "school_code", None), x_school_code)
 
     branch_id = req.branch_id
     if not branch_id:

@@ -3,6 +3,9 @@
 import React, { useState, useEffect, useMemo } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { authFetch } from "@/lib/authFetch";
+import OltviaLiveStudentsDirectory from "./OltviaLiveStudentsDirectory";
+import { fetchAdminTasks, type AdminTasksOverview } from "@/lib/tasksApi";
+import { connectProgressSocket } from "@/lib/progressApi";
 import {
   GraduationCap,
   Users,
@@ -29,7 +32,8 @@ import {
   ChevronRight,
   CalendarDays,
   Clock,
-  Edit2
+  Edit2,
+  TrendingUp
 } from "lucide-react";
 
 interface SchoolInfo {
@@ -107,7 +111,61 @@ export default function OltviaSchoolAdminDashboardView() {
     classes: [],
   });
 
-  const [activeTab, setActiveTab] = useState<"students" | "teachers" | "parents" | "schedule">("students");
+  const [activeTab, setActiveTab] = useState<"students" | "teachers" | "parents" | "schedule" | "progress" | "tasks">("students");
+  const [progressStudentId, setProgressStudentId] = useState<string | null>(null);
+  const [adminTasks, setAdminTasks] = useState<AdminTasksOverview | null>(null);
+  const [isDarkTheme, setIsDarkTheme] = useState<boolean>(true);
+
+  useEffect(() => {
+    if (activeTab !== "tasks") return;
+    let mounted = true;
+    const load = async () => {
+      try {
+        const res = await fetchAdminTasks();
+        if (mounted) setAdminTasks(res);
+      } catch {
+        // ignore
+      }
+    };
+    void load();
+    const disconnect = connectProgressSocket({
+      scope: "overview",
+      onEvent: (ev) => {
+        if (ev.type.startsWith("task_")) void load();
+      },
+    });
+    return () => {
+      mounted = false;
+      disconnect();
+    };
+  }, [activeTab]);
+
+  useEffect(() => {
+    const syncTheme = () => setIsDarkTheme(document.documentElement.classList.contains("dark"));
+    syncTheme();
+    const obs = new MutationObserver(syncTheme);
+    obs.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    return () => obs.disconnect();
+  }, []);
+
+  const progressUi = useMemo(
+    () => ({
+      isDark: isDarkTheme,
+      glass: {
+        background: "var(--glass-bg)",
+        border: "var(--glass-border)",
+        boxShadow: "var(--glass-shadow)",
+        backdropFilter: "var(--glass-filter)",
+        WebkitBackdropFilter: "var(--glass-filter)",
+      },
+      tp: isDarkTheme ? "#F4F1DE" : "#0D1B2A",
+      ts: isDarkTheme ? "#B8C7D6" : "#3E556E",
+      tm: isDarkTheme ? "#8296AB" : "#6A8096",
+      line: isDarkTheme ? "rgba(255,255,255,0.08)" : "rgba(13,27,42,0.09)",
+      soft: isDarkTheme ? "rgba(255,255,255,0.07)" : "rgba(13,27,42,0.06)",
+    }),
+    [isDarkTheme],
+  );
   const [loading, setLoading] = useState<boolean>(true);
   const [refreshing, setRefreshing] = useState<boolean>(false);
   const [searchQuery, setSearchQuery] = useState<string>("");
@@ -630,6 +688,28 @@ export default function OltviaSchoolAdminDashboardView() {
             <CalendarDays size={15} />
             <span>Ders Programı & Saatler</span>
           </button>
+          <button
+            onClick={() => { setProgressStudentId(null); setActiveTab("progress"); setSearchQuery(""); }}
+            className={`px-4 py-2 rounded-lg text-xs font-semibold transition-all flex items-center gap-2 cursor-pointer ${
+              activeTab === "progress"
+                ? "bg-purple-600 text-white shadow-md shadow-purple-600/30"
+                : "text-slate-400 hover:text-white"
+            }`}
+          >
+            <TrendingUp size={15} />
+            <span>Canlı İlerleme</span>
+          </button>
+          <button
+            onClick={() => { setActiveTab("tasks"); setSearchQuery(""); }}
+            className={`px-4 py-2 rounded-lg text-xs font-semibold transition-all flex items-center gap-2 cursor-pointer ${
+              activeTab === "tasks"
+                ? "bg-purple-600 text-white shadow-md shadow-purple-600/30"
+                : "text-slate-400 hover:text-white"
+            }`}
+          >
+            <CheckCircle2 size={15} />
+            <span>Ödev &amp; Görev</span>
+          </button>
         </div>
 
         {/* Hızlı Ekle Butonları */}
@@ -744,19 +824,85 @@ export default function OltviaSchoolAdminDashboardView() {
                         </span>
                       </td>
                       <td className="py-3.5 px-4 text-right">
-                        <button
-                          onClick={() => handleDeleteUser(st.id, st.full_name)}
-                          className="p-1.5 rounded-lg text-rose-400 hover:text-white hover:bg-rose-600/80 border border-rose-500/20 hover:border-rose-600 transition-all cursor-pointer"
-                          title="Öğrenciyi Sil"
-                        >
-                          <Trash2 size={13} />
-                        </button>
+                        <div className="inline-flex items-center gap-1.5">
+                          <button
+                            onClick={() => { setProgressStudentId(st.id); setActiveTab("progress"); }}
+                            className="px-2.5 py-1.5 rounded-lg text-sky-300 hover:text-white hover:bg-sky-600/80 border border-sky-500/30 text-[11px] font-semibold inline-flex items-center gap-1 transition-all cursor-pointer"
+                            title="Canlı Günlük İlerleme"
+                          >
+                            <TrendingUp size={12} /> İlerleme
+                          </button>
+                          <button
+                            onClick={() => handleDeleteUser(st.id, st.full_name)}
+                            className="p-1.5 rounded-lg text-rose-400 hover:text-white hover:bg-rose-600/80 border border-rose-500/20 hover:border-rose-600 transition-all cursor-pointer"
+                            title="Öğrenciyi Sil"
+                          >
+                            <Trash2 size={13} />
+                          </button>
+                        </div>
                       </td>
                     </tr>
                   ))
                 )}
               </tbody>
             </table>
+          </div>
+        </div>
+      )}
+
+      {/* TABLO GÖRÜNÜMÜ: CANLI GÜNLÜK İLERLEME */}
+      {activeTab === "progress" && (
+        <OltviaLiveStudentsDirectory ui={progressUi} mode="admin" initialStudentId={progressStudentId} />
+      )}
+
+      {/* TABLO GÖRÜNÜMÜ: CANLI ÖDEV & GÖREV ÖZETİ */}
+      {activeTab === "tasks" && (
+        <div className="space-y-4">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="rounded-2xl liquid-glass p-4">
+              <div className="text-[11px] font-bold uppercase text-slate-400">Aktif Ödev</div>
+              <div className="text-2xl font-black mt-1">{adminTasks?.stats.total_tasks ?? 0}</div>
+            </div>
+            <div className="rounded-2xl liquid-glass p-4">
+              <div className="text-[11px] font-bold uppercase text-slate-400">Teslim Oranı</div>
+              <div className="text-2xl font-black mt-1 text-emerald-400">%{adminTasks?.stats.submission_rate ?? 0}</div>
+            </div>
+            <div className="rounded-2xl liquid-glass p-4">
+              <div className="text-[11px] font-bold uppercase text-slate-400">Değerlendirilen</div>
+              <div className="text-2xl font-black mt-1">{adminTasks?.stats.graded_count ?? 0}</div>
+            </div>
+            <div className="rounded-2xl liquid-glass p-4">
+              <div className="text-[11px] font-bold uppercase text-slate-400">Geciken Teslim</div>
+              <div className="text-2xl font-black mt-1 text-rose-400">{adminTasks?.stats.overdue_count ?? 0}</div>
+            </div>
+          </div>
+          <div className="rounded-2xl liquid-glass overflow-hidden">
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs">
+                <thead className="border-b border-white/10 text-slate-400 uppercase tracking-wider font-semibold">
+                  <tr>
+                    <th className="py-3 px-4">Ödev / Görev</th>
+                    <th className="py-3 px-4">Ders</th>
+                    <th className="py-3 px-4">Öğretmen</th>
+                    <th className="py-3 px-4">Hedef</th>
+                    <th className="py-3 px-4">Teslim</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-white/5">
+                  {(adminTasks?.tasks ?? []).map((t) => (
+                    <tr key={t.id}>
+                      <td className="py-3 px-4 font-semibold">{t.title}</td>
+                      <td className="py-3 px-4">{t.subject_name}</td>
+                      <td className="py-3 px-4">{t.teacher_name}</td>
+                      <td className="py-3 px-4">{t.target_scope === "student" ? "Bireysel" : t.branch_name}</td>
+                      <td className="py-3 px-4 font-bold tabular-nums">
+                        {t.submitted_count}/{t.total_assigned} (%{t.completion_rate})
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       )}

@@ -124,7 +124,6 @@ export default function LoginStage({ role }: { role: number }) {
         </AnimatePresence>
       </div>
 
-      <p className="hidden lg:block text-sm text-[var(--muted)]">Beyond Learning. Beyond What You Know.</p>
     </aside>
   );
 }

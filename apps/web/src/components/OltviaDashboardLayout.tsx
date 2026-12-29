@@ -76,7 +76,7 @@ function DashboardLayoutContent({
       <OltviaPanelTools role={role} isDark={isDark} onFocusChange={setFocused} />
 
       {/* Odak modunda menüler ve panel gizlenir; durumları korunur. */}
-      <div style={{ visibility: focused ? 'hidden' : undefined }}>
+      <div className="w-full h-full" style={{ visibility: focused ? 'hidden' : undefined }}>
       {/* Üst Header Bar */}
       <OltviaStudentHeader
         theme={theme}
@@ -98,7 +98,10 @@ function DashboardLayoutContent({
       />
 
       {children ? (
-        <main className={`relative z-10 w-full h-full pt-[88px] ${isExpanded ? 'pl-[332px]' : 'pl-[116px]'} pr-8 pb-6 overflow-y-auto transition-all duration-300`}>
+        <main
+          data-oltvia-scroller="true"
+          className={`absolute top-[84px] bottom-0 left-0 right-0 z-10 overflow-y-auto overflow-x-hidden pt-4 pb-10 ${isExpanded ? 'pl-[332px]' : 'pl-[116px]'} pr-8 transition-all duration-300`}
+        >
           {children}
         </main>
       ) : role === 'ogrenci' ? (
@@ -120,7 +123,10 @@ function DashboardLayoutContent({
           isExpanded={isExpanded}
         />
       ) : role === 'yonetim' || role === 'idare' ? (
-        <main className={`relative z-10 w-full h-full pt-[88px] ${isExpanded ? 'pl-[332px]' : 'pl-[116px]'} pr-8 pb-6 overflow-y-auto transition-all duration-300`}>
+        <main
+          data-oltvia-scroller="true"
+          className={`absolute top-[84px] bottom-0 left-0 right-0 z-10 overflow-y-auto overflow-x-hidden pt-4 pb-10 ${isExpanded ? 'pl-[332px]' : 'pl-[116px]'} pr-8 transition-all duration-300`}
+        >
           <OltviaSchoolAdminDashboardView />
         </main>
       ) : null}

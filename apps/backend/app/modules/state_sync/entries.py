@@ -12,6 +12,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.context import require_tenant_id, require_user_id
 from app.core.exceptions import ConflictError
 from app.models.user_state import UserStateEntry
+from app.modules.progress.hub import progress_hub
 from app.modules.state_sync.service import MAX_STATE_SIZE_BYTES, StateSyncPayloadTooLargeError
 
 #: Saklanabilecek anahtarlar. Listede olmayan anahtar 422 alır; uç nokta genel amaçlı depo değildir.
@@ -52,6 +53,8 @@ async def write_entry(db: AsyncSession, key: str, value: Any, base_version: int)
         except IntegrityError as exc:
             await db.rollback()
             raise conflict from exc
+        if key == "daily_roadmap":
+            await progress_hub.broadcast_student_update(tenant_id, user_id, "roadmap_updated")
         return {"key": key, "value": value, "version": 1}
 
     result = await db.execute(
@@ -68,4 +71,6 @@ async def write_entry(db: AsyncSession, key: str, value: Any, base_version: int)
         await db.rollback()
         raise conflict
     await db.commit()
+    if key == "daily_roadmap":
+        await progress_hub.broadcast_student_update(tenant_id, user_id, "roadmap_updated")
     return {"key": key, "value": value, "version": base_version + 1}

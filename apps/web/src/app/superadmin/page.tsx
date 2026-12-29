@@ -95,15 +95,37 @@ export default function SuperAdminPage() {
     return Array.from(new Set(endpoints));
   };
 
-  // Sayfa yüklendiğinde oturum kontrolü
+  const getSuperAdminToken = (): string | null => {
+    if (typeof window === "undefined") return null;
+    return (
+      localStorage.getItem("oltvia_superadmin_token") ||
+      sessionStorage.getItem("oltvia_superadmin_token") ||
+      localStorage.getItem("oltvia_access_token") ||
+      sessionStorage.getItem("oltvia_access_token")
+    );
+  };
+
+  const getAuthHeaders = (json = false): Record<string, string> => {
+    const headers: Record<string, string> = {};
+    if (json) headers["Content-Type"] = "application/json";
+    const token = getSuperAdminToken();
+    if (token) headers["Authorization"] = `Bearer ${token}`;
+    return headers;
+  };
+
+  // Sayfa yüklendiğinde oturum kontrolü (gerçek JWT token zorunlu)
   useEffect(() => {
     try {
       const sessionAuth = typeof window !== "undefined" ? (
         sessionStorage.getItem("oltvia_superadmin_auth") === "true" ||
         localStorage.getItem("oltvia_superadmin_auth") === "true"
       ) : false;
-      if (sessionAuth) {
+      const token = getSuperAdminToken();
+      if (sessionAuth && token) {
         setIsAuthenticated(true);
+      } else if (sessionAuth && !token && typeof window !== "undefined") {
+        localStorage.removeItem("oltvia_superadmin_auth");
+        sessionStorage.removeItem("oltvia_superadmin_auth");
       }
     } catch {
       // Storage okuma hatası olursa güvenli kalsın
@@ -117,13 +139,14 @@ export default function SuperAdminPage() {
     setLoading(true);
     setErrorMsg(null);
     let success = false;
+    let unauthorized = false;
     let errorDetail = "";
 
     const endpoints = getApiEndpoints('/api/superadmin/schools');
 
     for (const url of endpoints) {
       try {
-        const res = await fetch(url);
+        const res = await fetch(url, { headers: getAuthHeaders() });
         if (res.ok) {
           const rawData: any[] = await res.json();
           const normalized: School[] = (Array.isArray(rawData) ? rawData : []).map((s: any) => ({
@@ -137,6 +160,10 @@ export default function SuperAdminPage() {
           setSchools(normalized);
           success = true;
           break;
+        } else if (res.status === 401 || res.status === 403) {
+          unauthorized = true;
+          errorDetail = `Yetkisiz erişim (${res.status})`;
+          break;
         } else {
           errorDetail = `Sunucu yanıtı: ${res.status} ${res.statusText}`;
         }
@@ -145,11 +172,17 @@ export default function SuperAdminPage() {
       }
     }
 
+    if (unauthorized) {
+      handleLogout();
+      setLoginError("Oturum anahtarı eksik veya süresi doldu. Lütfen süper yönetici hesabıyla yeniden giriş yapın.");
+      setLoading(false);
+      return;
+    }
+
     if (!success) {
-      console.warn("Okul listesi alınamadı, denenen uç noktalar:", endpoints);
+      console.warn("Okul listesi alınamadı, denenen uç noktalar:", endpoints, errorDetail);
       setErrorMsg(
-        "Okul listesi sunucudan alınamadı. Backend servisinin (FastAPI) çalıştığından emin olun. " +
-        "(Terminalde: 'cd apps/backend && python run.py' komutuyla 8001 portunda başlatabilirsiniz.)"
+        `Okul listesi sunucudan alınamadı (${errorDetail || "bağlantı hatası"}). Backend servisinin (FastAPI) 8001 portunda çalıştığından emin olun.`
       );
     }
     setLoading(false);
@@ -177,7 +210,7 @@ export default function SuperAdminPage() {
         try {
           const response = await fetch(url, {
             method: "DELETE",
-            headers: { "Content-Type": "application/json" }
+            headers: getAuthHeaders(true),
           });
           if (response.ok) {
             res = response;
@@ -221,7 +254,7 @@ export default function SuperAdminPage() {
         try {
           const response = await fetch(url, {
             method: "PATCH",
-            headers: { "Content-Type": "application/json" }
+            headers: getAuthHeaders(true),
           });
           if (response.ok) {
             res = response;
@@ -256,8 +289,8 @@ export default function SuperAdminPage() {
     const passTrim = loginPass;
 
     try {
-      // 1. Backend üzerinden doğrulamayı dene
-      let backendValidated = false;
+      // 1. Backend üzerinden doğrulama ve gerçek JWT token alma
+      let accessToken: string | null = null;
       const endpoints = getApiEndpoints('/api/superadmin/login');
 
       for (const endpoint of endpoints) {
@@ -268,7 +301,8 @@ export default function SuperAdminPage() {
             body: JSON.stringify({ username: userTrim, password: passTrim })
           });
           if (res.ok) {
-            backendValidated = true;
+            const data = await res.json().catch(() => ({}));
+            accessToken = data?.access_token || null;
             break;
           } else if (res.status === 401) {
             setLoginError("Giriş yetkisi reddedildi: Kullanıcı adı veya şifre hatalı.");
@@ -280,29 +314,23 @@ export default function SuperAdminPage() {
         }
       }
 
-      // 2. Özel Kurucu Kimlik Bilgileri Kontrolü
-      // Kullanıcı Adı: oltvia2026..
-      // Şifre: oltrevia..2026
-      if (backendValidated || (userTrim === "oltvia2026.." && passTrim === "oltrevia..2026")) {
+      if (accessToken) {
         if (typeof window !== "undefined") {
-          if (loginRemember) {
-            localStorage.setItem("oltvia_superadmin_auth", "true");
-            localStorage.setItem("oltvia_superadmin_user", userTrim);
-          } else {
-            sessionStorage.setItem("oltvia_superadmin_auth", "true");
-            sessionStorage.setItem("oltvia_superadmin_user", userTrim);
-          }
+          const store = loginRemember ? localStorage : sessionStorage;
+          store.setItem("oltvia_superadmin_auth", "true");
+          store.setItem("oltvia_superadmin_user", userTrim);
+          store.setItem("oltvia_superadmin_token", accessToken);
+          // Okul İdaresi (/idare) ve diğer panellerin authFetch çağrıları da
+          // eski öğrenci/öğretmen token'ı yerine bu SuperAdmin JWT'sini kullansın.
+          localStorage.setItem("oltvia_token", accessToken);
+          localStorage.setItem("edux_token", accessToken);
         }
         setIsAuthenticated(true);
       } else {
-        setLoginError("Giriş yetkisi reddedildi: Kullanıcı adı veya şifre hatalı.");
+        setLoginError("Giriş yapılamadı: Sunucudan oturum anahtarı alınamadı.");
       }
-    } catch (err: any) {
-      if (userTrim === "oltvia2026.." && passTrim === "oltrevia..2026") {
-        setIsAuthenticated(true);
-      } else {
-        setLoginError("Giriş yapılamadı. Lütfen bilgilerinizi kontrol ediniz.");
-      }
+    } catch {
+      setLoginError("Giriş yapılamadı. Lütfen bilgilerinizi ve bağlantınızı kontrol ediniz.");
     } finally {
       setLoginLoading(false);
     }
@@ -313,8 +341,13 @@ export default function SuperAdminPage() {
     if (typeof window !== "undefined") {
       localStorage.removeItem("oltvia_superadmin_auth");
       localStorage.removeItem("oltvia_superadmin_user");
+      localStorage.removeItem("oltvia_superadmin_token");
+      localStorage.removeItem("oltvia_token");
+      localStorage.removeItem("edux_token");
+      localStorage.removeItem("oltvia_active_school_code");
       sessionStorage.removeItem("oltvia_superadmin_auth");
       sessionStorage.removeItem("oltvia_superadmin_user");
+      sessionStorage.removeItem("oltvia_superadmin_token");
     }
     setIsAuthenticated(false);
     setLoginPass("");
@@ -376,9 +409,7 @@ export default function SuperAdminPage() {
         try {
           const response = await fetch(url, {
             method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-            },
+            headers: getAuthHeaders(true),
             body: JSON.stringify({
               school_name: schoolName.trim(),
               school_code: schoolCode.trim().toLowerCase(),
@@ -665,6 +696,11 @@ export default function SuperAdminPage() {
               {toastMsg.schoolCode && (
                 <button
                   onClick={() => {
+                    const saToken = getSuperAdminToken();
+                    if (saToken) {
+                      localStorage.setItem("oltvia_token", saToken);
+                      localStorage.setItem("edux_token", saToken);
+                    }
                     localStorage.setItem("oltvia_active_school_code", toastMsg.schoolCode!);
                     router.push(`/idare?school_code=${toastMsg.schoolCode}`);
                   }}
@@ -804,6 +840,11 @@ export default function SuperAdminPage() {
                             <div className="flex items-center justify-end gap-2">
                               <button
                                 onClick={() => {
+                                  const saToken = getSuperAdminToken();
+                                  if (saToken) {
+                                    localStorage.setItem("oltvia_token", saToken);
+                                    localStorage.setItem("edux_token", saToken);
+                                  }
                                   localStorage.setItem("oltvia_active_school_code", school.school_code);
                                   router.push(`/idare?school_code=${school.school_code}`);
                                 }}

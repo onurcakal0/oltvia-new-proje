@@ -57,6 +57,17 @@ export async function authFetch(
   const token = getAuthToken();
   if (token) headers.set("Authorization", `Bearer ${token}`);
 
+  // SuperAdmin seçili okulu yönetirken hedef okulu bildirir; normal rollerde
+  // backend JWT içindeki tenant_id'yi esas alır ve bu başlığı yok sayar.
+  if (typeof window !== "undefined" && !headers.has("X-School-Code")) {
+    try {
+      const activeSchool = localStorage.getItem("oltvia_active_school_code");
+      if (activeSchool) headers.set("X-School-Code", activeSchool);
+    } catch {
+      // storage kapalıysa sessizce geç
+    }
+  }
+
   // Gövdeli isteklerde çağıranın verdiği Content-Type korunur, yoksa JSON kabul edilir.
   // FormData'da Content-Type'ı tarayıcı (multipart sınır değeriyle) kendisi koyar.
   const isFormData = typeof FormData !== "undefined" && init.body instanceof FormData;

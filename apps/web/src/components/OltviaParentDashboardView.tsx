@@ -19,6 +19,11 @@ import { SidebarTheme } from './OltviaStudentSidebar';
 import OltviaDailyRoadmap, { type RoadmapStep } from './OltviaDailyRoadmap';
 import OltviaTodayHoverCard, { type TodayHoverRow } from './OltviaTodayHoverCard';
 import OltviaAiChatCard from './OltviaAiChatCard';
+import OltviaDailyProgressPanel from './OltviaDailyProgressPanel';
+import OltviaTasksStudentParentView from './OltviaTasksStudentParentView';
+import OltviaYksAnalysisView from './OltviaYksAnalysisView';
+import OltviaDetailedReportView from './OltviaDetailedReportView';
+import { fetchParentLiveChildren, type StudentOverviewRow } from '@/lib/progressApi';
 import type { AssistantContext } from '@/lib/panelTools';
 
 /* ═══════════════════════════════════════════════════════════════════════════
@@ -901,6 +906,103 @@ const SUBTAB_INFO: Record<string, { title: string; desc: string; icon: React.Ele
   'rehberlik-pdr': { title: 'Rehberlik & PDR', desc: 'PDR görüşme notları, sınav stresi takibi ve ev destek önerileri.', icon: HeartHandshake },
 };
 
+function ParentLiveTabWrapper({ ui, kind }: { ui: Ui; kind: 'progress' | 'tasks' | 'yks' | 'report' }) {
+  const [children, setChildren] = useState<StudentOverviewRow[]>([]);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    (async () => {
+      setLoading(true);
+      setError(null);
+      try {
+        const res = await fetchParentLiveChildren();
+        if (!active) return;
+        setChildren(res.students);
+        if (res.students.length > 0) {
+          setSelectedId((prev) => prev || res.students[0].id);
+        }
+      } catch (err) {
+        if (!active) return;
+        setError(err instanceof Error ? err.message : 'Bağlı öğrenci bilgisi alınamadı.');
+      } finally {
+        if (active) setLoading(false);
+      }
+    })();
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  if (loading) {
+    return (
+      <GlassCard ui={ui} className="p-10 text-center">
+        <p className="text-[13px] font-medium" style={{ color: ui.ts }}>
+          Öğrenci bağlantısı ve canlı veriler yükleniyor...
+        </p>
+      </GlassCard>
+    );
+  }
+
+  if (error) {
+    return (
+      <GlassCard ui={ui} className="p-10 text-center space-y-2">
+        <p className="text-[15px] font-bold" style={{ color: ui.tp }}>
+          Canlı takip yüklenemedi
+        </p>
+        <p className="text-[12.5px]" style={{ color: ui.ts }}>
+          {error}
+        </p>
+      </GlassCard>
+    );
+  }
+
+  if (!selectedId) {
+    return (
+      <GlassCard ui={ui} className="p-10 text-center">
+        <p className="text-[14px] font-semibold" style={{ color: ui.tp }}>
+          Veli hesabınıza bağlı aktif öğrenci bulunamadı.
+        </p>
+      </GlassCard>
+    );
+  }
+
+  return (
+    <div className="space-y-4">
+      {children.length > 1 && (
+        <div className="flex flex-wrap items-center gap-2">
+          {children.map((c) => (
+            <button
+              key={c.id}
+              type="button"
+              onClick={() => setSelectedId(c.id)}
+              className="px-3.5 py-1.5 rounded-full text-[12px] font-semibold cursor-pointer"
+              style={
+                c.id === selectedId
+                  ? { background: 'var(--c-action)', color: '#FFFFFF' }
+                  : { color: ui.ts, background: ui.soft, border: `1px solid ${ui.line}` }
+              }
+            >
+              {c.full_name} · {c.branch_name}
+            </button>
+          ))}
+        </div>
+      )}
+      {kind === 'progress' ? (
+        <OltviaDailyProgressPanel ui={ui} mode="parent" studentId={selectedId} />
+      ) : kind === 'tasks' ? (
+        <OltviaTasksStudentParentView ui={ui} mode="parent" studentId={selectedId} />
+      ) : kind === 'yks' ? (
+        <OltviaYksAnalysisView ui={ui} mode="parent" studentId={selectedId} />
+      ) : (
+        <OltviaDetailedReportView ui={ui} mode="parent" studentId={selectedId} />
+      )}
+    </div>
+  );
+}
+
 export default function OltviaParentDashboardView({
   activeTab,
   theme,
@@ -964,6 +1066,14 @@ export default function OltviaParentDashboardView({
           >
             {activeTab === 'oltvia' ? (
               <OltviaAiChatCard ui={ui} variant="full" context={PARENT_AI_CONTEXT} />
+            ) : activeTab === 'gunluk-takip' ? (
+              <ParentLiveTabWrapper ui={ui} kind="progress" />
+            ) : activeTab === 'odev-durumu' ? (
+              <ParentLiveTabWrapper ui={ui} kind="tasks" />
+            ) : activeTab === 'gelisim-analizi' ? (
+              <ParentLiveTabWrapper ui={ui} kind="yks" />
+            ) : activeTab === 'detayli-karne' ? (
+              <ParentLiveTabWrapper ui={ui} kind="report" />
             ) : activeTab === 'ana-sayfa' ? (
               <div className="space-y-6 pb-4">
                 {/* Üst Karşılama Satırı */}

@@ -51,6 +51,10 @@ import OltviaStudentOgretmenlerView from './OltviaStudentOgretmenlerView';
 import OltviaDayScheduleFlow from './OltviaDayScheduleFlow';
 import OltviaStudentHomeCockpit from './OltviaStudentHomeCockpit';
 import OltviaAiChatCard from './OltviaAiChatCard';
+import OltviaDailyProgressPanel from './OltviaDailyProgressPanel';
+import OltviaTasksStudentParentView from './OltviaTasksStudentParentView';
+import OltviaYksAnalysisView from './OltviaYksAnalysisView';
+import OltviaDetailedReportView from './OltviaDetailedReportView';
 
 /* ═══════════════════════════════════════════════════════════════════════════
    ORTAK TASARIM ALTYAPISI (Liquid Glass + Kayan Çerçeve Işığı)
@@ -1227,22 +1231,14 @@ function DersProgrami({ ui }: { ui: Ui }) {
    3. GÜNLÜK İLERLEME DURUMU
    ═══════════════════════════════════════════════════════════════════════════ */
 function GunlukIlerleme({ ui }: { ui: Ui }) {
-  return (
-    <>
-      <PageHeader ui={ui} title="Günlük İlerleme Durumu" sub="Bugünkü çalışma performansın ve haftalık gidişatın" right={<Pill ui={ui}>Bugün</Pill>} />
-    </>
-  );
+  return <OltviaDailyProgressPanel ui={ui} mode="student" />;
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
    4. GÖREVLER & ÖDEVLER
    ═══════════════════════════════════════════════════════════════════════════ */
 function GorevlerOdevler({ ui }: { ui: Ui }) {
-  return (
-    <>
-      <PageHeader ui={ui} title="Görevler & Ödevler" sub="Öğretmenleriniz tarafından atanan ödevler ve kişisel hedefler" right={<Pill ui={ui} tone="green">Aktif Dönem</Pill>} />
-    </>
-  );
+  return <OltviaTasksStudentParentView ui={ui} mode="student" />;
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
@@ -1269,22 +1265,14 @@ function SinavSonuclari({ ui }: { ui: Ui }) {
    7. YKS NOT ANALİZİ
    ═══════════════════════════════════════════════════════════════════════════ */
 function YksNotAnalizi({ ui }: { ui: Ui }) {
-  return (
-    <>
-      <PageHeader ui={ui} title="YKS Not Analizi" sub="Hedef ve net analiz grafikleri sisteme girilen sınavlarla otomatik güncellenir" right={<Pill ui={ui} tone="purple">YKS Analiz</Pill>} />
-    </>
-  );
+  return <OltviaYksAnalysisView ui={ui} mode="student" />;
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
    8. DETAYLI RAPOR
    ═══════════════════════════════════════════════════════════════════════════ */
 function DetayliRapor({ ui }: { ui: Ui }) {
-  return (
-    <>
-      <PageHeader ui={ui} title="Detaylı Rapor" sub="Konu bazlı hâkimiyet düzeyin ve yapay zekâ önerileri" right={<Pill ui={ui}>Akademik Rapor</Pill>} />
-    </>
-  );
+  return <OltviaDetailedReportView ui={ui} mode="student" />;
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════

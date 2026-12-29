@@ -23,6 +23,10 @@ from app.modules.auth.router import router as auth_router
 from app.modules.chat.router import router as chat_router
 from app.modules.messaging.router import router as messaging_router
 from app.modules.parent.router import router as parent_router
+from app.modules.progress.router import router as progress_router
+from app.modules.tasks.router import router as tasks_router
+from app.modules.yks.router import router as yks_router
+from app.modules.reports.router import router as reports_router
 from app.modules.school_admin.router import router as school_admin_router
 from app.modules.state_sync.router import router as state_sync_router
 from app.modules.student.router import router as student_router
@@ -179,6 +183,10 @@ app.include_router(parent_router, prefix=API_V1_PREFIX)
 app.include_router(chat_router, prefix=API_V1_PREFIX)
 app.include_router(messaging_router, prefix=API_V1_PREFIX)
 app.include_router(state_sync_router, prefix=API_V1_PREFIX)
+app.include_router(progress_router, prefix=API_V1_PREFIX)
+app.include_router(tasks_router, prefix=API_V1_PREFIX)
+app.include_router(yks_router, prefix=API_V1_PREFIX)
+app.include_router(reports_router, prefix=API_V1_PREFIX)
 
 # Frontend doğrudan /api/... çağıran rotalar için alias bağlamaları:
 app.include_router(superadmin_router, prefix="/api")
@@ -187,6 +195,10 @@ app.include_router(student_router, prefix="/api")
 app.include_router(auth_router, prefix="/api")
 app.include_router(teacher_router, prefix="/api")
 app.include_router(parent_router, prefix="/api")
+app.include_router(progress_router, prefix="/api")
+app.include_router(tasks_router, prefix="/api")
+app.include_router(yks_router, prefix="/api")
+app.include_router(reports_router, prefix="/api")
 
 
 @app.get("/health", tags=["Health"])

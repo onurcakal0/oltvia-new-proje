@@ -25,6 +25,11 @@ import type { RoadmapStep } from './OltviaDailyRoadmap';
 import OltviaTodayHoverCard from './OltviaTodayHoverCard';
 import type { TodayHoverRow } from './OltviaTodayHoverCard';
 import OltviaAiChatCard from './OltviaAiChatCard';
+import OltviaLiveStudentsDirectory from './OltviaLiveStudentsDirectory';
+import OltviaTasksTeacherView from './OltviaTasksTeacherView';
+import OltviaYksAnalysisView from './OltviaYksAnalysisView';
+import OltviaDetailedReportView from './OltviaDetailedReportView';
+import { fetchTeacherLiveOverview, type StudentOverviewRow } from '@/lib/progressApi';
 
 /* ═══════════════════════════════════════════════════════════════════════════
    ÖĞRETMEN PANELİ — ANA SAYFA
@@ -1947,6 +1952,71 @@ function TeacherMessages({ ui }: { ui: Ui }) {
   );
 }
 
+function TeacherStudentAnalyticsTab({ ui, kind }: { ui: Ui; kind: 'yks' | 'report' }) {
+  const [students, setStudents] = useState<StudentOverviewRow[]>([]);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    let active = true;
+    (async () => {
+      try {
+        const res = await fetchTeacherLiveOverview();
+        if (!active) return;
+        setStudents(res.students);
+        if (res.students.length > 0) {
+          const arda = res.students.find((s) => s.full_name.toLowerCase().includes('arda'));
+          setSelectedId((prev) => prev || arda?.id || res.students[0].id);
+        }
+      } finally {
+        if (active) setLoading(false);
+      }
+    })();
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  if (loading) {
+    return (
+      <GlassCard ui={ui} className="p-10 text-center">
+        <p className="text-[13px]" style={{ color: ui.ts }}>Öğrenci listesi yükleniyor...</p>
+      </GlassCard>
+    );
+  }
+
+  return (
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-center gap-2">
+        <span className="text-[11.5px] font-bold uppercase tracking-wider mr-1" style={{ color: ui.tm }}>
+          Öğrenci Seç:
+        </span>
+        {students.slice(0, 12).map((s) => (
+          <button
+            key={s.id}
+            type="button"
+            onClick={() => setSelectedId(s.id)}
+            className="px-3 py-1.5 rounded-full text-[12px] font-semibold cursor-pointer"
+            style={
+              selectedId === s.id
+                ? { background: 'var(--c-action)', color: '#FFFFFF' }
+                : { color: ui.ts, background: ui.soft, border: `1px solid ${ui.line}` }
+            }
+          >
+            {s.full_name} · {s.branch_name}
+          </button>
+        ))}
+      </div>
+      {selectedId &&
+        (kind === 'yks' ? (
+          <OltviaYksAnalysisView ui={ui} mode="teacher" studentId={selectedId} />
+        ) : (
+          <OltviaDetailedReportView ui={ui} mode="teacher" studentId={selectedId} />
+        ))}
+    </div>
+  );
+}
+
 const TAB_LABELS: Record<string, string> = {
   'ders-programi': 'Ders Programı',
   siniflarim: 'Sınıflarım & Öğrenciler',
@@ -2016,6 +2086,14 @@ export default function OltviaTeacherDashboardView({ activeTab, theme, isExpande
           >
             {activeTab === 'mesajlar' ? (
               <TeacherMessages ui={ui} />
+            ) : activeTab === 'siniflarim' ? (
+              <OltviaLiveStudentsDirectory ui={ui} mode="teacher" />
+            ) : activeTab === 'odev-takip' ? (
+              <OltviaTasksTeacherView ui={ui} />
+            ) : activeTab === 'kazanim-analizi' ? (
+              <TeacherStudentAnalyticsTab ui={ui} kind="yks" />
+            ) : activeTab === 'sinif-raporu' ? (
+              <TeacherStudentAnalyticsTab ui={ui} kind="report" />
             ) : activeTab === 'oltvia' ? (
               <OltviaAiChatCard ui={ui} variant="full" context={TEACHER_AI_CONTEXT} />
             ) : activeTab === 'ana-sayfa' || !TAB_LABELS[activeTab] ? (

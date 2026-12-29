@@ -138,3 +138,58 @@ class StudentPDRRecord(Base, UUIDPrimaryKeyMixin, TenantScopedMixin, TimestampMi
     encrypted_notes: Mapped[str] = mapped_column(Text, nullable=False)
     encrypted_action_plan: Mapped[str | None] = mapped_column(Text, nullable=True)
     tags: Mapped[str | None] = mapped_column(String(255), nullable=True)  # Örn: 'motivasyon, sınav kaygısı'
+
+
+class StudentStudySession(Base, UUIDPrimaryKeyMixin, TenantScopedMixin, TimestampMixin):
+    """Öğrencinin ders ve konu bazlı tekil çalışma oturumu kaydı."""
+
+    __tablename__ = "student_study_sessions"
+    __table_args__ = (
+        Index("ix_study_sessions_tenant_student_date", "tenant_id", "student_user_id", "date"),
+    )
+
+    student_user_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid(as_uuid=True),
+        ForeignKey("users.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    )
+    date: Mapped[date] = mapped_column(Date, nullable=False, index=True)
+    subject_name: Mapped[str] = mapped_column(String(100), nullable=False)
+    topic_name: Mapped[str] = mapped_column(String(200), default="", nullable=False)
+    # activity_type: 'soru_cozumu' | 'konu_calismasi' | 'deneme' | 'tekrar'
+    activity_type: Mapped[str] = mapped_column(String(32), default="soru_cozumu", nullable=False)
+    questions_solved: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    correct_count: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    wrong_count: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    blank_count: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    study_duration_min: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    xp_earned: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    note: Mapped[str | None] = mapped_column(Text, nullable=True)
+
+
+class StudentProgressFeedback(Base, UUIDPrimaryKeyMixin, TenantScopedMixin, TimestampMixin):
+    """Öğretmen veya okul idaresinin öğrencinin günlük ilerlemesine bıraktığı koçluk/onay notu."""
+
+    __tablename__ = "student_progress_feedbacks"
+    __table_args__ = (
+        Index("ix_progress_feedback_tenant_student_date", "tenant_id", "student_user_id", "date"),
+    )
+
+    student_user_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid(as_uuid=True),
+        ForeignKey("users.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    )
+    author_user_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid(as_uuid=True),
+        ForeignKey("users.id", ondelete="CASCADE"),
+        nullable=False,
+    )
+    author_role: Mapped[str] = mapped_column(String(32), nullable=False)  # 'teacher' | 'school_admin'
+    author_name: Mapped[str] = mapped_column(String(150), nullable=False)
+    date: Mapped[date] = mapped_column(Date, nullable=False, index=True)
+    # kind: 'praise' | 'coaching' | 'goal_update'
+    kind: Mapped[str] = mapped_column(String(32), default="coaching", nullable=False)
+    message: Mapped[str] = mapped_column(Text, nullable=False)

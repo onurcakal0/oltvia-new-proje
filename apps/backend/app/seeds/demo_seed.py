@@ -255,9 +255,15 @@ async def seed_risk_students(db: AsyncSession, tenant_id, teacher_id) -> int:
         exists = await db.scalar(select(User.id).where(User.tenant_id == tenant_id, User.username == number))
         if exists:
             continue
+        tr_map = str.maketrans("çğıİöşüÇĞÖŞÜ", "cgiiosucgosu")
+        slug = ".".join(full_name.translate(tr_map).lower().split())
+        candidate_email = f"{slug}@istanbul.oltvia.com"
+        email_taken = await db.scalar(select(User.id).where(User.email == candidate_email))
+        if email_taken:
+            candidate_email = f"{slug}2@istanbul.oltvia.com"
         user = User(
             tenant_id=tenant_id, role="student", username=number, full_name=full_name,
-            email=f"{number}@istanbul.oltvia.com", hashed_password=hash_password(DEMO_PASSWORD),
+            email=candidate_email, hashed_password=hash_password(DEMO_PASSWORD),
             is_active=True, is_verified=True,
         )
         db.add(user)

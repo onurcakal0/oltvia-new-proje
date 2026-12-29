@@ -30,7 +30,7 @@ export default function LiveCockpitPreview({ dark }: { dark: boolean }) {
             className="text-xs font-bold uppercase tracking-[0.22em]"
             style={{ color: meta }}
           >
-            Canlı Ürün Önizlemesi · Liquid Glass Kokpit
+            OLTVIA Panel Önizlemesi
           </span>
         </div>
 
